@@ -290,7 +290,7 @@
   }
 
   /* ---------- Senkron birleştirme ---------- */
-  var DIZILER = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc'];
+  var DIZILER = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit'];
   function kayitZamani(x) { return x && x.guncel ? x.guncel : 0; }
   /* İki cihaz durumunu birleştirir. Diziler id ile birleşir, çakışmada daha yeni `guncel` kazanır;
      silinenler `silinen` ({id: zaman}) ile anılır ki geri gelmesinler. Ayar/konu: `guncel`i yeni olan kazanır. */
