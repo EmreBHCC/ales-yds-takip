@@ -73,10 +73,28 @@
     return gunler;
   }
 
-  /* Seri: bugün (ya da bugün boşsa dünden) geriye ardışık çalışılan gün sayısı. */
-  function seri(calisma, bugunTarihi) {
+  /* ---------- Boşluk modu: sabitler ---------- */
+  var BOSLUK_SABIT = Object.freeze({ TABAN: 3, HEDEF: 10, AYAR_MIN: 1, AYAR_MAX: 50, DOKUNMA_PX: 48 });
+  var BOSLUK_KIPLER = ['klasik', 'anlam', 'cumle'];
+
+  /* Çalışılan günler kümesi: calisma kaydı dk>0 YA DA o günkü bosluk kayıt sayısı >= taban.
+     bosluk/taban isteğe bağlı; taban verilmezse (ya da geçersizse) BOSLUK_SABIT.TABAN. */
+  function calisilanGunler(calisma, bosluk, taban) {
     var set = {};
-    calisma.forEach(function (c) { if (c.dk > 0) set[c.tarih] = true; });
+    (calisma || []).forEach(function (c) { if (c.dk > 0) set[c.tarih] = true; });
+    if (Array.isArray(bosluk) && bosluk.length) {
+      var t = typeof taban === 'number' && isFinite(taban) && taban >= 1 ? taban : BOSLUK_SABIT.TABAN;
+      var say = {};
+      bosluk.forEach(function (r) { if (r && r.tarih) say[r.tarih] = (say[r.tarih] || 0) + 1; });
+      Object.keys(say).forEach(function (g) { if (say[g] >= t) set[g] = true; });
+    }
+    return set;
+  }
+
+  /* Seri: bugün (ya da bugün boşsa dünden) geriye ardışık çalışılan gün sayısı.
+     bosluk/taban isteğe bağlı: o günkü Boşluk cevabı sayısı >= taban da günü sayar. */
+  function seri(calisma, bugunTarihi, bosluk, taban) {
+    var set = calisilanGunler(calisma, bosluk, taban);
     var t = set[bugunTarihi] ? bugunTarihi : gunEkle(bugunTarihi, -1);
     var n = 0;
     while (set[t]) { n++; t = gunEkle(t, -1); }
@@ -290,7 +308,7 @@
   }
 
   /* ---------- Senkron birleştirme ---------- */
-  var DIZILER = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit'];
+  var DIZILER = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit', 'bosluk'];
   function kayitZamani(x) { return x && x.guncel ? x.guncel : 0; }
   /* İki cihaz durumunu birleştirir. Diziler id ile birleşir, çakışmada daha yeni `guncel` kazanır;
      silinenler `silinen` ({id: zaman}) ile anılır ki geri gelmesinler. Ayar/konu: `guncel`i yeni olan kazanır. */
@@ -335,9 +353,8 @@
   function unvan(sv) { var u = UNVANLAR[0][1]; UNVANLAR.forEach(function (x) { if (sv >= x[0]) u = x[1]; }); return u; }
   function fidanAsama(sv) { return sv < 3 ? 0 : sv < 6 ? 1 : sv < 10 ? 2 : 3; }
 
-  function enUzunSeri(calisma) {
-    var gunler = {}, liste = [];
-    calisma.forEach(function (c) { if (c.dk > 0 && !gunler[c.tarih]) { gunler[c.tarih] = true; liste.push(c.tarih); } });
+  function enUzunSeri(calisma, bosluk, taban) {
+    var gunler = calisilanGunler(calisma, bosluk, taban), liste = Object.keys(gunler);
     liste.sort();
     var en = 0, n = 0, onceki = null;
     liste.forEach(function (t) {
@@ -349,11 +366,12 @@
   }
 
   /* Rozet tanımları: ad, nasıl açılır, simge, koşul. Koşullar yalnız kayıtlara bakar. */
+  function rozetTaban(d) { return bosluAyar(d && d.ayar && d.ayar.bosluk).taban; }
   var ROZETLER = [
     { id: 'ilk-adim', ad: 'İlk adım', nasil: 'İlk çalışma kaydını gir', simge: '▲', kosul: function (d) { return d.calisma.some(function (c) { return c.dk > 0; }); } },
-    { id: 'seri-3', ad: 'Isınma', nasil: '3 gün üst üste çalış', simge: '♦', kosul: function (d) { return enUzunSeri(d.calisma) >= 3; } },
-    { id: 'seri-7', ad: 'Bir hafta', nasil: '7 gün üst üste çalış', simge: '★', kosul: function (d) { return enUzunSeri(d.calisma) >= 7; } },
-    { id: 'seri-30', ad: 'Demirci', nasil: '30 gün üst üste çalış', simge: '✦', kosul: function (d) { return enUzunSeri(d.calisma) >= 30; } },
+    { id: 'seri-3', ad: 'Isınma', nasil: '3 gün üst üste çalış', simge: '♦', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 3; } },
+    { id: 'seri-7', ad: 'Bir hafta', nasil: '7 gün üst üste çalış', simge: '★', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 7; } },
+    { id: 'seri-30', ad: 'Demirci', nasil: '30 gün üst üste çalış', simge: '✦', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 30; } },
     { id: 'saat-10', ad: 'On saat', nasil: 'Toplam 10 saat çalış', simge: '●', kosul: function (d) { return dkTumu(d) >= 600; } },
     { id: 'saat-50', ad: 'Elli saat', nasil: 'Toplam 50 saat çalış', simge: '◆', kosul: function (d) { return dkTumu(d) >= 3000; } },
     { id: 'ilk-deneme', ad: 'Sınav provası', nasil: 'İlk denemeni gir', simge: '✚', kosul: function (d) { return d.deneme.length >= 1; } },
@@ -381,7 +399,180 @@
     };
   }
 
+  /* ---------- Boşluk modu: saf mantık ---------- */
+  function tamSayiAyar(v) { // 1..50 tam sayı ya da sayı metni; yoksa null
+    var n;
+    if (typeof v === 'number') n = v;
+    else if (typeof v === 'string' && /^\s*\d+\s*$/.test(v)) n = Number(v);
+    else return null;
+    return Number.isInteger(n) && n >= BOSLUK_SABIT.AYAR_MIN && n <= BOSLUK_SABIT.AYAR_MAX ? n : null;
+  }
+  /* ham = { taban, hedef, kip }. Geçersiz taban/hedef (ya da taban > hedef): ikisi de varsayılana + uyarı.
+     kip eksikse klasik (uyarısız); geçersizse klasik + uyarı. İstisna fırlatmaz. */
+  function bosluAyar(ham) {
+    var uyarilar = [], o = ham && typeof ham === 'object' && !Array.isArray(ham) ? ham : null;
+    var taban = o ? tamSayiAyar(o.taban) : null, hedef = o ? tamSayiAyar(o.hedef) : null;
+    var aralik = BOSLUK_SABIT.AYAR_MIN + '-' + BOSLUK_SABIT.AYAR_MAX;
+    if (taban === null || hedef === null) {
+      if (!o || (o.taban === undefined && o.hedef === undefined)) uyarilar.push('Boşluk ayarı eksik; varsayılan kullanıldı (' + BOSLUK_SABIT.TABAN + '/' + BOSLUK_SABIT.HEDEF + ').');
+      else {
+        if (taban === null) uyarilar.push('Boşluk tabanı ' + aralik + ' arasında bir tam sayı olmalı; varsayılan kullanıldı.');
+        if (hedef === null) uyarilar.push('Boşluk hedefi ' + aralik + ' arasında bir tam sayı olmalı; varsayılan kullanıldı.');
+      }
+      taban = BOSLUK_SABIT.TABAN; hedef = BOSLUK_SABIT.HEDEF;
+    } else if (taban > hedef) {
+      uyarilar.push('Boşluk tabanı hedeften büyük olamaz; varsayılan kullanıldı.');
+      taban = BOSLUK_SABIT.TABAN; hedef = BOSLUK_SABIT.HEDEF;
+    }
+    var kip = 'klasik';
+    if (o && o.kip !== undefined && o.kip !== null) {
+      if (BOSLUK_KIPLER.indexOf(o.kip) >= 0) kip = o.kip;
+      else uyarilar.push('Boşluk kart biçimi geçersiz; klasik kullanıldı.');
+    }
+    return { taban: taban, hedef: hedef, kip: kip, uyarilar: uyarilar };
+  }
+
+  function diziAl(x) { return Array.isArray(x) ? x : []; }
+  function bugunKayitSayisi(bosluk, bg, ref, tur) {
+    return diziAl(bosluk).filter(function (r) { return r && r.tarih === bg && (ref === undefined || (r.ref === ref && r.tur === tur)); }).length;
+  }
+  function kucuktenBuyuge(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  /* Ertelenenleri (verilen sırayla) grubun sonuna taşır; tanınmayan kimlikler yok sayılır. */
+  function ertelemeUygula(grup, ertelenen) {
+    var liste = diziAl(ertelenen), ek = [], goruldu = {};
+    liste.forEach(function (id) {
+      if (goruldu[id]) return;
+      var o = grup.filter(function (x) { return x.id === id; })[0];
+      if (o) { goruldu[id] = true; ek.push(o); }
+    });
+    return grup.filter(function (x) { return !goruldu[x.id]; }).concat(ek);
+  }
+  /* Sıra durumdan türer (durumsuz): vadesi gelmiş kartlar, sonra çözülmemiş hatalar; ertelenen grubun sonuna. */
+  function bosluKuyruk(durum, bg, ertelenen) {
+    durum = durum || {};
+    var kartlar = diziAl(durum.kelime).filter(function (k) { return k && k.sonraki <= bg; })
+      .sort(function (a, b) { return kucuktenBuyuge(a.sonraki, b.sonraki) || kucuktenBuyuge(a.id, b.id); })
+      .map(function (k) { return { tur: 'kart', id: k.id, kart: k }; });
+    var hatalar = diziAl(durum.hata).filter(function (h) { return h && !h.cozuldu; })
+      .sort(function (a, b) { return kucuktenBuyuge(a.tarih, b.tarih) || kucuktenBuyuge(a.id, b.id); })
+      .map(function (h) { return { tur: 'hata', id: h.id, hata: h }; });
+    var sira = ertelemeUygula(kartlar, ertelenen).concat(ertelemeUygula(hatalar, ertelenen));
+    var oge = sira[0] || null, ekstra = [];
+    if (!oge) {
+      // "Bugün bilemediklerimi tekrar et": bugün cevaplanıp bilinmeyen kartlar. `onceki` bugünkü kayıt sayısıdır;
+      // bosluCevapla bunu çift dokunuş koruması olarak kullanır (öğe vadesi gelmiş olmadığı için başka yolu yok).
+      ekstra = diziAl(durum.kelime).filter(function (k) { return k && k.son === bg && k.kutu === 0; })
+        .sort(function (a, b) { return kucuktenBuyuge(a.id, b.id); })
+        .map(function (k) { return { tur: 'kart', id: k.id, kart: k, ekstra: true, onceki: bugunKayitSayisi(durum.bosluk, bg, k.id, 'kart') }; });
+    }
+    return { durum: oge ? oge.tur : 'bitti', oge: oge, sira: sira, kalan: sira.length, ekstra: ekstra };
+  }
+
+  function bosluSayac(durum, bg) { return bugunKayitSayisi(durum && durum.bosluk, bg); }
+  function bosluDurumu(durum, bg) {
+    var a = bosluAyar(durum && durum.ayar && durum.ayar.bosluk), n = bosluSayac(durum, bg);
+    return { sayi: n, taban: a.taban, hedef: a.hedef, tabanTamam: n >= a.taban, hedefTamam: n >= a.hedef };
+  }
+
+  /* "Emin değilim": kutu değişmez, kart yarın yeniden gelir. Saf: yeni kart döner. */
+  function kartEmin(kart, bugunTarihi, simdi) {
+    return Object.assign({}, kart, { son: bugunTarihi, sonraki: gunEkle(bugunTarihi, 1), guncel: simdi === undefined ? Date.now() : simdi });
+  }
+
+  var BOSLUK_SONUC = { kart: ['bildi', 'bilemedi', 'emin'], hata: ['cozdu'] };
+  /* Cevabı TEK yazımla kaydeder: kart/hata değişimi ve bosluk kaydı aynı yeni durumda, depo.yaz bir kez.
+     Öğe hâlâ geçerli değilse (vadesi gelmemiş kart, çözülmüş hata, silinmiş öğe) uygulanmaz ve yaz çağrılmaz. */
+  function bosluCevapla(depo, oge, sonuc, bg, simdi) {
+    var yok = { uygulandi: false };
+    if (!oge || !BOSLUK_SONUC[oge.tur] || BOSLUK_SONUC[oge.tur].indexOf(sonuc) < 0) return yok;
+    if (simdi === undefined) simdi = Date.now();
+    var d = depo.oku(), yeni = Object.assign({}, d), nesne = null, i;
+    if (oge.tur === 'kart') {
+      var kelime = diziAl(d.kelime);
+      for (i = 0; i < kelime.length; i++) if (kelime[i] && kelime[i].id === oge.id) { nesne = kelime[i]; break; }
+      if (!nesne) return yok;
+      var vade = nesne.sonraki <= bg;
+      var ekstraGecerli = oge.ekstra === true && nesne.son === bg && nesne.kutu === 0 &&
+        bugunKayitSayisi(d.bosluk, bg, oge.id, 'kart') === oge.onceki;
+      if (!vade && !ekstraGecerli) return yok;
+      var yk = sonuc === 'emin' ? kartEmin(nesne, bg, simdi)
+        : Object.assign(kartCevapla(nesne, sonuc === 'bildi', bg), { guncel: simdi });
+      yeni.kelime = kelime.slice(); yeni.kelime[i] = yk;
+    } else {
+      var hatalar = diziAl(d.hata);
+      for (i = 0; i < hatalar.length; i++) if (hatalar[i] && hatalar[i].id === oge.id) { nesne = hatalar[i]; break; }
+      if (!nesne || nesne.cozuldu) return yok;
+      yeni.hata = hatalar.slice();
+      yeni.hata[i] = Object.assign({}, nesne, { cozuldu: true, cozulduTarih: bg, guncel: simdi });
+    }
+    var kayit = { id: 'b-' + simdi + '-' + oge.tur.charAt(0) + '-' + oge.id, tarih: bg, t: simdi, tur: oge.tur, ref: oge.id, sonuc: sonuc, guncel: simdi };
+    yeni.bosluk = diziAl(d.bosluk).concat([kayit]);
+    if (typeof yeni.guncel !== 'number' || yeni.guncel < simdi) yeni.guncel = simdi;
+    depo.yaz(yeni);
+    return { uygulandi: true, kayit: kayit };
+  }
+
+  /* ---------- Boşluk modu: şıklı kipler ---------- */
+  function rndKur(rnd) {
+    var f = typeof rnd === 'function' ? rnd : Math.random;
+    return function () { var x = Number(f()); return x >= 0 && x < 1 ? x : 0; };
+  }
+  function karistir(dizi, r) {
+    var a = dizi.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function bosDegil(s) { return typeof s === 'string' && s.trim().length > 0; }
+  function kacis(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  /* Örnek cümlede kelimeyi (büyük/küçük harf ve sözcük sonu eki toleransıyla) '_____' yapar; sözcüğün tamamı gider. */
+  function cumleBosalt(ornek, en) {
+    if (!bosDegil(ornek) || !bosDegil(en)) return null;
+    en = en.trim();
+    var ekler = ['s', 'es', 'd', 'ed', 'ing', 'ly', 'er', 'ers'], bicimler = [en];
+    ekler.forEach(function (e) { bicimler.push(en + e); });
+    if (/e$/i.test(en)) bicimler.push(en.slice(0, -1) + 'ing');
+    if (/[^aeiou]y$/i.test(en)) { bicimler.push(en.slice(0, -1) + 'ies'); bicimler.push(en.slice(0, -1) + 'ied'); }
+    bicimler.sort(function (a, b) { return b.length - a.length; });
+    var re = new RegExp('(^|[^\\p{L}\\p{N}])(' + bicimler.map(kacis).join('|') + ')(?![\\p{L}\\p{N}])', 'giu');
+    var bulundu = false;
+    var sonuc = ornek.replace(re, function (_, once) { bulundu = true; return once + '_____'; });
+    return bulundu ? sonuc : null;
+  }
+
+  /* Şıklı kip: null (klasik ya da şart sağlanmıyor) ya da { kip, soru, secenekler:[4], dogru:0..3 }. */
+  function kartKipi(durum, kart, kip, rnd) {
+    if (kip !== 'anlam' && kip !== 'cumle') return null;
+    if (!kart || typeof kart !== 'object' || !bosDegil(kart.en)) return null;
+    var kelime = diziAl(durum && durum.kelime), r = rndKur(rnd), soru, dogru, havuz = [], gorulen = {};
+    if (kip === 'anlam') {
+      if (!bosDegil(kart.tr)) return null;
+      soru = kart.en; dogru = kart.tr; gorulen[kart.tr.trim()] = true;
+      kelime.forEach(function (k) {
+        if (!k || k.id === kart.id || !bosDegil(k.tr) || gorulen[k.tr.trim()]) return;
+        gorulen[k.tr.trim()] = true; havuz.push(k.tr);
+      });
+    } else {
+      soru = cumleBosalt(kart.ornek, kart.en);
+      if (soru === null) return null;
+      dogru = kart.en; gorulen[kart.en.trim().toLowerCase()] = true;
+      kelime.forEach(function (k) {
+        if (!k || k.id === kart.id || !bosDegil(k.en) || cumleBosalt(k.ornek, k.en) === null) return;
+        var a = k.en.trim().toLowerCase();
+        if (gorulen[a]) return;
+        gorulen[a] = true; havuz.push(k.en);
+      });
+    }
+    if (havuz.length < 3) return null;
+    var secenekler = karistir([dogru].concat(karistir(havuz, r).slice(0, 3)), r);
+    return { kip: kip, soru: soru, secenekler: secenekler, dogru: secenekler.indexOf(dogru) };
+  }
+
   var api = {
+    BOSLUK_SABIT: BOSLUK_SABIT, bosluAyar: bosluAyar, bosluKuyruk: bosluKuyruk, bosluSayac: bosluSayac, bosluDurumu: bosluDurumu,
+    bosluCevapla: bosluCevapla, kartEmin: kartEmin, kartKipi: kartKipi, cumleBosalt: cumleBosalt,
     XP_KURAL: XP_KURAL, xpHesapla: xpHesapla, seviyeEsik: seviyeEsik, enUzunSeri: enUzunSeri, oyuncu: oyuncu,
     KUTU_GUN: KUTU_GUN, bugun: bugun, gunEkle: gunEkle, gunFarki: gunFarki, haftaBasi: haftaBasi,
     ydsPuan: ydsPuan, ydsHarf: ydsHarf, alesNet: alesNet, denemeDeger: denemeDeger, dogrula: dogrula,
