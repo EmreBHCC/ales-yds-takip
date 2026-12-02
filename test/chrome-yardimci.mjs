@@ -284,3 +284,20 @@ export async function durumYukle(sayfa, url, durum, ekAnahtarlar = {}) {
   await sayfa.calistir(`localStorage.clear(); localStorage.setItem('${ANAHTAR}', ${JSON.stringify(JSON.stringify(durum))}); const ek=${JSON.stringify(ekAnahtarlar)}; Object.keys(ek).forEach(k=>localStorage.setItem(k, ek[k])); return true;`);
   await sayfa.git('about:blank');
 }
+
+/* ---- Kelime havuzu kapıları için EKLENEN yardımcılar (yukarıdakiler değişmedi) ---- */
+/* #havuz bölümü için dokunma ve kontrast taraması: mevcut taramaların kök seçici listesi değiştirilerek türetilir. */
+const BOSLUK_KOKLERI = "['#bosluk-ekran','#bosluk-sayac','#bosluk-cik']";
+if (!DOKUNMA_TARA_JS.includes(BOSLUK_KOKLERI) || !KONTRAST_TARA_JS.includes(BOSLUK_KOKLERI)) throw new Error('chrome-yardimci: tarama kök listesi değişmiş; HAVUZ_* türetimi bozuldu');
+export const HAVUZ_DOKUNMA_TARA_JS = DOKUNMA_TARA_JS.replace(BOSLUK_KOKLERI, "['#havuz']");
+export const HAVUZ_KONTRAST_TARA_JS = KONTRAST_TARA_JS.replace(BOSLUK_KOKLERI, "['#havuz']");
+
+/* Kelime ekranı ilk çizim süresi: #havuz-durum ilk kez metin aldığında performance.now() (gezinme başlangıcından ms) window.__ilkCizim'e yazılır.
+   Yeni belgeye CDP ile enjekte edilir; ürün koduna bayrak gerekmez. Dönüş: betik kimliği. */
+export const ILK_CIZIM_JS = `(function(){window.__ilkCizim=null;function bak(){var e=document.querySelector('#havuz-durum');if(e&&e.textContent.trim()&&window.__ilkCizim===null)window.__ilkCizim=performance.now();}new MutationObserver(bak).observe(document,{childList:true,subtree:true,characterData:true});})();`;
+export async function ilkCizimKur(sayfa) {
+  const r = await sayfa.gonder('Page.addScriptToEvaluateOnNewDocument', { source: ILK_CIZIM_JS });
+  return r.result.identifier;
+}
+/* Boşluk/aralık sıkıştırılmış tek satır metin */
+export const normMetin = (m) => String(m || '').replace(/\s+/g, ' ').trim();
