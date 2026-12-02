@@ -1258,6 +1258,10 @@
     var bKip = h('select', {}, secenekler({ klasik: 'Klasik', anlam: 'Anlam şıkları', cumle: 'Cümle boşluğu' }, bAyar.kip));
     var bUyari = h('p', { 'class': 'hata-metni', role: 'status' }, bosluUyari.join(' ')); bosluUyari = [];
     var kn = bosluKipNotu(bAyar.kip);
+    var hAyar = L.havuzAyar(a.havuz);
+    var hKota = h('input', { id: 'havuz-kota', type: 'number', min: '0', max: '50', step: '1', inputmode: 'numeric', value: hAyar.kota });
+    var hEsik = h('input', { id: 'havuz-esik', type: 'number', min: '1', max: '500', step: '1', inputmode: 'numeric', value: hAyar.esik });
+    var hUyari = h('p', { id: 'havuz-ayar-uyari', 'class': 'hata-metni', role: 'status' }, havuzAyarUyari.join(' ')); havuzAyarUyari = [];
     kok.appendChild(h('form', { 'class': 'kart', novalidate: true, onsubmit: function (e) {
       e.preventDefault();
       var y = sayi(yds.value), n = sayi(ales.value), s = sayi(saat.value), ap = sayi(alesP.value);
@@ -1266,13 +1270,18 @@
       // Boşluk ayarı: geçersizse 3/10'a döner, uyarı formda görünür (kullanıcı kilitlenmez, kayıt yine yapılır).
       var br = L.bosluAyar({ taban: bTaban.value, hedef: bHedef.value, kip: bKip.value });
       a.bosluk = { taban: br.taban, hedef: br.hedef, kip: br.kip }; bosluUyari = br.uyarilar.slice();
+      // Havuz ayarı: alanlar ayrı ayrı doğrulanır, geçersiz olan kendi varsayılanına döner; uyarı formda görünür.
+      var hr = L.havuzAyar({ kota: hKota.value, esik: hEsik.value });
+      a.havuz = { kota: hr.kota, esik: hr.esik }; havuzAyarUyari = hr.uyarilar.slice();
       kaydet(); yenile();
     } }, h('h3', {}, 'Hedefler'),
       h('div', { 'class': 'form' }, alan('YDS hedef puan', yds), alan('ALES Sayısal hedef net', ales), alan('ALES hedef puan', alesP), alan('Haftalık çalışma (saat)', saat), alan('Tema', temaSec), alan('Hareket', hareketSec),
         alan('Boşluk tabanı', bTaban), alan('Boşluk hedefi', bHedef), alan('Boşluk kart biçimi', bKip),
-        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Kaydet'))), hata, bUyari,
+        alan('Günlük yeni kelime', hKota), alan('Tekrar eşiği', hEsik),
+        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Kaydet'))), hata, bUyari, hUyari,
       h('p', { 'class': 'soluk' }, 'Boşluk: bir günde en az “taban” kadar madde cevaplarsan o gün serini korur; “hedef” günlük hedeftir (1–50, taban hedeften büyük olamaz).'),
       kn ? h('p', { 'class': 'soluk' }, kn) : null,
+      h('p', { 'class': 'soluk' }, 'Kelime havuzu: “günlük yeni kelime” havuzdan her gün kaç kartın alınacağı (0–50; 0 alımı duraklatır). “Tekrar eşiği”: vadesi gelen tekrar bu sayıyı aşınca yeni kelime beklemeye alınır (1–500).'),
       h('p', { 'class': 'soluk' }, 'Hareket “Cihaza göre” iken cihazında “animasyonları azalt” açıksa kayma ve sıçrama durur, yalnız parıltı kalır.'),
       h('p', { 'class': 'soluk' }, 'ALES çalışması net üzerinden izlenir. Hedef puan, gerçek ALES sonuçlarını girince “şu puan için şu net” tahminine çevrilir (Deneme sekmesi).')));
 
@@ -1331,6 +1340,8 @@
         var eski = durum, v = varsayilan(), simdi = Date.now();
         ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit', 'bosluk'].forEach(function (dz) { eski[dz].forEach(function (x) { v.silinen[x.id] = simdi; }); });
         Object.keys(eski.silinen).forEach(function (k) { v.silinen[k] = eski.silinen[k]; });
+        // Havuz grupları iskelet olarak taşınır (iptal): başka cihaz havuzu geri getirmesin.
+        v.havuz = eski.havuz.map(function (g) { return { id: g.id, t: g.t, o: [], iptal: true }; });
         durum = v; kartOturum.kuyruk = null; kaydet(); location.hash = '#bugun'; ciz();
       } }, 'Tüm veriyi sil')));
     return kok;
