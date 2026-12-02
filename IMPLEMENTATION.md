@@ -166,3 +166,119 @@ Vitrinler (gerçek headless Chrome, 360×640 ve 390×844): `reports/vitrin-1-3dk
 git checkout main && git merge is-modu
 git push
 ```
+
+
+---
+
+# IMPLEMENTATION: Kelime havuzu (dal `kelime-havuzu`, `main` 4781974'ten)
+
+Kaynak: vault `300-Projects/ales-yds-takip/goal-prompt-kelime-havuzu.txt` ve Design.md "Kelime havuzu". Yukarıdaki Boşluk modu bölümlerine dokunulmaz. Bu bölüm karar kaydı, sözleşme ve denetimdir.
+
+## Amaç ve ölçülen iki şey
+
+Emre YDS için 6.850 kelimelik listeyi (`ingilizce - türkçe`, satır başına bir kelime) uygulamaya yükleyecek; ama kart olarak değil: yüklenenler **bekleme havuzunda** durur, uygulama günde birkaç kelimeyi kota+eşikle kendisi kart yapar. Ölçülen: (1) hiçbir yükleme Bugün/Boşluk sırasını kotanın üstüne çıkarmaz; (2) 6.850 kelimelik durum Firestore 1 MiB belge sınırını aşıp senkronu bozmaz.
+
+## Pazarlık edilemez
+
+1. Liste içeriği repoda ve uygulamada gömülü değildir (Nation BNC/COCA kişisel kullanım, NGSL/NAWL CC BY-SA; repo public). Testler yalnız programla üretilmiş sentetik veri kullanır.
+2. Havuz kart değildir: `durum.kelime`ye, Boşluk kuyruğuna, "Tüm kelimeler"e, XP ve rozet sayımına girmez. Kart yalnız kota yoluyla, `giris` tarihiyle doğar.
+3. Alma kayıttan türer, idempotenttir: bugünkü kota kullanımı = bugün `giris` tarihi taşıyan kart sayısı; **ayrı sayaç saklanmaz**.
+4. Senkron belgesi < 1 MiB: hedef durum (6.850 havuz + 800 kart + 1.500 Boşluk kaydı + 500 çalışma kaydı) `JSON.stringify` ≤ 800.000 bayt (UTF-8). Yöntem: **sıkı saklama** (havuz öğesi nesne değil tek metin).
+5. Ağ/API/yapay zekâ çağrısı yok (mevcut `sync.js` hariç). Dosya okuma yereldir (`File.text()`/FileReader).
+
+## Dondurulan sabitler (`Logic.HAVUZ_SABIT`, `Object.freeze`)
+
+| Ad | Değer | Anlam |
+| --- | --- | --- |
+| `KOTA` | 10 | günlük yeni kelime (varsayılan) |
+| `KOTA_MIN` / `KOTA_MAX` | 0 / 50 | kota aralığı (0 = duraklat) |
+| `ESIK` | 40 | tekrar eşiği (varsayılan) |
+| `ESIK_MIN` / `ESIK_MAX` | 1 / 500 | eşik aralığı |
+| `SENKRON_UST_BAYT` | 800000 | hedef durum için JSON üst sınırı (UTF-8 bayt) |
+| `DOKUNMA_PX` | 48 | en küçük dokunma hedefi |
+| `ILK_CIZIM_MS` | 1000 | Kelime ekranı ilk çizim üst sınırı |
+
+KOTA 10 / ESİK 40 Sky önerisidir, Emre onayı yok; Ayarlar'da değişir. Kapı testleri değerleri sabit yazar; kapı yeşile dönsün diye değiştirilmez.
+
+## SÖZLEŞME
+
+### Veri (durum şeması; `v` 1 kalır)
+
+- `durum.havuz`: **grup dizisi**. Grup = bir yükleme eylemi: `{ id, t, o, iptal? }`.
+  - `id`: `t`'nin 36'lık tabanda metni (`t.toString(36)`); aynı ms'de ikinci yükleme için `t` bir artırılır, `id` benzersiz kalır.
+  - `t`: yükleme zamanı (ms). Grup dizisi `(t, id)` artan sıradadır (= içe aktarma sırası).
+  - `o`: dizi, öğe = **tek metin** `en + "\t" + tr` (sekme ilk ayraçtır; `tr` içindeki sekme boşluğa çevrilir). İngilizce kısım bir dosyada/yüklemede içe aktarma sırasındadır.
+  - `iptal: true`: grup geri alındı/boşaltıldı; `o` boş dizi; grup iskeleti senkronda kalır (diğer cihaz öğeleri geri getirmesin diye). Alınmayı bekleyen öğesi kalmamış (`o` boş) ama iptal edilmemiş grup silinmez, boş kalır (son yükleme = son grup).
+- `durum.ayar.havuz`: `{ kota: 10, esik: 40 }`. Eksikse varsayılan.
+- Kartta yeni isteğe bağlı alan `giris: 'YYYY-MM-DD'` (kartın havuzdan alındığı gün). Toplu ekle / tekli ekle kartları `giris` taşımaz.
+- Havuzdan doğan kart: `{ id: 'h-' + anahtar, en, tr, ornek: '', kutu: 0, sonraki: bg, giris: bg, guncel: simdi }`. **Kimlik belirlidir** (aynı kelime her cihazda aynı kimliği alır; iki cihaz aynı kelimeyi alsa birleşince tek kart olur; kart silinince mezar taşı havuz öğesini de bastırır).
+- **Anahtar** `havuzAnahtar(en)` = `en.trim().toLowerCase()`. Yinelenen denetimi bu anahtarla yapılır.
+- Saklanan **sayaç yok**: durumda `havuz`, `ayar.havuz` ve kartta `giris` dışında yeni anahtar eklenmez.
+- Depolama anahtarı değişmez (`ales-yds-takip:v1`). Havuzsuz eski durum/yedek `durumDogrula`'dan geçer; eksik `havuz` = boş dizi.
+
+### `logic.js` (saf; DOM yok; `Logic.*` ve `module.exports`)
+
+- `HAVUZ_SABIT`: yukarıdaki tablo.
+- `havuzAnahtar(en)` → metin (bozuk girdide `''`).
+- `havuzAyar(ham)` → `{ kota, esik, uyarilar:[metin] }`. `ham = { kota, esik }` (sayı ya da sayı metni). Alanlar **bağımsız** doğrulanır: geçerli = tam sayı ve aralıkta (`KOTA` 0..50, `ESIK` 1..500). Geçersiz (boş, undefined, null, NaN, "abc", negatif, ondalık, aralık dışı) alan kendi varsayılanına (10 / 40) döner ve `uyarilar`a o alan için bir metin eklenir; geçerli alan korunur. `ham` nesne değilse ya da ikisi de yoksa ikisi varsayılan + bir "eksik" uyarısı. Geçerliyse `uyarilar` boş dizi. `kota: 0` geçerlidir. İstisna fırlatmaz.
+- `havuzDogrula(ham)` → geçerli havuz dizisi. Dizi değilse `[]`; grubu `{id,t,o}` biçiminde olmayanı, `o` içinde sekmesiz/boş-`en` metin olmayanı ayıklar; `iptal` grupta `o` boşaltılır; `(t,id)` sırasına koyar; aynı `id`li gruplarda `o` birleştirilmez (ilki kalır). İstisna fırlatmaz.
+- `havuzSayisi(durum)` → iptal edilmemiş gruplardaki toplam öğe sayısı.
+- `havuzYukle(durum, metin, simdi)` → `{ durum, rapor }`. `kelimeAyikla(metin)` ile ayrıştırır (yeni biçim yok). Ek geçersizlik: `en` > 80 ya da `tr` > 120 karakter → geçersiz. Her satır için: geçersiz → `gecersiz`; anahtar mevcut bir **kartın** `en` anahtarında, havuzdaki bir öğede ya da bu yüklemede daha önce görülmüşse → `yinelenen`; değilse yeni grubun `o`suna sırayla eklenir. `rapor = { satir, eklendi, yinelenen, gecersiz, grup }`; `satir = eklendi + yinelenen + gecersiz` (boş satırlar sayılmaz), `grup` yeni grubun kimliği ya da `null`. `eklendi === 0` ise durum **değişmez** (aynı nesne), grup oluşmaz. Aynı metni ikinci kez yüklemek 0 ekler. Yeni grup `havuz` dizisinin sonuna girer; `durum.guncel = max(durum.guncel, simdi)`. Girdi `durum` değişmez (yeni nesne döner).
+- `havuzAl(durum, bg, simdi)` → `{ durum, alinan, neden, kullanilan, bekleyen }`. Saf; girdi değişmez. Kurallar:
+  - `ayar = havuzAyar(durum.ayar.havuz)`; `kullanilan` = `kelime` içinde `giris === bg` olan kart sayısı; `bekleyen` = `sonraki <= bg` **ve** `giris !== bg` olan kart sayısı.
+  - `kota === 0` → `neden:'duraklat'`, alma yok. Yoksa `bekleyen > esik` → `neden:'esik'`, alma yok. Yoksa `hak = max(0, kota − kullanilan)`; `hak === 0` → `neden:'dolu'`. Havuz boşsa `neden:'bos'`. Aksi halde havuzun başından (grup sırası, grup içi sıra) `min(hak, havuzSayisi)` öğe alınır, `neden:'alindi'`; `alinan` = alınan sayısı.
+  - Alınan öğe havuzdan düşer; kart yukarıdaki biçimle `kelime` sonuna eklenir. Tüm öğeleri tükenen grup boş `o` ile kalır (silinmez). Kelime zaten bir kartın `en` anahtarındaysa (tutarsızlık) havuzdan sessizce düşer, kart üretilmez, `alinan`a sayılmaz.
+  - **Telafi yok**: ara verilen günler kotayı biriktirmez. **İdempotent**: aynı `bg` için art arda çağrı kart sayısını `kota`yı geçirmez ve ikinci çağrı `alinan: 0` döner. `alinan === 0` iken dönen `durum` girdiyle aynı nesnedir.
+  - `durum.guncel = max(durum.guncel, simdi)` yalnız bir şey alınınca.
+- `havuzKota(durum, bg)` → `{ kullanilan, kota, esik, bekleyen, havuz, neden }` (salt okunur özet; `neden` yukarıdaki gibi ama alma yapmaz: `'duraklat' | 'esik' | 'dolu' | 'bos' | 'alinabilir'`).
+- `havuzGeriAl(durum, simdi)` → `{ durum, silinen }`. `iptal` olmayan en son gruba (t, id) bakar; o grubun hâlâ bekleyen öğelerini siler (`silinen` = sayı), grubu `iptal: true, o: []` yapar. İptal olmayan grup yoksa değişiklik yok, `silinen: 0`. Alınmış kartlara, başka gruplara dokunmaz; `kelime` dizisi aynı kalır.
+- `havuzBosalt(durum, simdi)` → `{ durum, silinen }`: tüm grupları `iptal: true, o: []` yapar. Kartlara dokunmaz.
+- `havuzTahmin(durum, bg)` → `{ gun, sinavAd, sinavGun }` ya da `null`. `kota` 0 ya da havuz boşsa `null`; `gun = ceil(havuzSayisi / kota)`; sınav = `ayar.tarihler` içinde adı `YDS` ile başlayan ve tarihi bg'den önce olmayan en yakın; yoksa `takvimTur === 'yds'` en yakın; yoksa `null`; `sinavGun = gunFarki(bg, tarih)`.
+- `durumBoyutu(durum)` → `JSON.stringify(durum)`'un UTF-8 bayt sayısı.
+- `dosyaSirala(dosyalar)` → `[{ad, metin}]` yeni dizi, `ad`a göre sıralı (büyük/küçük harf duyarsız, sayılar doğal: `A2` < `A10`, `A01` < `B01`).
+- `durumBirlestir` genişler (havuzu birleştirir, yukarıdaki kurallarla; eksik `havuz` = `[]`):
+  - Gruplar `id` ile eşlenir. İki taraftan biri `iptal`se birleşik grup `iptal`, `o` boş. Değilse `o` = iki listeden **uzun olan** (biri öbürünün son-parçası/sonekidir: alma yalnız baştan olur). Biri öbürünün soneki değilse: uzun olan + diğerinden olmayanlar (anahtara göre sıralı). Uzunluk eşitse metin sırasıyla küçük olan; sonuç taraflardan bağımsızdır (değişmeli).
+  - Sonra her öğe **bastırılır** eğer: anahtarı birleşik `kelime` kartlarından birinin `en` anahtarındaysa; ya da `silinen['h-' + anahtar] >= grup.t` ise (o kelimenin kartı silindi ve bu yükleme ondan önceydi).
+  - Çıkan grup dizisi `(t, id)` sıralıdır; boş `o`lu ve iptal olmayan gruplar korunur.
+  - Eski durum (havuzsuz) ile yeni durum birleşince yeninin havuzu aynen kalır.
+
+### `sync.js`
+
+- `kanon` dizi listesine dokunmaz (grup dizisi zaten belirli sırada). `it()` yazımdan önce `Logic.durumBoyutu(d)` > 1.000.000 ise yazmaz, `ayarla('hata', 'Veri 1 MiB bulut sınırını aştı: senkron durdu. Havuzu boşaltıp ya da eski kayıtları silip dene.')` der. (Gerçek Firestore sınırı belge başına ~1 MiB; 1.000.000 güvenli payla.)
+
+### Arayüz (kimlikler testin dayanağıdır)
+
+Kelime ekranında "Toplu ekle"nin üstünde `<section id="havuz" class="kart">` (başlık "Kelime havuzu"):
+
+- `#havuz-durum`: tek satır. Metin kalıbı `Havuz: {N} bekliyor · bugün {K}/{KOTA} alındı` (N binlik ayracı nokta: `3.512`; K = bugünkü `giris` sayısı). Kota 0 ise `Havuz: {N} bekliyor · duraklatıldı`. Havuz boşsa `Havuz: boş · bugün {K}/{KOTA} alındı`.
+- `#havuz-neden` (yalnız `havuzKota().neden === 'esik'` iken içi dolu, yoksa boş/gizli): `tekrarlar birikti, yeni kelime beklemede`.
+- `#havuz-ornek`: yalnız ilk 5 kelimenin **İngilizce** kısmı, virgülle (`Sıradaki: a, b, c`). Havuz içeriği başka hiçbir yerde DOM'a basılmaz.
+- `#havuz-tahmin` (kesilebilir): `bu hızla havuz {N} günde biter; sınava {M} gün var` (yargılayıcı dil yok).
+- `#havuz-dosya`: `input[type=file]` (`accept=".txt,text/plain"`, `multiple`, `hidden`), `#havuz-dosya-sec` ("Dosya seç", ≥48 px) bunu açar. Dosyalar `Logic.dosyaSirala` ile ad sırasına dizilir, metinleri `\n` ile birleştirilir ve **tek yükleme (tek grup)** olur; `change` olayında kendiliğinden yüklenir. Dosya `File.text()`/FileReader ile yerel okunur.
+- `#havuz-metin` (`textarea`) + `#havuz-yukle` ("Havuza ekle") aynı yolu kullanır; başarıdan sonra textarea boşalır.
+- `#havuz-sonuc` (`role=status`): `{satir} satır: {eklendi} eklendi, {yinelenen} yinelenen, {gecersiz} geçersiz`. Yükleme hemen ardından `havuzAl` çalışır (tek yazım); satırın sonuna alınan varsa `· {alinan} kart bugüne alındı` eklenir.
+- `#havuz-geri` ("Son yüklemeyi geri al"), `#havuz-bosalt` ("Havuzu boşalt", `confirm` ister). Sonuç `#havuz-sonuc`a yazılır (`{n} bekleyen kelime geri alındı`). Çalışılmış kart hiçbir yoldan silinmez.
+- Tüm düğme/girdi ≥ 48×48 px; 360×640 ve 390×844'te yatay taşma yok; koyu temada okunur; animasyon yok.
+- Ayarlar'da Hedefler formunda: `#havuz-kota` ("Günlük yeni kelime"), `#havuz-esik` ("Tekrar eşiği"); geçersiz giriş `havuzAyar` ile varsayılana döner, uyarı `#havuz-ayar-uyari` (role=status) içinde görünür, kullanıcı kilitlenmez.
+- Kelime ekranı: `durumBoyutu` > 800.000 ise `#havuz-boyut` uyarısı ("Veri {X} KB: bulut senkronu 1 MiB sınırına yaklaştı").
+- Alma tetikleri (her biri **tek** `kaydet()`): uygulama açılışı (ilk `ciz`den önce), yükleme sonrası, gün değişimi (`visibilitychange`→görünür, `focus`, `pageshow` ve 60 sn aralık, hepsi `L.bugun()` ile). Bir şey alınınca `kartOturum.kuyruk = null` ve (odaktaki girdi yoksa) `yenile()`.
+- "Tüm veriyi sil": mevcut grupların iskeletleri `iptal: true, o: []` olarak yeni duruma taşınır (diğer cihaz havuzu geri getirmesin).
+- Test kancası: mevcut `window.__takip.durum()`.
+
+### Yapma ama şema engellemesin
+
+Günün içinde "şimdi birkaç tane daha ver" düğmesi, havuzdan tek tek seçip çıkarma, kelime başına örnek cümleyi toplu doldurma.
+
+## Kapılar
+
+Kodu yazan ajan `test/gate-*`, `test/gates.mjs`, `test/chrome-yardimci.mjs`, `test/vitrin-havuz.mjs` dosyalarını değiştirmez (ölçen ≠ üreten). Kodlar: A katmanı H1-H10 (`gate-h1-yinelenen` … `gate-h9-depo-temiz`, H10 = regresyon), B katmanı HB1-HB4 (`gate-hb1-cumle.mjs` …). Ayrıntı goal-prompt "DENETİM — KAPILAR".
+
+## Karar kaydı (Kelime havuzu)
+
+- **HK1 Dal ve kimlik:** dal `kelime-havuzu`, `main` 4781974'ten; commit kimliği Emre + GitHub noreply (repo-yerel `user.email` noreply); `main`'e birleştirme Emre'nin.
+- **HK2 Havuz grup dizisi ve tek metin öğe:** nesne yerine `en\ttr` metni. Neden: hedef durum 800.000 bayt sınırında kalsın (6.850 nesne ~550 KB olurdu; tek metin ~35 bayt/öğe). Kimlik/zaman öğe başına değil grup başına saklanır.
+- **HK3 Belirli kart kimliği `h-<anahtar>`:** neden: iki cihaz aynı kelimeyi alırsa birleşince tek kart; kart silinince mezar taşı havuz öğesini bastırır; saklanan sayaç gerekmez (idempotentlik ve çift kart koruması).
+- **HK4 Grup iptali iskelet olarak kalır:** neden: "geri al/boşalt" senkronda öbür cihazdan öğeleri geri getirmesin; iskelet ~50 bayt.
+- **HK5 Ayar alanları bağımsız doğrulanır:** Boşluk'taki "ikisi birden varsayılan"dan sapma; neden: geçerli kotayı geçersiz eşik yüzünden kaybetmemek (kullanıcı kilitlenmez, ceza yok).
+- **HK6 Mezar taşı kuralı `silinen['h-'+anahtar] >= grup.t`:** neden: kartı silinen kelimeyi sonradan yeniden yüklemek mümkün kalsın (yeni grup daha geç), eski yüklemeden havuz yoluyla geri gelmesin.
+- **HK7 Boyut koruması iki katmanlı:** sıkı saklama (hedef ≤ 800.000) + `it()`'te 1.000.000 bayt üstünde yazmama ve ekranda açık uyarı. Gerçek Firestore reddi sınanamaz (kimlik bilgisi yok).
