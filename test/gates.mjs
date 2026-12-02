@@ -1,0 +1,175 @@
+// Kapı koşucusu: tüm kapıları sırayla koşar, reports/gates.json ve reports/gates.md üretir.
+// Kullanım:
+//   node test/gates.mjs                      tüm kapılar
+//   node test/gates.mjs --sadece A1,B2       yalnız bu kodlar (geliştirme için)
+// Çıkış kodu: en az bir FAIL varsa 1, yoksa 0.
+// Durumlar: PASS | FAIL | KESİLDİ. SKIP yoktur: koşamayan kapı FAIL'dir (zaman aşımı, dosya yok, çökme).
+// KESİLDİ yalnız reports/kesilenler.json içinde {"B3": "gerekçe"} biçiminde ilan edilmiş kod için; o kapı koşulmaz,
+//   raporda ayrı sütunda gerekçesiyle görünür ve FAIL sayılmaz. Varsayılan: boş. Tanınmayan kod ilan edilirse FAIL.
+// Zaman aşımı: kapı (komut) başına 120 sn. Ham çıktı reports/gates.ham/<kod>.txt (kanıt), son satırlar rapora girer.
+// Kişi adı sızıntısı olmasın diye ham çıktıda ad (parçalarla kurulan desen) [ad] olarak maskelenir.
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const RAPOR = path.join(KOK, 'reports');
+const HAM = path.join(RAPOR, 'gates.ham');
+const ZAMAN_ASIMI_MS = 120000;
+const MASKE = new RegExp(['emir', 'han'].join(''), 'gi');
+const TAP = ['--test', '--test-reporter=tap'];
+
+/* Her kapı: kod, ad, komutlar (sırayla), dogrula(sonuclar) → {gecti, neden} */
+const nodeTest = (dosya) => [process.execPath, [...TAP, dosya]];
+function tapOzet(cikti) {
+  const p = cikti.match(/^# pass (\d+)/m), f = cikti.match(/^# fail (\d+)/m);
+  return { pass: p ? +p[1] : -1, fail: f ? +f[1] : -1 };
+}
+function dogrulaTest(r) {
+  const t = tapOzet(r[0].cikti);
+  if (r[0].zamanAsimi) return { gecti: false, neden: 'zaman aşımı' };
+  if (r[0].kod !== 0) return { gecti: false, neden: `çıkış kodu ${r[0].kod}` + (t.fail > 0 ? `, ${t.fail} başarısız test` : '') };
+  if (t.fail !== 0 || t.pass < 1) return { gecti: false, neden: `pass=${t.pass} fail=${t.fail}` };
+  return { gecti: true, neden: `${t.pass} test geçti` };
+}
+function dogrulaB(r) {
+  if (r[0].zamanAsimi) return { gecti: false, neden: 'zaman aşımı' };
+  const okSay = (r[0].cikti.match(/^ok\s/gm) || []).length, failSay = (r[0].cikti.match(/^FAIL\s/gm) || []).length;
+  if (r[0].kod !== 0) return { gecti: false, neden: `çıkış kodu ${r[0].kod}, ${failSay} FAIL satırı` };
+  if (!/SONUÇ: PASS/.test(r[0].cikti) || failSay > 0) return { gecti: false, neden: 'SONUÇ: PASS yok ya da FAIL satırı var' };
+  return { gecti: true, neden: `${okSay} kontrol ok` };
+}
+const KAPILAR = [
+  { kod: 'A1', ad: 'anlık kayıt', komutlar: [nodeTest('test/gate-a1-anlik-kayit.test.js')], dogrula: dogrulaTest },
+  { kod: 'A2', ad: 'kuyruk', komutlar: [nodeTest('test/gate-a2-kuyruk.test.js')], dogrula: dogrulaTest },
+  { kod: 'A3', ad: 'sayaç / XP / seri / senkron', komutlar: [nodeTest('test/gate-a3-sayac.test.js')], dogrula: dogrulaTest },
+  { kod: 'A4', ad: 'ayar doğrulama', komutlar: [nodeTest('test/gate-a4-ayar.test.js')], dogrula: dogrulaTest },
+  { kod: 'A5', ad: 'ağ yok (kaynak taraması)', komutlar: [nodeTest('test/gate-a5-ag-yok.test.js')], dogrula: dogrulaTest },
+  { kod: 'A6', ad: 'mevcut testler (29 birim + 40 Chrome kontrolü)',
+    komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]],
+    dogrula(r) {
+      if (r[0].zamanAsimi || r[1].zamanAsimi) return { gecti: false, neden: 'zaman aşımı' };
+      const t = tapOzet(r[0].cikti);
+      if (r[0].kod !== 0 || t.fail !== 0 || t.pass < 29) return { gecti: false, neden: `birim testler: çıkış ${r[0].kod}, pass=${t.pass} fail=${t.fail} (beklenen ≥29, 0)` };
+      const okSay = (r[1].cikti.match(/^ok\s/gm) || []).length;
+      const failSay = (r[1].cikti.match(/^(FAIL|İSTİSNA)/gm) || []).length;
+      const toplam = r[1].cikti.match(/^(\d+)\/(\d+) geçti/m);
+      if (r[1].kod !== 0 || failSay > 0) return { gecti: false, neden: `ui-smoke: çıkış ${r[1].kod}, ${failSay} FAIL/İSTİSNA` };
+      if (okSay !== 40 || !toplam || +toplam[1] !== 40 || +toplam[2] !== 40) return { gecti: false, neden: `ui-smoke ok sayısı ${okSay}, özet ${toplam ? toplam[0] : 'yok'} (beklenen 40 ok, 40/40 geçti)` };
+      return { gecti: true, neden: `${t.pass} birim test + 40/40 Chrome kontrolü` };
+    } },
+  { kod: 'A7', ad: 'bulgu belgesi (vault)', komutlar: [nodeTest('test/gate-a7-bulgu.test.js')], dogrula: dogrulaTest },
+  { kod: 'A8', ad: 'depo temiz', komutlar: [nodeTest('test/gate-a8-depo-temiz.test.js')], dogrula: dogrulaTest },
+  { kod: 'B1', ad: "Emre'nin cümlesi (gerçek Chrome)", komutlar: [[process.execPath, ['test/gate-b1-cumle.mjs']]], dogrula: dogrulaB },
+  { kod: 'B2', ad: 'görünüm (taşma, 48 px, hareketsiz, kontrast)', komutlar: [[process.execPath, ['test/gate-b2-gorunum.mjs']]], dogrula: dogrulaB },
+  { kod: 'B3', ad: 'çevrimdışı + sürüm + bayatlık', komutlar: [[process.execPath, ['test/gate-b3-cevrimdisi.mjs']]], dogrula: dogrulaB },
+  { kod: 'B4', ad: 'yarı kesinti', komutlar: [[process.execPath, ['test/gate-b4-yari-kesinti.mjs']]], dogrula: dogrulaB },
+  { kod: 'P1', ad: 'Parça 2: emin değilim', komutlar: [nodeTest('test/gate-p1-emin.test.js')], dogrula: dogrulaTest },
+  { kod: 'P2', ad: 'Parça 2: anlam şıkları + kip ayarı', komutlar: [nodeTest('test/gate-p2-anlam-siklari.test.js')], dogrula: dogrulaTest },
+  { kod: 'P3', ad: 'Parça 2: cümleli boşluk', komutlar: [nodeTest('test/gate-p3-cumle-bosluk.test.js')], dogrula: dogrulaTest },
+  { kod: 'P4', ad: 'Parça 2: arayüz (gerçek Chrome)', komutlar: [[process.execPath, ['test/gate-p4-ui.mjs']]], dogrula: dogrulaB }
+];
+
+function agacOldur(pid) {
+  try {
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
+    else process.kill(-pid, 'SIGKILL');
+  } catch { }
+}
+function kos([komut, args]) {
+  return new Promise((coz) => {
+    const bas = Date.now();
+    let cikti = '', zamanAsimi = false;
+    const c = spawn(komut, args, { cwd: KOK, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, detached: process.platform !== 'win32' });
+    const topla = (b) => { cikti += b.toString('utf8'); };
+    c.stdout.on('data', topla); c.stderr.on('data', topla);
+    const zaman = setTimeout(() => { zamanAsimi = true; agacOldur(c.pid); }, ZAMAN_ASIMI_MS);
+    c.on('error', (e) => { cikti += '\nçalıştırılamadı: ' + e.message; });
+    c.on('close', (kod) => { clearTimeout(zaman); coz({ kod: kod === null ? -1 : kod, cikti: cikti.replace(MASKE, '[ad]'), zamanAsimi, sureMs: Date.now() - bas }); });
+  });
+}
+function onemliSatirlar(cikti) {
+  const s = cikti.split(/\r?\n/);
+  const onemli = s.filter(x => /^\s*not ok|^FAIL|^İSTİSNA|^\s+error:|^\s+message:|AssertionError|SONUÇ:/.test(x)).slice(0, 14);
+  const son = s.filter(x => x.trim()).slice(-6);
+  return Array.from(new Set(onemli.concat(['...'], son))).map(x => x.slice(0, 220));
+}
+const gitBilgi = (a) => { const r = spawnSync('git', a, { cwd: KOK, encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : '?'; };
+
+// ---- bağımsız değişkenler ----
+const arg = process.argv.slice(2);
+let sadece = null;
+for (let i = 0; i < arg.length; i++) {
+  if (arg[i] === '--sadece' && arg[i + 1]) sadece = arg[++i];
+  else if (arg[i].startsWith('--sadece=')) sadece = arg[i].slice(9);
+}
+const secilen = sadece ? sadece.split(',').map(x => x.trim().toUpperCase()).filter(Boolean) : null;
+const bilinen = KAPILAR.map(k => k.kod);
+if (secilen) {
+  const yanlis = secilen.filter(k => !bilinen.includes(k));
+  if (yanlis.length) { console.error('Tanınmayan kapı kodu: ' + yanlis.join(', ') + ' (bilinen: ' + bilinen.join(', ') + ')'); process.exit(2); }
+}
+let kesilenler = {};
+const kesilenYol = path.join(RAPOR, 'kesilenler.json');
+if (fs.existsSync(kesilenYol)) {
+  try { kesilenler = JSON.parse(fs.readFileSync(kesilenYol, 'utf8')) || {}; } catch (e) { console.error('reports/kesilenler.json okunamadı: ' + e.message); process.exit(2); }
+}
+const tanimsizKesilen = Object.keys(kesilenler).filter(k => !bilinen.includes(k));
+
+fs.mkdirSync(HAM, { recursive: true });
+const sonuclar = [];
+for (const k of KAPILAR) {
+  if (secilen && !secilen.includes(k.kod)) continue;
+  const kanit = path.posix.join('reports', 'gates.ham', k.kod + '.txt');
+  if (Object.prototype.hasOwnProperty.call(kesilenler, k.kod)) {
+    const gerekce = String(kesilenler[k.kod] || '').trim();
+    if (!gerekce) { sonuclar.push({ kod: k.kod, ad: k.ad, durum: 'FAIL', sureSn: 0, kanit: null, neden: 'KESİLDİ ilanı gerekçesiz', son: [] }); console.log(`${k.kod} FAIL (KESİLDİ ilanı gerekçesiz)`); continue; }
+    sonuclar.push({ kod: k.kod, ad: k.ad, durum: 'KESİLDİ', sureSn: 0, kanit: null, neden: gerekce, gerekce, son: [] });
+    console.log(`${k.kod} KESİLDİ: ${gerekce}`);
+    continue;
+  }
+  const bas = Date.now();
+  const r = [];
+  for (const kmd of k.komutlar) {
+    const x = await kos(kmd); r.push(x);
+    if (x.zamanAsimi || x.kod === -1) break;
+  }
+  while (r.length < k.komutlar.length) r.push({ kod: -1, cikti: '(koşulmadı)', zamanAsimi: false, sureMs: 0 });
+  const ham = r.map((x, i) => `$ ${path.basename(k.komutlar[i][0])} ${k.komutlar[i][1].join(' ')}\n${x.cikti}\n[çıkış ${x.kod}${x.zamanAsimi ? ', ZAMAN AŞIMI' : ''}, ${(x.sureMs / 1000).toFixed(1)} sn]`).join('\n\n');
+  fs.writeFileSync(path.join(KOK, kanit), ham, 'utf8');
+  let v;
+  try { v = k.dogrula(r); } catch (e) { v = { gecti: false, neden: 'doğrulama istisnası: ' + e.message }; }
+  const sureSn = Math.round((Date.now() - bas) / 100) / 10;
+  sonuclar.push({ kod: k.kod, ad: k.ad, durum: v.gecti ? 'PASS' : 'FAIL', sureSn, kanit, neden: v.neden, son: v.gecti ? [] : onemliSatirlar(r.map(x => x.cikti).join('\n')) });
+  console.log(`${k.kod} ${v.gecti ? 'PASS' : 'FAIL'} (${sureSn} sn): ${v.neden}`);
+}
+for (const t of tanimsizKesilen) { sonuclar.push({ kod: 'KESİLENLER', ad: 'reports/kesilenler.json', durum: 'FAIL', sureSn: 0, kanit: null, neden: 'tanınmayan kapı kodu ilan edilmiş: ' + t, son: [] }); console.log('KESİLENLER FAIL: tanınmayan kod ' + t); }
+
+// ---- rapor ----
+const say = (d) => sonuclar.filter(x => x.durum === d).length;
+const ozet = { pass: say('PASS'), fail: say('FAIL'), kesildi: say('KESİLDİ'), toplam: sonuclar.length };
+const meta = { tarih: new Date().toISOString(), commit: gitBilgi(['rev-parse', '--short', 'HEAD']), dal: gitBilgi(['branch', '--show-current']), kismi: !!secilen };
+fs.mkdirSync(RAPOR, { recursive: true });
+fs.writeFileSync(path.join(RAPOR, 'gates.json'), JSON.stringify({ ...meta, ozet, kapilar: sonuclar.map(({ son, ...x }) => ({ ...x, sonSatirlar: son })) }, null, 2) + '\n', 'utf8');
+const hucre = (m) => String(m === null || m === undefined ? '' : m).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+const md = [
+  '# Kapı raporu',
+  '',
+  `Tarih: ${meta.tarih} · commit: ${meta.commit} · dal: ${meta.dal}${meta.kismi ? ' · KISMİ koşu (--sadece ' + secilen.join(',') + ')' : ''}`,
+  '',
+  `Özet: ${ozet.pass} PASS, ${ozet.fail} FAIL, ${ozet.kesildi} KESİLDİ (${ozet.toplam} kapı)`,
+  '',
+  '| Kod | Kapı | Durum | Süre (sn) | Kanıt | Neden | KESİLDİ gerekçesi |',
+  '| --- | --- | --- | --- | --- | --- | --- |',
+  ...sonuclar.map(x => `| ${x.kod} | ${hucre(x.ad)} | ${x.durum} | ${x.sureSn} | ${hucre(x.kanit)} | ${hucre(x.durum === 'KESİLDİ' ? '' : x.neden)} | ${hucre(x.gerekce || '')} |`),
+  ''
+];
+const basarisizlar = sonuclar.filter(x => x.durum === 'FAIL' && x.son.length);
+if (basarisizlar.length) {
+  md.push('## FAIL ayrıntıları (ham çıktının önemli ve son satırları)', '');
+  basarisizlar.forEach(x => { md.push(`### ${x.kod} ${x.ad}`, '', '```', ...x.son, '```', ''); });
+}
+fs.writeFileSync(path.join(RAPOR, 'gates.md'), md.join('\n'), 'utf8');
+console.log(`\nÖzet: ${ozet.pass} PASS, ${ozet.fail} FAIL, ${ozet.kesildi} KESİLDİ → reports/gates.md, reports/gates.json`);
+process.exit(ozet.fail > 0 ? 1 : 0);
