@@ -14,7 +14,10 @@ ALES ve YDS/YÖKDİL hazırlığını izlemek için tek sayfalık web uygulamas�
 - **Kelime kartları:** aralıklı tekrar (1-3-7-16-35 gün), toplu ekleme (`kelime - karşılık`)
 - **Konular:** ALES ve YDS konu listesi, üç durumlu ilerleme
 - **Oyun teması (RPG):** XP, seviye, ünvan, rozet rafı, 4 aşamalı piksel fidan (seviyeyle büyür), sınav "boss" kartı, görev defteri. Hepsi kayıtlardan türetilir (saklanan XP yok; sildiğin kayıt XP'yi de siler). Seviye/rozet açılınca bildirim + konfeti; ateş böceği arka planı. Hareket: Ayarlar'da cihaza göre / hep açık / kapalı (cihazda "animasyonları azalt" açıksa kayma durur, parıltı kalır). Piksel font Pixelify Sans (OFL), `fonts/` altında kendi sunucumuzdan.
+- **Boşluk modu:** iş arası 3-15 dakikalık kesintili boşluklar için. Bugün'ün en üstündeki düğmeyle tek dokunuşta açılır; tek ekranda tek madde (önce vadesi gelen kelime kartları, sonra çözülmemiş hata maddeleri); her cevap o anda kaydedilir, yarıda bırakılınca hiçbir şey kaybolmaz. Sayaç ("bugün 4/10") kayıtlardan türer; taban (varsayılan 3) o günü seriye sayar. Bildirim, ses, titreşim, konfeti yok. Kart cevabı: Biliyordum / Emin değilim / Bilmiyordum; isteğe bağlı kart biçimleri (Ayarlar): dört şıklı anlam seçme, cümlede boşluk doldurma. Service worker + manifest ile ağ yokken açılır; ana ekrana eklenince simge doğrudan Boşluk'a açar.
 - **Ayarlar:** hedefler, sınav tarihleri (başvuru ve sonuç dahil), gündüz/gece tema, hareket, Google senkronu, JSON yedek
+
+Bir tanıdığın sınav hazırlık uygulamasından esinlenildi.
 
 ## Sınav tarihleri (2027)
 
@@ -50,11 +53,12 @@ Senkron kapalıyken kayıtlar tarayıcıya özeldir. Ayarlar → **Yedeği indir
 
 ## Geliştirme
 
-`index.html`, `style.css`, `app.js` (arayüz), `logic.js` (saf mantık), `sync.js` + `firebase-config.js` (senkron).
+`index.html`, `style.css`, `app.js` (arayüz), `logic.js` (saf mantık), `sync.js` + `firebase-config.js` (senkron), `sw.js` + `manifest.webmanifest` (çevrimdışı; çekirdek dosya değişince `node test/surum-guncelle.mjs`).
 
 ```
 node --test test/logic.test.js test/v2.test.js test/rpg.test.js   # birim testleri
 node test/ui-smoke.mjs                           # gerçek Chrome'da uçtan uca duman testi (Chrome yolu: CHROME)
+node test/gates.mjs                              # Boşluk modu kapıları (A/B/P), reports/gates.md üretir
 ```
 
 Yayın: `main` dalının kökünden GitHub Pages.
