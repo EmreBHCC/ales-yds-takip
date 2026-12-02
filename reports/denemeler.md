@@ -15,3 +15,14 @@ Kapı koşusu bütçesi: en çok 10 tam `node test/gates.mjs` koşusu (tek dosya
 - Kapıların bağlayıcı varsayımları her gate dosyasının başındaki `VARSAYIM:` yorumlarında; bayatlık özeti tarifi `gate-b3-cevrimdisi.mjs` başında.
 - Tutulan sapmalar: ekstra öğesinde `onceki` alanı (K9), 600 ms çift tık koruması (K11). Geri alınan deneme yok; kötü sonuç veren deneme olmadı.
 - Ekran görüntüleriyle elle kontrol (360×640, açık/koyu): Boşluk kart ön/arka yüzü, Bugün girişi okunur ve taşmasız.
+
+## Kelime havuzu (dal kelime-havuzu)
+
+| # | Koşu | Sonuç |
+| --- | --- | --- |
+| H0 | H1-H7 testleri, kod yok (716a279) | 64/64 test FAIL, beklenen |
+| H1 | H8, H9, HB1-HB4, vitrin, gates.mjs eklendi (ed18d91), kod yok | 13/13 FAIL (Logic.<fn> yok / #havuz yok), beklenen. Test yazarı kapıları repo dışı referansla PASS gördü, kasıtlı ihlallerle FAIL gördü |
+| H2 | logic.js + sync.js (485dfab) | H1-H9 PASS, eski kapılar PASS |
+| H3 | arayüz (b576002), tam `node test/gates.mjs` | 30 PASS / 0 FAIL / 0 KESİLDİ. Tam koşu bütçesi 1/10 |
+
+- Kodu yazan ajanlar kapı dosyalarına dokunmadı. Geri alınan deneme yok. Referans denemesinde mevcut `.tehlike` koyu temada 4,46 kontrast verdi; ürün yeni `havuz-tehlike` sınıfını kullandı (HK8).

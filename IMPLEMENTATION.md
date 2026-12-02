@@ -282,3 +282,51 @@ Kodu yazan ajan `test/gate-*`, `test/gates.mjs`, `test/chrome-yardimci.mjs`, `te
 - **HK5 Ayar alanları bağımsız doğrulanır:** Boşluk'taki "ikisi birden varsayılan"dan sapma; neden: geçerli kotayı geçersiz eşik yüzünden kaybetmemek (kullanıcı kilitlenmez, ceza yok).
 - **HK6 Mezar taşı kuralı `silinen['h-'+anahtar] >= grup.t`:** neden: kartı silinen kelimeyi sonradan yeniden yüklemek mümkün kalsın (yeni grup daha geç), eski yüklemeden havuz yoluyla geri gelmesin.
 - **HK7 Boyut koruması iki katmanlı:** sıkı saklama (hedef ≤ 800.000) + `it()`'te 1.000.000 bayt üstünde yazmama ve ekranda açık uyarı. Gerçek Firestore reddi sınanamaz (kimlik bilgisi yok).
+
+
+## Denetim (Kelime havuzu)
+
+Komut: `node test/gates.mjs`. Tarih: 2026-12-03. Kod commit'i: `b576002` (dal `kelime-havuzu`, `main` 4781974'ten). Sonuç: **30 PASS, 0 FAIL, 0 KESİLDİ** (A1-A8, B1-B4, P1-P4, H1-H10, HB1-HB4). Kanıt: `reports/gates.md`, `reports/gates.json`, ham çıktı `reports/gates.ham/<kod>.txt`. Ek: `node --test test/logic.test.js test/v2.test.js test/rpg.test.js` 29/29, `node test/ui-smoke.mjs` 40/40. Kapı bütçesi: bu hedefte 1 tam koşu (limit 10, bütçe Boşluk modundan bağımsız yeniden başladı); kapı testleri kodlama aşamasında değişmedi.
+
+| Kapı | Ne ölçer | Sonuç |
+| --- | --- | --- |
+| H1 | yinelenen denetimi, sayılar, aynı metin 2. kez 0 ekler | PASS (9) |
+| H2 | havuz kart değil (kelime, kuyruk, XP, rozet etkilenmez) | PASS (5) |
+| H3 | kota ve idempotentlik, ayrı sayaç yok | PASS (9) |
+| H4 | eşik sınırı, telafi yok | PASS (10) |
+| H5 | alma sırası ve kart alanları | PASS (11) |
+| H6 | ayar doğrulama, kullanıcı kilitlenmez | PASS (9) |
+| H7 | geri alma güvenliği, çalışılmış kart silinmez | PASS (11) |
+| H8 | senkron: boyut ≤ 800.000, iki cihaz birleştirme, eski durum, `it()` 1.000.000 bayt koruması | PASS (17) |
+| H9 | depo temiz, ağ yok | PASS (7) |
+| H10 | eski 16 kapının hepsi PASS (koşucuda türetilir) | PASS |
+| HB1 | Emre cümlesi, gerçek headless Chrome, Date taklidi | PASS (24 kontrol) |
+| HB2 | yapıştırma = çoklu dosya, sıra dosya adı | PASS (12) |
+| HB3 | 360/390 taşma 0, dokunma ≥48 px, koyu tema + azaltılmış hareket, ilk çizim ≤1000 ms | PASS (55) |
+| HB4 | çevrimdışı yükleme ve alma | PASS (16) |
+
+Vitrinler (`node test/vitrin-havuz.mjs`, 360×640 ve 390×844): `reports/vitrin-havuz-1.txt` (250 satır: havuz 240, kart 10, Boşluk 10), `-2.txt` (6.850 satır, 29 dosya ters sırayla seçildi; Bugün ve Boşluk sırası 10; ilk çizim ~46 ms; durum 338.146 bayt), `-3.txt` (üç gün ara: kota 10, 30 değil; bekleyen 41 iken 0, 40'a inince kalan kota). Ayrıca 360×640 açık ve koyu temada ekran görüntüsüne bakıldı: okunur, taşma yok.
+
+### Karar kaydı eki
+
+- **HK8 Boşalt düğmesi `.tehlike` değil `button.havuz-tehlike`:** referans denemesinde mevcut `.tehlike` koyu temada kontrastı 4,46 (<4,5) verdi; yeni sınıf ~5,6. Mevcut sınıf değişmedi.
+- **HK9 Kotadan yemeyen tutarsız öğe:** zaten kart olan kelime havuzdan düşer ama kotadan sayılmaz (aksi halde ikinci çağrı `alinan > 0` döner, idempotentlik bozulurdu). Yalnız tutarsız öğe kaldıysa durum değişmez, öğe bir sonraki gerçek almada düşer.
+- **HK10 Birleşen grubun `t` değeri iki taraftan küçüğü:** birleştirmenin değişmeli olması için.
+- **HK11 Boşluk rotasında alma sonrası `yenile()` yok:** oturum ortasında ekran sıfırlanmasın; kartlar alınır, ekran sonraki çizimde tazelenir.
+- **HK12 `Veri {X} KB` 1024'le bölünür.**
+
+### Açık / sınırlar
+
+- **U1 (açık):** Boşluk modunun iş yerinde bir gün kullanımı. **U2 (açık):** Emre kendi A listesini yükleyip bir hafta günlük kotayı işletmeli; makineyle geçilemez.
+- **Gerçek Firestore sınanmadı** (kimlik bilgisi yok). Boyut `JSON.stringify` ile ölçüldü; `it()` koruması sahte `belge.set` ile sınandı.
+- **Boyut payı dar:** yalnız 6.850 havuz 338 KB, ama hedef durum (6.850 havuz + 800 kart yarısı örnek cümleli + 1.500 Boşluk + 500 çalışma) ürün biçimiyle 771.127 bayt, 800.000'e payı ~%3,6. Gerçekte kartlar zamanla birikir; boyut uyarısı (`#havuz-boyut`) 800.000'de görünür, `it()` 1.000.000'de durur.
+- **Tahmin gerçeği:** 10/gün ile 6.850 kelime ~685 gün sürer; sınava 115 gün var. Uygulama bunu yalnız sayıyla söyler ("bu hızla havuz N günde biter; sınava M gün var"). Kota artırmak Emre'nin kararı.
+- KOTA 10 / ESİK 40 Sky önerisidir, Emre onayı yok; Ayarlar'da değişir.
+- Ayarlar'da kota yükseltilince yeni kartlar sonraki `focus`/`visibilitychange`/60 sn/açılışta gelir (kayıtta ayrı tetik yok).
+- HB3 ilk çizim ölçümü yavaş makinede kırılabilir (şimdi ~50 ms, sınır 1.000).
+- Düğmenin (`#havuz-dosya-sec`) gerçek dosya seçiciyi açtığı otomatik sınanmadı; dosya `DOM.setFileInputFiles` ile seçildi.
+- Gerçek dosyalarla (6.850'lik gerçek liste) sınanmadı: repoya liste girmez, testler sentetik. Emre'nin kendi listesiyle ilk yüklemesi U2'nin ilk adımıdır.
+
+### Teslim
+
+`main`'e birleştirme ve push Emre'nin açık "yayınla" izniyle yapıldı (2026-12-03). Teslim durumu: **teslim edildi, U1 ve U2 açık.**
