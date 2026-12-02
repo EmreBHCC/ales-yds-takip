@@ -27,9 +27,10 @@
       v: 1,
       ayar: {
         ydsHedef: 80, alesHedefNet: 40, alesHedefPuan: 70, haftalikSaat: 5, tema: 'oto', hareket: 'oto', sonYedek: null,
-        tarihler: L.takvimiBirlestir([])
+        tarihler: L.takvimiBirlestir([]),
+        bosluk: { taban: L.BOSLUK_SABIT.TABAN, hedef: L.BOSLUK_SABIT.HEDEF, kip: 'klasik' }
       },
-      calisma: [], deneme: [], hata: [], kelime: [], konu: {}, alesSonuc: [], soruKayit: [], silinen: {}, guncel: 0
+      calisma: [], deneme: [], hata: [], kelime: [], konu: {}, alesSonuc: [], soruKayit: [], bosluk: [], silinen: {}, guncel: 0
     };
   }
   /* Eski/eksik alanları varsayılanla doldurur; sınav takvimini eksik satırlarla tamamlar. */
@@ -37,6 +38,9 @@
     var v = varsayilan();
     Object.keys(v.ayar).forEach(function (k) { if (o.ayar[k] === undefined) o.ayar[k] = v.ayar[k]; });
     o.ayar.tarihler = L.takvimiBirlestir(o.ayar.tarihler);
+    var ba = L.bosluAyar(o.ayar.bosluk); // bozuk/eksik değer varsayılana döner
+    o.ayar.bosluk = { taban: ba.taban, hedef: ba.hedef, kip: ba.kip };
+    if (!Array.isArray(o.bosluk)) o.bosluk = [];
     if (!Array.isArray(o.alesSonuc)) o.alesSonuc = [];
     if (!Array.isArray(o.soruKayit)) o.soruKayit = [];
     if (!o.silinen || typeof o.silinen !== 'object') o.silinen = {};
@@ -166,8 +170,15 @@
     var k = (location.hash || '').replace('#', '');
     return SEKMELER.some(function (s) { return s[0] === k; }) ? k : 'bugun';
   }
+  /* Boşluk modu rotası: sekme değil; kapak, sekme çubuğu ve oyun katmanı bu rotada kapalıdır. */
+  function bosluRota() { return location.hash === '#bosluk'; }
+  var bosluktaydi = false;
   function ciz() {
     if (zamanlayiciTik) { clearInterval(zamanlayiciTik); zamanlayiciTik = null; }
+    var bosluk = bosluRota();
+    if (bosluk && !bosluktaydi) bosluOturumSifirla(); // girişte "Göster", geri bildirim, ekstra kuyruğu bellekte kalmaz
+    bosluktaydi = bosluk;
+    document.body.classList.toggle('bosluk-modu', bosluk);
     var k = aktifSekme();
     var nav = document.getElementById('nav'), eskiKayma = nav.scrollLeft; nav.textContent = '';
     SEKMELER.forEach(function (s) {
@@ -211,12 +222,25 @@
     requestAnimationFrame(sekmeKaydir); setTimeout(sekmeKaydir, 300);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sekmeKaydir);
     tema(); hareketUygula();
+    var ana = document.getElementById('ana');
+    if (bosluk) {
+      // Boşluk modu: oyun katmanı (seviye/rozet bildirimi, konfeti) çalışmaz; oyunHafiza dokunulmaz, bildirim Bugün'e dönünce gelir.
+      bildirimTemizle();
+      ana.textContent = '';
+      ana.appendChild(ekranBosluk());
+      uyar();
+      return;
+    }
     var oy = oyunDegisim();
-    var ana = document.getElementById('ana'); ana.textContent = '';
+    ana.textContent = '';
     ana.appendChild(EKRANLAR[k]());
     oyuncuCiz(oy);
     oyunKaydet(oy);
     uyar();
+  }
+  function bildirimTemizle() {
+    var kutu = document.getElementById('bildirim'); if (kutu) kutu.textContent = '';
+    Array.prototype.slice.call(document.querySelectorAll('.konfeti')).forEach(function (e) { e.parentNode.removeChild(e); });
   }
   function tema() {
     var t = durum.ayar.tema;
@@ -238,7 +262,7 @@
 
   function hareketUygula() {
     var a = durum.ayar.hareket, m;
-    if (a === 'kapali') m = 'yok';
+    if (bosluRota() || a === 'kapali') m = 'yok';
     else if (a === 'acik') m = 'tam';
     else m = azaltMq && azaltMq.matches ? 'hafif' : 'tam';
     document.documentElement.setAttribute('data-hareket', m);
@@ -324,7 +348,7 @@
   function oyuncuCiz(ev) {
     var o = ev.o, bg = bugun();
     var f = document.getElementById('fidan'); f.textContent = ''; f.appendChild(fidanSvg(o.asama));
-    var seriN = L.seri(durum.calisma, bg);
+    var seriN = seriHesapla(bg);
     // Çubuk, aynı seviyedeyken eski değerden yeni değere dolar; seviye atlayınca 0'dan başlar.
     var baslangic = ev.onceki != null && ev.oncekiSv === o.seviye ? ev.onceki : (ev.seviyeAtladi ? 0 : o.yuzde);
     var dolgu = h('i', { style: 'width:' + baslangic + '%' });
@@ -413,8 +437,18 @@
   }
 
   /* ---------- Bugün ---------- */
+  /* Seri: çalışma günleri + (o gün Boşluk cevabı ≥ taban) günleri. */
+  function seriHesapla(bg) { return L.seri(durum.calisma, bg, durum.bosluk, L.bosluAyar(durum.ayar.bosluk).taban); }
+  /* Tek dokunuşla Boşluk: Bugün'ün en üstünde büyük bağlantı. */
+  function bosluGiris(bg) {
+    var d = L.bosluDurumu(durum, bg), kalan = L.bosluKuyruk(durum, bg).kalan;
+    return h('a', { id: 'bosluk-ac', 'class': 'bosluk-ac', href: '#bosluk' },
+      h('span', { 'class': 'bosluk-ac-ust' }, h('strong', {}, 'Boşluk'), ' · bugün ' + d.sayi + '/' + d.hedef),
+      h('span', { 'class': 'bosluk-ac-alt' }, kalan ? kalan + ' madde sırada, tek dokunuşla başla' : 'Sırada madde yok'));
+  }
   function ekranBugun() {
     var bg = bugun(), kok = h('div');
+    kok.appendChild(bosluGiris(bg));
     kok.appendChild(h('h2', {}, 'Bugün'));
     var bas = kartBasvuru(bg); if (bas) kok.appendChild(bas);
     kok.appendChild(kartPlan(bg));
@@ -452,7 +486,7 @@
         return h('div', { 'class': i === bgIdx ? 'bugun' : '', title: saatDk(dk) }, h('i', { style: 'height:' + Math.max(2, dk / enBuyuk * 90) + 'px' }), adlar[i]);
       })));
 
-    var seriN = L.seri(durum.calisma, bg);
+    var seriN = seriHesapla(bg);
     var tekrar = L.bugunTekrar(durum.kelime, bg).length;
     var tum = 0, bitti = 0;
     KONULAR.forEach(function (g) { g.konular.forEach(function (k) { tum++; bitti += (durum.konu[k] || 0) / 2; }); });
@@ -940,6 +974,141 @@
     return kok;
   }
 
+  /* ---------- Boşluk modu ----------
+     İş başındaki 3-15 dk'lık süresiz boşluklar için: tek ekranda tek madde, her cevap o anda tek yazımla kaydedilir
+     (L.bosluCevapla). Sıra durumdan türer; "Göster" ve geri bildirim yalnız bellekte durur, yarıda kalan hiçbir şey kaybolmaz.
+     Bildirim/ses/titreşim/konfeti/animasyon yok. */
+  var BOSLUK_GECICI = 'ales-yds-takip:bosluk-gecici';
+  var bosluOturum = null;
+  function bosluOturumSifirla() { bosluOturum = { gosterKey: null, ekstra: false, ekstraGorulen: [], sik: null, geri: null, ekranT: 0 }; }
+  bosluOturumSifirla();
+  var bosluDepo = { oku: function () { return durum; }, yaz: function (y) { durum = y; kaydet(); } };
+
+  /* "Sonra" listesi: kayıt değil, yalnız bu tarayıcıda, gün değişince boşalır. */
+  function geciciOku(bg) {
+    try {
+      var o = JSON.parse(localStorage.getItem(BOSLUK_GECICI) || 'null');
+      if (o && o.tarih === bg && Array.isArray(o.ertelenen)) return o.ertelenen;
+    } catch (e) { }
+    return [];
+  }
+  function geciciEkle(bg, kid) {
+    var l = geciciOku(bg); if (l.indexOf(kid) < 0) l.push(kid);
+    try { localStorage.setItem(BOSLUK_GECICI, JSON.stringify({ tarih: bg, ertelenen: l })); } catch (e) { }
+  }
+  function bosluOgeAnahtar(oge) { return oge.tur + ':' + oge.id + (oge.ekstra ? ':e' + oge.onceki : ''); }
+  function bosluYenile() { ciz(); window.scrollTo(0, 0); }
+  /* Çift dokunuşun ikinci tıklaması (yeni çizimden hemen sonra, aynı yere) yok sayılır. Asıl koruma mantıkta:
+     cevaplanmış öğe için bosluCevapla uygulandi:false döner. */
+  function bosluTikla(fn) {
+    return function (e) {
+      if (e && e.detail > 1 && Date.now() - bosluOturum.ekranT < 600) return;
+      fn(e);
+    };
+  }
+  /* Cevap: tek yazım; uygulanmadıysa (öğe artık geçerli değil) sessizce yeniden çizilir. Dönüş: uygulandı mı. */
+  function bosluCevap(oge, sonuc) {
+    var r = L.bosluCevapla(bosluDepo, oge, sonuc, bugun(), Date.now());
+    if (oge.ekstra && bosluOturum.ekstraGorulen.indexOf(oge.id) < 0) bosluOturum.ekstraGorulen.push(oge.id);
+    return !!(r && r.uygulandi);
+  }
+  /* Şıklı kip verisi öğe başına bir kez üretilir (yeniden çizimde şıklar karışmasın). null: o kart klasik gösterilir. */
+  function bosluSikVerisi(oge, kip) {
+    if (kip === 'klasik' || oge.tur !== 'kart') return null;
+    var key = bosluOgeAnahtar(oge);
+    if (!bosluOturum.sik || bosluOturum.sik.key !== key || bosluOturum.sik.kip !== kip) bosluOturum.sik = { key: key, kip: kip, veri: L.kartKipi(durum, oge.kart, kip) };
+    return bosluOturum.sik.veri;
+  }
+  function bosluSikSec(oge, veri, i) {
+    if (bosluOturum.geri) return; // geri bildirim ekranındayken şıklara dokunmak kayıt üretmez
+    var dogru = i === veri.dogru;
+    if (!bosluCevap(oge, dogru ? 'bildi' : 'bilemedi')) { bosluYenile(); return; }
+    bosluOturum.geri = { oge: oge, veri: veri, secilen: i, dogru: dogru };
+    bosluOturum.sik = null;
+    bosluYenile();
+  }
+
+  function ekranBosluk() {
+    var bg = bugun(), ayar = L.bosluAyar(durum.ayar.bosluk), d = L.bosluDurumu(durum, bg);
+    var kuy = L.bosluKuyruk(durum, bg, geciciOku(bg));
+    var geri = bosluOturum.geri;
+    var oge = geri ? geri.oge : kuy.oge, ekstraKalan = [];
+    if (!geri && !oge) {
+      ekstraKalan = kuy.ekstra.filter(function (x) { return bosluOturum.ekstraGorulen.indexOf(x.id) < 0; });
+      if (bosluOturum.ekstra && ekstraKalan.length) oge = ekstraKalan[0];
+    }
+    bosluOturum.ekranT = Date.now();
+    var kok = h('div', { id: 'bosluk-ekran', 'class': 'bosluk-ekran', 'data-oge-tur': oge ? oge.tur : 'bitti', 'data-oge-id': oge ? oge.id : false });
+    kok.appendChild(h('div', { 'class': 'bosluk-ust' },
+      h('div', { id: 'bosluk-sayac', 'class': 'bosluk-sayac' }, 'bugün ' + d.sayi + '/' + d.hedef, d.tabanTamam ? [' ', h('span', { 'class': 'bosluk-not' }, '· seri korundu')] : null),
+      h('a', { id: 'bosluk-cik', 'class': 'dugme bosluk-cik', href: '#bugun' }, 'Çık')));
+    var govde = h('div', { 'class': 'bosluk-govde' }), islem = h('div', { 'class': 'bosluk-islem' });
+    kok.appendChild(govde); kok.appendChild(islem);
+
+    if (!oge) { // bitti: boş/hata ekranı yok
+      govde.appendChild(h('p', { id: 'bosluk-bitti', 'class': 'bosluk-bitti' }, 'bugünlük tamam'));
+      govde.appendChild(h('p', { 'class': 'bosluk-alt' }, 'Sırada madde kalmadı. Yarın aynı yerden devam.'));
+      if (ekstraKalan.length) islem.appendChild(h('button', { id: 'bosluk-devam', type: 'button', onclick: bosluTikla(function () {
+        bosluOturum.ekstra = true; bosluYenile();
+      }) }, 'Bugün bilemediklerimi tekrar et (' + ekstraKalan.length + ')'));
+      return kok;
+    }
+
+    if (oge.tur === 'hata') {
+      var x = oge.hata;
+      govde.appendChild(h('p', { 'class': 'bosluk-etiket' }, 'Hata defteri · ' + (x.sinav === 'ales' ? 'ALES' : 'YDS') + (x.neden ? ' · ' + x.neden : '')));
+      govde.appendChild(h('p', { id: 'bosluk-konu', 'class': 'bosluk-konu' }, x.konu || 'Konu yok'));
+      govde.appendChild(h('p', { id: 'bosluk-not', 'class': 'bosluk-notu' }, x.not || 'Not yazılmamış.'));
+      islem.appendChild(h('button', { id: 'bosluk-cozdum', 'class': 'ana', type: 'button', onclick: bosluTikla(function () {
+        bosluCevap(oge, 'cozdu'); bosluYenile();
+      }) }, 'Çözdüm'));
+      islem.appendChild(h('button', { id: 'bosluk-sonra', type: 'button', onclick: bosluTikla(function () {
+        geciciEkle(bg, oge.id); bosluYenile(); // kayıt üretmez
+      }) }, 'Sonra'));
+      return kok;
+    }
+
+    var kart = oge.kart, veri = geri ? geri.veri : bosluSikVerisi(oge, ayar.kip);
+    if (veri) { // şıklı kip: şık seçimi = cevap
+      govde.appendChild(h('p', { 'class': 'bosluk-etiket' }, veri.kip === 'anlam' ? 'Anlamı hangisi?' : 'Boşluğa hangisi gelir?'));
+      govde.appendChild(h('p', { id: 'bosluk-on', 'class': veri.kip === 'anlam' ? 'bosluk-en' : 'bosluk-cumle' }, veri.soru));
+      var liste = h('div', { id: 'bosluk-secenekler', 'class': 'bosluk-secenekler', role: 'group', 'aria-label': 'Seçenekler' });
+      veri.secenekler.forEach(function (metin, i) {
+        var sinif = 'bosluk-secenek';
+        if (geri) { if (i === veri.dogru) sinif += ' dogru'; else if (i === geri.secilen) sinif += ' yanlis'; }
+        liste.appendChild(h('button', { type: 'button', 'class': sinif, 'aria-disabled': geri ? 'true' : false, onclick: bosluTikla(function () { bosluSikSec(oge, veri, i); }) }, metin));
+      });
+      islem.appendChild(liste);
+      if (geri) {
+        var dogruMetin = veri.secenekler[veri.dogru];
+        govde.appendChild(h('p', { id: 'bosluk-geribildirim', 'class': 'bosluk-geri', role: 'status' }, geri.dogru ? 'Doğru: ' + dogruMetin : 'Yanlış. Doğru cevap: ' + dogruMetin));
+        if (veri.kip === 'cumle' && kart.ornek) govde.appendChild(h('p', { 'class': 'bosluk-alt' }, kart.ornek));
+        islem.appendChild(h('button', { id: 'bosluk-sonraki', 'class': 'ana', type: 'button', onclick: bosluTikla(function () {
+          bosluOturum.geri = null; bosluYenile();
+        }) }, 'Sonraki'));
+      }
+      return kok;
+    }
+
+    // klasik kart: ön yüz, Göster, sonra üç düğme
+    var acik = bosluOturum.gosterKey === bosluOgeAnahtar(oge);
+    govde.appendChild(h('p', { 'class': 'bosluk-etiket' }, 'Kelime'));
+    govde.appendChild(h('p', { id: 'bosluk-on', 'class': 'bosluk-en' }, kart.en));
+    if (acik) {
+      govde.appendChild(h('div', { id: 'bosluk-arka', 'class': 'bosluk-arka' }, h('p', { 'class': 'bosluk-tr' }, kart.tr), kart.ornek ? h('p', { 'class': 'bosluk-alt' }, kart.ornek) : null));
+      var uc = h('div', { 'class': 'bosluk-uc' });
+      uc.appendChild(h('button', { id: 'bosluk-bilmedi', type: 'button', onclick: bosluTikla(function () { bosluCevap(oge, 'bilemedi'); bosluYenile(); }) }, 'Bilmiyordum'));
+      uc.appendChild(h('button', { id: 'bosluk-emin', type: 'button', onclick: bosluTikla(function () { bosluCevap(oge, 'emin'); bosluYenile(); }) }, 'Emin değilim'));
+      uc.appendChild(h('button', { id: 'bosluk-bildi', 'class': 'ana', type: 'button', onclick: bosluTikla(function () { bosluCevap(oge, 'bildi'); bosluYenile(); }) }, 'Biliyordum'));
+      islem.appendChild(uc);
+    } else {
+      islem.appendChild(h('button', { id: 'bosluk-goster', 'class': 'ana', type: 'button', onclick: bosluTikla(function () {
+        bosluOturum.gosterKey = bosluOgeAnahtar(oge); bosluYenile(); // yalnız bellekte: yenileyince ön yüz
+      }) }, 'Göster'));
+    }
+    return kok;
+  }
+
   /* ---------- Senkron kartı ---------- */
   function syncKart() {
     var S = window.Sync, kart = h('div', { 'class': 'kart', id: 'sync-kart' });
@@ -961,6 +1130,24 @@
   }
 
   /* ---------- Ayarlar ---------- */
+  var bosluUyari = []; // kayıt sonrası bir kez gösterilir
+  /* Seçili kart biçimine uygun olmayan kartlar için tek satırlık neden (klasikte boş). */
+  function bosluKipNotu(kip) {
+    if (kip !== 'anlam' && kip !== 'cumle') return '';
+    var n = durum.kelime.length, uygun = 0, gorulen = {}, farkli = 0;
+    durum.kelime.forEach(function (k) {
+      var anahtar = null;
+      if (kip === 'anlam') anahtar = k && typeof k.tr === 'string' && k.tr.trim() ? k.tr.trim() : null;
+      else anahtar = k && typeof k.en === 'string' && k.en.trim() && L.cumleBosalt(k.ornek, k.en) !== null ? k.en.trim().toLowerCase() : null;
+      if (anahtar === null) return;
+      uygun++;
+      if (!gorulen[anahtar]) { gorulen[anahtar] = true; farkli++; }
+    });
+    var ad = kip === 'anlam' ? 'Anlam şıkları' : 'Cümle boşluğu';
+    var sart = kip === 'anlam' ? 'en az 4 kartın Türkçe karşılığı birbirinden farklı olmalı' : 'örnek cümlesi olan ve cümlesinde kelimesi geçen en az 4 kart gerekir';
+    if (farkli >= 4 && uygun === n) return '';
+    return ad + ': ' + (farkli >= 4 ? (n - uygun) + '/' + n : n + '/' + n) + ' kart bu biçime uygun değil, o kartlar klasik gösterilir (' + sart + ').';
+  }
   function ekranAyar() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Ayarlar'));
     var a = durum.ayar;
@@ -971,15 +1158,27 @@
     var temaSec = h('select', {}, secenekler({ oto: 'Cihaza göre', acik: 'Gündüz ormanı (açık)', koyu: 'Orman gecesi (koyu)' }, a.tema));
     var hareketSec = h('select', {}, secenekler({ oto: 'Cihaza göre', acik: 'Hep açık (animasyonlu)', kapali: 'Kapalı' }, a.hareket));
     var hata = h('p', { 'class': 'hata-metni', role: 'alert' });
+    var bAyar = a.bosluk;
+    var bTaban = h('input', { type: 'number', min: '1', max: '50', step: '1', inputmode: 'numeric', value: bAyar.taban });
+    var bHedef = h('input', { type: 'number', min: '1', max: '50', step: '1', inputmode: 'numeric', value: bAyar.hedef });
+    var bKip = h('select', {}, secenekler({ klasik: 'Klasik', anlam: 'Anlam şıkları', cumle: 'Cümle boşluğu' }, bAyar.kip));
+    var bUyari = h('p', { 'class': 'hata-metni', role: 'status' }, bosluUyari.join(' ')); bosluUyari = [];
+    var kn = bosluKipNotu(bAyar.kip);
     kok.appendChild(h('form', { 'class': 'kart', novalidate: true, onsubmit: function (e) {
       e.preventDefault();
       var y = sayi(yds.value), n = sayi(ales.value), s = sayi(saat.value), ap = sayi(alesP.value);
       if (!(y >= 1 && y <= 100) || !(n >= 1 && n <= 50) || !(s >= 1 && s <= 80) || !(ap >= 1 && ap <= 100)) { hata.textContent = 'Değerler aralık dışı: YDS 1–100, ALES net 1–50, ALES puan 1–100, saat 1–80.'; return; }
       a.ydsHedef = y; a.alesHedefNet = n; a.alesHedefPuan = ap; a.haftalikSaat = s; a.tema = temaSec.value; a.hareket = hareketSec.value;
+      // Boşluk ayarı: geçersizse 3/10'a döner, uyarı formda görünür (kullanıcı kilitlenmez, kayıt yine yapılır).
+      var br = L.bosluAyar({ taban: bTaban.value, hedef: bHedef.value, kip: bKip.value });
+      a.bosluk = { taban: br.taban, hedef: br.hedef, kip: br.kip }; bosluUyari = br.uyarilar.slice();
       kaydet(); yenile();
     } }, h('h3', {}, 'Hedefler'),
       h('div', { 'class': 'form' }, alan('YDS hedef puan', yds), alan('ALES Sayısal hedef net', ales), alan('ALES hedef puan', alesP), alan('Haftalık çalışma (saat)', saat), alan('Tema', temaSec), alan('Hareket', hareketSec),
-        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Kaydet'))), hata,
+        alan('Boşluk tabanı', bTaban), alan('Boşluk hedefi', bHedef), alan('Boşluk kart biçimi', bKip),
+        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Kaydet'))), hata, bUyari,
+      h('p', { 'class': 'soluk' }, 'Boşluk: bir günde en az “taban” kadar madde cevaplarsan o gün serini korur; “hedef” günlük hedeftir (1–50, taban hedeften büyük olamaz).'),
+      kn ? h('p', { 'class': 'soluk' }, kn) : null,
       h('p', { 'class': 'soluk' }, 'Hareket “Cihaza göre” iken cihazında “animasyonları azalt” açıksa kayma ve sıçrama durur, yalnız parıltı kalır.'),
       h('p', { 'class': 'soluk' }, 'ALES çalışması net üzerinden izlenir. Hedef puan, gerçek ALES sonuçlarını girince “şu puan için şu net” tahminine çevrilir (Deneme sekmesi).')));
 
@@ -1036,7 +1235,7 @@
         if (!onayla('Tüm veri silinsin mi? Bu işlem geri alınamaz.')) return;
         // Sıfırlama bulutta da geçerli olsun: tüm kayıtlar silinmiş sayılır (yoksa senkron hepsini geri getirir).
         var eski = durum, v = varsayilan(), simdi = Date.now();
-        ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit'].forEach(function (dz) { eski[dz].forEach(function (x) { v.silinen[x.id] = simdi; }); });
+        ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit', 'bosluk'].forEach(function (dz) { eski[dz].forEach(function (x) { v.silinen[x.id] = simdi; }); });
         Object.keys(eski.silinen).forEach(function (k) { v.silinen[k] = eski.silinen[k]; });
         durum = v; kartOturum.kuyruk = null; kaydet(); location.hash = '#bugun'; ciz();
       } }, 'Tüm veriyi sil')));

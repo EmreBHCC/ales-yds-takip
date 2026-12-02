@@ -280,3 +280,51 @@ summary { cursor: pointer; font-weight: 600; min-height: 32px; }
   h1 { font-size: 1.1rem; }
   .zaman { font-size: 2.4rem; }
 }
+
+/* ---------- Boşluk modu ----------
+   Tek elle dikey telefon: sayaç + Çık üstte, madde ortada, işlem düğmeleri altta (başparmak bölgesi).
+   Hareket yok: geçiş/animasyon/gölge kayması yok. Tüm etkileşimli öğeler >= 48 px. */
+.bosluk-ac { display: flex; flex-direction: column; justify-content: center; gap: .1rem; min-height: 72px; margin-bottom: 1rem; padding: .75rem 1rem; border-radius: 6px;
+  background: var(--ana); color: var(--ana-ust); border: 2px solid var(--ana-koyu); box-shadow: 0 4px 0 var(--ana-koyu); text-decoration: none; }
+.bosluk-ac-ust { font-family: var(--piksel); font-size: 1.35rem; line-height: 1.2; }
+.bosluk-ac-ust strong { font-weight: 700; }
+.bosluk-ac-alt { font-size: .9rem; }
+.bosluk-ac:focus-visible { outline-color: var(--metin); }
+
+body.bosluk-modu { background: var(--bg); }
+body.bosluk-modu .kapak, body.bosluk-modu .ust, body.bosluk-modu .alt, body.bosluk-modu .bocekler,
+body.bosluk-modu #bildirim, body.bosluk-modu .konfeti { display: none !important; }
+body.bosluk-modu *, body.bosluk-modu *::before, body.bosluk-modu *::after { transition: none !important; animation: none !important; }
+body.bosluk-modu main { max-width: 560px; padding: .75rem 16px 1rem; }
+
+.bosluk-ekran { display: flex; flex-direction: column; min-height: calc(100vh - 1.75rem); min-height: calc(100dvh - 1.75rem); gap: .75rem; overflow-wrap: anywhere; }
+.bosluk-ust { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 56px; }
+.bosluk-sayac { font-family: var(--piksel); font-weight: 700; font-size: 1.1rem; color: var(--metin); min-width: 0; }
+.bosluk-not { font-family: system-ui, sans-serif; font-weight: 500; font-size: .85rem; color: var(--soluk); }
+.bosluk-cik { flex: none; min-height: 48px; min-width: 72px; }
+.bosluk-govde { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .5rem; min-width: 0; padding: 1rem 0; }
+.bosluk-govde p { margin: 0; }
+.bosluk-etiket { color: var(--soluk); font-size: .9rem; }
+.bosluk-en { font-family: var(--piksel); font-weight: 700; font-size: clamp(1.6rem, 8vw, 2.4rem); line-height: 1.2; }
+.bosluk-cumle { font-size: clamp(1.2rem, 5.5vw, 1.6rem); line-height: 1.4; }
+.bosluk-arka { border-top: 2px solid var(--cizgi); padding-top: .75rem; margin-top: .5rem; }
+.bosluk-tr { font-size: 1.3rem; font-weight: 600; color: var(--metin); }
+.bosluk-alt { color: var(--soluk); font-size: .95rem; font-style: italic; }
+.bosluk-konu { font-family: var(--piksel); font-weight: 700; font-size: 1.5rem; line-height: 1.25; }
+.bosluk-notu { font-size: 1.05rem; white-space: pre-wrap; }
+.bosluk-bitti { font-family: var(--piksel); font-weight: 700; font-size: 1.6rem; color: var(--metin); }
+.bosluk-geri { font-weight: 600; font-size: 1.05rem; padding: .6rem .75rem; border: 2px solid var(--cizgi); border-radius: 6px; background: var(--yuzey); }
+
+.bosluk-islem { display: grid; gap: .6rem; padding-bottom: .5rem; }
+.bosluk-islem > button, .bosluk-uc > button, .bosluk-secenek { min-height: 56px; width: 100%; font-size: 1.05rem; }
+.bosluk-uc { display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; grid-template-areas: "bilmedi bildi" "emin emin"; }
+.bosluk-uc #bosluk-bilmedi { grid-area: bilmedi; }
+.bosluk-uc #bosluk-bildi { grid-area: bildi; }
+.bosluk-uc #bosluk-emin { grid-area: emin; }
+.bosluk-secenekler { display: grid; gap: .6rem; }
+.bosluk-secenek { justify-content: flex-start; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.bosluk-secenek[aria-disabled="true"] { cursor: default; }
+.bosluk-secenek.dogru { border-color: var(--iyi); border-width: 3px; }
+.bosluk-secenek.dogru::before { content: "✓"; }
+.bosluk-secenek.yanlis { border-color: var(--hata); border-width: 3px; }
+.bosluk-secenek.yanlis::before { content: "✗"; }
