@@ -8,7 +8,7 @@
       veri dosyaları ≤30 satır. test/ altındaki herhangi bir dosyada >30 "kelime - karşılık" biçimli satır yok (sabit liste gömülmüş olmasın;
       sentetik veri test/havuz-fixture.js üretecindendir).
    3) Yeni kodda (temel: main 4781974; çalışma ağacı + izlenmeyen dosyalar dahil) fetch(, XMLHttpRequest, WebSocket, sendBeacon, EventSource,
-      importScripts(, dinamik import(, http(s):// ve .com/.net/.org/.edu/.gov alan adı, protokolsüz //alan src/href yok. Hariç: test/, reports/, *.md, .git.
+      importScripts(, dinamik import(, http(s):// ve .com/.org/.edu/.gov alan adı, protokolsüz //alan src/href yok. Hariç: test/, reports/, *.md, .git.
       sync.js ve firebase-config.js bu taramadan MUAF DEĞİL ama sync.js için yalnız temele göre EKLENEN satırlar taranır (A5 sync.js'i hiç taramaz;
       burada tamamlanır: it() boyut koruması dışında sync.js'e ağ kodu eklenmemeli). firebase-config.js eklenen satırlarda taranır.
    A5/A8 ile çakışma: A5 temel ca3e8dd'ye göre fetch/XHR/WebSocket/sendBeacon/http(s):// tarar ve sync.js'i dışarıda bırakır; A8 ikili/kişi adı.
@@ -24,6 +24,8 @@
              eler ama gerçek bir listeyi (ayraçlı "en - tr" satırları) yakalar; başka biçimli (ör. JSON nesne dizisi) liste için yakalama garantisi YOK.
    VARSAYIM: "fixture dosyası" = veri uzantılı dosya; JS fixture'ın kendisi (test/havuz-fixture.js) kod olduğundan satır sayısı sınırına değil
              kelime-biçimli satır sayımına (≤30) tabidir.
+   VARSAYIM: alan adı deseni .com/.org/.edu/.gov ile sınırlıdır; ".net" bilerek yok (kodda `x.net` ALES net alanı var, yanlış alarm verir). Bu yüzden example.net gibi bir adres
+             http(s):// olmadan yazılırsa kaçar; http(s):// ile yazılan her adres yakalanır.
    VARSAYIM: ikili dosyalar (NUL içeren) taranmaz; ≥2 MB metin dosyaları da kelime listesi taramasına dahildir (bellekte okunur).
    VARSAYIM: temel commit 4781974 (dal kelime-havuzu'nun ayrıldığı main) yoksa kapı FAIL olur (istisna). */
 'use strict';
@@ -48,7 +50,7 @@ const AG_DESENLERI = [
   { ad: 'importScripts(', re: /\bimportScripts\s*\(/ },
   { ad: 'import(', re: /(^|[^\w.])import\s*\(/ },
   { ad: 'http(s)://', re: /https?:\/\// },
-  { ad: 'alan adı', re: /\b[a-z0-9-]+\.(com|net|org|edu|gov)\b/i },
+  { ad: 'alan adı', re: /\b[a-z0-9-]+\.(com|org|edu|gov)\b/i },
   { ad: 'protokolsüz URL', re: /(?:src|href|action)\s*=\s*["']\/\/[a-z]/i }
 ];
 
@@ -168,6 +170,7 @@ test('H9 iç kontrol: ağ desenleri', () => {
   assert.deepEqual(bul("self.addEventListener('fetch', function (e) {})"), []);
   assert.deepEqual(bul('<svg xmlns="http://www.w3.org/2000/svg">'), []);
   assert.deepEqual(bul('k.tr = "x"; app.js; style.css; refetch(); prefetchX'), []);
+  assert.deepEqual(bul('a += x.net - mx; o.net = 1; alesNet.net'), [], '.net alan adı sayılmaz: kodda net alanı var (Boşluk/ALES netleri)');
 });
 test('H9 iç kontrol: diff ayrıştırma + hariç tutma (sync.js hariç DEĞİL)', () => {
   const diff = ['diff --git a/sync.js b/sync.js', '--- a/sync.js', '+++ b/sync.js', '@@ -85,0 +86,2 @@', '+ok', '+fetch(u)', 'diff --git a/test/x.js b/test/x.js', '--- a/test/x.js', '+++ b/test/x.js', '@@ -0,0 +1 @@', '+fetch(a)', 'diff --git a/NOT.md b/NOT.md', '--- a/NOT.md', '+++ b/NOT.md', '@@ -0,0 +1 @@', '+https://x.test'].join('\n');
