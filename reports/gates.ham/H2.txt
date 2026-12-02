@@ -1,0 +1,38 @@
+$ node.exe --test --test-reporter=tap test/gate-h2-havuz-kart-degil.test.js
+TAP version 13
+# Subtest: H2: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
+ok 1 - H2: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
+  ---
+  duration_ms: 2.5292
+  ...
+# Subtest: H2: 6.850 satır yüklenir; kelime, Boşluk kuyruğu, Bugün planı, XP, rozet ölçümleri aynı
+ok 2 - H2: 6.850 satır yüklenir; kelime, Boşluk kuyruğu, Bugün planı, XP, rozet ölçümleri aynı
+  ---
+  duration_ms: 19.095
+  ...
+# Subtest: H2: havuz kelimesi hiçbir kuyruk/plan çıktısında geçmez
+ok 3 - H2: havuz kelimesi hiçbir kuyruk/plan çıktısında geçmez
+  ---
+  duration_ms: 7.414
+  ...
+# Subtest: H2: alma yalnız KOTA kart ekler; Boşluk sırası en çok KOTA artar; kart olmayan öğe kartlaşmaz
+ok 4 - H2: alma yalnız KOTA kart ekler; Boşluk sırası en çok KOTA artar; kart olmayan öğe kartlaşmaz
+  ---
+  duration_ms: 7.3385
+  ...
+# Subtest: H2: üç ardışık büyük yükleme (3 x 6.850 kelimelik üretim) Boşluk sırasını ve kelime sayısını etkilemez
+ok 5 - H2: üç ardışık büyük yükleme (3 x 6.850 kelimelik üretim) Boşluk sırasını ve kelime sayısını etkilemez
+  ---
+  duration_ms: 24.345
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 128.6047
+
+[çıkış 0, 0.2 sn]

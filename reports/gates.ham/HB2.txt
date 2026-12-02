@@ -1,0 +1,19 @@
+$ node.exe test/gate-hb2-iki-yol.mjs
+# HB2 iki yol: yapıştırma = çoklu dosya (ad sırası)
+ok   yapıştırma: "120 satır: 120 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı"
+ok   yapıştırma: tek grup; havuz 110 (üreteç 10..119 sırasıyla), kart 10 (0..9)
+ok   yapıştırma başarılı: textarea boşaldı
+ok   yapıştırma: kota dışında kart yok (kelime sayısı = kota)
+ok   dosya (B01, A01 ters seçildi): sonuç metni yapıştırmayla aynı
+ok   dosya: ad sırası A01 → B01: havuz öğeleri üreteç 10..119 sırasıyla (durum.havuz)
+ok   dosya: alınan 10 kart A01'in ilk 10 kelimesi (A01 önce)
+ok   dosya: kart kimlikleri yapıştırmayla aynı (belirli kimlik h-<anahtar>)
+ok   dosya: birden çok dosya TEK yükleme (tek grup)
+ok   dosya adı doğal sıralanır: C2 önce, C10 sonra (kartlar ilk 10, havuz kalan 6)
+ok   dosya adı büyük/küçük harf duyarsız sıralanır: A.txt önce, b.txt sonra
+ok   konsol hatası/istisna yok
+
+12/12 geçti
+SONUÇ: PASS
+
+[çıkış 0, 3.4 sn]

@@ -3,62 +3,62 @@ TAP version 13
 # Subtest: P1: Logic.kartEmin var
 ok 1 - P1: Logic.kartEmin var
   ---
-  duration_ms: 0.7782
+  duration_ms: 0.9857
   ...
 # Subtest: P1: kartEmin: kutu değişmez, son=bg, sonraki=bg+1, guncel güncellenir, diğer alanlar korunur
 ok 2 - P1: kartEmin: kutu değişmez, son=bg, sonraki=bg+1, guncel güncellenir, diğer alanlar korunur
   ---
-  duration_ms: 0.9209
+  duration_ms: 0.9756
   ...
 # Subtest: P1: kartEmin saf: girdi kartı değişmez, yeni nesne döner
 ok 3 - P1: kartEmin saf: girdi kartı değişmez, yeni nesne döner
   ---
-  duration_ms: 0.8011
+  duration_ms: 0.1407
   ...
 # Subtest: P1: kartEmin ay/yıl sınırında doğru yarın (bg+1)
 ok 4 - P1: kartEmin ay/yıl sınırında doğru yarın (bg+1)
   ---
-  duration_ms: 0.1634
+  duration_ms: 0.1109
   ...
 # Subtest: P1: bosluCevapla emin: tek yazım, kayıt + kart aynı yazımda, kutu aynı
 ok 5 - P1: bosluCevapla emin: tek yazım, kayıt + kart aynı yazımda, kutu aynı
   ---
-  duration_ms: 1.4423
+  duration_ms: 0.9169
   ...
 # Subtest: P1: yeniden yükleme sonrası emin kaydı ve kart durumu duruyor
 ok 6 - P1: yeniden yükleme sonrası emin kaydı ve kart durumu duruyor
   ---
-  duration_ms: 0.2496
+  duration_ms: 0.1779
   ...
 # Subtest: P1: emin yalnız kart içindir: hata için uygulandi:false, yaz çağrılmaz
 ok 7 - P1: emin yalnız kart içindir: hata için uygulandi:false, yaz çağrılmaz
   ---
-  duration_ms: 0.21
+  duration_ms: 0.2046
   ...
 # Subtest: P1: sayaca bir cevap olarak girer; seriye taban sayısında sayılır
 ok 8 - P1: sayaca bir cevap olarak girer; seriye taban sayısında sayılır
   ---
-  duration_ms: 0.7756
+  duration_ms: 0.4952
   ...
 # Subtest: P1: çift dokunuş: aynı öğeye ikinci emin çağrısı uygulandi:false, çift kayıt yok
 ok 9 - P1: çift dokunuş: aynı öğeye ikinci emin çağrısı uygulandi:false, çift kayıt yok
   ---
-  duration_ms: 0.4007
+  duration_ms: 0.3685
   ...
 # Subtest: P1: XP değişmez (kutu aynı; bosluk kaydı tek başına XP vermez)
 ok 10 - P1: XP değişmez (kutu aynı; bosluk kaydı tek başına XP vermez)
   ---
-  duration_ms: 0.4929
+  duration_ms: 0.4221
   ...
 # Subtest: P1: emin cevaplanan kart bugün kuyruktan düşer, yarın yeniden gelir
 ok 11 - P1: emin cevaplanan kart bugün kuyruktan düşer, yarın yeniden gelir
   ---
-  duration_ms: 0.4341
+  duration_ms: 0.3502
   ...
 # Subtest: P1: emin sonrası yazılan durumdaki kart bilinmeyen-ekstra sayılmaz (kutu>0 ise)
 ok 12 - P1: emin sonrası yazılan durumdaki kart bilinmeyen-ekstra sayılmaz (kutu>0 ise)
   ---
-  duration_ms: 0.1402
+  duration_ms: 0.1337
   ...
 1..12
 # tests 12
@@ -68,6 +68,6 @@ ok 12 - P1: emin sonrası yazılan durumdaki kart bilinmeyen-ekstra sayılmaz (k
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 78.5566
+# duration_ms 72.1967
 
 [çıkış 0, 0.1 sn]

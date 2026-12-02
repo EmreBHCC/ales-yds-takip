@@ -139,4 +139,4 @@ ok   konsol hatası/istisna yok
 135/135 geçti
 SONUÇ: PASS
 
-[çıkış 0, 26.4 sn]
+[çıkış 0, 26.7 sn]

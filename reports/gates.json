@@ -1,13 +1,13 @@
 {
-  "tarih": "2026-12-02T14:13:12.652Z",
-  "commit": "051fe2d",
-  "dal": "is-modu",
+  "tarih": "2026-12-02T21:08:02.300Z",
+  "commit": "b3283e6",
+  "dal": "kelime-havuzu",
   "kismi": false,
   "ozet": {
-    "pass": 16,
+    "pass": 30,
     "fail": 0,
     "kesildi": 0,
-    "toplam": 16
+    "toplam": 30
   },
   "kapilar": [
     {
@@ -86,7 +86,7 @@
       "kod": "B1",
       "ad": "Emre'nin cümlesi (gerçek Chrome)",
       "durum": "PASS",
-      "sureSn": 2.5,
+      "sureSn": 2.6,
       "kanit": "reports/gates.ham/B1.txt",
       "neden": "34 kontrol ok",
       "sonSatirlar": []
@@ -95,7 +95,7 @@
       "kod": "B2",
       "ad": "görünüm (taşma, 48 px, hareketsiz, kontrast)",
       "durum": "PASS",
-      "sureSn": 26.4,
+      "sureSn": 26.7,
       "kanit": "reports/gates.ham/B2.txt",
       "neden": "135 kontrol ok",
       "sonSatirlar": []
@@ -104,7 +104,7 @@
       "kod": "B3",
       "ad": "çevrimdışı + sürüm + bayatlık",
       "durum": "PASS",
-      "sureSn": 5.2,
+      "sureSn": 5.1,
       "kanit": "reports/gates.ham/B3.txt",
       "neden": "25 kontrol ok",
       "sonSatirlar": []
@@ -113,7 +113,7 @@
       "kod": "B4",
       "ad": "yarı kesinti",
       "durum": "PASS",
-      "sureSn": 4.2,
+      "sureSn": 3.9,
       "kanit": "reports/gates.ham/B4.txt",
       "neden": "17 kontrol ok",
       "sonSatirlar": []
@@ -149,9 +149,135 @@
       "kod": "P4",
       "ad": "Parça 2: arayüz (gerçek Chrome)",
       "durum": "PASS",
-      "sureSn": 3.9,
+      "sureSn": 4,
       "kanit": "reports/gates.ham/P4.txt",
       "neden": "50 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H1",
+      "ad": "havuz: yinelenen denetimi",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/H1.txt",
+      "neden": "9 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H2",
+      "ad": "havuz: kart değildir (Boşluk/XP/rozet dışı)",
+      "durum": "PASS",
+      "sureSn": 0.2,
+      "kanit": "reports/gates.ham/H2.txt",
+      "neden": "5 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H3",
+      "ad": "havuz: kota ve idempotentlik",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/H3.txt",
+      "neden": "9 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H4",
+      "ad": "havuz: eşik ve telafi yok",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/H4.txt",
+      "neden": "10 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H5",
+      "ad": "havuz: alma sırası",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/H5.txt",
+      "neden": "11 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H6",
+      "ad": "havuz: ayar doğrulama",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/H6.txt",
+      "neden": "9 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H7",
+      "ad": "havuz: geri alma güvenliği",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/H7.txt",
+      "neden": "11 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H8",
+      "ad": "havuz: senkron (boyut, birleştirme, 1 MiB koruması)",
+      "durum": "PASS",
+      "sureSn": 0.2,
+      "kanit": "reports/gates.ham/H8.txt",
+      "neden": "17 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H9",
+      "ad": "havuz: depo temiz (kelime listesi yok, ağ yok)",
+      "durum": "PASS",
+      "sureSn": 0.3,
+      "kanit": "reports/gates.ham/H9.txt",
+      "neden": "7 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "H10",
+      "ad": "regresyon: eski 16 kapının hepsi PASS (A6: birim testler + ui-smoke dahil)",
+      "durum": "PASS",
+      "sureSn": 0,
+      "kanit": null,
+      "neden": "16 eski kapının hepsi PASS",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "HB1",
+      "ad": "havuz: Emre'nin cümlesi (gerçek Chrome)",
+      "durum": "PASS",
+      "sureSn": 2.5,
+      "kanit": "reports/gates.ham/HB1.txt",
+      "neden": "24 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "HB2",
+      "ad": "havuz: yapıştırma = çoklu dosya (ad sırası)",
+      "durum": "PASS",
+      "sureSn": 3.4,
+      "kanit": "reports/gates.ham/HB2.txt",
+      "neden": "12 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "HB3",
+      "ad": "havuz: görünüm (taşma, 48 px, hareketsiz, kontrast, ilk çizim ≤1000 ms, DOM temiz)",
+      "durum": "PASS",
+      "sureSn": 10.5,
+      "kanit": "reports/gates.ham/HB3.txt",
+      "neden": "55 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "HB4",
+      "ad": "havuz: çevrimdışı + sürüm anahtarı",
+      "durum": "PASS",
+      "sureSn": 4.8,
+      "kanit": "reports/gates.ham/HB4.txt",
+      "neden": "16 kontrol ok",
       "sonSatirlar": []
     }
   ]

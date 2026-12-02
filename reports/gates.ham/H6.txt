@@ -1,0 +1,58 @@
+$ node.exe --test --test-reporter=tap test/gate-h6-ayar.test.js
+TAP version 13
+# Subtest: H6: HAVUZ_SABIT dondurulmuş ve değerleri sabit yazılı değerlerle aynı
+ok 1 - H6: HAVUZ_SABIT dondurulmuş ve değerleri sabit yazılı değerlerle aynı
+  ---
+  duration_ms: 3.364
+  ...
+# Subtest: H6: geçerli değerler olduğu gibi, uyarısız (kota 0 dahil)
+ok 2 - H6: geçerli değerler olduğu gibi, uyarısız (kota 0 dahil)
+  ---
+  duration_ms: 0.742
+  ...
+# Subtest: H6: geçersiz KOTA → 10 + uyarı; geçerli ESİK korunur
+ok 3 - H6: geçersiz KOTA → 10 + uyarı; geçerli ESİK korunur
+  ---
+  duration_ms: 0.4238
+  ...
+# Subtest: H6: geçersiz ESİK → 40 + uyarı; geçerli KOTA korunur
+ok 4 - H6: geçersiz ESİK → 40 + uyarı; geçerli KOTA korunur
+  ---
+  duration_ms: 0.1817
+  ...
+# Subtest: H6: iki alan da geçersiz → 10 / 40 ve iki uyarı
+ok 5 - H6: iki alan da geçersiz → 10 / 40 ve iki uyarı
+  ---
+  duration_ms: 0.1167
+  ...
+# Subtest: H6: ham tümüyle eksik (undefined, null, {}, [], metin, sayı): istisna yok, 10 / 40 + tek uyarı
+ok 6 - H6: ham tümüyle eksik (undefined, null, {}, [], metin, sayı): istisna yok, 10 / 40 + tek uyarı
+  ---
+  duration_ms: 0.271
+  ...
+# Subtest: H6: girdi nesnesi değişmez
+ok 7 - H6: girdi nesnesi değişmez
+  ---
+  duration_ms: 0.2483
+  ...
+# Subtest: H6: kota 0 geçerlidir ve alma duraksar (neden duraklat, kart yok, aynı nesne)
+ok 8 - H6: kota 0 geçerlidir ve alma duraksar (neden duraklat, kart yok, aynı nesne)
+  ---
+  duration_ms: 0.4801
+  ...
+# Subtest: H6: bozuk kayıtlı ayar kullanıcıyı kilitlemez: alma alan başına varsayılanla sürer
+ok 9 - H6: bozuk kayıtlı ayar kullanıcıyı kilitlemez: alma alan başına varsayılanla sürer
+  ---
+  duration_ms: 1.6786
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.1846
+
+[çıkış 0, 0.1 sn]

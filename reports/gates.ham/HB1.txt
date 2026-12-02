@@ -1,0 +1,31 @@
+$ node.exe test/gate-hb1-cumle.mjs
+# HB1 cümle: Kelime sekmesi → dosya seç → yükle → Bugün/Boşluk → kapat-aç → ertesi gün
+ok   #havuz-dosya (girdi), #havuz-dosya-sec (görünür), #havuz-sonuc, #havuz-durum var
+ok   #havuz-dosya çoklu seçim ve .txt kabul eder
+ok   #havuz-sonuc "122 satır: 120 eklendi, 1 yinelenen, 1 geçersiz"
+ok   #havuz-sonuc sonunda "· 10 kart bugüne alındı"
+ok   #havuz-sonuc role=status
+ok   durumda havuz 110 bekliyor, kart 10 (yükleme tek grup)
+ok   kartlar kelime sırasıyla ilk 10 (giris = bugün, kimlik h-<anahtar>)
+ok   #havuz-durum "Havuz: 110 bekliyor · bugün 10/10 alındı"
+ok   Bugün: bekleyen madde kotayı (10) aşmaz: Boşluk kuyruğu 10, vadesi gelen kart 10
+ok   Bugün "10 kart bekliyor" der
+ok   Boşluk: ilk madde havuzdan gelen bir kart (h-...), sırada 10
+ok   yeniden açılışta havuz 110, kart 10: aynı kartlar, açılış fazladan kart almadı
+ok   yeniden açılışta #havuz-durum aynı
+ok   yeniden açılışta #havuz-ornek yalnız sıradaki İngilizce kısımlar (ilk 5: üreteç 10..14)
+ok   Date taklidi çalışıyor: bugün bir gün ilerledi
+ok   ertesi gün yine kota kadar (10) yeni kelime geldi, toplam kart 20, havuz 100
+ok   yeni kelimeler havuz sırasıyla 10..19; eski gün kartları değişmedi
+ok   #havuz-durum "Havuz: 100 bekliyor · bugün 10/10 alındı"
+ok   ertesi gün Boşluk kuyruğu 20 (dünün 10 çalışılmamış kartı + 10 yeni); yeni kelime üst sınırı kota
+ok   aynı gün açılışı tekrarlamak (yeniden yükleme) kart eklemez (idempotent)
+ok   açık sekmede gün değişimi olayları (visibilitychange/focus/pageshow) 10 yeni kelime alır (toplam 30), kota aşılmaz
+ok   bekleyen kart sayısı eşiğin (40) altında kaldığı için alma sürdü (kuralın doğru yoldan işlediğinin sağlaması)
+ok   hiçbir günde bir günün giriş sayısı kotayı aşmadı
+ok   konsol hatası/istisna yok
+
+24/24 geçti
+SONUÇ: PASS
+
+[çıkış 0, 2.5 sn]

@@ -1,0 +1,23 @@
+$ node.exe test/gate-hb4-cevrimdisi.mjs
+# HB4 çevrimdışı: yükleme + alma + yenileme + sürüm anahtarı
+ok   sw.js var
+ok   sw.js'de `var SURUM = '...'` satırı var
+ok   service worker etkinleşir (navigator.serviceWorker.ready)
+ok   sayfa SW kontrolü altında (gerekirse bir yenilemeyle)
+ok   önbellek ales-yds-takip-<SURUM> ve yalnız bir tane
+ok   çevrimdışı açılış: Kelime ekranı yüklenir
+ok   çevrimdışı yükleme: "60 satır: 60 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı"
+ok   çevrimdışı yükleme: havuz 50, kart 10 (durum localStorage'da)
+ok   çevrimdışı yenileme: havuz 50, kart 10 aynen; alma fazladan kart eklemedi
+ok   çevrimdışı yenileme: #havuz-durum "Havuz: 50 bekliyor · bugün 10/10 alındı"
+ok   çevrimdışı ertesi gün: 10 yeni kelime alındı (kart 20, havuz 40)
+ok   çevrimdışıyken sunucuya (sw.js dışında) istek gitmedi: her şey önbellekten, havuz kodu ağ istemedi
+ok   yeni sürüm yüklenince yeni önbellek oluşur
+ok   yeni SW etkinleşince ales-yds-takip- ile başlayan yalnız yeni sürümün önbelleği kalır, eskisi silinir
+ok   sürüm değişiminden sonra da havuz ve kartlar duruyor (durum silinmedi)
+ok   konsol hatası/istisna yok
+
+16/16 geçti
+SONUÇ: PASS
+
+[çıkış 0, 4.8 sn]
