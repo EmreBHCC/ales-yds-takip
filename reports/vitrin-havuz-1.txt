@@ -1,0 +1,44 @@
+# Vitrin Havuz 1 — 250 satırlık dosya: havuzda 240, kartta 10, Boşluk'ta 10 sırada; kapat-aç aynı
+SINIR: Gerçek Firebase'e bağlanılamadı; durum boyutu JSON.stringify ile ölçüldü; Firestore'un gerçek reddi SINANMADI. Yalnız sekme kapanma/yenileme ve saat taklidiyle gün değişimi kapsanır.
+tarih: 2026-12-02T21:02:54.423Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: tohum: boş durum (eski biçim, havuz alanı yok); Kelime sekmesi açıldı
+adım 2: 250 satırlık sentetik dosya seçildi (kendiliğinden yüklenir)
+  ölçüm yükleme süresi (ms) = 76
+  ölçüm #havuz-sonuc = 250 satır: 250 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı
+  ok   "250 satır: 250 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı"
+  ölçüm yükleme sonrası = {"havuz":240,"kart":10,"bugunGiris":10,"kuyruk":10,"tekrar":10,"durumMetin":"Havuz: 240 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   havuzda 240, kartta 10
+  ok   Boşluk kuyruğunda 10 madde, Bugün'de 10 kart bekliyor (kota aşılmadı)
+  ok   #havuz-durum "Havuz: 240 bekliyor · bugün 10/10 alındı"
+adım 3: Bugün'e dönüldü; Boşluk girişine dokunuldu
+  ölçüm Boşluk ekranı = {"tur":"kart","kalan":10}
+  ok   Boşluk ilk madde kart, sırada 10
+adım 4: sekme kapatıldı, aynı profilde yeni sekme açıldı
+  ölçüm yeniden açılış = {"havuz":240,"kart":10,"bugunGiris":10,"kuyruk":10,"tekrar":10,"durumMetin":"Havuz: 240 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   yeniden açılışta havuz 240, kart 10, Boşluk 10, "bugün 10/10" (fazladan kart yok)
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 5: tohum: boş durum (eski biçim, havuz alanı yok); Kelime sekmesi açıldı
+adım 6: 250 satırlık sentetik dosya seçildi (kendiliğinden yüklenir)
+  ölçüm yükleme süresi (ms) = 75
+  ölçüm #havuz-sonuc = 250 satır: 250 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı
+  ok   "250 satır: 250 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı"
+  ölçüm yükleme sonrası = {"havuz":240,"kart":10,"bugunGiris":10,"kuyruk":10,"tekrar":10,"durumMetin":"Havuz: 240 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   havuzda 240, kartta 10
+  ok   Boşluk kuyruğunda 10 madde, Bugün'de 10 kart bekliyor (kota aşılmadı)
+  ok   #havuz-durum "Havuz: 240 bekliyor · bugün 10/10 alındı"
+adım 7: Bugün'e dönüldü; Boşluk girişine dokunuldu
+  ölçüm Boşluk ekranı = {"tur":"kart","kalan":10}
+  ok   Boşluk ilk madde kart, sırada 10
+adım 8: sekme kapatıldı, aynı profilde yeni sekme açıldı
+  ölçüm yeniden açılış = {"havuz":240,"kart":10,"bugunGiris":10,"kuyruk":10,"tekrar":10,"durumMetin":"Havuz: 240 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   yeniden açılışta havuz 240, kart 10, Boşluk 10, "bugün 10/10" (fazladan kart yok)
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

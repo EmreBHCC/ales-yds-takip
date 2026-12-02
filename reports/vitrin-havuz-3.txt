@@ -1,0 +1,68 @@
+# Vitrin Havuz 3 — üç günlük ara (telafi yok) + eşik: bekleyen 41 → 0, 40 → kalan kota
+SINIR: Gerçek Firebase'e bağlanılamadı; durum boyutu JSON.stringify ile ölçüldü; Firestore'un gerçek reddi SINANMADI. Yalnız sekme kapanma/yenileme ve saat taklidiyle gün değişimi kapsanır.
+tarih: 2026-12-02T21:02:59.442Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+
+## A) gün 1 kota dolar; gün 2-3 açılmaz; gün 4 yalnız 10 alınır
+adım 1: gün 1: boş durum; 100 satırlık dosya yüklenir
+  ölçüm gün 1 (yükleme sonrası) = {"havuz":90,"kart":10,"bugunGiris":10,"kuyruk":10,"tekrar":10,"durumMetin":"Havuz: 90 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   gün 1: kota doldu: kart 10, havuz 90, "bugün 10/10"
+adım 2: gün 1 içinde sekme kapatılıp açıldı (aynı gün)
+  ok   gün 1: yeniden açış kart eklemedi (kart 10, havuz 90)
+adım 3: gün 2 ve gün 3: uygulama HİÇ açılmaz (sekme kapalı); gün 4: saat +3 gün, uygulama açılır
+  ölçüm gün 4 açılışı = {"havuz":80,"kart":20,"bugunGiris":10,"kuyruk":20,"tekrar":20,"durumMetin":"Havuz: 80 bekliyor · bugün 10/10 alındı","bg":"2026-12-06"}
+  ok   gün 4: yeni tarih = gün 1 + 3
+  ok   gün 4: YALNIZ 10 kelime alındı (30 değil): kart 20, havuz 80, bugünkü giriş 10
+  ok   gün 4: "bugün 10/10"; telafi birikmedi
+  ölçüm gün başına giriş sayısı = {"2026-12-03":10,"2026-12-06":10}
+  ok   yalnız iki günde 10'ar giriş (gün 1, gün 4)
+
+## B) ayrı koşu: bekleyen 41 iken o gün 0 alınır; 40'a inince kalan kota kadar
+adım 4: tohum: 41 vadesi gelmiş kart + bugün alınmış 4 kart + 60 havuz; saat gün 0
+  ölçüm açılış (bekleyen 41) = {"havuz":60,"kart":45,"bugunGiris":4,"kuyruk":41,"tekrar":41,"durumMetin":"Havuz: 60 bekliyor · bugün 4/10 alındı","bg":"2026-12-03"}
+  ok   bekleyen 41 (>40 eşik)
+  ok   o gün 0 alındı: kart 45, havuz 60, bugünkü giriş 4
+  ok   #havuz-neden "tekrarlar birikti, yeni kelime beklemede"
+adım 5: Boşluk ekranında bir kart cevaplanır (bekleyen 40'a iner)
+  ok   bekleyen 40'a indi
+adım 6: sekme kapatılıp yeniden açılır (açılış tetiği)
+  ölçüm bekleyen 40 iken açılış = {"havuz":54,"kart":51,"bugunGiris":10,"kuyruk":46,"tekrar":46,"durumMetin":"Havuz: 54 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   40'a inince kalan kota (10 - 4 = 6) kadar alındı: kart 51, havuz 54, bugünkü giriş 10
+  ok   #havuz-durum "bugün 10/10" ve eşik uyarısı kalktı
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+
+## A) gün 1 kota dolar; gün 2-3 açılmaz; gün 4 yalnız 10 alınır
+adım 7: gün 1: boş durum; 100 satırlık dosya yüklenir
+  ölçüm gün 1 (yükleme sonrası) = {"havuz":90,"kart":10,"bugunGiris":10,"kuyruk":10,"tekrar":10,"durumMetin":"Havuz: 90 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   gün 1: kota doldu: kart 10, havuz 90, "bugün 10/10"
+adım 8: gün 1 içinde sekme kapatılıp açıldı (aynı gün)
+  ok   gün 1: yeniden açış kart eklemedi (kart 10, havuz 90)
+adım 9: gün 2 ve gün 3: uygulama HİÇ açılmaz (sekme kapalı); gün 4: saat +3 gün, uygulama açılır
+  ölçüm gün 4 açılışı = {"havuz":80,"kart":20,"bugunGiris":10,"kuyruk":20,"tekrar":20,"durumMetin":"Havuz: 80 bekliyor · bugün 10/10 alındı","bg":"2026-12-06"}
+  ok   gün 4: yeni tarih = gün 1 + 3
+  ok   gün 4: YALNIZ 10 kelime alındı (30 değil): kart 20, havuz 80, bugünkü giriş 10
+  ok   gün 4: "bugün 10/10"; telafi birikmedi
+  ölçüm gün başına giriş sayısı = {"2026-12-03":10,"2026-12-06":10}
+  ok   yalnız iki günde 10'ar giriş (gün 1, gün 4)
+
+## B) ayrı koşu: bekleyen 41 iken o gün 0 alınır; 40'a inince kalan kota kadar
+adım 10: tohum: 41 vadesi gelmiş kart + bugün alınmış 4 kart + 60 havuz; saat gün 0
+  ölçüm açılış (bekleyen 41) = {"havuz":60,"kart":45,"bugunGiris":4,"kuyruk":41,"tekrar":41,"durumMetin":"Havuz: 60 bekliyor · bugün 4/10 alındı","bg":"2026-12-03"}
+  ok   bekleyen 41 (>40 eşik)
+  ok   o gün 0 alındı: kart 45, havuz 60, bugünkü giriş 4
+  ok   #havuz-neden "tekrarlar birikti, yeni kelime beklemede"
+adım 11: Boşluk ekranında bir kart cevaplanır (bekleyen 40'a iner)
+  ok   bekleyen 40'a indi
+adım 12: sekme kapatılıp yeniden açılır (açılış tetiği)
+  ölçüm bekleyen 40 iken açılış = {"havuz":54,"kart":51,"bugunGiris":10,"kuyruk":46,"tekrar":46,"durumMetin":"Havuz: 54 bekliyor · bugün 10/10 alındı","bg":"2026-12-03"}
+  ok   40'a inince kalan kota (10 - 4 = 6) kadar alındı: kart 51, havuz 54, bugünkü giriş 10
+  ok   #havuz-durum "bugün 10/10" ve eşik uyarısı kalktı
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

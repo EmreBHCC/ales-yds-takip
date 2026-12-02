@@ -1,0 +1,54 @@
+# Vitrin Havuz 2 — tam yük: 6.850 satır, 29 dosya birden (ad sırası); açılış, sıra uzunlukları, durum boyutu
+SINIR: Gerçek Firebase'e bağlanılamadı; durum boyutu JSON.stringify ile ölçüldü; Firestore'un gerçek reddi SINANMADI. Yalnız sekme kapanma/yenileme ve saat taklidiyle gün değişimi kapsanır.
+tarih: 2026-12-02T21:02:56.648Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: tohum: boş durum; Kelime sekmesi açıldı
+  ölçüm dosya sayısı = 29
+  ölçüm dosya adları (ilk, son) = ["A01.txt","C09.txt"]
+adım 2: 29 dosya ters sırayla (C09 .. A01) tek seçimle verildi
+  ölçüm yükleme + alma süresi (ms) = 78
+  ölçüm #havuz-sonuc = 6850 satır: 6850 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı
+  ok   "6850 satır: 6850 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı"
+  ok   havuz 6.840, kart 10, tek grup
+  ok   havuz sırası dosya adı sırası = üretim sırası (öğe 10..6849)
+  ok   kartlar ilk 10 kelime
+  ölçüm durum JSON boyutu (UTF-8 bayt; JSON.stringify ile ölçüldü) = {"kodUnit":290192,"bayt":338146,"mantik":338146}
+  not  gerçek Firebase'e bağlanılamadı, boyut JSON.stringify ile ölçüldü, Firestore'un gerçek reddi sınanmadı
+  ok   durum JSON ≤ 800.000 bayt (6.850 havuz)
+  ok   Logic.durumBoyutu varsa tarayıcıdaki ölçümle aynı
+  ölçüm Bugün/Boşluk sıra uzunluğu = {"kuyruk":10,"tekrar":10}
+  ok   Bugün ve Boşluk sırası kotayı aşmıyor (10)
+adım 3: sekme kapatıldı, yeniden açıldı: Kelime ekranı ilk çizim süresi ölçülür
+  ölçüm Kelime ekranı ilk çizim ms (3 açılış) = [49,48,51]
+  ok   Kelime ekranı ilk çizimi ≤1000 ms (en büyük 51)
+  ok   yeniden açılışta havuz 6.840, kart 10 (fazladan alma yok)
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 4: tohum: boş durum; Kelime sekmesi açıldı
+  ölçüm dosya sayısı = 29
+  ölçüm dosya adları (ilk, son) = ["A01.txt","C09.txt"]
+adım 5: 29 dosya ters sırayla (C09 .. A01) tek seçimle verildi
+  ölçüm yükleme + alma süresi (ms) = 80
+  ölçüm #havuz-sonuc = 6850 satır: 6850 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı
+  ok   "6850 satır: 6850 eklendi, 0 yinelenen, 0 geçersiz · 10 kart bugüne alındı"
+  ok   havuz 6.840, kart 10, tek grup
+  ok   havuz sırası dosya adı sırası = üretim sırası (öğe 10..6849)
+  ok   kartlar ilk 10 kelime
+  ölçüm durum JSON boyutu (UTF-8 bayt; JSON.stringify ile ölçüldü) = {"kodUnit":290192,"bayt":338146,"mantik":338146}
+  not  gerçek Firebase'e bağlanılamadı, boyut JSON.stringify ile ölçüldü, Firestore'un gerçek reddi sınanmadı
+  ok   durum JSON ≤ 800.000 bayt (6.850 havuz)
+  ok   Logic.durumBoyutu varsa tarayıcıdaki ölçümle aynı
+  ölçüm Bugün/Boşluk sıra uzunluğu = {"kuyruk":10,"tekrar":10}
+  ok   Bugün ve Boşluk sırası kotayı aşmıyor (10)
+adım 6: sekme kapatıldı, yeniden açıldı: Kelime ekranı ilk çizim süresi ölçülür
+  ölçüm Kelime ekranı ilk çizim ms (3 açılış) = [46,46,43]
+  ok   Kelime ekranı ilk çizimi ≤1000 ms (en büyük 46)
+  ok   yeniden açılışta havuz 6.840, kart 10 (fazladan alma yok)
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)
