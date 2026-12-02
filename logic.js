@@ -137,7 +137,22 @@
     for (var i = 0; i < dizi.length; i++) if (!Array.isArray(o[dizi[i]])) return null;
     if (!o.ayar || typeof o.ayar !== 'object' || !Array.isArray(o.ayar.tarihler)) return null;
     if (!o.konu || typeof o.konu !== 'object') return null;
-    return o;
+    /* Kelime havuzu: eksik havuz = boş dizi; bozuk grup/öğe ayıklanır; ayar.havuz varsa doğrulanır; geçersiz `giris` atılır.
+       Havuzsuz eski durum ve yedek olduğu gibi geçer (v 1 kalır). Girdi nesnesi değiştirilmez. */
+    var sonuc = Object.assign({}, o);
+    sonuc.havuz = havuzDogrula(o.havuz);
+    if (o.ayar.havuz !== undefined) {
+      var ha = havuzAyar(o.ayar.havuz);
+      sonuc.ayar = Object.assign({}, o.ayar, { havuz: { kota: ha.kota, esik: ha.esik } });
+    }
+    var girisGecerli = function (k) { return !k || typeof k !== 'object' || k.giris === undefined || (typeof k.giris === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k.giris)); };
+    if (!o.kelime.every(girisGecerli)) {
+      sonuc.kelime = o.kelime.map(function (k) {
+        if (girisGecerli(k)) return k;
+        var y = Object.assign({}, k); delete y.giris; return y;
+      });
+    }
+    return sonuc;
   }
 
   /* ---------- 2027 ÖSYM takvimi (ikincil kaynaklar; ÖSYM sayfasından doğrulanmadı) ---------- */
@@ -331,6 +346,7 @@
       });
     });
     sonuc.silinen = sil;
+    sonuc.havuz = havuzBirlestir(eski.havuz, yeni.havuz, sonuc.kelime, sil);
     sonuc.guncel = Math.max(a.guncel || 0, b.guncel || 0);
     return sonuc;
   }
@@ -570,7 +586,229 @@
     return { kip: kip, soru: soru, secenekler: secenekler, dogru: secenekler.indexOf(dogru) };
   }
 
+  /* ---------- Kelime havuzu: bekleme havuzu (kart değil), kota ve eşikle kart olur ---------- */
+  var HAVUZ_SABIT = Object.freeze({
+    KOTA: 10, KOTA_MIN: 0, KOTA_MAX: 50, ESIK: 40, ESIK_MIN: 1, ESIK_MAX: 500,
+    SENKRON_UST_BAYT: 800000, DOKUNMA_PX: 48, ILK_CIZIM_MS: 1000
+  });
+  var HAVUZ_EN_UST = 80, HAVUZ_TR_UST = 120;
+
+  function havuzAnahtar(en) { return typeof en === 'string' ? en.trim().toLowerCase() : ''; }
+
+  function havuzTamSayi(v, alt, ust) { // tam sayı ya da tam sayı metni, aralıkta; yoksa null
+    var n;
+    if (typeof v === 'number') n = v;
+    else if (typeof v === 'string' && /^\s*-?\d+\s*$/.test(v)) n = Number(v);
+    else return null;
+    return Number.isInteger(n) && n >= alt && n <= ust ? n : null;
+  }
+  /* ham = { kota, esik }. Alanlar bağımsız: geçersiz alan kendi varsayılanına döner + uyarı; geçerli alan korunur. */
+  function havuzAyar(ham) {
+    var S = HAVUZ_SABIT, uyarilar = [], o = ham && typeof ham === 'object' && !Array.isArray(ham) ? ham : null;
+    var kota = o ? havuzTamSayi(o.kota, S.KOTA_MIN, S.KOTA_MAX) : null;
+    var esik = o ? havuzTamSayi(o.esik, S.ESIK_MIN, S.ESIK_MAX) : null;
+    if (!o || (o.kota === undefined && o.esik === undefined)) {
+      uyarilar.push('Havuz ayarı eksik; varsayılan kullanıldı (' + S.KOTA + '/' + S.ESIK + ').');
+    } else {
+      if (kota === null) uyarilar.push('Günlük yeni kelime ' + S.KOTA_MIN + '-' + S.KOTA_MAX + ' arasında bir tam sayı olmalı; ' + S.KOTA + ' kullanıldı.');
+      if (esik === null) uyarilar.push('Tekrar eşiği ' + S.ESIK_MIN + '-' + S.ESIK_MAX + ' arasında bir tam sayı olmalı; ' + S.ESIK + ' kullanıldı.');
+    }
+    return { kota: kota === null ? S.KOTA : kota, esik: esik === null ? S.ESIK : esik, uyarilar: uyarilar };
+  }
+
+  function havuzOgeGecerli(x) {
+    if (typeof x !== 'string') return false;
+    var i = x.indexOf('\t');
+    return i > 0 && x.slice(0, i).trim().length > 0 && x.slice(i + 1).length > 0;
+  }
+  function havuzGrupSirala(a, b) { return a.t - b.t || kucuktenBuyuge(a.id, b.id); }
+  /* Ham havuz alanını geçerli grup dizisine çevirir; bozuk grup/öğe ayıklanır. İstisna fırlatmaz. */
+  function havuzDogrula(ham) {
+    if (!Array.isArray(ham)) return [];
+    var gorulen = {}, cikti = [];
+    ham.forEach(function (g) {
+      if (!g || typeof g !== 'object' || typeof g.id !== 'string' || !g.id || typeof g.t !== 'number' || !isFinite(g.t) || !Array.isArray(g.o)) return;
+      if (gorulen[g.id]) return;
+      gorulen[g.id] = true;
+      var y = { id: g.id, t: g.t, o: g.iptal === true ? [] : g.o.filter(havuzOgeGecerli) };
+      if (g.iptal === true) y.iptal = true;
+      cikti.push(y);
+    });
+    return cikti.sort(havuzGrupSirala);
+  }
+  function havuzSayisi(durum) {
+    var n = 0;
+    diziAl(durum && durum.havuz).forEach(function (g) { if (g && !g.iptal && Array.isArray(g.o)) n += g.o.length; });
+    return n;
+  }
+  function havuzOgeEn(oge) { return oge.slice(0, oge.indexOf('\t')); }
+
+  /* Yükleme metni: kelimeAyikla ile ayrıştırılır; yinelenen = kartta, havuzda ya da bu yüklemede zaten var. */
+  function havuzYukle(durum, metin, simdi) {
+    var ayiklanan = kelimeAyikla(metin), gecersiz = ayiklanan.atlanan, yinelenen = 0, satir = 0;
+    var mevcut = {}, o = [], gruplar = diziAl(durum.havuz);
+    diziAl(durum.kelime).forEach(function (k) { if (k) mevcut[havuzAnahtar(k.en)] = true; });
+    gruplar.forEach(function (g) { if (g && Array.isArray(g.o)) g.o.forEach(function (x) { mevcut[havuzAnahtar(havuzOgeEn(x))] = true; }); });
+    ayiklanan.kelimeler.forEach(function (k) {
+      if (k.en.length > HAVUZ_EN_UST || k.tr.length > HAVUZ_TR_UST) { gecersiz++; return; }
+      var a = havuzAnahtar(k.en);
+      if (mevcut[a]) { yinelenen++; return; }
+      mevcut[a] = true;
+      o.push(k.en + '\t' + k.tr.replace(/\t/g, ' '));
+    });
+    satir = o.length + yinelenen + gecersiz;
+    if (!o.length) return { durum: durum, rapor: { satir: satir, eklendi: 0, yinelenen: yinelenen, gecersiz: gecersiz, grup: null } };
+    var t = simdi;
+    gruplar.forEach(function (g) { if (g && typeof g.t === 'number' && g.t >= t) t = g.t + 1; });
+    var grup = { id: t.toString(36), t: t, o: o };
+    var yeni = Object.assign({}, durum, { havuz: gruplar.concat([grup]), guncel: Math.max(durum.guncel || 0, simdi) });
+    return { durum: yeni, rapor: { satir: satir, eklendi: o.length, yinelenen: yinelenen, gecersiz: gecersiz, grup: grup.id } };
+  }
+
+  /* Kota özeti (salt okunur). neden önceliği: duraklat, esik, dolu, bos, alinabilir. */
+  function havuzOzet(durum, bg) {
+    var ayar = havuzAyar(durum && durum.ayar && durum.ayar.havuz), kullanilan = 0, bekleyen = 0;
+    diziAl(durum && durum.kelime).forEach(function (k) {
+      if (!k) return;
+      if (k.giris === bg) kullanilan++;
+      else if (k.sonraki <= bg) bekleyen++;
+    });
+    var sayi = havuzSayisi(durum), neden;
+    if (ayar.kota === 0) neden = 'duraklat';
+    else if (bekleyen > ayar.esik) neden = 'esik';
+    else if (ayar.kota - kullanilan <= 0) neden = 'dolu';
+    else if (!sayi) neden = 'bos';
+    else neden = 'alinabilir';
+    return { kullanilan: kullanilan, kota: ayar.kota, esik: ayar.esik, bekleyen: bekleyen, havuz: sayi, neden: neden };
+  }
+  function havuzKota(durum, bg) { return havuzOzet(durum, bg); }
+
+  /* Havuzun başından hak kadar kart alır. Telafi yok, ayrı sayaç yok: kullanım bugünkü `giris` kartlarından türer.
+     Hiçbir şey alınmazsa dönen durum girdiyle aynı nesnedir. Dönen kullanilan/bekleyen alma SONRASI durumu yansıtır. */
+  function havuzAl(durum, bg, simdi) {
+    var oz = havuzOzet(durum, bg), hak = Math.max(0, oz.kota - oz.kullanilan);
+    var yok = function (neden) { return { durum: durum, alinan: 0, neden: neden, kullanilan: oz.kullanilan, bekleyen: oz.bekleyen }; };
+    if (oz.neden === 'duraklat' || oz.neden === 'esik' || oz.neden === 'dolu') return yok(oz.neden);
+    var kartAnahtar = {}, kartlar = [], gruplar = diziAl(durum.havuz).slice(), alinan = 0, i, j;
+    diziAl(durum.kelime).forEach(function (k) { if (k) kartAnahtar[havuzAnahtar(k.en)] = true; });
+    for (i = 0; i < gruplar.length && alinan < hak; i++) {
+      var g = gruplar[i];
+      if (!g || g.iptal || !Array.isArray(g.o) || !g.o.length) continue;
+      for (j = 0; j < g.o.length && alinan < hak; j++) {
+        var oge = g.o[j], en = havuzOgeEn(oge), a = havuzAnahtar(en);
+        if (kartAnahtar[a]) continue; // tutarsızlık: zaten kart; havuzdan sessizce düşer, hak yemez
+        kartAnahtar[a] = true; alinan++;
+        kartlar.push({ id: 'h-' + a, en: en, tr: oge.slice(oge.indexOf('\t') + 1), ornek: '', kutu: 0, sonraki: bg, giris: bg, guncel: simdi });
+      }
+      gruplar[i] = Object.assign({}, g, { o: g.o.slice(j) });
+    }
+    if (!alinan) return yok('bos');
+    var yeni = Object.assign({}, durum, {
+      kelime: diziAl(durum.kelime).concat(kartlar), havuz: gruplar, guncel: Math.max(durum.guncel || 0, simdi)
+    });
+    return { durum: yeni, alinan: alinan, neden: 'alindi', kullanilan: oz.kullanilan + alinan, bekleyen: oz.bekleyen };
+  }
+
+  function havuzIptalGrubu(g) { return { id: g.id, t: g.t, o: [], iptal: true }; }
+  /* Son (iptal olmayan) yüklemenin hâlâ bekleyen öğelerini siler; grup iptal iskeleti olarak kalır. Kartlara dokunmaz. */
+  function havuzGeriAl(durum, simdi) {
+    var gruplar = diziAl(durum.havuz), son = -1, i;
+    for (i = gruplar.length - 1; i >= 0; i--) if (gruplar[i] && !gruplar[i].iptal) { son = i; break; }
+    if (son < 0) return { durum: durum, silinen: 0 };
+    var silinen = Array.isArray(gruplar[son].o) ? gruplar[son].o.length : 0, yeni = gruplar.slice();
+    yeni[son] = havuzIptalGrubu(gruplar[son]);
+    return { durum: Object.assign({}, durum, { havuz: yeni, guncel: Math.max(durum.guncel || 0, simdi) }), silinen: silinen };
+  }
+  function havuzBosalt(durum, simdi) {
+    var gruplar = diziAl(durum.havuz), silinen = 0, degisti = false;
+    var yeni = gruplar.map(function (g) {
+      if (!g || g.iptal) return g;
+      degisti = true; silinen += Array.isArray(g.o) ? g.o.length : 0;
+      return havuzIptalGrubu(g);
+    });
+    if (!degisti) return { durum: durum, silinen: 0 };
+    return { durum: Object.assign({}, durum, { havuz: yeni, guncel: Math.max(durum.guncel || 0, simdi) }), silinen: silinen };
+  }
+
+  /* Havuz kaç günde biter, sınava kaç gün var. Kota 0 ya da havuz boşsa null; yakın sınav yoksa null. */
+  function havuzTahmin(durum, bg) {
+    var ayar = havuzAyar(durum && durum.ayar && durum.ayar.havuz), sayi = havuzSayisi(durum);
+    if (ayar.kota === 0 || !sayi) return null;
+    var tarihler = diziAl(durum && durum.ayar && durum.ayar.tarihler).filter(function (t) {
+      return t && typeof t.ad === 'string' && typeof t.tarih === 'string' && t.tarih >= bg;
+    }).sort(function (a, b) { return kucuktenBuyuge(a.tarih, b.tarih); });
+    var sinav = tarihler.filter(function (t) { return /^YDS/.test(t.ad); })[0] ||
+      tarihler.filter(function (t) { return takvimTur(t.ad) === 'yds'; })[0];
+    if (!sinav) return null;
+    return { gun: Math.ceil(sayi / ayar.kota), sinavAd: sinav.ad, sinavGun: gunFarki(bg, sinav.tarih) };
+  }
+
+  /* JSON.stringify(durum) metninin UTF-8 bayt sayısı (tarayıcıda Buffer yok: elle sayılır). */
+  function durumBoyutu(durum) {
+    var s = JSON.stringify(durum), n = 0, i, c;
+    if (s === undefined) return 0;
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      if (c < 0x80) n += 1;
+      else if (c < 0x800) n += 2;
+      else if (c >= 0xD800 && c < 0xDC00 && i + 1 < s.length && (s.charCodeAt(i + 1) & 0xFC00) === 0xDC00) { n += 4; i++; }
+      else n += 3;
+    }
+    return n;
+  }
+
+  /* Dosya adlarına göre doğal sıra: büyük/küçük harf duyarsız, ardışık rakamlar sayı olarak (A2 < A10). */
+  function dogalParcala(ad) { return String(ad).toLowerCase().match(/\d+|\D+/g) || []; }
+  function dogalKarsilastir(x, y) {
+    var p = dogalParcala(x), q = dogalParcala(y), i, a, b;
+    for (i = 0; i < p.length && i < q.length; i++) {
+      a = p[i]; b = q[i];
+      if (a === b) continue;
+      if (/^\d/.test(a) && /^\d/.test(b)) { if (Number(a) !== Number(b)) return Number(a) < Number(b) ? -1 : 1; continue; }
+      return a < b ? -1 : 1;
+    }
+    return p.length - q.length;
+  }
+  function dosyaSirala(dosyalar) {
+    return diziAl(dosyalar).map(function (f, i) { return { ad: f.ad, metin: f.metin, i: i }; })
+      .sort(function (a, b) { return dogalKarsilastir(a.ad, b.ad) || kucuktenBuyuge(String(a.ad), String(b.ad)) || a.i - b.i; })
+      .map(function (f) { return { ad: f.ad, metin: f.metin }; });
+  }
+
+  /* Havuz birleştirme: gruplar id ile eşlenir; iptal baskındır; öğe listeleri değişmeli birleşir; kart olmuş/silinmiş öğeler bastırılır. */
+  function havuzListeBirlestir(x, y) {
+    var yukle = function (s, l) { return s.length <= l.length && s.every(function (v, i) { return v === l[l.length - s.length + i]; }); };
+    if (yukle(x, y) && x.length <= y.length) return y.slice();
+    if (yukle(y, x)) return x.slice();
+    var tabanX = x.length !== y.length ? x.length > y.length : x.join('\n') < y.join('\n');
+    var taban = tabanX ? x : y, diger = tabanX ? y : x, var_ = {};
+    taban.forEach(function (v) { var_[havuzAnahtar(havuzOgeEn(v))] = true; });
+    var ek = diger.filter(function (v) { return !var_[havuzAnahtar(havuzOgeEn(v))]; })
+      .sort(function (a, b) { return kucuktenBuyuge(havuzAnahtar(havuzOgeEn(a)), havuzAnahtar(havuzOgeEn(b))) || kucuktenBuyuge(a, b); });
+    return taban.concat(ek);
+  }
+  function havuzBirlestir(a, b, kartlar, sil) {
+    var harita = {}, kartAnahtar = {};
+    kartlar.forEach(function (k) { if (k) kartAnahtar[havuzAnahtar(k.en)] = true; });
+    havuzDogrula(a).concat(havuzDogrula(b)).forEach(function (g) {
+      var o = harita[g.id];
+      if (!o) { harita[g.id] = g; return; }
+      var iptal = o.iptal === true || g.iptal === true, t = Math.min(o.t, g.t);
+      harita[g.id] = iptal ? { id: g.id, t: t, o: [], iptal: true } : { id: g.id, t: t, o: havuzListeBirlestir(o.o, g.o) };
+    });
+    return Object.keys(harita).map(function (k) { return harita[k]; }).sort(havuzGrupSirala).map(function (g) {
+      if (g.iptal) return g;
+      return { id: g.id, t: g.t, o: g.o.filter(function (x) {
+        var an = havuzAnahtar(havuzOgeEn(x));
+        return !kartAnahtar[an] && !(sil['h-' + an] >= g.t);
+      }) };
+    });
+  }
+
   var api = {
+    HAVUZ_SABIT: HAVUZ_SABIT, havuzAnahtar: havuzAnahtar, havuzAyar: havuzAyar, havuzDogrula: havuzDogrula, havuzSayisi: havuzSayisi,
+    havuzYukle: havuzYukle, havuzAl: havuzAl, havuzKota: havuzKota, havuzGeriAl: havuzGeriAl, havuzBosalt: havuzBosalt,
+    havuzTahmin: havuzTahmin, durumBoyutu: durumBoyutu, dosyaSirala: dosyaSirala,
     BOSLUK_SABIT: BOSLUK_SABIT, bosluAyar: bosluAyar, bosluKuyruk: bosluKuyruk, bosluSayac: bosluSayac, bosluDurumu: bosluDurumu,
     bosluCevapla: bosluCevapla, kartEmin: kartEmin, kartKipi: kartKipi, cumleBosalt: cumleBosalt,
     XP_KURAL: XP_KURAL, xpHesapla: xpHesapla, seviyeEsik: seviyeEsik, enUzunSeri: enUzunSeri, oyuncu: oyuncu,
