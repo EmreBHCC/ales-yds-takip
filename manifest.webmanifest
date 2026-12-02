@@ -1,0 +1,17 @@
+{
+  "name": "ALES · YDS Takip",
+  "short_name": "ALES YDS",
+  "description": "ALES ve YDS hazırlığı: boşluk kartları, çalışma günlüğü, deneme takibi.",
+  "start_url": "./#bosluk",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15221c",
+  "theme_color": "#1d7a55",
+  "lang": "tr",
+  "icons": [
+    { "src": "icons/simge.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Bugün", "short_name": "Bugün", "url": "./#bugun", "icons": [ { "src": "icons/simge.svg", "sizes": "any", "type": "image/svg+xml" } ] }
+  ]
+}
