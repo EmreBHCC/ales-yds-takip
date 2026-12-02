@@ -81,6 +81,11 @@ main, .alt, .uyari, .kapak, .ust { position: relative; z-index: 1; }
 nav { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .4rem; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; position: relative; }
 /* Taşan sekmeler kenarda yarım görünür; kaydırılabildiği belli olur. */
 .ust-ic.sag-var { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.ust-ic.sol-var { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px); mask-image: linear-gradient(to right, transparent, #000 28px); }
+.ust-ic.sol-var.sag-var { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+nav { cursor: grab; }
+nav.suruklenen { cursor: grabbing; user-select: none; }
+nav.suruklenen a { pointer-events: none; }
 nav::-webkit-scrollbar { display: none; }
 nav a {
   flex: 0 0 auto; padding: .45rem .8rem; color: var(--soluk); text-decoration: none; border-radius: 6px;

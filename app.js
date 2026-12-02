@@ -174,7 +174,31 @@
       nav.appendChild(h('a', { href: '#' + s[0], 'aria-current': s[0] === k ? 'page' : false }, s[1]));
     });
     // Sıkışınca kaydırılır: önceki konum korunur, etkin sekme görünmüyorsa ortaya getirilir.
-    function kenarIpucu() { nav.parentNode.classList.toggle('sag-var', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2); }
+    function kenarIpucu() {
+      nav.parentNode.classList.toggle('sag-var', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+      nav.parentNode.classList.toggle('sol-var', nav.scrollLeft > 2);
+    }
+    if (!nav.dataset.surukle) { // fare: tekerlek yatay kaydırır, basılı tutup sürüklenir (bir kez bağlanır)
+      nav.dataset.surukle = '1';
+      nav.addEventListener('wheel', function (e) {
+        if (nav.scrollWidth <= nav.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        nav.scrollLeft += e.deltaY; e.preventDefault();
+      }, { passive: false });
+      var bas = null, surukleniyor = false, sonSurukleme = 0;
+      nav.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        bas = { x: e.clientX, sol: nav.scrollLeft }; surukleniyor = false;
+      });
+      nav.addEventListener('pointermove', function (e) {
+        if (!bas) return;
+        var dx = e.clientX - bas.x;
+        if (!surukleniyor && Math.abs(dx) > 5) { surukleniyor = true; nav.classList.add('suruklenen'); try { nav.setPointerCapture(e.pointerId); } catch (x) { } }
+        if (surukleniyor) nav.scrollLeft = bas.sol - dx;
+      });
+      function birak() { if (surukleniyor) sonSurukleme = Date.now(); bas = null; surukleniyor = false; nav.classList.remove('suruklenen'); }
+      nav.addEventListener('pointerup', birak); nav.addEventListener('pointercancel', birak);
+      nav.addEventListener('click', function (e) { if (Date.now() - sonSurukleme < 300) { e.preventDefault(); e.stopPropagation(); } }, true);
+    }
     function sekmeKaydir() {
       var etkin = nav.querySelector('[aria-current="page"]');
       var sol = etkin ? etkin.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft : 0;
