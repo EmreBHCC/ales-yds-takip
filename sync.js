@@ -84,6 +84,11 @@
 
   function it(d) {
     if (!belge) return Promise.resolve();
+    if (L.durumBoyutu(d) > 1000000) { // Firestore belge sınırı ~1 MiB: yazma, kullanıcıya söyle
+      itiyor = false;
+      ayarla('hata', 'Veri 1 MiB bulut sınırını aştı: senkron durdu. Havuzu boşaltıp ya da eski kayıtları silip dene.');
+      return Promise.resolve();
+    }
     itiyor = true; ayarla('esitleniyor');
     return belge.set({ veri: JSON.stringify(d), guncel: d.guncel || Date.now() }).then(function () {
       itiyor = false; durum.zaman = new Date(); ayarla('tamam');
