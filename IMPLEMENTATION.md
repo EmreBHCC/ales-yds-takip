@@ -74,6 +74,25 @@ Kapı testleri bu değerleri sabit yazar; kapı yeşile dönsün diye değiştir
 - Bayatlık koruması: `sw.js` içinde `// ICERIK: <sha256>` satırı, önbelleğe alınan dosyaların özetidir; `node test/surum-guncelle.mjs` günceller; dosya değişip özet/sürüm güncellenmediyse B3 kapısı düşer.
 - `manifest`: `start_url: "./#bosluk"` (ana ekran simgesi = tek dokunuşla Boşluk), `scope: "./"`, `display: standalone`, kısayol "Bugün" (`./#bugun`), simge SVG (ikili dosya girmez).
 
+## PARÇA 2 SÖZLEŞMESİ: tanıdığın uygulamasından uyarlanan 3 fikir
+
+Kaynak: vault bulgu belgesi (A7). Yalnız fikir/akış yeniden yazıldı; kod, görsel, metin varlığı alınmadı. Seçilen üç fikir (hepsi ölçüt 1-3'e uyar: kesintili+madde bazlı, AI/API/hesap yok, bağımlılıksız JS):
+
+- **F3 "Emin değilim"**: kart cevabına üçüncü sonuç. `sonuc:'emin'`: kutu DEĞİŞMEZ, `son=bg`, `sonraki=bg+1`, `guncel` güncellenir (kart yarın yeniden gelir). Sayaca bir cevap olarak girer, kayıt üretir.
+  - `Logic.kartEmin(kart, bg)` → yeni kart (saf). `bosluCevapla(..., 'emin', ...)` yalnız `tur:'kart'` için geçerli; hata için `uygulandi:false`.
+  - Klasik biçimde "Göster"den sonra üç düğme: `#bosluk-bilmedi` "Bilmiyordum", `#bosluk-emin` "Emin değilim", `#bosluk-bildi` "Biliyordum". Hâlâ ≤2 dokunuş.
+- **F1 dört şıklı anlam seçme**: kip `anlam`. Ekranda kartın `en`i ve 4 şık (`#bosluk-secenekler` içinde 4 `button.bosluk-secenek`; metin = Türkçe karşılık). Doğru şık kartın `tr`si + destedeki başka üç kartın `tr`si (farklı metin).
+- **F2 cümleli boşluk doldurma**: kip `cumle`. Kartın mevcut isteğe bağlı `ornek` cümlesinde kelime `_____` olur; 4 şık (doğru `en` + `ornek`i olan üç başka kartın `en`i). Yeni veri alanı yok.
+- Kip ayarı: `durum.ayar.bosluk.kip` = `'klasik'` (varsayılan) | `'anlam'` | `'cumle'`; Ayarlar'da "Boşluk kart biçimi" seçimi. Geçersiz değer `klasik`'e döner (`bosluAyar` çıktısına `kip` eklenir, uyarı üretir). Varsayılan klasik olduğu için çekirdek akış/kapılar değişmez.
+
+### Ek `logic.js` API
+- `kartKipi(durum, kart, kip, rnd)` → `null` (kip uygun değil: klasik, ya da şart sağlanmıyor) ya da `{ kip:'anlam'|'cumle', soru:<metin>, secenekler:[4 metin], dogru:<0..3> }`. Şartlar: anlam için destede (kart dahil) `tr` metni birbirinden farklı ≥4 kart; cumle için `ornek`i olan ve `ornek` içinde kartın `en` kelimesi bulunan ≥4 kart. `rnd`: 0≤x<1 döndüren işlev (varsayılan `Math.random`); aynı `rnd` aynı sonucu verir (test için). Şıklar benzersiz olur; istisna fırlatmaz.
+- `cumleBosalt(ornek, en)` → boşaltılmış cümle ya da `null`. Büyük/küçük harf ve sözcük sonu ek farkına toleranslı (`enhance` → `enhanced`, `enhances` içindeki gövde boşaltılır; sözcüğün tamamı `_____` olur), bulunamazsa `null`.
+- `kartEmin(kart, bg)` yukarıda.
+- Şıklı kipte şık seçimi = cevap: doğruysa `bosluCevapla(...,'bildi')`, yanlışsa `'bilemedi'`; **seçildiği anda tek yazımla kaydedilir**. Ardından geri bildirim durumu (animasyonsuz, sakin): `#bosluk-geribildirim` doğru/yanlış ve doğru cevabı yazar, `#bosluk-sonraki` ("Sonraki") ile sıradaki öğeye geçilir (≤2 dokunuş). Geri bildirim sayfa yenilenince kaybolur (kayıt zaten yazıldı, sıradaki öğe gelir).
+- Kip uygun değilse (kart şartı sağlamıyorsa) o kart klasik biçimle gösterilir; Ayarlar'da nedeni tek satır yazılır.
+- Kapılar: P1 (`gate-p1-emin`), P2 (`gate-p2-anlam-siklari`), P3 (`gate-p3-cumle-bosluk`), P4 (`gate-p4-ui.mjs`, gerçek Chrome: üç özellik 390×844'te çalışır, ≥48 px, kayıt, taşma 0).
+
 ## Kapılar
 
 Bölüm "Denetim"de tablo. Kodu yazan ajan `test/gate-*` ve `test/gates.mjs` dosyalarını değiştirmez (ölçen ≠ üreten).
