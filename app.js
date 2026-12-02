@@ -28,9 +28,10 @@
       ayar: {
         ydsHedef: 80, alesHedefNet: 40, alesHedefPuan: 70, haftalikSaat: 5, tema: 'oto', hareket: 'oto', sonYedek: null,
         tarihler: L.takvimiBirlestir([]),
-        bosluk: { taban: L.BOSLUK_SABIT.TABAN, hedef: L.BOSLUK_SABIT.HEDEF, kip: 'klasik' }
+        bosluk: { taban: L.BOSLUK_SABIT.TABAN, hedef: L.BOSLUK_SABIT.HEDEF, kip: 'klasik' },
+        havuz: { kota: L.HAVUZ_SABIT.KOTA, esik: L.HAVUZ_SABIT.ESIK }
       },
-      calisma: [], deneme: [], hata: [], kelime: [], konu: {}, alesSonuc: [], soruKayit: [], bosluk: [], silinen: {}, guncel: 0
+      calisma: [], deneme: [], hata: [], kelime: [], havuz: [], konu: {}, alesSonuc: [], soruKayit: [], bosluk: [], silinen: {}, guncel: 0
     };
   }
   /* Eski/eksik alanları varsayılanla doldurur; sınav takvimini eksik satırlarla tamamlar. */
@@ -40,6 +41,9 @@
     o.ayar.tarihler = L.takvimiBirlestir(o.ayar.tarihler);
     var ba = L.bosluAyar(o.ayar.bosluk); // bozuk/eksik değer varsayılana döner
     o.ayar.bosluk = { taban: ba.taban, hedef: ba.hedef, kip: ba.kip };
+    var ha = L.havuzAyar(o.ayar.havuz); // eksik/bozuk alan kendi varsayılanına döner
+    o.ayar.havuz = { kota: ha.kota, esik: ha.esik };
+    if (!Array.isArray(o.havuz)) o.havuz = [];
     if (!Array.isArray(o.bosluk)) o.bosluk = [];
     if (!Array.isArray(o.alesSonuc)) o.alesSonuc = [];
     if (!Array.isArray(o.soruKayit)) o.soruKayit = [];
@@ -888,6 +892,94 @@
 
   /* ---------- Kelime ---------- */
   var kartOturum = { kuyruk: null, acik: false };
+
+  /* ---------- Kelime havuzu (arayüz): mantık Logic.havuz* içinde; burada yalnız çağrı ve çizim ---------- */
+  var havuzSonuc = ''; // #havuz-sonuc metni; ekran yenilense de görünür kalır, sekme değişince silinir
+  var havuzAyarUyari = [];
+  function binlik(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  /* Bugünün kotası kadar kartı havuzdan alır: tek kaydet(). Bir şey alındıysa true. */
+  function havuzAlmaDene() {
+    var r = L.havuzAl(durum, bugun(), Date.now());
+    if (!r.alinan) return false;
+    durum = r.durum; kartOturum.kuyruk = null; kaydet();
+    return true;
+  }
+  function havuzIlk5() { // havuzdan yalnız ilk 5 İngilizce kısım (içerik başka hiçbir yere basılmaz)
+    var cikti = [];
+    for (var i = 0; i < durum.havuz.length && cikti.length < 5; i++) {
+      var g = durum.havuz[i];
+      if (g.iptal) continue;
+      for (var j = 0; j < g.o.length && cikti.length < 5; j++) cikti.push(g.o[j].slice(0, g.o[j].indexOf('\t')));
+    }
+    return cikti;
+  }
+  function dosyaOku(f) {
+    if (typeof f.text === 'function') return f.text();
+    return new Promise(function (ok, red) { var r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = function () { red(r.error); }; r.readAsText(f); });
+  }
+  /* Metni havuza yükler, hemen ardından alma: toplam tek kaydet(). Dönüş: sonuç metni; eklenen yoksa durum değişmez. */
+  function havuzYukleUygula(metin) {
+    var simdi = Date.now(), r = L.havuzYukle(durum, metin, simdi), s = r.rapor;
+    var m = s.satir + ' satır: ' + s.eklendi + ' eklendi, ' + s.yinelenen + ' yinelenen, ' + s.gecersiz + ' geçersiz';
+    if (!s.eklendi) return { metin: m, degisti: false };
+    var a = L.havuzAl(r.durum, bugun(), simdi);
+    durum = a.durum;
+    if (a.alinan) { m += ' · ' + a.alinan + ' kart bugüne alındı'; kartOturum.kuyruk = null; }
+    kaydet();
+    return { metin: m, degisti: true };
+  }
+  function havuzBolum(bg) {
+    var oz = L.havuzKota(durum, bg), n = oz.havuz;
+    var durumMetin = 'Havuz: ' + (n ? binlik(n) + ' bekliyor' : 'boş') + ' · ' + (oz.kota === 0 ? 'duraklatıldı' : 'bugün ' + oz.kullanilan + '/' + oz.kota + ' alındı');
+    var ilk = n ? havuzIlk5() : [];
+    var tahmin = L.havuzTahmin(durum, bg);
+    var boyut = L.durumBoyutu(durum);
+    var sonuc = h('p', { id: 'havuz-sonuc', 'class': 'soluk', role: 'status' }, havuzSonuc);
+    var metin = h('textarea', { id: 'havuz-metin', rows: '4', 'aria-label': 'Havuza eklenecek kelimeler', placeholder: 'her satıra bir kelime:\nenhance - geliştirmek\nboost = artırmak' });
+    var dosya = h('input', { id: 'havuz-dosya', type: 'file', accept: '.txt,text/plain', multiple: true, hidden: true });
+    function bildirSonuc(m) { havuzSonuc = m; sonuc.textContent = m; }
+    function yuklemeBitir(m, degisti) {
+      bildirSonuc(m.metin || m);
+      if (degisti) yenile();
+    }
+    dosya.addEventListener('change', function () {
+      var dosyalar = Array.prototype.slice.call(dosya.files || []);
+      if (!dosyalar.length) return;
+      Promise.all(dosyalar.map(function (f) { return dosyaOku(f).then(function (t) { return { ad: f.name, metin: t }; }); })).then(function (liste) {
+        var u = havuzYukleUygula(L.dosyaSirala(liste).map(function (d) { return d.metin; }).join('\n'));
+        dosya.value = ''; // aynı dosya yeniden seçilebilsin
+        yuklemeBitir(u.metin, u.degisti);
+      }, function () { dosya.value = ''; bildirSonuc('Dosya okunamadı; hiçbir şey değişmedi.'); });
+    });
+    var geri = function () {
+      var r = L.havuzGeriAl(durum, Date.now());
+      if (!r.silinen) { bildirSonuc('Geri alınacak yükleme yok.'); return; }
+      durum = r.durum; kaydet(); havuzSonuc = r.silinen + ' bekleyen kelime geri alındı'; yenile();
+    };
+    var bosalt = function () {
+      if (!n) { bildirSonuc('Havuz zaten boş.'); return; }
+      if (!onayla('Havuzdaki bekleyen kelimelerin hepsi silinsin mi? Çalıştığın kartlara dokunulmaz.')) return;
+      var r = L.havuzBosalt(durum, Date.now());
+      durum = r.durum; kaydet(); havuzSonuc = r.silinen + ' bekleyen kelime geri alındı'; yenile();
+    };
+    return h('section', { id: 'havuz', 'class': 'kart havuz' }, h('h3', {}, 'Kelime havuzu'),
+      h('p', { id: 'havuz-durum' }, durumMetin),
+      h('p', { id: 'havuz-neden', 'class': 'soluk', hidden: oz.neden !== 'esik' }, oz.neden === 'esik' ? 'tekrarlar birikti, yeni kelime beklemede' : ''),
+      h('p', { id: 'havuz-ornek', 'class': 'soluk', hidden: !ilk.length }, ilk.length ? 'Sıradaki: ' + ilk.join(', ') : ''),
+      tahmin ? h('p', { id: 'havuz-tahmin', 'class': 'soluk' }, 'bu hızla havuz ' + binlik(tahmin.gun) + ' günde biter; sınava ' + tahmin.sinavGun + ' gün var') : null,
+      boyut > L.HAVUZ_SABIT.SENKRON_UST_BAYT ? h('p', { id: 'havuz-boyut', 'class': 'havuz-uyari' }, 'Veri ' + binlik(Math.round(boyut / 1024)) + ' KB: bulut senkronu 1 MiB sınırına yaklaştı') : null,
+      h('div', { 'class': 'satir' }, h('button', { id: 'havuz-dosya-sec', 'class': 'ana', type: 'button', onclick: function () { dosya.click(); } }, 'Dosya seç'), dosya),
+      h('div', { style: 'margin-top:.6rem' }, metin),
+      h('div', { 'class': 'satir', style: 'margin-top:.5rem' }, h('button', { id: 'havuz-yukle', 'class': 'ana', type: 'button', onclick: function () {
+        var u = havuzYukleUygula(metin.value);
+        if (u.degisti) { havuzSonuc = u.metin; yenile(); } else bildirSonuc(u.metin);
+      } }, 'Havuza ekle')),
+      sonuc,
+      h('div', { 'class': 'satir' }, h('button', { id: 'havuz-geri', type: 'button', onclick: geri }, 'Son yüklemeyi geri al'),
+        h('button', { id: 'havuz-bosalt', 'class': 'havuz-tehlike', type: 'button', onclick: bosalt }, 'Havuzu boşalt')),
+      h('p', { 'class': 'soluk', style: 'margin-top:.6rem' }, 'Yüklenenler kart olmaz, bekler; her gün kotan kadarı kart olur. Satır biçimi: ', h('em', {}, 'kelime - karşılık'), '.'));
+  }
+
   function ekranKelime() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Kelime kartları'));
     var bg = bugun();
@@ -927,6 +1019,8 @@
     } }, h('h3', {}, 'Kelime ekle'),
       h('div', { 'class': 'form' }, alan('İngilizce', en), alan('Türkçe', tr), alan('Örnek', ornek), h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Ekle'))), hata,
       h('p', { 'class': 'soluk' }, 'Kartı eş anlamlısıyla ya da cümle içinde yaz: ', h('em', {}, 'enhance = improve'), '. Bilmediğin kelime yarın, bildiğin 1-3-7-16-35 günde bir döner.')));
+
+    kok.appendChild(havuzBolum(bg));
 
     var toplu = h('textarea', { rows: '5', placeholder: 'her satıra bir kelime:\nenhance - geliştirmek\nboost = artırmak\nrely on; güvenmek' });
     var topluSonuc = h('p', { 'class': 'soluk', role: 'status' });
@@ -1243,9 +1337,20 @@
   }
 
   var EKRANLAR = { bugun: ekranBugun, calis: ekranCalis, soru: ekranSoru, deneme: ekranDeneme, hata: ekranHata, kelime: ekranKelime, konu: ekranKonu, ayar: ekranAyar };
-  window.addEventListener('hashchange', function () { ciz(); window.scrollTo(0, 0); document.getElementById('ana').focus({ preventScroll: true }); });
+  window.addEventListener('hashchange', function () { havuzSonuc = ''; ciz(); window.scrollTo(0, 0); document.getElementById('ana').focus({ preventScroll: true }); });
   window.__takip = { durum: function () { return durum; } }; // salt okunur kanca: ui-smoke testi
+  havuzAlmaDene(); // açılış: ilk çizimden önce, tek yazım
   ciz();
+  /* Gün değişimi: uygulama açık kalmışsa yeni günün kotası gelsin (hepsi L.bugun() ile; alma yoksa yazım ve çizim yok). */
+  function gunKontrol() {
+    if (!havuzAlmaDene()) return;
+    var a = document.activeElement;
+    if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !bosluRota()) yenile();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) gunKontrol(); });
+  window.addEventListener('focus', gunKontrol);
+  window.addEventListener('pageshow', gunKontrol);
+  setInterval(gunKontrol, 60000);
   if (window.Sync) window.Sync.baslat({
     al: function () { return durum; },
     tamamla: tamamla,

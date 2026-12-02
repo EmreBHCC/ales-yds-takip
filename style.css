@@ -328,3 +328,12 @@ body.bosluk-modu main { max-width: 560px; padding: .75rem 16px 1rem; }
 .bosluk-secenek.dogru::before { content: "✓"; }
 .bosluk-secenek.yanlis { border-color: var(--hata); border-width: 3px; }
 .bosluk-secenek.yanlis::before { content: "✗"; }
+
+/* ---------- Kelime havuzu ---------- */
+.havuz button, .havuz textarea { min-height: 48px; }
+.havuz #havuz-durum { font-weight: 600; margin-bottom: .3rem; }
+.havuz p[hidden] { display: none; }
+.havuz-uyari { padding: .5rem .75rem; background: var(--uyari-bg); color: var(--uyari); border: 2px solid var(--uyari); border-radius: 6px; }
+/* Koyu temada .tehlike (--hata, --yuzey2) 4.5 altı kalıyor; burada daha koyu yüzey. Mevcut .tehlike değişmedi. */
+button.havuz-tehlike { color: var(--hata); background: var(--yuzey); }
+#havuz-kota, #havuz-esik { min-height: 48px; }
