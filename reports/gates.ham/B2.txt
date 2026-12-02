@@ -1,0 +1,142 @@
+$ node.exe test/gate-b2-gorunum.mjs
+# B2 görünüm: taşma, ≥48 px, hareketsiz, kontrast
+ok   [360×640 açık] görüntü alanı 360 px genişlikte (taşma ölçümü anlamlı)
+ok   [360×640 açık] Bugün'de yatay taşma 0
+ok   [360×640 açık] kart-ön: durum türü kart
+ok   [360×640 açık] kart-ön: zorunlu öğeler görünür
+ok   [360×640 açık] kart-ön: #bosluk'ta yatay taşma 0
+ok   [360×640 açık] kart-ön: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [360×640 açık] kart-ön: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 açık] kart-ön: kontrast ≥4.5 (5 metin öğesi, en düşük 5.29)
+ok   [360×640 açık] kart-arka: durum türü kart
+ok   [360×640 açık] kart-arka: zorunlu öğeler görünür
+ok   [360×640 açık] kart-arka: #bosluk'ta yatay taşma 0
+ok   [360×640 açık] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
+ok   [360×640 açık] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 açık] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 5.29)
+ok   [360×640 açık] hata: durum türü hata
+ok   [360×640 açık] hata: zorunlu öğeler görünür
+ok   [360×640 açık] hata: #bosluk'ta yatay taşma 0
+ok   [360×640 açık] hata: etkileşimli öğeler ≥48×48 px (3 öğe)
+ok   [360×640 açık] hata: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 açık] hata: kontrast ≥4.5 (7 metin öğesi, en düşük 5.29)
+ok   [360×640 açık] bitti: durum türü bitti
+ok   [360×640 açık] bitti: zorunlu öğeler görünür
+ok   [360×640 açık] bitti: #bosluk'ta yatay taşma 0
+ok   [360×640 açık] bitti: etkileşimli öğeler ≥48×48 px (1 öğe)
+ok   [360×640 açık] bitti: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 açık] bitti: kontrast ≥4.5 (4 metin öğesi, en düşük 6.4)
+ok   [360×640 açık] bitti+devam: durum türü bitti
+ok   [360×640 açık] bitti+devam: zorunlu öğeler görünür
+ok   [360×640 açık] bitti+devam: #bosluk'ta yatay taşma 0
+ok   [360×640 açık] bitti+devam: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [360×640 açık] bitti+devam: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 açık] bitti+devam: kontrast ≥4.5 (5 metin öğesi, en düşük 6.4)
+ok   [360×640 koyu+azalt] görüntü alanı 360 px genişlikte (taşma ölçümü anlamlı)
+ok   [360×640 koyu+azalt] Bugün'de yatay taşma 0
+ok   [360×640 koyu+azalt] kart-ön: durum türü kart
+ok   [360×640 koyu+azalt] kart-ön: zorunlu öğeler görünür
+ok   [360×640 koyu+azalt] kart-ön: #bosluk'ta yatay taşma 0
+ok   [360×640 koyu+azalt] kart-ön: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [360×640 koyu+azalt] kart-ön: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 koyu+azalt] kart-ön: kontrast ≥4.5 (5 metin öğesi, en düşük 7.87)
+ok   [360×640 koyu+azalt] kart-arka: durum türü kart
+ok   [360×640 koyu+azalt] kart-arka: zorunlu öğeler görünür
+ok   [360×640 koyu+azalt] kart-arka: #bosluk'ta yatay taşma 0
+ok   [360×640 koyu+azalt] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
+ok   [360×640 koyu+azalt] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 koyu+azalt] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 7.87)
+ok   [360×640 koyu+azalt] hata: durum türü hata
+ok   [360×640 koyu+azalt] hata: zorunlu öğeler görünür
+ok   [360×640 koyu+azalt] hata: #bosluk'ta yatay taşma 0
+ok   [360×640 koyu+azalt] hata: etkileşimli öğeler ≥48×48 px (3 öğe)
+ok   [360×640 koyu+azalt] hata: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 koyu+azalt] hata: kontrast ≥4.5 (7 metin öğesi, en düşük 7.87)
+ok   [360×640 koyu+azalt] bitti: durum türü bitti
+ok   [360×640 koyu+azalt] bitti: zorunlu öğeler görünür
+ok   [360×640 koyu+azalt] bitti: #bosluk'ta yatay taşma 0
+ok   [360×640 koyu+azalt] bitti: etkileşimli öğeler ≥48×48 px (1 öğe)
+ok   [360×640 koyu+azalt] bitti: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 koyu+azalt] bitti: kontrast ≥4.5 (4 metin öğesi, en düşük 7.87)
+ok   [360×640 koyu+azalt] bitti+devam: durum türü bitti
+ok   [360×640 koyu+azalt] bitti+devam: zorunlu öğeler görünür
+ok   [360×640 koyu+azalt] bitti+devam: #bosluk'ta yatay taşma 0
+ok   [360×640 koyu+azalt] bitti+devam: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [360×640 koyu+azalt] bitti+devam: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [360×640 koyu+azalt] bitti+devam: kontrast ≥4.5 (5 metin öğesi, en düşük 7.87)
+ok   [390×844 açık] görüntü alanı 390 px genişlikte (taşma ölçümü anlamlı)
+ok   [390×844 açık] Bugün'de yatay taşma 0
+ok   [390×844 açık] kart-ön: durum türü kart
+ok   [390×844 açık] kart-ön: zorunlu öğeler görünür
+ok   [390×844 açık] kart-ön: #bosluk'ta yatay taşma 0
+ok   [390×844 açık] kart-ön: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [390×844 açık] kart-ön: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 açık] kart-ön: kontrast ≥4.5 (5 metin öğesi, en düşük 5.29)
+ok   [390×844 açık] kart-arka: durum türü kart
+ok   [390×844 açık] kart-arka: zorunlu öğeler görünür
+ok   [390×844 açık] kart-arka: #bosluk'ta yatay taşma 0
+ok   [390×844 açık] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
+ok   [390×844 açık] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 açık] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 5.29)
+ok   [390×844 açık] hata: durum türü hata
+ok   [390×844 açık] hata: zorunlu öğeler görünür
+ok   [390×844 açık] hata: #bosluk'ta yatay taşma 0
+ok   [390×844 açık] hata: etkileşimli öğeler ≥48×48 px (3 öğe)
+ok   [390×844 açık] hata: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 açık] hata: kontrast ≥4.5 (7 metin öğesi, en düşük 5.29)
+ok   [390×844 açık] bitti: durum türü bitti
+ok   [390×844 açık] bitti: zorunlu öğeler görünür
+ok   [390×844 açık] bitti: #bosluk'ta yatay taşma 0
+ok   [390×844 açık] bitti: etkileşimli öğeler ≥48×48 px (1 öğe)
+ok   [390×844 açık] bitti: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 açık] bitti: kontrast ≥4.5 (4 metin öğesi, en düşük 6.4)
+ok   [390×844 açık] bitti+devam: durum türü bitti
+ok   [390×844 açık] bitti+devam: zorunlu öğeler görünür
+ok   [390×844 açık] bitti+devam: #bosluk'ta yatay taşma 0
+ok   [390×844 açık] bitti+devam: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [390×844 açık] bitti+devam: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 açık] bitti+devam: kontrast ≥4.5 (5 metin öğesi, en düşük 6.4)
+ok   [390×844 koyu+azalt] görüntü alanı 390 px genişlikte (taşma ölçümü anlamlı)
+ok   [390×844 koyu+azalt] Bugün'de yatay taşma 0
+ok   [390×844 koyu+azalt] kart-ön: durum türü kart
+ok   [390×844 koyu+azalt] kart-ön: zorunlu öğeler görünür
+ok   [390×844 koyu+azalt] kart-ön: #bosluk'ta yatay taşma 0
+ok   [390×844 koyu+azalt] kart-ön: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [390×844 koyu+azalt] kart-ön: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 koyu+azalt] kart-ön: kontrast ≥4.5 (5 metin öğesi, en düşük 7.87)
+ok   [390×844 koyu+azalt] kart-arka: durum türü kart
+ok   [390×844 koyu+azalt] kart-arka: zorunlu öğeler görünür
+ok   [390×844 koyu+azalt] kart-arka: #bosluk'ta yatay taşma 0
+ok   [390×844 koyu+azalt] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
+ok   [390×844 koyu+azalt] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 koyu+azalt] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 7.87)
+ok   [390×844 koyu+azalt] hata: durum türü hata
+ok   [390×844 koyu+azalt] hata: zorunlu öğeler görünür
+ok   [390×844 koyu+azalt] hata: #bosluk'ta yatay taşma 0
+ok   [390×844 koyu+azalt] hata: etkileşimli öğeler ≥48×48 px (3 öğe)
+ok   [390×844 koyu+azalt] hata: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 koyu+azalt] hata: kontrast ≥4.5 (7 metin öğesi, en düşük 7.87)
+ok   [390×844 koyu+azalt] bitti: durum türü bitti
+ok   [390×844 koyu+azalt] bitti: zorunlu öğeler görünür
+ok   [390×844 koyu+azalt] bitti: #bosluk'ta yatay taşma 0
+ok   [390×844 koyu+azalt] bitti: etkileşimli öğeler ≥48×48 px (1 öğe)
+ok   [390×844 koyu+azalt] bitti: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 koyu+azalt] bitti: kontrast ≥4.5 (4 metin öğesi, en düşük 7.87)
+ok   [390×844 koyu+azalt] bitti+devam: durum türü bitti
+ok   [390×844 koyu+azalt] bitti+devam: zorunlu öğeler görünür
+ok   [390×844 koyu+azalt] bitti+devam: #bosluk'ta yatay taşma 0
+ok   [390×844 koyu+azalt] bitti+devam: etkileşimli öğeler ≥48×48 px (2 öğe)
+ok   [390×844 koyu+azalt] bitti+devam: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
+ok   [390×844 koyu+azalt] bitti+devam: kontrast ≥4.5 (5 metin öğesi, en düşük 7.87)
+ok   [bildirim açık] senaryo geçerli: bu cevap 10. çözülen hatayı yaptı (hata-10 rozeti açılır)
+ok   [bildirim açık] cevaptan 0 ms sonra Boşluk ekranında bildirim/konfeti/animasyon yok
+ok   [bildirim açık] cevaptan 700 ms sonra Boşluk ekranında bildirim/konfeti/animasyon yok
+ok   [bildirim koyu+azalt] senaryo geçerli: bu cevap 10. çözülen hatayı yaptı (hata-10 rozeti açılır)
+ok   [bildirim koyu+azalt] cevaptan 0 ms sonra Boşluk ekranında bildirim/konfeti/animasyon yok
+ok   [bildirim koyu+azalt] cevaptan 700 ms sonra Boşluk ekranında bildirim/konfeti/animasyon yok
+ok   konsol hatası/istisna yok
+
+135/135 geçti
+SONUÇ: PASS
+
+[çıkış 0, 26.4 sn]

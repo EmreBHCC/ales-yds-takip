@@ -1,0 +1,158 @@
+{
+  "tarih": "2026-12-02T14:13:12.652Z",
+  "commit": "051fe2d",
+  "dal": "is-modu",
+  "kismi": false,
+  "ozet": {
+    "pass": 16,
+    "fail": 0,
+    "kesildi": 0,
+    "toplam": 16
+  },
+  "kapilar": [
+    {
+      "kod": "A1",
+      "ad": "anlık kayıt",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/A1.txt",
+      "neden": "13 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "A2",
+      "ad": "kuyruk",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/A2.txt",
+      "neden": "13 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "A3",
+      "ad": "sayaç / XP / seri / senkron",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/A3.txt",
+      "neden": "17 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "A4",
+      "ad": "ayar doğrulama",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/A4.txt",
+      "neden": "8 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "A5",
+      "ad": "ağ yok (kaynak taraması)",
+      "durum": "PASS",
+      "sureSn": 0.2,
+      "kanit": "reports/gates.ham/A5.txt",
+      "neden": "5 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "A6",
+      "ad": "mevcut testler (29 birim + 40 Chrome kontrolü)",
+      "durum": "PASS",
+      "sureSn": 11,
+      "kanit": "reports/gates.ham/A6.txt",
+      "neden": "29 birim test + 40/40 Chrome kontrolü",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "A7",
+      "ad": "bulgu belgesi (vault)",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/A7.txt",
+      "neden": "5 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "A8",
+      "ad": "depo temiz",
+      "durum": "PASS",
+      "sureSn": 0.2,
+      "kanit": "reports/gates.ham/A8.txt",
+      "neden": "5 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "B1",
+      "ad": "Emre'nin cümlesi (gerçek Chrome)",
+      "durum": "PASS",
+      "sureSn": 2.5,
+      "kanit": "reports/gates.ham/B1.txt",
+      "neden": "34 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "B2",
+      "ad": "görünüm (taşma, 48 px, hareketsiz, kontrast)",
+      "durum": "PASS",
+      "sureSn": 26.4,
+      "kanit": "reports/gates.ham/B2.txt",
+      "neden": "135 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "B3",
+      "ad": "çevrimdışı + sürüm + bayatlık",
+      "durum": "PASS",
+      "sureSn": 5.2,
+      "kanit": "reports/gates.ham/B3.txt",
+      "neden": "25 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "B4",
+      "ad": "yarı kesinti",
+      "durum": "PASS",
+      "sureSn": 4.2,
+      "kanit": "reports/gates.ham/B4.txt",
+      "neden": "17 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "P1",
+      "ad": "Parça 2: emin değilim",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/P1.txt",
+      "neden": "12 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "P2",
+      "ad": "Parça 2: anlam şıkları + kip ayarı",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/P2.txt",
+      "neden": "13 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "P3",
+      "ad": "Parça 2: cümleli boşluk",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/P3.txt",
+      "neden": "14 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "P4",
+      "ad": "Parça 2: arayüz (gerçek Chrome)",
+      "durum": "PASS",
+      "sureSn": 3.9,
+      "kanit": "reports/gates.ham/P4.txt",
+      "neden": "50 kontrol ok",
+      "sonSatirlar": []
+    }
+  ]
+}

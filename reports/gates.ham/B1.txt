@@ -1,0 +1,41 @@
+$ node.exe test/gate-b1-cumle.mjs
+# B1 cümle: 390×844 tek dokunuş → 3 cevap → sekme kapat → yeniden aç
+ok   telefon boyutu: sayfa 390 px genişlikte düzenlenir (mobil emülasyon, 844 yükseklik)
+ok   #bosluk-ac bir <a href="#bosluk">
+ok   #bosluk-ac ≥64 px yüksek
+ok   #bosluk-ac #ana'nın en üstünde
+ok   #bosluk-ac metni "Boşluk" ve "bugün 0/10" içerir
+ok   ilk madde ekranda; dokunuş sayısı ≤1
+ok   ilk madde kart ve k1 (kuyruk sırası)
+ok   ön yüz metni kartın en'ini içerir
+ok   rota #bosluk ve body.bosluk-modu
+ok   sayaç "bugün 0/10"
+ok   1. madde k1
+ok   1. kart karşılığı gösterir (beta1)
+ok   1. cevap anında localStorage'a yazıldı (bosluk 1 kayıt)
+ok   1. cevaptan sonra sayaç "bugün 1/10"
+ok   2. madde k2
+ok   2. kart karşılığı gösterir (beta2)
+ok   2. cevap anında localStorage'a yazıldı (bosluk 2 kayıt)
+ok   2. cevaptan sonra sayaç "bugün 2/10"
+ok   3. madde k3
+ok   3. kart karşılığı gösterir (beta3)
+ok   3. cevap anında localStorage'a yazıldı (bosluk 3 kayıt)
+ok   3. cevaptan sonra sayaç "bugün 3/10"
+ok   yeniden açılışta durum.bosluk 3 kayıt
+ok   kayıtlar sırayla k1,k2,k3; sonuçlar bildi,bilemedi,bildi
+ok   kayıtlar tur=kart, tarih=bugün, benzersiz id
+ok   k1: kutu 0→1, son=bugün
+ok   k2: kutu 2→0, son=bugün, yarına ertelendi
+ok   k3: kutu 0→1
+ok   k4, k5 dokunulmamış
+ok   yeniden açılışta sayaç "bugün 3/10"
+ok   sıradaki madde k4, ön yüzle (cevaplananlar tekrar gelmedi)
+ok   #bosluk-cik #bugun'e döner
+ok   Bugün'de #bosluk-ac "bugün 3/10" der
+ok   konsol hatası/istisna yok
+
+34/34 geçti
+SONUÇ: PASS
+
+[çıkış 0, 2.5 sn]

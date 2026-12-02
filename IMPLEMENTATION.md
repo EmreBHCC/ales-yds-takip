@@ -117,3 +117,52 @@ Bölüm "Denetim"de tablo. Kodu yazan ajan `test/gate-*` ve `test/gates.mjs` dos
 - **K14 XP:** `bosluk` kaydı XP vermez (K5). Kart "Emin değilim" kutuyu değiştirmediği için XP de değiştirmez; "Biliyordum" kutu +1 ile mevcut +3 XP'yi bir kez verir.
 - **K15 Kapı tasarımı:** testler ayrı bir alt ajan tarafından, kod yazılmadan önce yazıldı (taban koşusu 4 PASS / 12 FAIL: reports/denemeler.md); kodu yazan ajanlar `test/gate-*` dosyalarına dokunmadı. Ek kapılar P1-P4 (Parça 2) bu iş için eklendi.
 - **K16 Bayatlık özeti:** `sw.js` içindeki `// ICERIK:` satırı, çekirdek dosyaların (index.html, style.css, app.js, logic.js, sync.js, firebase-config.js, manifest, simge, yazı tipleri) sha256'sıdır. Bu dosyalardan biri değişince commit'ten önce `node test/surum-guncelle.mjs` gerekir, yoksa B3 düşer. Bilinçli bir sürtünmedir: eski önbellekte bayat uygulama kalmasın.
+
+## Denetim
+
+**Durum: teslim edildi, U1 açık** (bitti denmez: aracın fiilen kullanıldığını Emre ispatlar).
+
+- Komut: `node test/gates.mjs` (tek komut; `reports/gates.json`, `reports/gates.md`, ham çıktı `reports/gates.ham/`).
+- Tarih: 2026-12-02. Kapıların koştuğu commit: `051fe2d` (kod `39c0ab7`'den beri değişmedi; sonrası yalnız README/IMPLEMENTATION/rapor).
+- Sonuç: **16 PASS, 0 FAIL, 0 SKIP, 0 KESİLDİ.** Tam koşu bütçesi: 3/10 (taban koşusu kod yokken 4 PASS / 12 FAIL; ara koşu 16/16; son koşu 16/16). Duvar saati: ~1 sa 30 dk.
+
+| Kod | Kapı | Sonuç | Kanıt |
+| --- | --- | --- | --- |
+| A1 | her cevap anında kalıcı, tek yazım | PASS (13) | `reports/gates.ham/A1.txt` |
+| A2 | sabit kuyruk, boşsa "bitti" | PASS (13) | `reports/gates.ham/A2.txt` |
+| A3 | sayaç/XP/seri kayıttan türer | PASS (17) | `reports/gates.ham/A3.txt` |
+| A4 | geçersiz taban/hedef 3/10'a döner + uyarı | PASS (8) | `reports/gates.ham/A4.txt` |
+| A5 | yeni kodda ağ çağrısı yok | PASS (5) | `reports/gates.ham/A5.txt` |
+| A6 | mevcut testler (29 birim + 40 Chrome) | PASS | `reports/gates.ham/A6.txt` |
+| A7 | bulgu belgesi (vault), `uyarla` ≤3 | PASS (5) | `reports/gates.ham/A7.txt` |
+| A8 | depoda ikili/çözümlenmiş kaynak/kişi adı yok | PASS (5) | `reports/gates.ham/A8.txt` |
+| B1 | Emre'nin cümlesi (gerçek Chrome) | PASS (34) | `reports/gates.ham/B1.txt` |
+| B2 | taşma 0, ≥48 px, hareketsiz, koyu tema, kontrast | PASS (135) | `reports/gates.ham/B2.txt` |
+| B3 | çevrimdışı, sürüm anahtarı, bayatlık özeti | PASS (25) | `reports/gates.ham/B3.txt` |
+| B4 | yarıda kesinti: aynı kart, yarım/çift kayıt 0 | PASS (17) | `reports/gates.ham/B4.txt` |
+| P1 | Emin değilim | PASS (12) | `reports/gates.ham/P1.txt` |
+| P2 | anlam şıkları + kip ayarı | PASS (13) | `reports/gates.ham/P2.txt` |
+| P3 | cümleli boşluk | PASS (14) | `reports/gates.ham/P3.txt` |
+| P4 | Parça 2 arayüzü (gerçek Chrome) | PASS (50) | `reports/gates.ham/P4.txt` |
+
+Vitrinler (gerçek headless Chrome, 360×640 ve 390×844): `reports/vitrin-1-3dk.txt`, `reports/vitrin-2-12dk.txt`, `reports/vitrin-3-yarida-kesilen.txt`: üçü PASS. Ekran görüntüleri depoya konmadı (ikili).
+
+### Açık / sınır listesi
+
+1. **U1 açık:** Emre iş yerinde en az bir gün Boşluk modunu kullanmadı (henüz kullanılmadı). Makineyle geçilemez; Emre söyleyene kadar açık.
+2. **Kesinti kapsamı:** testler yalnız sekme kapanma/yenileme anını kapsar. Kilitlenen ekran, tarayıcının arka planda öldürülmesi, depolama kotası dolması, bellek baskısı kapsam dışıdır. Cevap tek `localStorage` yazımıdır; yazım başarısız olursa mevcut "tarayıcı kayıt tutmuyor" uyarısı çıkar, cevap kaybı o durumda mümkündür.
+3. **Gerçek cihaz yok:** her şey headless Chrome'da sınandı. Gerçek Android/iOS tarayıcısında service worker, "ana ekrana ekle" ve `start_url` davranışı doğrulanmadı. Simge yalnız SVG (K8); kurulabilirlik ölçütü tarayıcıya göre değişebilir.
+4. **Güncelleme bir açılış gecikmeli** (K6): yeni sürüm arka planda kurulur, sonraki açılışta görünür. Bayatlık özeti kapısı (K16) yalnız "değişti ama sürüm güncellenmedi" durumunu yakalar.
+5. **Dark Reader** (Emre'nin tarayıcısında açık) emüle edilmedi; yalnız `prefers-color-scheme: dark` ve `prefers-reduced-motion: reduce` sınandı. `index.html` zaten `darkreader-lock` taşır.
+6. **Yanlış dokunuşu geri alma yok:** "Biliyordum" yanlışlıkla basılırsa kart ilerler; kaydı silmek için arayüz yok (mantık `bosluk` kaydı silmeyi destekler). Hızlı tek-soru kaydı, hatırlatıcı bildirim, soru bankası kapsam dışı (şema engellemez).
+7. **İçerik yok:** kelime ve hata maddesi seed edilmedi (Emre'nin işi). Kart/hata yoksa Boşluk "bugünlük tamam" gösterir. Şıklı kipler için ≥4 kart (anlam) ve ≥4 örnek cümleli kart (cümle) gerekir.
+8. **Parça 2 sınırı:** bulgular statik incelemedir (ekran davranışı kanıtlanmadı); uyarlanan üç fikir kendi akışımla yeniden yazıldı, kaynak uygulamanın Leitner davranışı doğrulanmadı. Şıklı kiplerin gerçek kullanımda işe yarayıp yaramadığı bilinmiyor; bu yüzden varsayılan klasik.
+9. **Senkron:** `bosluk` dizisi birleştirmeye eklendi ve birim testli (A3); gerçek Firebase ile iki cihaz hâlâ sınanmadı (önceki açık).
+10. **Bayat uygulama riski kalan kısmı:** `sw.js` ICERIK satırını yalnız `node test/surum-guncelle.mjs` günceller; çekirdek dosya değiştirip aracı çalıştırmadan push etmek B3'te yakalanır, ama kapı koşulmadan push edilirse bayat kalır.
+
+### Emre için iki komut (ben çalıştırmadım)
+
+```
+git checkout main && git merge is-modu
+git push
+```

@@ -1,0 +1,25 @@
+$ node.exe test/gate-b4-yari-kesinti.mjs
+# B4 yarı kesinti: yenileme/kapanma anı
+ok   ilk madde k1, ön yüzle, kayıt 0
+ok   Göster sonrası karşılık görünür, hâlâ kayıt 0
+ok   yenilemeden sonra aynı kart (k1), ön yüzle
+ok   yenilemeden sonra yarım kayıt yok: bosluk 0, kart durumu aynı
+ok   sekme kapanıp açılınca aynı kart (k1), ön yüzle
+ok   sekme kapanıp açılınca yarım kayıt yok
+ok   cevaplayınca tam 1 kayıt (k1, bildi); kart ilerledi
+ok   aynı tick'te iki click: k2 için 1 kayıt
+ok   çift click kutuyu iki kez ilerletmedi (k2 kutu 1)
+ok   çift "Çözdüm" (aynı tick): h1 için 1 kayıt, toplam 4
+ok   son öğede art arda iki gerçek tıklama: h2 için 1 kayıt, toplam 5
+ok   toplam: kayıt kimlikleri benzersiz, her ref bir kez
+ok   hatalar bir kez çözüldü (cozuldu true, 2 hata)
+ok   hepsi cevaplanınca "bugünlük tamam"
+ok   cevap anında yenileme: ya tam yazım (kayıt + kart) ya hiç; yarım hâl yok
+ok   yenilemeden sonra madde tutarlı: ya k1 ön yüzle ya sıradaki k2
+ok   konsol hatası/istisna yok
+not  SINIR: yalnız sayfa yenileme ve sekme kapanma/açılma anı kapsanır (kilitlenen ekran, arka planda öldürme, kota dolması kapsam dışı).
+
+17/17 geçti
+SONUÇ: PASS
+
+[çıkış 0, 4.2 sn]

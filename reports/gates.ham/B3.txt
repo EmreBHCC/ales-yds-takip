@@ -1,0 +1,32 @@
+$ node.exe test/gate-b3-cevrimdisi.mjs
+# B3 çevrimdışı: SW, sürüm anahtarı, bayatlık özeti
+ok   sw.js var
+ok   manifest.webmanifest var
+ok   test/surum-guncelle.mjs var
+ok   sw.js'de `var SURUM = '...'` satırı var
+ok   SURUM boş değil
+ok   sw.js'de fetch( çağrısı yok
+ok   sw.js çekirdek listesi boş değil ve index.html, app.js, logic.js, style.css, manifest.webmanifest içerir
+ok   listelenen çekirdek dosyaların hepsi diskte var
+ok   index.html'in yüklediği yerel dosyaların hepsi önbellek çekirdeğinde (çevrimdışı açılsın)
+ok   sw.js'de `// ICERIK: <sha256>` satırı var
+ok   ICERIK, sabit tarifle bağımsız hesaplanan özetle eşleşir (bayat değil)
+ok   node test/surum-guncelle.mjs --kontrol güncelken çıkış 0
+ok   kopyada (değişmemiş) --kontrol çıkış 0 [pozitif kontrol]
+ok   çekirdek dosya değişince --kontrol 0 dışı çıkar (bayatlık yakalanır)
+ok   service worker etkinleşir (navigator.serviceWorker.ready)
+ok   sayfa SW kontrolü altında (gerekirse bir yenilemeyle)
+ok   önbellek adı ales-yds-takip-<SURUM> ve yalnız bir tane
+ok   çekirdek dosyaların hepsi önbellekte
+ok   çevrimdışı açılış: sayfa yüklenir
+ok   çevrimdışı #bosluk bir madde gösterir
+ok   çevrimdışı cevap kaydedildi (durum.bosluk +1)
+ok   çevrimdışıyken sunucuya (sw.js dışında) istek gitmedi: her şey önbellekten
+ok   yeni sürüm yüklenince yeni önbellek oluşur
+ok   yeni SW etkinleşince ales-yds-takip- ile başlayan yalnız yeni sürümün önbelleği kalır, eskisi silinir
+ok   konsol hatası/istisna yok
+
+25/25 geçti
+SONUÇ: PASS
+
+[çıkış 0, 5.2 sn]

@@ -1,0 +1,38 @@
+$ node.exe --test --test-reporter=tap test/gate-a7-bulgu.test.js
+TAP version 13
+# Subtest: A7 iç kontrol: ayrıştırıcı geçerli ve geçersiz örnekleri ayırır
+ok 1 - A7 iç kontrol: ayrıştırıcı geçerli ve geçersiz örnekleri ayırır
+  ---
+  duration_ms: 1.7215
+  ...
+# Subtest: A7: bulgu belgesi var
+ok 2 - A7: bulgu belgesi var
+  ---
+  duration_ms: 0.368
+  ...
+# Subtest: A7: en az 1 özellik bloğu (\#\#\# F<n>. başlık)
+ok 3 - A7: en az 1 özellik bloğu (\#\#\# F<n>. başlık)
+  ---
+  duration_ms: 0.4132
+  ...
+# Subtest: A7: her blokta etiketli Kanıt, geçerli Karar ve Gerekçe var
+ok 4 - A7: her blokta etiketli Kanıt, geçerli Karar ve Gerekçe var
+  ---
+  duration_ms: 0.887
+  ...
+# Subtest: A7: "Karar: uyarla" en çok 3 özellik
+ok 5 - A7: "Karar: uyarla" en çok 3 özellik
+  ---
+  duration_ms: 0.4556
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.2517
+
+[çıkış 0, 0.1 sn]

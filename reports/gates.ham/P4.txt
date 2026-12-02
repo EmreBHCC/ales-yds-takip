@@ -1,0 +1,57 @@
+$ node.exe test/gate-p4-ui.mjs
+# P4 arayüz: emin değilim, anlam şıkları, cümle boşluğu (390×844)
+ok   görüntü alanı 390 px genişlikte (mobil emülasyon)
+ok   [klasik] Göster sonrası üç düğme görünür: #bosluk-bilmedi, #bosluk-emin, #bosluk-bildi
+ok   [klasik] metinler: Bilmiyordum / Emin değilim / Biliyordum
+ok   [klasik] üç düğmeli ekranda etkileşimli öğeler ≥48×48 px
+ok   [klasik] yatay taşma 0
+ok   [klasik] Göster + Emin = ≤2 dokunuş
+ok   [klasik] tek kayıt: k1, kart, sonuc "emin"
+ok   [klasik] kart kutusu değişmedi (2), son=bugün, sonraki=yarın
+ok   [klasik] emin sonrası sayaç "bugün 1/10" ve sıradaki kart k2 (k1 bugün tekrar gelmez)
+ok   [anlam] ilk madde k1; #bosluk-secenekler içinde 4 .bosluk-secenek
+ok   [anlam] şıklar benzersiz ve doğru cevabı ('beta1') içerir
+ok   [anlam] ekranda kartın en'i görünür
+ok   [anlam] şık ekranı: etkileşimli öğeler ≥48×48 px (5 öğe, en az 4 şık)
+ok   [anlam] şık ekranı: yatay taşma 0
+ok   [anlam] doğru şık bulundu
+ok   [anlam] doğru şık seçilince ANINDA tek yazımla 1 kayıt: k1, kart, bildi
+ok   [anlam] aynı yazımda kart ilerledi (k1 kutu 0→1, son=bugün)
+ok   [anlam] geri bildirim doğru cevabı yazar
+ok   [anlam] sayaç "bugün 1/10"
+ok   [anlam] geri bildirim ekranı: etkileşimli öğeler ≥48×48 px (6 öğe)
+ok   [anlam] geri bildirim ekranı: yatay taşma 0
+ok   [anlam] şıklara tekrar/çift dokunuş çift kayıt üretmez (hâlâ 1 kayıt)
+ok   [anlam] öğe başına dokunuş ≤2 (şık + Sonraki)
+ok   [anlam] Sonraki ile k2'ye geçildi, geri bildirim kalktı, kayıt değişmedi
+ok   [anlam] k2 için yanlış şık bulundu
+ok   [anlam] yanlış şık seçilince anında kayıt: k2, bilemedi
+ok   [anlam] yanlış cevapta kart kutusu 0 ve yarına ertelendi
+ok   [anlam] yanlış cevapta geri bildirim DOĞRU cevabı ('beta2') yazar
+ok   [anlam] yenilemeden sonra geri bildirim yok; sıradaki öğe (k3) şıklarıyla; 2 kayıt duruyor
+ok   [cumle] ilk madde k1; #bosluk-secenekler içinde 4 .bosluk-secenek
+ok   [cumle] şıklar benzersiz ve doğru cevabı ('enhance') içerir
+ok   [cumle] ekranda boşluklu cümle görünür (_____), doğru kelime açık değil
+ok   [cumle] şık ekranı: etkileşimli öğeler ≥48×48 px (5 öğe, en az 4 şık)
+ok   [cumle] şık ekranı: yatay taşma 0
+ok   [cumle] doğru şık bulundu
+ok   [cumle] doğru şık seçilince ANINDA tek yazımla 1 kayıt: k1, kart, bildi
+ok   [cumle] aynı yazımda kart ilerledi (k1 kutu 0→1, son=bugün)
+ok   [cumle] geri bildirim doğru cevabı yazar
+ok   [cumle] sayaç "bugün 1/10"
+ok   [cumle] geri bildirim ekranı: etkileşimli öğeler ≥48×48 px (6 öğe)
+ok   [cumle] geri bildirim ekranı: yatay taşma 0
+ok   [cumle] şıklara tekrar/çift dokunuş çift kayıt üretmez (hâlâ 1 kayıt)
+ok   [cumle] öğe başına dokunuş ≤2 (şık + Sonraki)
+ok   [cumle] Sonraki ile k2'ye geçildi, geri bildirim kalktı, kayıt değişmedi
+ok   [cumle] k2 için yanlış şık bulundu
+ok   [cumle] yanlış şık seçilince anında kayıt: k2, bilemedi
+ok   [cumle] yanlış cevapta kart kutusu 0 ve yarına ertelendi
+ok   [cumle] yanlış cevapta geri bildirim DOĞRU cevabı ('rely') yazar
+ok   [cumle] yenilemeden sonra geri bildirim yok; sıradaki öğe (k3) şıklarıyla; 2 kayıt duruyor
+ok   konsol hatası/istisna yok
+
+50/50 geçti
+SONUÇ: PASS
+
+[çıkış 0, 3.9 sn]
