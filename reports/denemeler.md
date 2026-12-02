@@ -6,3 +6,8 @@ Kapı koşusu bütçesi: en çok 10 tam `node test/gates.mjs` koşusu (tek dosya
 | # | Koşu | Sonuç |
 | --- | --- | --- |
 | 0 | Mevcut testler (A6 tabanı) | 29/29 birim, 40/40 Chrome, yeşil |
+| 1 | Tam `node test/gates.mjs` (taban, kod yok), commit 2838765 | 4 PASS (A5, A6, A7, A8: A5/A8 henüz taranacak yeni kod yok = olumsuz kapı, A7 bulgu belgesi hazır, A6 regresyon tabanı), 12 FAIL (A1-A4, B1-B4, P1-P4). Beklenen: kapılar şimdi kırmızı. Bütçe: 1/10 |
+
+## Notlar
+- Test yazarı kapıları geçici bir uygulamayla (repo dışı) sınadı: A1-A4, P1-P4, B1-B4 ve vitrinler orada PASS; kapı kodu bozuk değil.
+- Kapıların bağlayıcı varsayımları her gate dosyasının başındaki `VARSAYIM:` yorumlarında; bayatlık özeti tarifi `gate-b3-cevrimdisi.mjs` başında.
