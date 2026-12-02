@@ -1,0 +1,48 @@
+# Vitrin 3 — yarıda kesilen: Göster → sayfa kapanır → aynı kart, yarım kayıt yok
+SINIR: yalnız sekme kapanma/yenileme anı kapsanır (kilitlenen ekran, arka planda öldürülme, kota dolması vb. kapsam dışı).
+tarih: 2026-12-02T14:09:15.196Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: tohum: 3 kart
+adım 2: Boşluk aç
+  ölçüm açılış dokunuşu = 1
+  ok   görüntü alanı genişliği ekran genişliğine eşit
+  ok   Boşluk 1 dokunuşta açıldı
+  ok   ilk madde k1, kayıt 0
+adım 3: Göster basıldı, karşılık ekranda; cevap verilmeden sayfa YENİLENİR
+  ölçüm yenileme sonrası = {"id":"k1","on":true,"arka":false,"kayit":0,"kutu":0,"sonraki":"2020-01-01"}
+  ok   yenileme: aynı kart (k1), ön yüzle
+  ok   yenileme: yarım kayıt yok (kayıt 0, kart durumu aynı)
+adım 4: Göster basıldı; sekme KAPANIR, aynı profilde yeni sekme açılır
+  ölçüm kapanıp açılınca = {"id":"k1","on":true,"arka":false,"kayit":0,"kutu":0,"sayac":"bugün 0/10"}
+  ok   kapanıp açılınca aynı kart (k1), ön yüzle
+  ok   kapanıp açılınca yarım kayıt yok, sayaç "bugün 0/10"
+adım 5: sonra cevap verildi: Biliyordum
+  ölçüm cevap sonrası = {"kayit":1,"ref":["k1"],"kutu":1}
+  ok   cevaptan sonra tam 1 kayıt (k1), kart ilerledi
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 6: tohum: 3 kart
+adım 7: Boşluk aç
+  ölçüm açılış dokunuşu = 1
+  ok   görüntü alanı genişliği ekran genişliğine eşit
+  ok   Boşluk 1 dokunuşta açıldı
+  ok   ilk madde k1, kayıt 0
+adım 8: Göster basıldı, karşılık ekranda; cevap verilmeden sayfa YENİLENİR
+  ölçüm yenileme sonrası = {"id":"k1","on":true,"arka":false,"kayit":0,"kutu":0,"sonraki":"2020-01-01"}
+  ok   yenileme: aynı kart (k1), ön yüzle
+  ok   yenileme: yarım kayıt yok (kayıt 0, kart durumu aynı)
+adım 9: Göster basıldı; sekme KAPANIR, aynı profilde yeni sekme açılır
+  ölçüm kapanıp açılınca = {"id":"k1","on":true,"arka":false,"kayit":0,"kutu":0,"sayac":"bugün 0/10"}
+  ok   kapanıp açılınca aynı kart (k1), ön yüzle
+  ok   kapanıp açılınca yarım kayıt yok, sayaç "bugün 0/10"
+adım 10: sonra cevap verildi: Biliyordum
+  ölçüm cevap sonrası = {"kayit":1,"ref":["k1"],"kutu":1}
+  ok   cevaptan sonra tam 1 kayıt (k1), kart ilerledi
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

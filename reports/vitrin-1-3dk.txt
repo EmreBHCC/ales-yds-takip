@@ -1,0 +1,52 @@
+# Vitrin 1 — 3 dakika: iki kart cevaplanır, çıkılır; sayaç 2, kayıt 2
+SINIR: yalnız sekme kapanma/yenileme anı kapsanır (kilitlenen ekran, arka planda öldürülme, kota dolması vb. kapsam dışı).
+tarih: 2026-12-02T14:09:08.809Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: tohum: 2 vadesi gelmiş kart (k1, k2), kayıt yok
+adım 2: Bugün açık; Boşluk girişine tek dokunuş
+  ölçüm açılış dokunuşu = 1
+  ok   görüntü alanı genişliği ekran genişliğine eşit
+  ok   Boşluk 1 dokunuşta açıldı
+adım 3: k1 (kart) → bildi; kayıt 0→1; sayaç "bugün 1/10"
+  ok   1. madde k1 idi
+  ok   1. cevaptan sonra kayıt 1
+adım 4: k2 (kart) → bilemedi; kayıt 1→2; sayaç "bugün 2/10"
+  ok   2. madde k2 idi
+  ok   2. cevaptan sonra kayıt 2, sayaç "bugün 2/10"
+  ok   kuyruk bitti: "bugünlük tamam"
+adım 5: çık: #bosluk-cik
+  ölçüm Bugün giriş metni = Boşluk · bugün 2/10Sırada madde yok
+  ölçüm kayıtlar = ["k1:bildi","k2:bilemedi"]
+  ölçüm geçen süre (ms) = 1266
+  ok   çıkınca #bugun
+  ok   sayaç 2 ("bugün 2/10")
+  ok   kayıt sayısı 2
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 6: tohum: 2 vadesi gelmiş kart (k1, k2), kayıt yok
+adım 7: Bugün açık; Boşluk girişine tek dokunuş
+  ölçüm açılış dokunuşu = 1
+  ok   görüntü alanı genişliği ekran genişliğine eşit
+  ok   Boşluk 1 dokunuşta açıldı
+adım 8: k1 (kart) → bildi; kayıt 0→1; sayaç "bugün 1/10"
+  ok   1. madde k1 idi
+  ok   1. cevaptan sonra kayıt 1
+adım 9: k2 (kart) → bilemedi; kayıt 1→2; sayaç "bugün 2/10"
+  ok   2. madde k2 idi
+  ok   2. cevaptan sonra kayıt 2, sayaç "bugün 2/10"
+  ok   kuyruk bitti: "bugünlük tamam"
+adım 10: çık: #bosluk-cik
+  ölçüm Bugün giriş metni = Boşluk · bugün 2/10Sırada madde yok
+  ölçüm kayıtlar = ["k1:bildi","k2:bilemedi"]
+  ölçüm geçen süre (ms) = 1159
+  ok   çıkınca #bugun
+  ok   sayaç 2 ("bugün 2/10")
+  ok   kayıt sayısı 2
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

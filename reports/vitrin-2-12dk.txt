@@ -1,0 +1,82 @@
+# Vitrin 2 — 12 dakika: 5 kart + 2 hata (kartlar önce), taban aşılır, seri bugünü sayar, kayıt = cevap sayısı
+SINIR: yalnız sekme kapanma/yenileme anı kapsanır (kilitlenen ekran, arka planda öldürülme, kota dolması vb. kapsam dışı).
+tarih: 2026-12-02T14:09:11.323Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: tohum: 5 kart (k1-k5) + 2 hata (h1, h2), çalışma kaydı yok
+adım 2: Boşluk aç
+  ölçüm açılış dokunuşu = 1
+  ok   görüntü alanı genişliği ekran genişliğine eşit
+  ok   Boşluk 1 dokunuşta açıldı
+adım 3: k1 (kart) → bildi; kayıt 0→1; sayaç "bugün 1/10"
+  ölçüm 1. cevap sonrası seri = 0
+adım 4: k2 (kart) → bilemedi; kayıt 1→2; sayaç "bugün 2/10"
+  ölçüm 2. cevap sonrası seri = 0
+  ok   2 cevap (taban 3 altı): seri henüz bugünü saymaz (0)
+adım 5: k3 (kart) → bildi; kayıt 2→3; sayaç "bugün 3/10 · seri korundu"
+  ölçüm 3. cevap sonrası seri = 1
+  ok   3. cevap (taban): seri bugünü sayar (≥1)
+adım 6: k4 (kart) → bilemedi; kayıt 3→4; sayaç "bugün 4/10 · seri korundu"
+  ölçüm 4. cevap sonrası seri = 1
+adım 7: k5 (kart) → bildi; kayıt 4→5; sayaç "bugün 5/10 · seri korundu"
+  ölçüm 5. cevap sonrası seri = 1
+  ok   önce 5 kart sırayla k1..k5
+  ok   kartlardan sonra sıra hata maddesinde (h1)
+adım 8: h1 → Sonra; kayıt 5→5; sıradaki h2
+  ok   "Sonra" kayıt üretmedi, sıradaki h2
+  ok   hata h2 sırada
+adım 9: h2 → Çözdüm; kayıt 5→6; sayaç "bugün 6/10 · seri korundu"
+  ok   hata h1 sırada
+adım 10: h1 → Çözdüm; kayıt 6→7; sayaç "bugün 7/10 · seri korundu"
+  ölçüm toplam cevap (dokunulan) = 7
+  ölçüm son durum = {"tur":"bitti","sayac":"bugün 7/10 · seri korundu","kayit":7,"turler":["kart","kart","kart","kart","kart","hata","hata"],"seri":1,"hatalarCozuldu":2}
+  ölçüm geçen süre (ms) = 1949
+  ok   kayıt sayısı = cevap sayısı (7)
+  ok   kayıt sırası: 5 kart sonra 2 hata
+  ok   taban 3 aşıldı: sayaç "bugün 7/10"
+  ok   seri bugünü sayar (Logic.seri ≥ 1)
+  ok   iki hata da çözüldü
+  ok   kuyruk bitti
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 11: tohum: 5 kart (k1-k5) + 2 hata (h1, h2), çalışma kaydı yok
+adım 12: Boşluk aç
+  ölçüm açılış dokunuşu = 1
+  ok   görüntü alanı genişliği ekran genişliğine eşit
+  ok   Boşluk 1 dokunuşta açıldı
+adım 13: k1 (kart) → bildi; kayıt 0→1; sayaç "bugün 1/10"
+  ölçüm 1. cevap sonrası seri = 0
+adım 14: k2 (kart) → bilemedi; kayıt 1→2; sayaç "bugün 2/10"
+  ölçüm 2. cevap sonrası seri = 0
+  ok   2 cevap (taban 3 altı): seri henüz bugünü saymaz (0)
+adım 15: k3 (kart) → bildi; kayıt 2→3; sayaç "bugün 3/10 · seri korundu"
+  ölçüm 3. cevap sonrası seri = 1
+  ok   3. cevap (taban): seri bugünü sayar (≥1)
+adım 16: k4 (kart) → bilemedi; kayıt 3→4; sayaç "bugün 4/10 · seri korundu"
+  ölçüm 4. cevap sonrası seri = 1
+adım 17: k5 (kart) → bildi; kayıt 4→5; sayaç "bugün 5/10 · seri korundu"
+  ölçüm 5. cevap sonrası seri = 1
+  ok   önce 5 kart sırayla k1..k5
+  ok   kartlardan sonra sıra hata maddesinde (h1)
+adım 18: h1 → Sonra; kayıt 5→5; sıradaki h2
+  ok   "Sonra" kayıt üretmedi, sıradaki h2
+  ok   hata h2 sırada
+adım 19: h2 → Çözdüm; kayıt 5→6; sayaç "bugün 6/10 · seri korundu"
+  ok   hata h1 sırada
+adım 20: h1 → Çözdüm; kayıt 6→7; sayaç "bugün 7/10 · seri korundu"
+  ölçüm toplam cevap (dokunulan) = 7
+  ölçüm son durum = {"tur":"bitti","sayac":"bugün 7/10 · seri korundu","kayit":7,"turler":["kart","kart","kart","kart","kart","hata","hata"],"seri":1,"hatalarCozuldu":2}
+  ölçüm geçen süre (ms) = 1862
+  ok   kayıt sayısı = cevap sayısı (7)
+  ok   kayıt sırası: 5 kart sonra 2 hata
+  ok   taban 3 aşıldı: sayaç "bugün 7/10"
+  ok   seri bugünü sayar (Logic.seri ≥ 1)
+  ok   iki hata da çözüldü
+  ok   kuyruk bitti
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)
