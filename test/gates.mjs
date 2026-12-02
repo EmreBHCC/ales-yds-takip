@@ -3,6 +3,13 @@
 //   node test/gates.mjs                      tüm kapılar
 //   node test/gates.mjs --sadece A1,B2       yalnız bu kodlar (geliştirme için)
 // Çıkış kodu: en az bir FAIL varsa 1, yoksa 0.
+//
+// Kelime havuzu kapıları (dal kelime-havuzu): H1-H9 mantık/depo (node --test), H10 regresyon, HB1-HB4 gerçek Chrome (.mjs).
+// H10 SEÇİMİ (iki seçenek vardı): (a) A6'nın komutlarını (birim testler + ui-smoke) H10'da yeniden koşmak, (b) H10'u "eski 16 kapının (A1-A8, B1-B4, P1-P4)
+//   hepsi PASS" olarak koşucuda türetmek. (b) SEÇİLDİ. Neden: (a) yalnız A6'yı tekrarlar ve A1-A5, A7-A8, B1-B4, P1-P4'ün (Boşluk modu ve Parça 2 davranışı)
+//   bozulup bozulmadığını söylemez; kelime havuzu app.js/logic.js/sync.js'e dokunduğundan regresyon riski o kapılarda; tekrar koşmak ise süreyi iki katlar ve iki
+//   kopya kapı çelişebilir. Türetme A6'yı (birim testler ≥29 + ui-smoke 40/40) zaten içerir. H10 ayrı komut koşmaz; `--sadece H10` eski 16 kapıyı da koşar
+//   (yalnız bu kod seçildiğinde, ve yalnız bir kez); KESİLDİ ilan edilmiş eski kapı H10'u FAIL yapar (kesilmiş kapı yeşil sayılmaz).
 // Durumlar: PASS | FAIL | KESİLDİ. SKIP yoktur: koşamayan kapı FAIL'dir (zaman aşımı, dosya yok, çökme).
 // KESİLDİ yalnız reports/kesilenler.json içinde {"B3": "gerekçe"} biçiminde ilan edilmiş kod için; o kapı koşulmaz,
 //   raporda ayrı sütunda gerekçesiyle görünür ve FAIL sayılmaz. Varsayılan: boş. Tanınmayan kod ilan edilirse FAIL.
@@ -16,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAPOR = path.join(KOK, 'reports');
 const HAM = path.join(RAPOR, 'gates.ham');
-const ZAMAN_ASIMI_MS = 120000;
+const ZAMAN_ASIMI_MS = 120000; // kapı başına varsayılan; ağır kapılar KAPILAR'da zamanAsimiMs ile uzatır
 const MASKE = new RegExp(['emir', 'han'].join(''), 'gi');
 const TAP = ['--test', '--test-reporter=tap'];
 
@@ -68,7 +75,22 @@ const KAPILAR = [
   { kod: 'P1', ad: 'Parça 2: emin değilim', komutlar: [nodeTest('test/gate-p1-emin.test.js')], dogrula: dogrulaTest },
   { kod: 'P2', ad: 'Parça 2: anlam şıkları + kip ayarı', komutlar: [nodeTest('test/gate-p2-anlam-siklari.test.js')], dogrula: dogrulaTest },
   { kod: 'P3', ad: 'Parça 2: cümleli boşluk', komutlar: [nodeTest('test/gate-p3-cumle-bosluk.test.js')], dogrula: dogrulaTest },
-  { kod: 'P4', ad: 'Parça 2: arayüz (gerçek Chrome)', komutlar: [[process.execPath, ['test/gate-p4-ui.mjs']]], dogrula: dogrulaB }
+  { kod: 'P4', ad: 'Parça 2: arayüz (gerçek Chrome)', komutlar: [[process.execPath, ['test/gate-p4-ui.mjs']]], dogrula: dogrulaB },
+  // ---- Kelime havuzu ----
+  { kod: 'H1', ad: 'havuz: yinelenen denetimi', komutlar: [nodeTest('test/gate-h1-yinelenen.test.js')], dogrula: dogrulaTest },
+  { kod: 'H2', ad: 'havuz: kart değildir (Boşluk/XP/rozet dışı)', komutlar: [nodeTest('test/gate-h2-havuz-kart-degil.test.js')], dogrula: dogrulaTest },
+  { kod: 'H3', ad: 'havuz: kota ve idempotentlik', komutlar: [nodeTest('test/gate-h3-kota-idempotent.test.js')], dogrula: dogrulaTest },
+  { kod: 'H4', ad: 'havuz: eşik ve telafi yok', komutlar: [nodeTest('test/gate-h4-esik-telafi-yok.test.js')], dogrula: dogrulaTest },
+  { kod: 'H5', ad: 'havuz: alma sırası', komutlar: [nodeTest('test/gate-h5-sira.test.js')], dogrula: dogrulaTest },
+  { kod: 'H6', ad: 'havuz: ayar doğrulama', komutlar: [nodeTest('test/gate-h6-ayar.test.js')], dogrula: dogrulaTest },
+  { kod: 'H7', ad: 'havuz: geri alma güvenliği', komutlar: [nodeTest('test/gate-h7-geri-alma.test.js')], dogrula: dogrulaTest },
+  { kod: 'H8', ad: 'havuz: senkron (boyut, birleştirme, 1 MiB koruması)', komutlar: [nodeTest('test/gate-h8-senkron.test.js')], dogrula: dogrulaTest },
+  { kod: 'H9', ad: 'havuz: depo temiz (kelime listesi yok, ağ yok)', komutlar: [nodeTest('test/gate-h9-depo-temiz.test.js')], dogrula: dogrulaTest },
+  { kod: 'H10', ad: 'regresyon: eski 16 kapının hepsi PASS (A6: birim testler + ui-smoke dahil)', turetilen: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'B1', 'B2', 'B3', 'B4', 'P1', 'P2', 'P3', 'P4'], komutlar: [], dogrula: null },
+  { kod: 'HB1', ad: "havuz: Emre'nin cümlesi (gerçek Chrome)", komutlar: [[process.execPath, ['test/gate-hb1-cumle.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 180000 },
+  { kod: 'HB2', ad: 'havuz: yapıştırma = çoklu dosya (ad sırası)', komutlar: [[process.execPath, ['test/gate-hb2-iki-yol.mjs']]], dogrula: dogrulaB },
+  { kod: 'HB3', ad: 'havuz: görünüm (taşma, 48 px, hareketsiz, kontrast, ilk çizim ≤1000 ms, DOM temiz)', komutlar: [[process.execPath, ['test/gate-hb3-gorunum.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'HB4', ad: 'havuz: çevrimdışı + sürüm anahtarı', komutlar: [[process.execPath, ['test/gate-hb4-cevrimdisi.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 180000 }
 ];
 
 function agacOldur(pid) {
@@ -77,14 +99,14 @@ function agacOldur(pid) {
     else process.kill(-pid, 'SIGKILL');
   } catch { }
 }
-function kos([komut, args]) {
+function kos([komut, args], zamanAsimiMs) {
   return new Promise((coz) => {
     const bas = Date.now();
     let cikti = '', zamanAsimi = false;
     const c = spawn(komut, args, { cwd: KOK, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, detached: process.platform !== 'win32' });
     const topla = (b) => { cikti += b.toString('utf8'); };
     c.stdout.on('data', topla); c.stderr.on('data', topla);
-    const zaman = setTimeout(() => { zamanAsimi = true; agacOldur(c.pid); }, ZAMAN_ASIMI_MS);
+    const zaman = setTimeout(() => { zamanAsimi = true; agacOldur(c.pid); }, zamanAsimiMs || ZAMAN_ASIMI_MS);
     c.on('error', (e) => { cikti += '\nçalıştırılamadı: ' + e.message; });
     c.on('close', (kod) => { clearTimeout(zaman); coz({ kod: kod === null ? -1 : kod, cikti: cikti.replace(MASKE, '[ad]'), zamanAsimi, sureMs: Date.now() - bas }); });
   });
@@ -119,8 +141,11 @@ const tanimsizKesilen = Object.keys(kesilenler).filter(k => !bilinen.includes(k)
 
 fs.mkdirSync(HAM, { recursive: true });
 const sonuclar = [];
+const h10 = KAPILAR.find(k => k.turetilen);
+const gerekenler = new Set(secilen && h10 && secilen.includes(h10.kod) ? h10.turetilen : []); // H10 seçildiyse eski 16 kapı da koşar
 for (const k of KAPILAR) {
-  if (secilen && !secilen.includes(k.kod)) continue;
+  if (k.turetilen) continue; // türetilen kapı (H10) döngü sonunda sonuçlardan hesaplanır
+  if (secilen && !secilen.includes(k.kod) && !gerekenler.has(k.kod)) continue;
   const kanit = path.posix.join('reports', 'gates.ham', k.kod + '.txt');
   if (Object.prototype.hasOwnProperty.call(kesilenler, k.kod)) {
     const gerekce = String(kesilenler[k.kod] || '').trim();
@@ -132,7 +157,7 @@ for (const k of KAPILAR) {
   const bas = Date.now();
   const r = [];
   for (const kmd of k.komutlar) {
-    const x = await kos(kmd); r.push(x);
+    const x = await kos(kmd, k.zamanAsimiMs); r.push(x);
     if (x.zamanAsimi || x.kod === -1) break;
   }
   while (r.length < k.komutlar.length) r.push({ kod: -1, cikti: '(koşulmadı)', zamanAsimi: false, sureMs: 0 });
@@ -144,6 +169,14 @@ for (const k of KAPILAR) {
   sonuclar.push({ kod: k.kod, ad: k.ad, durum: v.gecti ? 'PASS' : 'FAIL', sureSn, kanit, neden: v.neden, son: v.gecti ? [] : onemliSatirlar(r.map(x => x.cikti).join('\n')) });
   console.log(`${k.kod} ${v.gecti ? 'PASS' : 'FAIL'} (${sureSn} sn): ${v.neden}`);
 }
+if (h10 && (!secilen || secilen.includes(h10.kod))) {
+  const eksik = h10.turetilen.filter(kod => { const x = sonuclar.find(y => y.kod === kod); return !x || x.durum !== 'PASS'; });
+  const ayrinti = eksik.map(kod => { const x = sonuclar.find(y => y.kod === kod); return kod + (x ? ' ' + x.durum : ' koşulmadı'); });
+  const v = eksik.length === 0 ? { gecti: true, neden: h10.turetilen.length + ' eski kapının hepsi PASS' } : { gecti: false, neden: 'PASS olmayan eski kapı: ' + ayrinti.join(', ') };
+  sonuclar.push({ kod: h10.kod, ad: h10.ad, durum: v.gecti ? 'PASS' : 'FAIL', sureSn: 0, kanit: null, neden: v.neden, son: [] });
+  console.log(`${h10.kod} ${v.gecti ? 'PASS' : 'FAIL'} (türetilmiş): ${v.neden}`);
+}
+sonuclar.sort((a, b) => KAPILAR.findIndex(k => k.kod === a.kod) - KAPILAR.findIndex(k => k.kod === b.kod));
 for (const t of tanimsizKesilen) { sonuclar.push({ kod: 'KESİLENLER', ad: 'reports/kesilenler.json', durum: 'FAIL', sureSn: 0, kanit: null, neden: 'tanınmayan kapı kodu ilan edilmiş: ' + t, son: [] }); console.log('KESİLENLER FAIL: tanınmayan kod ' + t); }
 
 // ---- rapor ----
