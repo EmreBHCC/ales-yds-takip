@@ -805,7 +805,17 @@
     });
   }
 
+  /* Soru bankası dondurulmuş sabitleri (IMPLEMENTATION.md "Soru bankası"; test/hedefler.json ile aynı adlar). */
+  var SORU_SABIT = Object.freeze({
+    SIK_HARFLERI: Object.freeze(['A', 'B', 'C', 'D', 'E']), SORU_NO_UST: 200, KISA_MIN: 12, GUVEN_ESIK: 0.7, METIN_KATMANI_MIN: 200,
+    OCR_DPI: 200, SAYFA_RESIM_UST_BAYT: 150000, DOKUNMA_PX: 48, ILK_CIZIM_MS: 1000, UZUN_GOREV_MS: 250,
+    METIN_ESLESME_MIN: 0.99, OCR_DOGRULUK_MIN: 0.95, ANA_DURUM_UST_BAYT: 800000, VENDOR_UST_BAYT: 20000000,
+    OTO_SONRAKI_MS: 3000, PAKET_TUR: 'ales-yds-soru-paketi', PAKET_SURUM: 1, DB_AD: 'ales-yds-soru', DB_SURUM: 1,
+    CIHAZ_ANAHTAR: 'ales-yds-takip:cihaz'
+  });
+
   var api = {
+    SORU_SABIT: SORU_SABIT,
     HAVUZ_SABIT: HAVUZ_SABIT, havuzAnahtar: havuzAnahtar, havuzAyar: havuzAyar, havuzDogrula: havuzDogrula, havuzSayisi: havuzSayisi,
     havuzYukle: havuzYukle, havuzAl: havuzAl, havuzKota: havuzKota, havuzGeriAl: havuzGeriAl, havuzBosalt: havuzBosalt,
     havuzTahmin: havuzTahmin, durumBoyutu: durumBoyutu, dosyaSirala: dosyaSirala,
