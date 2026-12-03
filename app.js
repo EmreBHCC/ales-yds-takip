@@ -944,7 +944,7 @@
   }
   function havuzBolum(bg) {
     var oz = L.havuzKota(durum, bg), n = oz.havuz;
-    var durumMetin = 'Havuz: ' + (n ? binlik(n) + ' bekliyor' : 'boş') + ' · ' + (oz.kota === 0 ? 'duraklatıldı' : 'bugün ' + oz.kullanilan + '/' + oz.kota + ' alındı');
+    var durumMetin = 'Havuz: ' + (n ? binlik(n) + ' bekliyor' : 'boş') + ' · ' + (oz.kota === 0 ? 'duraklatıldı' : oz.kullanilan > oz.kota ? 'bugün ' + oz.kullanilan + ' alındı (kota ' + oz.kota + ')' : 'bugün ' + oz.kullanilan + '/' + oz.kota + ' alındı');
     var ilk = n ? havuzIlk5() : [];
     var tahmin = L.havuzTahmin(durum, bg);
     var boyut = L.durumBoyutu(durum);
@@ -965,6 +965,12 @@
         yuklemeBitir(u.metin, u.degisti);
       }, function () { dosya.value = ''; bildirSonuc('Dosya okunamadı; hiçbir şey değişmedi.'); });
     });
+    var ekAl = function () { // bugüne bir kota kadar daha: yalnız bu tıklamada; ayar ve ertesi günün kotası değişmez
+      var r = L.havuzAl(durum, bg, Date.now(), true);
+      if (!r.alinan) { bildirSonuc('Şu an alınacak kelime yok.'); return; }
+      durum = r.durum; kartOturum.kuyruk = null; kaydet(); havuzSonuc = r.alinan + ' kelime daha bugüne alındı'; yenile();
+    };
+    var ekAcik = n > 0 && oz.kota > 0 && oz.neden !== 'esik';
     var geri = function () {
       var r = L.havuzGeriAl(durum, Date.now());
       if (!r.silinen) { bildirSonuc('Geri alınacak yükleme yok.'); return; }
@@ -979,6 +985,7 @@
     return h('section', { id: 'havuz', 'class': 'kart havuz' }, h('h3', {}, 'Kelime havuzu'),
       h('p', { id: 'havuz-durum' }, durumMetin),
       h('p', { id: 'havuz-neden', 'class': 'soluk', hidden: oz.neden !== 'esik' }, oz.neden === 'esik' ? 'tekrarlar birikti, yeni kelime beklemede' : ''),
+      h('div', { 'class': 'satir' }, h('button', { id: 'havuz-ek', 'class': 'ana', type: 'button', disabled: !ekAcik, onclick: ekAl }, '+' + Math.min(oz.kota, n) + ' kelime daha al')),
       h('p', { id: 'havuz-ornek', 'class': 'soluk', hidden: !ilk.length }, ilk.length ? 'Sıradaki: ' + ilk.join(', ') : ''),
       tahmin ? h('p', { id: 'havuz-tahmin', 'class': 'soluk' }, 'bu hızla havuz ' + binlik(tahmin.gun) + ' günde biter; sınava ' + tahmin.sinavGun + ' gün var') : null,
       boyut > L.HAVUZ_SABIT.SENKRON_UST_BAYT ? h('p', { id: 'havuz-boyut', 'class': 'havuz-uyari' }, 'Veri ' + binlik(Math.round(boyut / 1024)) + ' KB: bulut senkronu 1 MiB sınırına yaklaştı') : null,

@@ -684,11 +684,13 @@
   function havuzKota(durum, bg) { return havuzOzet(durum, bg); }
 
   /* Havuzun başından hak kadar kart alır. Telafi yok, ayrı sayaç yok: kullanım bugünkü `giris` kartlarından türer.
-     Hiçbir şey alınmazsa dönen durum girdiyle aynı nesnedir. Dönen kullanilan/bekleyen alma SONRASI durumu yansıtır. */
-  function havuzAl(durum, bg, simdi) {
-    var oz = havuzOzet(durum, bg), hak = Math.max(0, oz.kota - oz.kullanilan);
+     Hiçbir şey alınmazsa dönen durum girdiyle aynı nesnedir. Dönen kullanilan/bekleyen alma SONRASI durumu yansıtır.
+     ek = true: kullanıcının isteğiyle bugüne bir kota kadar DAHA alınır (bugünkü kullanım sayılmaz); duraklat ve eşik yine engeller.
+     Ek alma yalnız elle çağrılır, otomatik alma (ek yok) bugünkü kullanım kotayı aşmışsa hiçbir şey almaz; ertesi gün kota yine tek kotadır. */
+  function havuzAl(durum, bg, simdi, ek) {
+    var oz = havuzOzet(durum, bg), hak = ek === true ? oz.kota : Math.max(0, oz.kota - oz.kullanilan);
     var yok = function (neden) { return { durum: durum, alinan: 0, neden: neden, kullanilan: oz.kullanilan, bekleyen: oz.bekleyen }; };
-    if (oz.neden === 'duraklat' || oz.neden === 'esik' || oz.neden === 'dolu') return yok(oz.neden);
+    if (oz.neden === 'duraklat' || oz.neden === 'esik' || (oz.neden === 'dolu' && ek !== true)) return yok(oz.neden);
     var kartAnahtar = {}, kartlar = [], gruplar = diziAl(durum.havuz).slice(), alinan = 0, i, j;
     diziAl(durum.kelime).forEach(function (k) { if (k) kartAnahtar[havuzAnahtar(k.en)] = true; });
     for (i = 0; i < gruplar.length && alinan < hak; i++) {
