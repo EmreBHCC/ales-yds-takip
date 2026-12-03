@@ -330,3 +330,153 @@ Vitrinler (`node test/vitrin-havuz.mjs`, 360×640 ve 390×844): `reports/vitrin-
 ### Teslim
 
 `main`'e birleştirme ve push Emre'nin açık "yayınla" izniyle yapıldı (2026-12-03). Teslim durumu: **teslim edildi, U1 ve U2 açık.**
+
+---
+
+# IMPLEMENTATION: Soru bankası (dal `soru-bankasi`, `main` 8cb0f7f'ten)
+
+Kaynak: vault `300-Projects/ales-yds-takip/goal-prompt-soru-bankasi.txt` ve Design.md "Soru bankası". Yukarıdaki Boşluk modu ve Kelime havuzu bölümlerine dokunulmaz. Bu bölüm karar kaydı, sözleşme ve denetimdir. Kodu yazan ajan `test/gate-q*`, `test/gate-qb*`, `test/gates.mjs`, `test/chrome-yardimci.mjs`, `test/hedefler.json`, `test/soru-fixture.js`, `test/soru-pdf-uret.mjs`, `test/vitrin-soru.mjs` dosyalarını değiştirmez (ölçen ≠ üreten); sözleşmeyle çelişen bir test görürse şef (ana oturum) karar verir.
+
+## Amaç ve ölçülen üç şey
+
+Emre'nin indirdiği çıkmış soru PDF'lerinden (ve fotoğraflardan) sorular **cihazda** çıkar (metin katmanı ya da yerel OCR), Emre doğrular, banka IndexedDB'de durur; bankadan: iş yeri için tekli Soru modu (+ "Ayrıldım"), test ve kart kipleri, test PDF'si + cevap yükleme, soru paketi. Ölçülen: (1) hiçbir soru sessizce kaybolmaz, hiçbir okunmuş soru Emre bilmeden "doğru" sayılmaz; (2) "Ayrıldım" hiçbir sayaçta iz bırakmaz; (3) PDF çıktısı test gibi okunur ve cevap yükleme aynı testi iki kez saymaz.
+
+## Pazarlık edilemez (hedeften, kısa)
+
+1. Gerçek ALES/YDS içeriğine dokunulmaz; her test sentetik. 2. Kütüphane yalnız `vendor/<ad>-<sürüm>/` altında hazır dosya, SHA-256 + lisans. 3. Soru `taslak | onayli`; kullanıcı kilitlenmez. 4. Banka ana senkron belgesine girmez (IndexedDB); ana durum `v` 1. 5. Ağ/AI/API yok; OCR Worker'da. 6. "Ayrıldım" ceza değil.
+
+## Dondurulan sabitler (`Logic.SORU_SABIT`, `Object.freeze`, `logic.js`'te; kapı testleri değerleri sabit yazar)
+
+| Ad | Değer | Anlam |
+| --- | --- | --- |
+| `SIK_HARFLERI` | `['A','B','C','D','E']` | şık harfleri |
+| `SORU_NO_UST` | 200 | soru numarası üst sınırı (ayrıştırıcı) |
+| `KISA_MIN` | 12 | soru gövdesi bu kadar karakterden kısaysa `kisa` uyarısı |
+| `GUVEN_ESIK` | 0.7 | OCR sayfa güveni bunun altındaysa `guven-dusuk` uyarısı |
+| `METIN_KATMANI_MIN` | 200 | sayfa başına en az karakter (metin katmanı yeterli sayılır; ayrıca soru numarası kalıbı gerekir) |
+| `OCR_DPI` | 200 | OCR için çizim çözünürlüğü |
+| `SAYFA_RESIM_UST_BAYT` | 150000 | saklanan sayfa görüntüsü üst sınırı |
+| `DOKUNMA_PX` | 48 | en küçük dokunma hedefi |
+| `ILK_CIZIM_MS` | 1000 | Soru bankası ekranı ilk çizimi ve Soru modu açılışı (2.400 soru) |
+| `UZUN_GOREV_MS` | 250 | OCR sırasında ana iş parçacığında en uzun görev |
+| `METIN_ESLESME_MIN` | 0.99 | metin katmanı çıkarmada şık metni tam eşleşme oranı |
+| `OCR_DOGRULUK_MIN` | 0.95 | OCR kelime doğruluğu (sentetik, 200 dpi, İngilizce) |
+| `ANA_DURUM_UST_BAYT` | 800000 | ana durum JSON üst sınırı (Kelime havuzu H8 ile aynı) |
+| `VENDOR_UST_BAYT` | 20000000 | `vendor/` toplam boyut tavanı |
+| `OTO_SONRAKI_MS` | 3000 | Soru modunda geri bildirimden sonra sonraki soruya otomatik geçiş |
+| `PAKET_TUR` / `PAKET_SURUM` | `'ales-yds-soru-paketi'` / 1 | paket biçimi |
+| `DB_AD` / `DB_SURUM` | `'ales-yds-soru'` / 1 | IndexedDB adı ve sürümü |
+| `CIHAZ_ANAHTAR` | `'ales-yds-takip:cihaz'` | localStorage; 4 karakterlik rastgele cihaz kimliği |
+
+Hepsi `test/hedefler.json`'a aynı adlarla (yalnız sayısal hedefler) yazılır ve kanıt koşularından önce commit'lenir.
+
+## Dosya düzeni
+
+| Dosya | Rol | DOM |
+| --- | --- | --- |
+| `logic.js` | yalnız `SORU_SABIT` eklenir; başka değişiklik yok | yok |
+| `soru.js` | **saf** mantık, `window.Soru` / `module.exports` (UMD, `logic.js` gibi); Node'da `require('./logic.js')` | yok |
+| `soru-depo.js` | IndexedDB + bellek arka ucu, `window.SoruDepo` / `module.exports` | yok (IndexedDB yalnız tarayıcıda) |
+| `soru-akis.js` | `ctx` enjekte edilen **async** iş akışı (içe aktarma kaydı, doğrulama, tekli, test, cevap yükleme, paket), `window.SoruAkis` / `module.exports` | yok |
+| `soru-ice.js` | tarayıcı: pdf.js yükleme, sayfa çizme/küçültme, metin katmanı okuma, OCR Worker istemcisi; `window.SoruIce` | var (canvas) |
+| `soru-ekran.js` | tüm arayüz, `window.SoruEkran`; `app.js` yalnız rota/bağlantı ekler | var |
+| `vendor/` | pdf.js, tesseract.js, core, `eng` verisi; `vendor/vendor.js` (yollar), `SHA256SUMS`, `README.md`, lisanslar | — |
+
+`index.html` `soru.js`, `soru-depo.js`, `soru-akis.js`, `soru-ice.js`, `soru-ekran.js` betiklerini `logic.js`'ten sonra, `app.js`'ten önce yükler; hepsi `sw.js` `CEKIRDEK` listesine girer; `vendor/` dosyaları kurulumda değil **ilk kullanımda** `sw.js` çalışma-zamanı önbelleğine (aynı `ADI` önbelleği; sürüm değişince silinir) alınır. `vendor/vendor.js` (UMD; `window.SORU_VENDOR` / `module.exports`) sabit anahtarlar taşır: `{ pdfjs: { modul, worker }, tesseract: { betik, worker, core, dilDizin, diller }, surumler: {...} }`; yollar site köküne göre görelidir ve dosyalar gerçekten vardır. Uygulama kodunda `fetch`/`XMLHttpRequest`/`WebSocket`/`sendBeacon` yoktur (vendor hariç; `import()` ve `new Worker()` serbest).
+
+## Veri modeli
+
+**Ana durum (`durum`) değişmez; `v` 1.** Tek ilişki: bankadan gelen çalışma `durum.soruKayit`'a düşer (kayıt biçimi aşağıda). `durum.hata`'ya yalnız kullanıcı "yanlışları hata defterine ekle" derse yazılır.
+
+**IndexedDB `ales-yds-soru` (sürüm 1), depolar** (hepsi `keyPath: 'id'`):
+
+- `sinavlar`: `{ id, ad, tur: 'yds'|'ales-sayisal'|'ales-sozel', imza, kaynak: 'pdf'|'resim', sayfaSayisi, beklenen, eklendi, guncel, rapor|null }`. `imza` = `ad:boyut:sonDegisiklik` (resimde dosyaların birleşimi); aynı imzalı sınav devam ettirilir.
+- `sayfalar`: `{ id: sinavId+':'+no, sinav, no, yontem: 'metin'|'ocr', metin, guven (0..1), resim (Blob ya da bellek arka ucunda Blob/dataURL; ≤ SAYFA_RESIM_UST_BAYT), genislik, yukseklik }`.
+- `sorular`: `{ id: sinavId+':'+no (aynı numara ikinci kez çıkarsa +'b','c'), sinav, no, metin, sik: {A..E: metin} (bulunmayan harf anahtarı yok), sikSayisi, paragraf: paragrafId|null, sayfa, guven, uyarilar: [...], durum: 'taslak'|'onayli', cevap: 'A'..'E'|null, konu: ''|konu metni, guncel }`.
+- `paragraflar`: `{ id: sinavId+':p'+a+'-'+b, sinav, aralik: [a,b], baslik, metin, sayfa }`.
+- `denemeler`: oturum kaydı `{ id, kip: 'tekli'|'test'|'kart', tarih, test: testId|null, cevaplar: [{ soru, secim: harf|null, dogru: true|false|null, sn, t }], guncel }`. Tekli kip için gün başına tek kayıt `id: 'tekli-'+tarih`; test/kart için `id: 'd-'+testId`.
+- `testler`: `{ id: 'T-NNNN', ad, tarih, kip: 'pdf'|'ekran-sinav'|'ekran-ogrenme'|'kart', sorular: [soruId...] (sıra), tohum, anahtarDahil: bool, sureDk: 0|n, bitti: bool, cevap: {soruId: harf|null}|null, sonuc: {...}|null, guncel }`.
+- `meta`: `{ id, ... }`; kullanılan kimlikler: `'tekli'` → `{ id:'tekli', tohum, sira: [soruId...], konum, filtre }` (Soru modu kuyruğu), `'oturum'` → ekranda süren test/kart (`{ id:'oturum', testId, konum, ... }`).
+
+**`durum.soruKayit` kaydı (bankadan):** `{ id, tarih, sinav: 'ales'|'yds' (mevcut CALISMA_ALANLARI anahtarları), konu, soru: n, sn?: toplam, guncel, kaynak: 'sb' }`. İki biçim:
+ - Tekli Soru modu: **gün + alan + konu + cihaz başına tek toplam kayıt**, `id = 'sb-'+tarih+'-'+alan+'-'+konuAnahtar(konu)+'-'+cihaz`; her cevap `soru`yu 1, `sn`yi süre kadar artırır. (Neden: soru başına kayıt 2.400 cevapta ~300 KB eder ve H8'in 800.000 sınırını aşar; cihaz kimliği iki cihaz aynı gün yazınca birleşmede sayının ezilmemesi içindir.)
+ - Test/kart oturumu ve cevap yükleme: **test başına tek kayıt**, `id = 'sb-'+testId`, `soru` = o testte cevaplanan (boş olmayan) soru sayısı; aynı test tekrar sonuçlanınca **üzerine yazılır** (çift sayım yok).
+`konuAnahtar(konu)`: küçük harf, harf-rakam dışı `-`, en çok 24 karakter, boşsa `'x'`.
+
+## `soru.js` (saf; `Soru.*`)
+
+- `sayfaMetni(ogeler, secenek)` → `{ metin, sutun: 1|2 }`. `ogeler: [{ str, x, y, w, h }]` (pdf.js metin öğeleri; `y` PDF koordinatı: büyük = yukarıda), `secenek: { genislik }`. Aynı satır = dikey fark ≤ `h*0.5`; satır içi soldan sağa, boşluk uygun yerde. İki sütun tespiti: öğelerin başlangıç `x`'leri sayfa genişliğinin ortasında belirgin boşlukla iki öbeğe ayrılıyorsa (her öbek ≥ %20 öğe) **önce sol sütun yukarıdan aşağı, sonra sağ sütun** okunur.
+- `sayfaYontemi(metin)` → `'metin'` ya da `'ocr'`: karakter sayısı (boşluksuz) ≥ `METIN_KATMANI_MIN` **ve** satır başında `^\s*\d{1,3}\s*[.)]\s` kalıbı en az 2 kez geçiyorsa `'metin'`, değilse `'ocr'`.
+- `ayristir(sayfalar, secenek)`: `sayfalar: [{ no, metin, guven? }]` (metin `\n` satırlı, sütun sırası uygulanmış), `secenek: { sinav: 'S1', beklenen?: n }` → `{ sorular, paragraflar, ham, rapor }`.
+  - **Soru başı:** satır başı `^\s*(\d{1,3})\s*[.)]\s+(\S.*)$`, numara 1..`SORU_NO_UST`, **ve** bu satırdan sonraki 14 satır içinde `A` şık işaretli bir satır varsa (şık işareti: satır başı ya da boşluktan sonra `(A)`, `A)` ya da `A.` ardından boşluk). Aksi hâlde satır önceki bloğun devamıdır (cümle içi sayılar soru başı olmaz).
+  - **Şık:** harfler sırayla A→B→C→D→E aranır; sıra dışı harf şık başı değildir (devam metnidir). Aynı satırda birden çok şık olabilir (`A) x   B) y   C) z`). Şık metni bir sonraki şıka ya da sonraki soru başına kadar sürer (çok satırlı olabilir). Soru gövdesi = numara satırının kalanı + şıktan önceki satırlar.
+  - **Paragraf başlığı:** `/questions?\s+(\d+)\s*[-–]\s*(\d+)\s+(?:are|is)\s+based\s+on/i` ya da `/(\d+)\s*[-–]\s*(\d+)\.?\s*sorular[ıi]/i` (ve satırda `parça` ya da `paragraf` geçer). Başlıktan sonra, aralığın ilk numaralı soru başına kadarki satırlar paragraf metnidir; `a..b` numaralı sorular `paragraf` kimliğini taşır (`aralik` dışına taşan numara paragrafı bitirir).
+  - **Çift numara:** aynı numara ikinci kez soru başı olursa o da korunur (kimliğe `b`, `c` eki), `uyarilar` içinde `'kopya-numara'`. **Hiçbir blok atılmaz:** soru olarak tanınmayan metin `ham`'a `{ sayfa, metin }` girer; şıksız ama numaralı kalan blok `ayristirilamadi` uyarısıyla soru olarak korunur.
+  - **Uyarılar (`soru.uyarilar`, metin etiketleri):** `'sik-sayisi'` (şık sayısı ≠ 5), `'kisa'` (gövde < `KISA_MIN`), `'guven-dusuk'` (sayfa güveni < `GUVEN_ESIK`), `'numara-sicramasi'` (önceki sorudan numara farkı > 1, yeni sayfa başında değil), `'kopya-numara'`, `'ayristirilamadi'`. `sayfa` = sorunun başladığı sayfa; `guven` = o sayfanın güveni (yoksa 1); `durum` daima `'taslak'`; `cevap` `null`; `konu` `''`.
+  - **`rapor`:** `{ bulunan (farklı numara sayısı), blok (toplam soru bloğu), beklenen (secenek.beklenen ya da bulunan en büyük numara), eksik: [no], cift: [no], sikEksik: [no], kisa: [no], dusukGuven: [no], sicrama: [no], ayristirilamayan: n, ozet }`. `ozet` = `"{bulunan}/{beklenen} soru bulundu"` + (`eksik` varsa `", eksik: 23, 61"`) + (`cift` varsa `", çift numara: 40"`) + (`sikEksik` varsa `", şık sayısı 5 olmayan: 14"`) + (`kisa` varsa `", çok kısa: …"`) + (`dusukGuven` varsa `", düşük güven: …"`); numaralar artan, `, ` ile.
+- `supheliMi(soru)` → `soru.uyarilar.length > 0 && soru.durum !== 'onayli'`; `supheliler(sorular)` → şüpheli soruların dizisi (numaraya göre).
+- `cevapAyristir(metin, secenek)` → `{ cevaplar: [{ no, harf: 'A'..'E'|null }], uyarilar: [{ tur, metin }], bicim: 'numarali'|'duz' }`; `secenek: { sayi?: n }`. Kabul: **numaralı** `1-A 2-C`, `1.A 2.C`, `1) A`, `1:A`, `1 A` (ayraç `-`, `.`, `)`, `:` ya da boşluk), satır ve boşluk/virgül ayraçlı; **düz** harf dizisi `ACEBD`, `A C E B D`; küçük harf kabul; boş = `X`/`x`/`-`/`_` (`5-X`, `5--` geçerli). Bozuk parça **uyarı** olur (`tur: 'bozuk'`), bütün girişi reddetmez; tekrar eden numara: sonuncusu geçerli + `'tekrar'` uyarısı; `sayi` verilmiş ve bulunan sayı ≠ `sayi` ise `'sayi-uyusmuyor'` uyarısı, yine de uygulanır. Numarasız giriş 1'den sırayla numaralanır. Hiçbir giriş istisna fırlatmaz; boş metin → `cevaplar: []`.
+- `puanla(girdi)` → `{ dogru, yanlis, bos, anahtarsiz, soru, puan|null, net|null }`. `girdi: { tur: 'yds'|'ales-sayisal'|'ales-sozel', sorular: [soruId...], cevap: {soruId: harf|null}, anahtar: {soruId: harf|null} }`. `bos` = cevap `null`; `anahtarsiz` = cevap verilmiş ama anahtar `null` (doğru/yanlışa girmez); `soru` = `sorular.length`; YDS'de `puan = Logic.ydsPuan(dogru, soru)`, ALES'te `net = Logic.alesNet(dogru, yanlis)` (diğeri `null`).
+- `rastgele(tohum)` → `() => [0,1)` (mulberry32; aynı tohum aynı dizi).
+- `cozumDurumu(denemeler)` → `{ [soruId]: { n, son: 'dogru'|'yanlis'|'cevapsiz', t } }`: yalnız `secim` boş olmayan cevaplar; `son` = en son cevap (`t` büyük); `dogru: null` → `'cevapsiz'`.
+- `cekilis(sorular, secenek)` → `{ sira: [soruId...], tohum, toplam }`. `secenek: { sinav?: id, konu?: metin, cozulmemis?: bool, yanlis?: bool, taslaksiz?: bool, sayi?: n, tohum: n, cozum: cozumDurumu çıktısı }`. Süzgeçler VE ile birleşir (`cozulmemis`: `cozum`de yok; `yanlis`: `son === 'yanlis'`; `taslaksiz`: `durum === 'onayli'`). Birim = bağımsız soru ya da **paragraf grubu** (aynı `paragraf`lı süzgeçten geçen sorular, numara sırasıyla bitişik); birimler `id`'ye göre sıralanıp `rastgele(tohum)` ile Fisher-Yates karıştırılır (girdi sırasından bağımsız, aynı tohum aynı sıra); `sayi` varsa birimler bu sınıra kadar alınır (sığmayan paragraf grubu parçalanmaz: ilk birim hep girer, sonra sığan birimler); `sira`da tekrar yok; boş havuz → `{ sira: [], toplam: 0 }` (istisna yok).
+- `tekliKuyruk(sorular, secenek)` → `{ tohum, sira: [soruId...], konum: 0 }` (`cekilis` + sayısız; varsayılan süzgeç `cozulmemis: true`); `tekliSimdiki(k)` → `soruId|null`; `tekliIlerle(k)` → yeni kuyruk (konum+1); `tekliSonra(k)` → baştaki soru sona taşınır, konum aynı; `tekliAyrildim(k)` → **aynı kuyruk** (değişmeden; baştaki soru başta kalır). Hepsi girdiyi değiştirmez.
+- `kayitUret(durum, bilgi, simdi)` → yeni `durum` (saf): `bilgi: { tur: 'gun'|'test', tarih, alan: 'ales'|'yds', konu, soru, sn, cihaz, testId? }`. `gun`: yukarıdaki gün toplam kaydını bulur/oluşturur ve `soru`/`sn`yi artırır; `test`: `'sb-'+testId` kaydını **kurar ya da üzerine yazar** (`soru` = verilen sayı). `durum.guncel` ilerler.
+- `hataKaydi(soru, sinavAd, tarih)` → `{ id: 'sbh-'+soru.id, tarih, sinav: 'ales'|'yds', konu: soru.konu||'Soru bankası', neden: 'Bilgi eksiği', not: sinavAd+' #'+soru.no, cozuldu: false }` (kimlik belirli: ikinci ekleme çift kayıt yapmaz).
+- `testKimligi(tohum, varOlanlar)` → `'T-'+4 hane` (1000..9999); `varOlanlar`da varsa artırır; boşluk yoksa istisna fırlatmaz.
+- `paketDogrula(nesne)` → `{ ok: bool, hata?: metin }`; `paketUret(veri, secenek)` → paket nesnesi `{ tur: PAKET_TUR, surum: PAKET_SURUM, tarih, sinavlar, sorular, paragraflar, denemeler, testler, sayfalar? }` (`secenek.resim` açıksa `sayfalar` dataURL ile, varsayılan kapalı); `paketBirlestir(mevcut, paket)` → `{ yeni: {sinavlar, sorular, paragraflar, denemeler, testler, sayfalar}, rapor: { eklendi, atlandi, korunan, uyarilar } }`: kimliği aynı olan kayıt çift olmaz; **onaylı soru taslakla ezilmez** (ikisi de onaylıysa/ikisi de taslaksa `guncel` büyük olan kalır); denemelerde `cevaplar` `(soru, t)` ile birleşir.
+- `bicimle*` yardımcıları (isteğe bağlı) kod ajanının serbestliğidir, sözleşmede değil.
+
+## `soru-depo.js`
+
+`SoruDepo.ac({ bellek?: bool, ad?: metin })` → `Promise<Depo>`. `bellek: true` ya da IndexedDB yoksa **bellek arka ucu**; aynı `ad` aynı yedek depoyu paylaşır (kapat-aç ile veri durur; testlerde "sekme kapat-aç" bu yolla). `Depo`: `al(depo, id)`, `koy(depo, nesne)` (anında kalıcı; `await` bitince okuma görür), `sil(depo, id)`, `hepsi(depo)`, `ara(depo, alan, deger)`, `say(depo)`, `temizle(depo)`, `kapat()`, `bellek: bool`. Depo adları: `sinavlar sayfalar sorular paragraflar denemeler testler meta`. `SoruDepo.kalicilik()` → `Promise<bool>` (`navigator.storage.persist()`; yoksa/reddedilirse `false`; istisna fırlatmaz). `SoruDepo.sil(ad)` yardımcıdır.
+
+## `soru-akis.js` (async; hepsi `ctx` alır)
+
+`ctx = { depo, durum: () => durum, durumDegistir: (fn) => void (fn eski durumu alır, yenisini döner, kalıcılaştırır), simdi: () => ms, bugun: () => 'YYYY-MM-DD', cihaz: metin }`. Tüm yazımlar `await` bittiğinde depoda görünür; hiçbir akış istisna fırlatmaz, hata `{ hata }` alanıyla döner.
+
+- İçe aktarma: `sinavAc(ctx, { ad, tur, imza, kaynak, sayfaSayisi, beklenen })` → `sinavId` (aynı `imza` varsa mevcudu döner ve yeni açmaz); `sinavBul(ctx, imza)`; `sayfaKaydet(ctx, sinavId, sayfa)`; `bitenSayfalar(ctx, sinavId)` → `[no]` artan; `sorulariCikar(ctx, sinavId)` → `rapor` (kayıtlı sayfaları `Soru.ayristir` ile çıkarır; yeniden çıkarmada **onaylı soruya ve elle düzenlenmiş soruya dokunulmaz**, taslaklar yeniden yazılır; `sinavlar.rapor` güncellenir).
+- Doğrulama: `soruGuncelle(ctx, soruId, yama)` (`metin`, `sik`, `cevap`, `konu`; `durum` değişmez), `onayla(ctx, soruId)`, `tumunuOnayla(ctx, sinavId)` → sayı, `anahtarUygula(ctx, sinavId, metin)` → `{ uygulanan, uyarilar }` (`cevapAyristir` ile; anahtarda olmayan soru `cevap: null` kalır, olanın `cevap`ı yazılır), `aralikAta(ctx, sinavId, 'a-b', konu)` → sayı, `sinavSil(ctx, sinavId)`, `bankaOzet(ctx)` → `{ sinav, soru, onayli, taslak, paragraf, test, deneme }`.
+- Tekli (Soru modu): `tekliKur(ctx, { tohum?, yeniden? })` (`meta/tekli` yoksa ya da `yeniden` ise kurar: varsayılan süzgeç çözülmemiş + taslaksız değil [taslak da gelir], tüm soru), `tekliSimdiki(ctx)` → `{ soru, paragraf|null, konum, kalan }|null`, `tekliCevapla(ctx, soruId, secim, sn)` → `{ dogru: true|false|null, dogruHarf, kalan }` (cevabı `denemeler/tekli-<tarih>`'e yazar, `kayitUret(gun)` ile `soruKayit`ı artırır, kuyruğu ilerletir; `secim` geçersizse hiçbir şey yazmaz), `tekliAyrildim(ctx)` → `{ soru }` (**hiçbir depo/durum yazımı yapmaz**; baştaki soru başta kalır), `tekliSonra(ctx)` (kayıt yok; soru sona), `tekliSayac(ctx)` → bugün cevaplanan soru (`denemeler/tekli-<tarih>` cevap sayısı).
+- Test: `testHazirla(ctx, { ad?, sayi, filtre, tohum, kip: 'pdf'|'ekran-sinav'|'ekran-ogrenme'|'kart', anahtarDahil?, sureDk? })` → `test` (`testler`e yazılır; boş havuzda `{ hata }`); `testCevapYukle(ctx, testId, girdi)` (`girdi`: metin ya da `{soruId|no: harf}`; `cevapAyristir` + `puanla`; `testler` ve `denemeler/d-<testId>` güncellenir, `kayitUret(test)` ile `sb-<testId>` kaydı yazılır; **ikinci kez aynı test**: üzerine yazar) → `{ sonuc, guncellendi: bool, uyarilar }`; `hataEkle(ctx, testId)` → `{ eklenen }` (yalnız `yanlis` cevapların `hataKaydi`; tekrarında çift kayıt olmaz); `testler(ctx)` → en yeni üstte.
+- Paket: `paketDisa(ctx, { resim?: bool })` → paket nesnesi; `paketIce(ctx, metinYaDaNesne)` → `{ rapor, uyarilar, hata? }` (bozuk paket: `hata` dolu, **depoda hiçbir şey değişmez**).
+
+## Arayüz (kimlikler testin dayanağıdır)
+
+Rotalar: mevcut sekmeler aynı; yeni rotalar sekme çubuğuyla birlikte kapak ve oyun katmanını kapatır (Boşluk gibi): `#soru-modu` (tekli), `#soru-test` (ekran testi), `#soru-kart` (kart kipi), `#soru-pdf` (test PDF önizlemesi). `window.__soru` test kancası: `{ depo, ctx, akis, ice, hazir: Promise }` (`hazir` depo açılıp bankaya ilk bakıldığında çözülür).
+
+**Bugün:** Boşluk düğmesinin yanında `<a id="soru-modu-ac" href="#soru-modu">Soru modu</a>` (≥ 48 px).
+
+**Soru çöz sekmesi:** mevcut bölümlerden sonra `<section id="soru-banka" class="kart">`:
+ - `#sb-ozet` (`N soru · M onaylı · K taslak · D deneme`), `#sb-kalicilik` (kalıcılık reddedilirse bir uyarı metni: "Tarayıcı depoyu kalıcı yapmadı…"; yoksa boş), `#sb-liste` içinde sınav başına `.sb-sinav[data-id]` (ad, soru sayısı, taslak sayısı, `.sb-dogrula`, `.sb-anahtar-ac`, `.sb-sil`).
+ - **İçe aktar:** `#sb-dosya` (`input[type=file]`, `accept=".pdf,application/pdf,image/*"`, `multiple`, `hidden`; PDF ise tek dosya) + `#sb-dosya-sec` (düğme); `#sb-ad`, `#sb-tur` (`yds|ales-sayisal|ales-sozel`), `#sb-beklenen` (varsayılan 80 / 50). Sayfa seçici `#sb-sayfalar`: küçük resimler `.sb-kucuk[data-no]` içinde `.sb-sayfa-sec` (checkbox, varsayılan hepsi seçili), `#sb-ilk`, `#sb-son` (aralık). `#sb-basla` ("Soruları çıkar"), `#sb-ilerleme` (`role=progressbar`, metin `Sayfa 3/6 · OCR` ya da `· metin`), `#sb-iptal`. Sonuç `#sb-rapor` (`role=status`, `rapor.ozet`) ve doğrulama ekranı kendiliğinden açılır.
+ - **Doğrulama** `#sb-dogrulama`: `#sb-eksik` (eksik numaralar), `#sb-supheli` (checkbox "Yalnız şüphelileri göster", varsayılan açık), `#sb-tumunu-onayla`, her soru `.sd-soru[data-id]`: `img.sd-sayfa` (kaynak sayfa), `.sd-etiket` (`taslak`/`onaylı`/`ayrıştırılamadı`), `textarea.sd-metin`, `input.sd-sik[data-harf]`, `select.sd-cevap`, `select.sd-konu` (mevcut `KONULAR` listesinin ad değerleri; boş olabilir), `.sd-onayla`; toplu atama `#sb-aralik` (`1-10`), `#sb-aralik-konu`, `#sb-aralik-uygula`; resmî anahtar `#sb-anahtar` (textarea), `#sb-anahtar-uygula`, `#sb-anahtar-sonuc` (`role=status`); `#sb-dogrulama-kapat`.
+ - **Çöz formu** `#sb-coz`: `#sbf-sinav`, `#sbf-konu`, `#sbf-cozulmemis`, `#sbf-yanlis`, `#sbf-taslaksiz` (checkbox'lar), `#sbf-sayi`, `#sbf-tohum`, `#sbf-kip` (`ekran-sinav|ekran-ogrenme|kart`), `#sbf-sure` (dk, 0 = süresiz); düğmeler `#sb-test-baslat` (→ `#soru-test` ya da `#soru-kart` kipe göre), `#sb-pdf-hazirla` (→ `#soru-pdf`), `#sbf-anahtar-dahil` (checkbox, PDF'e anahtar sayfası, varsayılan kapalı), bağlantı `#sb-soru-modu` (→ `#soru-modu`).
+ - **Cevap yükle** `#sb-cevap`: `#sbc-test` (select, en yeni üstte), `#sbc-metin` (textarea), `#sbc-uygula`, `#sbc-izgara` (1..N, `.sbc-sik[data-no][data-harf]` dokunma düğmeleri), `#sbc-sonuc` (`role=status`: `doğru/yanlış/boş`, puan ya da net, `güncellendi` ikinci yüklemede).
+ - **Paket** `#sb-paket`: `#sb-paket-disa` (düğme; dosya indirir), `#sb-paket-resim` (checkbox, varsayılan kapalı), `#sb-paket-dosya` (`input[type=file]`, hidden) + `#sb-paket-ice`, `#sb-paket-sonuc` (`role=status`).
+
+**Soru modu `#soru-modu`:** `#sm-sayac` (`bugün 4 soru`), `#sm-paragraf` (varsa), `#sm-soru`, `#sm-etiket` (taslak ise "taslak"), `#sm-sikler` içinde `button.sm-sik[data-harf]` (≥ 48 px, yüksek), cevap sonrası seçilen `.yanlis` ya da `.dogru`, doğru şık `.dogru` (anahtarı olmayan soruda renk yok, `#sm-notu`: "cevap yok"); `#sm-sonraki` (hemen geç), otomatik geçiş `OTO_SONRAKI_MS` sonra; `#sm-ayrildim` ("Ayrıldım", her an görünür) → `#sm-ayrildi` ("Soru seni bekliyor") + `#sm-don`; `#sm-sonra` ("Sonra"); `#sm-bos` (kuyruk bitince) + `#sm-yeniden`; `#sm-sayfa` ("Sayfayı göster", kesilebilir). Bildirim/ses/titreşim/konfeti yok; oyun katmanı bu rotada kapalıdır.
+
+**Test `#soru-test`:** `#st-liste` içinde `.st-soru[data-id]` (ya da `#st-optik` görünümü), `.st-sik[data-soru][data-harf]`, `#st-sure` (süreli ise geri sayım), `#st-bitir`; sonuç `#st-sonuc` (`#st-dogru`, `#st-yanlis`, `#st-bos`, `#st-puan`); `#st-hata-ekle` (düğme, tek dokunuşla yanlışları hata defterine; varsayılan **eklemez**). Öğrenme kipinde cevap anında yeşil/kırmızı. **Kart `#soru-kart`:** `#sk-soru`, `#sk-sik-goster` (toggle), `#sk-sikler`, `#sk-goster` ("Cevabı göster"), `#sk-cevap`, `#sk-bildim`, `#sk-bilemedim`, `#sk-bitir`. İkisi de bitince `testCevapYukle` yolunu kullanır (aynı sonuç kaydı).
+
+**Test PDF'si `#soru-pdf`:** ekranda önizleme `#pdf-sayfa` ve `#pdf-yazdir` ("Yazdır / PDF'e kaydet" → `window.print()`). `@media print`: `@page { size: A4; margin: 14mm }`, yalnız `#pdf-sayfa` görünür; `.pdf-baslik` (test adı, tarih, `N soru`, test kimliği `T-NNNN`), iki sütun (`column-count: 2`), `section.pdf-grup` (paragraf + bağlı sorular aynı bölüm), `.pdf-paragraf` ve `.pdf-soru[data-no]` `break-inside: avoid` (soru ve şıkları sayfa arasında bölünmez), şıklar `.pdf-sik` (`A) metin`); son bölüm `.pdf-optik` (`break-before: page`, başlık "Optik cevap formu", her soru için `no` ve `A B C D E` daireleri); `anahtarDahil` ise **en sonda ayrı sayfa** `.pdf-anahtar` ("Cevap anahtarı"), değilse hiç yok; sayfa görüntüsü yok.
+
+**Görünüm:** tüm yeni düğme/girdi ≥ 48 px, 360×640 ve 390×844'te yatay taşma yok, koyu tema + `prefers-reduced-motion` altında okunur (kontrast ≥ 4,5), animasyon yok; Emre'nin Dark Reader'ı için `darkreader-lock` zaten sayfada.
+
+## İçe aktarma hattı (`soru-ice.js`; Chrome kapılarıyla sınanır)
+
+`SoruIce.dosyaAc(File[])` → `{ kaynak, sayfaSayisi, imza, sayfaResmi(no, genislik) }`; `SoruIce.sayfaIsle(no, secenek)` → `{ yontem, metin, guven, resim }`: PDF'te `getTextContent` → `Soru.sayfaMetni` → `Soru.sayfaYontemi`; `'ocr'` ise sayfa `OCR_DPI`'de çizilir ve tesseract.js Worker'ında okunur (ilerleme geri çağrısı sayfa n/N); resim dosyasında doğrudan OCR. Sayfa görüntüsü ≤ `SAYFA_RESIM_UST_BAYT` JPEG/WebP (kalite/genişlik düşürülür). Yarıda kesilirse ya da `#sb-iptal` ile durdurulursa biten sayfalar kayıtlıdır; aynı `imza` ile yeniden başlayınca yalnız eksik sayfalar işlenir. Test kancası: `window.__soru.ice.ocrSayac` (OCR'lanan sayfa sayısı, artar), `window.__soru.ice.ocrSureleri` (sayfa → ms). Metin katmanı eşiği ve OCR süreleri bu bölümün "Sapmalar"ında yazılır.
+
+## Kapılar
+
+A katmanı: `gate-q1-ayristirici` … `gate-q10-kacis` (`node --test`, Node 22; `soru.js`, `soru-depo.js` bellek arka ucu, `soru-akis.js`). Q11 = eski 30 kapı + birim + ui-smoke (koşucuda türetilir). B katmanı: `gate-qb1-metin-pdf.mjs` … `gate-qb7-paket-tasima.mjs` (gerçek headless Chrome, CDP). Sentetik girdi: `test/soru-fixture.js` (saf, damgalı) ve `test/soru-pdf-uret.mjs` (Chrome `Page.printToPDF` ile sentetik PDF; taranmış sürüm sayfa görüntülerinden). Dondurulan hedefler `test/hedefler.json` (kanıt koşusundan önce commit'li).
+
+## Karar kaydı (Soru bankası)
+
+- **SK1 Dal ve kimlik:** dal `soru-bankasi`, `main` 8cb0f7f'ten; commit kimliği Emre + GitHub noreply, imza satırı yok; `main`'e birleştirme Emre'nin.
+- **SK2 Banka IndexedDB'de, ana durum dokunulmaz:** senkron belgesi 1 MiB sınırında (hedef durum ~771 KB), sayfa görüntüleri ve yüzlerce soru oraya sığmaz; bankadan yalnız küçük toplam kayıtlar `soruKayit`a düşer.
+- **SK3 `soruKayit` toplulaştırma:** tekli Soru modu için gün+alan+konu+cihaz başına tek kayıt, test için test başına tek kayıt (`sb-<testId>`, üzerine yazılır). Neden: soru başına kayıt 800.000 sınırını aşar; test başına tek kayıt cevap yüklemeyi idempotent yapar.
+- **SK4 Test/kart oturumu de bir `testler` kaydıdır ve `testCevapYukle` yoluyla sonuçlanır:** tek sonuç yolu = tek idempotentlik kanıtı.
+- **SK5 Ayrıldım hiçbir şey yazmaz:** `tekliAyrildim` depo ve durum yazımı yapmaz; kuyruk baştaki soruyu zaten başta tutar.
+- **SK6 Paketle taşıma:** Firestore alt koleksiyonu kural değişikliği ister (Emre yapacak); şimdilik "Soru paketi" JSON dosyası, sayfa görüntüsü isteğe bağlı (varsayılan kapalı).
+- **SK7 Kütüphane seçimi `vendor/vendor.js` ile sabitlenir:** uygulama kodu yolları dizgi olarak bilir; seçilen sürüm, varyant ve boyut "Sapmalar"da yazılır.

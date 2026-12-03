@@ -1,0 +1,11 @@
+{
+  "_not": "Soru bankası hedefleri. Kanıt koşularından önce yazıldı ve commit'lendi (2026-12-03); kapı yeşile dönsün diye değiştirilmez. Değişmesi gerekirse gerekçe IMPLEMENTATION.md'ye yazılır. Aynı adlar Logic.SORU_SABIT'te durur.",
+  "METIN_ESLESME_MIN": 0.99,
+  "OCR_DOGRULUK_MIN": 0.95,
+  "UZUN_GOREV_MS": 250,
+  "ILK_CIZIM_MS": 1000,
+  "SAYFA_RESIM_UST_BAYT": 150000,
+  "DOKUNMA_PX": 48,
+  "ANA_DURUM_UST_BAYT": 800000,
+  "VENDOR_UST_BAYT": 20000000
+}
