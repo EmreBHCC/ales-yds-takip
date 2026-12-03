@@ -1,1 +1,76 @@
-/* soru.css: kod parcasi doldurur */
+/* Soru bankası: özet/liste, içe aktar ve doğrulama panelleri (soru-ekran.js) ve Bugün'deki Soru modu bağlantısı.
+   Renkler style.css değişkenlerinden (açık/koyu tema otomatik). Animasyon ve geçiş yok. Tüm düğme/girdi >= 48 px. */
+
+/* ---------- Bugün: Soru modu bağlantısı (Boşluk düğmesinden sakin: dolgusuz, ince çerçeve) ---------- */
+.soru-ac { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .25rem; min-height: 56px; margin-bottom: 1rem; padding: .7rem 1rem; border-radius: 6px;
+  background: var(--yuzey); color: var(--metin); border: 2px solid var(--cizgi); text-decoration: none; align-content: center; }
+.soru-ac strong { font-family: var(--piksel); font-size: 1.1rem; font-weight: 700; }
+.soru-ac:focus-visible { outline-color: var(--xp); }
+
+/* ---------- ortak ---------- */
+#soru-banka [hidden] { display: none !important; }
+.sb-panel { margin: 1rem 0 0; padding-top: 1rem; border-top: 2px solid var(--yuzey2); min-width: 0; overflow-wrap: anywhere; }
+.sb-panel:first-of-type { border-top: 0; padding-top: 0; margin-top: .5rem; }
+.sb-panel h4, .sb-panel h5 { margin: 0 0 .5rem; font-family: var(--piksel); }
+.sb-panel h5 { font-size: 1rem; }
+.sb-panel button, .sb-panel input, .sb-panel select, .sb-panel textarea { min-height: 48px; min-width: 48px; max-width: 100%; }
+.sb-panel input[type="checkbox"] { width: 48px; height: 48px; min-height: 48px; flex: none; }
+.sb-panel summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.sb-panel label { margin-top: .25rem; }
+.sb-satir { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+.sb-form { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin: .6rem 0; align-items: end; }
+.sb-form .sb-genis { grid-column: 1 / -1; }
+.sb-onay-satiri { display: flex; align-items: center; gap: .25rem; font-size: .95rem; font-weight: 500; color: var(--metin); margin: .25rem 0; }
+.sb-onay-satiri span { flex: 1; min-width: 0; }
+.sb-uyari { padding: .5rem .75rem; background: var(--uyari-bg); color: var(--uyari); border: 2px solid var(--uyari); border-radius: 6px; }
+.sb-ozet { font-family: var(--piksel); font-weight: 700; font-size: 1.1rem; margin: .25rem 0 .5rem; min-height: 1.5rem; }
+.sb-blok { margin: .5rem 0 1rem; padding: .75rem; background: var(--bg); border: 2px solid var(--cizgi); border-radius: 6px; }
+
+/* ---------- özet / liste ---------- */
+.sb-sinav { display: grid; gap: .5rem; padding: .75rem; margin-bottom: .6rem; background: var(--bg); border: 2px solid var(--cizgi); border-radius: 6px; }
+.sb-sinav-bilgi { min-width: 0; }
+.sb-islem { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sb-islem button { flex: 1 1 auto; }
+button.sb-sil { color: var(--hata); background: var(--yuzey); }
+
+/* ---------- içe aktar ---------- */
+.sb-rapor { font-family: var(--piksel); font-weight: 700; font-size: 1.05rem; margin: .5rem 0 .25rem; }
+.sb-rapor:empty { display: none; }
+#sb-ilerleme { margin: .5rem 0; }
+.sb-ilerleme-metin { display: block; margin-bottom: .25rem; font-weight: 600; }
+#sb-ilerleme .cubuk > i { width: 0; }
+.sb-sayfalar { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .5rem; max-height: 22rem; overflow-y: auto; padding: .25rem; }
+.sb-kucuk { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin: 0; padding: .3rem; border: 2px solid var(--cizgi); border-radius: 6px; background: var(--bg); color: var(--metin); min-width: 0; min-height: 48px; cursor: pointer; }
+.sb-kucuk-resim { display: block; width: 100%; max-width: 80px; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: var(--yuzey2); border-radius: 2px; }
+.sb-kucuk-resim[src] { background: #fff; }
+.sb-kucuk-alt { display: flex; align-items: center; gap: .15rem; font-size: .9rem; font-weight: 600; color: var(--metin); }
+
+/* ---------- doğrulama ---------- */
+.sb-baslik-satiri { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.sb-baslik-satiri h4 { margin: 0; flex: 1 1 12rem; min-width: 0; }
+.sb-eksik.var { color: var(--uyari); font-weight: 600; }
+.sb-toplu { margin: .5rem 0; }
+.sd-liste { display: grid; gap: .9rem; margin-top: .75rem; }
+.sd-soru { display: grid; gap: .5rem; padding: .75rem; background: var(--bg); border: 2px solid var(--cizgi); border-radius: 6px; min-width: 0; }
+.sd-soru.supheli { border-color: var(--uyari); }
+.sd-ust { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.sd-etiket { margin-left: auto; padding: .05rem .5rem; border: 2px solid var(--cizgi); border-radius: 4px; background: var(--yuzey2); color: var(--metin); font-family: var(--piksel); font-size: .85rem; font-weight: 700; }
+.sd-etiket.onayli { border-color: var(--iyi); color: var(--iyi); }
+.sd-uyarilar { display: flex; flex-wrap: wrap; gap: .35rem; }
+.sd-uyari { padding: .05rem .5rem; border-radius: 4px; background: var(--uyari-bg); color: var(--uyari); border: 2px solid var(--uyari); font-size: .85rem; font-weight: 600; }
+.sd-kaynak, .sd-paragraf { border: 2px solid var(--yuzey2); border-radius: 6px; padding: 0 .6rem; }
+.sd-kaynak[open], .sd-paragraf[open] { padding-bottom: .6rem; }
+.sd-kaynak-kutu { overflow-x: auto; max-height: 32rem; overflow-y: auto; margin-top: .4rem; background: #fff; border-radius: 4px; }
+.sd-sayfa { display: block; width: 100%; height: auto; }
+.sd-buyuk .sd-sayfa { width: 900px; max-width: none; }
+.sd-metin { width: 100%; }
+.sd-sikler { display: grid; gap: .4rem; }
+.sd-sik-satiri { display: flex; align-items: center; gap: .5rem; }
+.sd-harf { flex: none; width: 1.6rem; text-align: center; font-family: var(--piksel); font-weight: 700; color: var(--metin); }
+.sd-sik { flex: 1; min-width: 0; }
+.sd-durum { min-height: 1.2rem; }
+button.sd-devam { width: 100%; }
+
+/* Pasif düğme: style.css opaklığı (.5) metin kontrastını 4,5'in altına indirir; burada opaklık yerine sönük ama okunur renk. */
+.sb-panel button:disabled, .sb-panel button.ana:disabled { opacity: 1; background: var(--yuzey2); color: var(--soluk); border: 2px dashed var(--cizgi); box-shadow: none; cursor: not-allowed; }
+.sd-etiket { background: var(--yuzey); }
