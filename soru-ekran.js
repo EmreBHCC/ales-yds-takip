@@ -231,7 +231,7 @@
       dosya.value = '';
       hataGoster(''); rapor.textContent = ''; not.textContent = ''; ilerleme.hidden = true;
       bilgi.textContent = 'Dosya okunuyor…';
-      D.kaynak = null; secici.hidden = true; bastaDurum();
+      D.kaynak = null; secici.hidden = true; sayfalar.textContent = ''; bastaDurum();
       if (!SoruIce || !SoruIce.dosyaAc) { hataGoster('İçe aktarma modülü yüklenmedi.'); return; }
       SoruIce.dosyaAc(dosyalar).then(function (r) {
         if (r.hata) { bilgi.textContent = ''; hataGoster(r.hata); return; }
