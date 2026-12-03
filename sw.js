@@ -30,6 +30,7 @@ var CEKIRDEK = [
 ];
 
 var KOK = new URL('./', self.registration.scope);
+var VENDOR_KOK = new URL('vendor/', KOK).href;
 var BILINEN = {};
 CEKIRDEK.forEach(function (yol) { BILINEN[new URL(yol, KOK).href] = true; });
 // Köke gelen gezinme (./ ve ./#bosluk) ile açık index.html isteği aynı kopyadan servis edilir.
@@ -62,7 +63,21 @@ self.addEventListener('fetch', function (olay) {
   adres.search = '';
   adres.hash = '';
   var anahtar = BILINEN[adres.href];
-  if (!anahtar) return; // çekirdekte yok: tarayıcı ağa gitsin
+  if (!anahtar) {
+    // vendor/ (pdf.js, OCR): kurulumda değil İLK KULLANIMDA önbelleğe alınır; sonra çevrimdışı çalışır.
+    // Önbellek ADI'na bağlıdır: sürüm değişince eski vendor kopyası da silinir.
+    if (adres.href.indexOf(VENDOR_KOK) === 0) {
+      olay.respondWith(
+        caches.open(ADI).then(function (onbellek) {
+          return onbellek.match(adres.href).then(function (yanit) {
+            if (yanit) return yanit;
+            return onbellek.add(new Request(adres.href)).then(function () { return onbellek.match(adres.href); });
+          });
+        })
+      );
+    }
+    return; // çekirdekte ve vendor/ altında yok: tarayıcı ağa gitsin
+  }
   if (anahtar === true) anahtar = adres.href;
   olay.respondWith(
     caches.open(ADI).then(function (onbellek) { return onbellek.match(anahtar); })

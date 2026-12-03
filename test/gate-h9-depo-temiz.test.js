@@ -39,7 +39,8 @@ const KOK = path.resolve(__dirname, '..');
 const TEMEL = '4781974';
 const LISTE_ESIK = 100, FIXTURE_UST = 30;
 const VERI_UZANTI = ['.txt', '.tsv', '.csv', '.list', '.lst', '.dat'];
-const HARIC_ON_EK = ['test/', 'reports/', '.git/'];
+// vendor/: üçüncü taraf hazır kütüphane dosyaları (Soru bankası, 12-03 Emre onayı); bütünlüğü Q8 (SHA256SUMS, lisans) denetler.
+const HARIC_ON_EK = ['test/', 'reports/', '.git/', 'vendor/'];
 const SVG_SERBEST = 'http://www.w3.org/2000/svg';
 const AG_DESENLERI = [
   { ad: 'fetch(', re: /\bfetch\s*\(/ },
