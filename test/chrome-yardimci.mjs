@@ -301,3 +301,125 @@ export async function ilkCizimKur(sayfa) {
 }
 /* Boşluk/aralık sıkıştırılmış tek satır metin */
 export const normMetin = (m) => String(m || '').replace(/\s+/g, ' ').trim();
+
+/* ======================================================================================================
+   Soru bankası kapıları için EKLENEN yardımcılar (yukarıdakiler değişmedi). Sözleşme: IMPLEMENTATION.md "Soru bankası".
+   ====================================================================================================== */
+
+/* Dondurulan sayısal hedefler (test/hedefler.json); kapılar sabit yazmaz, buradan okur. */
+export function hedefOku() { return JSON.parse(fs.readFileSync(path.join(KOK, 'test', 'hedefler.json'), 'utf8')); }
+
+/* Verilen kök seçicilerinde dokunma ve kontrast taraması (mevcut taramaların kök listesi değiştirilerek türetilir). */
+export function soruTaramaJs(kokler) {
+  const yeni = '[' + kokler.map(k => JSON.stringify(k)).join(',') + ']';
+  return { dokunma: DOKUNMA_TARA_JS.replace(BOSLUK_KOKLERI, yeni), kontrast: KONTRAST_TARA_JS.replace(BOSLUK_KOKLERI, yeni) };
+}
+
+/* Ana iş parçacığı uzun görevleri (PerformanceObserver 'longtask', buffered). Sayfa yüklenmeden ÖNCE kurulur; ürün koduna bayrak yok.
+   window.__uzunGorevler = [{ baslangic, sure }] (ms, performance.now zamanı). */
+export const UZUN_GOREV_JS = `(function(){window.__uzunGorevler=[];try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){window.__uzunGorevler.push({baslangic:e.startTime,sure:e.duration});});}).observe({type:'longtask',buffered:true});}catch(e){window.__uzunGorevOlcumYok=true;}})();`;
+export async function uzunGorevKur(sayfa) {
+  const r = await sayfa.gonder('Page.addScriptToEvaluateOnNewDocument', { source: UZUN_GOREV_JS });
+  return r.result.identifier;
+}
+
+/* ILK_CIZIM_JS'in genel hali: `secici` öğesi ilk kez metin alınca performance.now() window[degisken]'e yazılır. */
+export async function ilkCizimKurGenel(sayfa, secici, degisken, desen = null) {
+  const ek = desen ? `&&new RegExp(${JSON.stringify(desen)}).test(e.textContent)` : '';
+  const kaynak = `(function(){window[${JSON.stringify(degisken)}]=null;function bak(){var e=document.querySelector(${JSON.stringify(secici)});if(e&&e.textContent.trim()${ek}&&window[${JSON.stringify(degisken)}]===null)window[${JSON.stringify(degisken)}]=performance.now();}new MutationObserver(bak).observe(document,{childList:true,subtree:true,characterData:true});})();`;
+  const r = await sayfa.gonder('Page.addScriptToEvaluateOnNewDocument', { source: kaynak });
+  return r.result.identifier;
+}
+
+/* Dokunma; öğe başka öğenin altındaysa ya da dokunulamıyorsa JS click (gizli/boyutsuz onay kutusu gibi). Dönüş: 'dokun' | 'js'. */
+export async function tikla(sayfa, secici) {
+  try { await sayfa.dokun(secici); return 'dokun'; }
+  catch (e) {
+    const r = await sayfa.calistir(`const e=q(${JSON.stringify(secici)}); if(!e) return false; e.click(); return true;`);
+    if (!r) throw new Error('tıklanacak öğe yok: ' + secici);
+    await sleep(60); return 'js';
+  }
+}
+/* Girdi/select/textarea değerini yazar; input ve change olayları gönderilir. */
+export async function alanDoldur(sayfa, secici, deger) {
+  const r = await sayfa.calistir(`const e=q(${JSON.stringify(secici)}); if(!e) return false; if(e.type==='checkbox'){ e.checked=!!${JSON.stringify(deger)}; } else { e.value=${JSON.stringify(String(deger))}; } e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); return true;`);
+  if (!r) throw new Error('alan yok: ' + secici);
+}
+/* window.__soru kancası ve hazir sözü */
+export async function soruHazirBekle(sayfa, ms = 10000) {
+  await sayfa.bekle(`window.__soru && window.__soru.depo && window.__soru.hazir`, { ms, ad: 'window.__soru kancası' });
+  await sayfa.calistir(`await window.__soru.hazir; return true;`);
+}
+/* Depo deposunun tüm kayıtları (Blob alanları bayt sayısına çevrilir; JSON-güvenli). */
+export async function depoOku(sayfa, depoAd) {
+  return sayfa.calistir(`const l=await window.__soru.depo.hepsi(${JSON.stringify(depoAd)}); return l.map(o=>{const c=Object.assign({},o); if(c.resim&&typeof c.resim!=='string') c.resim={bayt:c.resim.size||0}; return c;});`);
+}
+/* Tüm depoları boşaltır. */
+export async function bankaTemizle(sayfa) {
+  await sayfa.calistir(`await window.__soru.hazir; const d=window.__soru.depo; for(const a of ['sinavlar','sayfalar','sorular','paragraflar','denemeler','testler','meta']) await d.temizle(a); return true;`);
+}
+/* Kayıtları (sinavlar, sayfalar, sorular, paragraflar, denemeler, testler, meta) window.__soru.depo ile yazar.
+   sayfalar kaydında `resimBayt` varsa o boyutta rastgele baytlı Blob'a çevrilir. */
+export async function bankaTohumla(sayfa, kayitlar) {
+  const SIRA = ['sinavlar', 'paragraflar', 'sorular', 'sayfalar', 'denemeler', 'testler', 'meta'];
+  for (const ad of SIRA) {
+    const liste = kayitlar[ad] || [];
+    for (let i = 0; i < liste.length; i += 300) {
+      const dilim = liste.slice(i, i + 300);
+      await sayfa.calistir(`await window.__soru.hazir; const d=window.__soru.depo; const L=${JSON.stringify(dilim)};
+        for(const o of L){ if(o.resimBayt){ const b=new Uint8Array(o.resimBayt); for(let j=0;j<b.length;j+=1024) b[j]=(j*31+o.no)&255; o.resim=new Blob([b],{type:'image/jpeg'}); delete o.resimBayt; } await d.koy(${JSON.stringify(ad)}, o); }
+        return true;`);
+    }
+  }
+}
+
+/* Ağ dinleyici: aynı hedefe ikinci bir CDP bağlantısı açar; sayfa ve (otomatik eklenen) Worker'ların Network.requestWillBeSent kayıtlarını toplar.
+   Dönüş: { istekler: [{url, tur, oturum}], disindakiler(kok), kapat() }. data:/blob:/about: sayılmaz. */
+export async function agDinleyici(tarayici, sayfa) {
+  const liste = await (await fetch(`http://127.0.0.1:${tarayici.port}/json/list`)).json();
+  const h = liste.find(x => x.id === sayfa.id);
+  if (!h || !h.webSocketDebuggerUrl) throw new Error('ağ dinleyici: hedef bulunamadı');
+  const ws = new WebSocket(h.webSocketDebuggerUrl);
+  await new Promise((r, x) => { ws.addEventListener('open', r); ws.addEventListener('error', () => x(new Error('ağ dinleyici bağlanamadı'))); });
+  let n = 0; const bek = new Map(); const istekler = [];
+  const gonder = (method, params = {}, sessionId) => new Promise((coz) => { const id = ++n; bek.set(id, coz); ws.send(JSON.stringify(Object.assign({ id, method, params }, sessionId ? { sessionId } : {}))); });
+  ws.addEventListener('message', (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id && bek.has(m.id)) { bek.get(m.id)(m); bek.delete(m.id); return; }
+    if (m.method === 'Network.requestWillBeSent') istekler.push({ url: m.params.request.url, tur: m.params.type || '', oturum: m.sessionId || 'sayfa' });
+    if (m.method === 'Target.attachedToTarget') {
+      const sid = m.params.sessionId;
+      gonder('Network.enable', {}, sid).then(() => gonder('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true }, sid)).then(() => gonder('Runtime.runIfWaitingForDebugger', {}, sid));
+    }
+  });
+  await gonder('Network.enable');
+  await gonder('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
+  return {
+    istekler,
+    sifirla() { istekler.length = 0; },
+    disindakiler(kok) { return istekler.filter(r => !/^(data|blob|about|chrome|devtools):/.test(r.url) && !r.url.startsWith(kok)).map(r => r.url); },
+    workerIstekleri() { return istekler.filter(r => r.oturum !== 'sayfa'); },
+    kapat() { try { ws.close(); } catch { } }
+  };
+}
+
+/* Soru çöz sekmesinde PDF/resim içe aktarma (IMPLEMENTATION.md "İçe aktarma"). secenek: { ad, tur, beklenen, ilk, son, ms }.
+   Dönüş: #sb-rapor metni. Kapı dışında hata fırlatırsa çağıran FAIL yazar. */
+export async function soruIceAktar(sayfa, dosyaYollari, secenek = {}, dosyaSec) {
+  const { ad = 'Sentetik deneme', tur = 'yds', beklenen = 80, ilk = null, son = null, ms = 180000 } = secenek;
+  await sayfa.bekle(`q('#sb-dosya')`, { ms: 8000, ad: '#sb-dosya (Soru bankası bölümü)' });
+  await dosyaSec(sayfa, '#sb-dosya', dosyaYollari);
+  await sayfa.bekle(`qa('.sb-kucuk').length>0`, { ms: 60000, ad: 'sayfa seçici küçük resimleri (.sb-kucuk)' });
+  await alanDoldur(sayfa, '#sb-ad', ad); await alanDoldur(sayfa, '#sb-tur', tur); await alanDoldur(sayfa, '#sb-beklenen', beklenen);
+  if (ilk !== null) await alanDoldur(sayfa, '#sb-ilk', ilk);
+  if (son !== null) await alanDoldur(sayfa, '#sb-son', son);
+  // Önceki içe aktarmadan kalan rapor metni bu çalıştırmanın sonucu sayılmasın: #sb-rapor'a dokunan her DOM değişimi sayılır.
+  await sayfa.calistir(`window.__raporSay=0; if(window.__raporGozlem) window.__raporGozlem.disconnect();
+    window.__raporGozlem=new MutationObserver(function(l){ l.forEach(function(m){ const t=m.target.nodeType===3?m.target.parentElement:m.target;
+      if(t&&t.closest&&t.closest('#sb-rapor')){window.__raporSay++;return;}
+      m.addedNodes.forEach(function(n){ if(n.nodeType===1&&(n.id==='sb-rapor'||n.querySelector('#sb-rapor'))) window.__raporSay++; }); }); });
+    window.__raporGozlem.observe(document,{childList:true,subtree:true,characterData:true}); return true;`);
+  await tikla(sayfa, '#sb-basla');
+  await sayfa.bekle(`window.__raporSay>0 && q('#sb-rapor') && q('#sb-rapor').textContent.trim().length>0`, { ms, ad: '#sb-rapor (süreklilik raporu)' });
+  return normMetin(await sayfa.calistir(`return q('#sb-rapor').textContent`));
+}
