@@ -477,7 +477,7 @@
     cevapAyristir: cevapAyristir, puanla: puanla, cozumDurumu: cozumDurumu, cekilis: cekilis,
     tekliKur: tekliKur, tekliSimdiki: tekliSimdiki, tekliIlerle: tekliIlerle, tekliSonra: tekliSonra, tekliAyrildim: tekliAyrildim,
     konuAnahtar: konuAnahtar, kayitUret: kayitUret, hataKaydi: hataKaydi, testKimligi: testKimligi,
-    paketDogrula: paketDogrula, paketUret: paketUret, paketBirlestir: paketBirlestir
+    PAKET_ADLARI: PAKET_DIZILER, paketDogrula: paketDogrula, paketUret: paketUret, paketBirlestir: paketBirlestir
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Soru = api;
