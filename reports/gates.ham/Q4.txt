@@ -3,77 +3,77 @@ TAP version 13
 # Subtest: Q4 rastgele(tohum): mulberry32 (bilinen değerler), aynı tohum aynı dizi, [0,1), farklı tohum farklı dizi
 ok 1 - Q4 rastgele(tohum): mulberry32 (bilinen değerler), aynı tohum aynı dizi, [0,1), farklı tohum farklı dizi
   ---
-  duration_ms: 1.465
+  duration_ms: 1.5036
   ...
 # Subtest: Q4 aynı tohum aynı sıra; girdi sırasından bağımsız (ters, karışık); farklı tohum farklı sıra; sıra kümesi = havuz, tekrar yok
 ok 2 - Q4 aynı tohum aynı sıra; girdi sırasından bağımsız (ters, karışık); farklı tohum farklı sıra; sıra kümesi = havuz, tekrar yok
   ---
-  duration_ms: 1.6415
+  duration_ms: 1.8976
   ...
 # Subtest: Q4 süzgeç tek tek: sinav, konu, cozulmemis, yanlis, taslaksiz; hepsi doğru kümeyi verir
 ok 3 - Q4 süzgeç tek tek: sinav, konu, cozulmemis, yanlis, taslaksiz; hepsi doğru kümeyi verir
   ---
-  duration_ms: 0.4655
+  duration_ms: 0.4637
   ...
 # Subtest: Q4 süzgeçler birlikte VE ile birleşir (filtre dışı soru gelmez); çözüm haritası yokken yanlis süzgeci boş, cozulmemis hepsi
 ok 4 - Q4 süzgeçler birlikte VE ile birleşir (filtre dışı soru gelmez); çözüm haritası yokken yanlis süzgeci boş, cozulmemis hepsi
   ---
-  duration_ms: 0.3236
+  duration_ms: 0.3437
   ...
 # Subtest: Q4 boş havuz çökmez: boş girdi, süzgeç hepsini eler, olmayan konu → { sira: [], toplam: 0 }
 ok 5 - Q4 boş havuz çökmez: boş girdi, süzgeç hepsini eler, olmayan konu → { sira: [], toplam: 0 }
   ---
-  duration_ms: 0.2781
+  duration_ms: 0.2868
   ...
 # Subtest: Q4 sayi sınırı: tekli sorularda tam sayi kadar; sınır havuzdan büyükse hepsi; tekrar yok; aynı tohum aynı kırpma
 ok 6 - Q4 sayi sınırı: tekli sorularda tam sayi kadar; sınır havuzdan büyükse hepsi; tekrar yok; aynı tohum aynı kırpma
   ---
-  duration_ms: 0.5544
+  duration_ms: 0.604
   ...
 # Subtest: Q4 sayi sınırı paragraf grubunu bölmez: grup ya tam girer ya hiç girmez; sınırdan büyük ilk grup bütün girer
 ok 7 - Q4 sayi sınırı paragraf grubunu bölmez: grup ya tam girer ya hiç girmez; sınırdan büyük ilk grup bütün girer
   ---
-  duration_ms: 4.613
+  duration_ms: 4.678
   ...
 # Subtest: Q4 çözülmemiş/yanlış süzgeci kuyruk yürürken havuz bitmeden tekrar yok: tekliKur sırasını sonuna kadar yürümek her soruyu bir kez verir
 ok 8 - Q4 çözülmemiş/yanlış süzgeci kuyruk yürürken havuz bitmeden tekrar yok: tekliKur sırasını sonuna kadar yürümek her soruyu bir kez verir
   ---
-  duration_ms: 0.4817
+  duration_ms: 0.5175
   ...
 # Subtest: Q4 tekliKur: varsayılan süzgeç çözülmemiş (cozum verilen sorular gelmez), konum 0, tohum kayıtlı; cozum yoksa hepsi
 ok 9 - Q4 tekliKur: varsayılan süzgeç çözülmemiş (cozum verilen sorular gelmez), konum 0, tohum kayıtlı; cozum yoksa hepsi
   ---
-  duration_ms: 0.3994
+  duration_ms: 0.4207
   ...
 # Subtest: Q4 tekliIlerle / tekliSonra / tekliAyrildim girdiyi değiştirmez; konum/sıra beklenen gibi; boş kuyrukta çökmez
 ok 10 - Q4 tekliIlerle / tekliSonra / tekliAyrildim girdiyi değiştirmez; konum/sıra beklenen gibi; boş kuyrukta çökmez
   ---
-  duration_ms: 0.5014
+  duration_ms: 0.5506
   ...
 # Subtest: Q4 ayrıldım defalarca basılsa da kuyruk aynıdır; ilerlemeyle araya girse de ayrılan soru başta kalır
 ok 11 - Q4 ayrıldım defalarca basılsa da kuyruk aynıdır; ilerlemeyle araya girse de ayrılan soru başta kalır
   ---
-  duration_ms: 0.1595
+  duration_ms: 0.168
   ...
 # Subtest: Q4 cozumDurumu: yalnız seçimi dolu cevaplar; son = en büyük t; n = cevap sayısı; dogru:null → cevapsiz; boş seçim sayılmaz
 ok 12 - Q4 cozumDurumu: yalnız seçimi dolu cevaplar; son = en büyük t; n = cevap sayısı; dogru:null → cevapsiz; boş seçim sayılmaz
   ---
-  duration_ms: 0.2242
+  duration_ms: 0.2412
   ...
 # Subtest: Q4 toplam süzgeçli havuzun boyutudur (sayi sınırından ÖNCE): süzgeç + sayi birlikte
 ok 13 - Q4 toplam süzgeçli havuzun boyutudur (sayi sınırından ÖNCE): süzgeç + sayi birlikte
   ---
-  duration_ms: 0.1016
+  duration_ms: 0.1098
   ...
 # Subtest: Q4 karıştırma gerçekten karıştırır: 60 birimde 40 tohum → farklı sıralar; çıktı ne girdi ne id sırası; ilk/son birim en az 10 farklı değer; konum dağılımı düzgün; aynı tohum aynı sıra
 ok 14 - Q4 karıştırma gerçekten karıştırır: 60 birimde 40 tohum → farklı sıralar; çıktı ne girdi ne id sırası; ilk/son birim en az 10 farklı değer; konum dağılımı düzgün; aynı tohum aynı sıra
   ---
-  duration_ms: 5.0474
+  duration_ms: 5.9191
   ...
 # Subtest: Q4 karıştırma tüm permütasyonlara ulaşır: 5 birimde 3000 tohum → 120 farklı sıra (Fisher-Yates son adımı eksik/önyargılı olmamalı)
 ok 15 - Q4 karıştırma tüm permütasyonlara ulaşır: 5 birimde 3000 tohum → 120 farklı sıra (Fisher-Yates son adımı eksik/önyargılı olmamalı)
   ---
-  duration_ms: 6.4371
+  duration_ms: 6.8835
   ...
 1..15
 # tests 15
@@ -83,6 +83,6 @@ ok 15 - Q4 karıştırma tüm permütasyonlara ulaşır: 5 birimde 3000 tohum �
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 93.8234
+# duration_ms 105.9564
 
-[çıkış 0, 0.1 sn]
+[çıkış 0, 0.2 sn]

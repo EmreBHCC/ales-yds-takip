@@ -453,6 +453,12 @@
     return diziAl(bosluk).filter(function (r) { return r && r.tarih === bg && (ref === undefined || (r.ref === ref && r.tur === tur)); }).length;
   }
   function kucuktenBuyuge(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  /* Kartın bugünkü son Boşluk cevabı (bildi/bilemedi/emin); bugün kaydı yoksa null. */
+  function bugunSonSonuc(bosluk, bg, id) {
+    var son = null;
+    diziAl(bosluk).forEach(function (r) { if (r && r.tarih === bg && r.tur === 'kart' && r.ref === id && (!son || r.t >= son.t)) son = r; });
+    return son ? son.sonuc : null;
+  }
   /* Ertelenenleri (verilen sırayla) grubun sonuna taşır; tanınmayan kimlikler yok sayılır. */
   function ertelemeUygula(grup, ertelenen) {
     var liste = diziAl(ertelenen), ek = [], goruldu = {};
@@ -473,15 +479,19 @@
       .sort(function (a, b) { return kucuktenBuyuge(a.tarih, b.tarih) || kucuktenBuyuge(a.id, b.id); })
       .map(function (h) { return { tur: 'hata', id: h.id, hata: h }; });
     var sira = ertelemeUygula(kartlar, ertelenen).concat(ertelemeUygula(hatalar, ertelenen));
-    var oge = sira[0] || null, ekstra = [];
+    var oge = sira[0] || null, ekstra = [], ekstraBildi = [];
     if (!oge) {
       // "Bugün bilemediklerimi tekrar et": bugün cevaplanıp bilinmeyen kartlar. `onceki` bugünkü kayıt sayısıdır;
       // bosluCevapla bunu çift dokunuş koruması olarak kullanır (öğe vadesi gelmiş olmadığı için başka yolu yok).
       ekstra = diziAl(durum.kelime).filter(function (k) { return k && k.son === bg && k.kutu === 0; })
         .sort(function (a, b) { return kucuktenBuyuge(a.id, b.id); })
         .map(function (k) { return { tur: 'kart', id: k.id, kart: k, ekstra: true, onceki: bugunKayitSayisi(durum.bosluk, bg, k.id, 'kart') }; });
+      // "Bugün bildiklerimi tekrar et": bugün cevaplanıp bilinen kartlar (son===bg, kutu>0); bugünkü son cevabı "emin" olan sayılmaz.
+      ekstraBildi = diziAl(durum.kelime).filter(function (k) { return k && k.son === bg && k.kutu > 0 && bugunSonSonuc(durum.bosluk, bg, k.id) !== 'emin'; })
+        .sort(function (a, b) { return kucuktenBuyuge(a.id, b.id); })
+        .map(function (k) { return { tur: 'kart', id: k.id, kart: k, ekstra: true, ekstraTur: 'bildi', onceki: bugunKayitSayisi(durum.bosluk, bg, k.id, 'kart') }; });
     }
-    return { durum: oge ? oge.tur : 'bitti', oge: oge, sira: sira, kalan: sira.length, ekstra: ekstra };
+    return { durum: oge ? oge.tur : 'bitti', oge: oge, sira: sira, kalan: sira.length, ekstra: ekstra, ekstraBildi: ekstraBildi };
   }
 
   function bosluSayac(durum, bg) { return bugunKayitSayisi(durum && durum.bosluk, bg); }
@@ -508,10 +518,13 @@
       for (i = 0; i < kelime.length; i++) if (kelime[i] && kelime[i].id === oge.id) { nesne = kelime[i]; break; }
       if (!nesne) return yok;
       var vade = nesne.sonraki <= bg;
-      var ekstraGecerli = oge.ekstra === true && nesne.son === bg && nesne.kutu === 0 &&
+      var bildiEkstra = oge.ekstra === true && oge.ekstraTur === 'bildi'; // bilinenleri tekrar: kutu>0
+      var ekstraGecerli = oge.ekstra === true && nesne.son === bg && (bildiEkstra ? nesne.kutu > 0 : nesne.kutu === 0) &&
         bugunKayitSayisi(d.bosluk, bg, oge.id, 'kart') === oge.onceki;
       if (!vade && !ekstraGecerli) return yok;
+      // Bilinen kartı yeniden "Biliyordum" demek aynı gün ikinci terfi vermez (kutu aynı kalır); "Bilmiyordum" kutuyu sıfırlar.
       var yk = sonuc === 'emin' ? kartEmin(nesne, bg, simdi)
+        : bildiEkstra && !vade && sonuc === 'bildi' ? nesne
         : Object.assign(kartCevapla(nesne, sonuc === 'bildi', bg), { guncel: simdi });
       yeni.kelime = kelime.slice(); yeni.kelime[i] = yk;
     } else {

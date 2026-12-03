@@ -1095,7 +1095,7 @@
      Bildirim/ses/titreşim/konfeti/animasyon yok. */
   var BOSLUK_GECICI = 'ales-yds-takip:bosluk-gecici';
   var bosluOturum = null;
-  function bosluOturumSifirla() { bosluOturum = { gosterKey: null, ekstra: false, ekstraGorulen: [], sik: null, geri: null, ekranT: 0 }; }
+  function bosluOturumSifirla() { bosluOturum = { gosterKey: null, ekstra: false, /* false | 'bilemedi' | 'bildi' */ ekstraGorulen: [], sik: null, geri: null, ekranT: 0 }; }
   bosluOturumSifirla();
   var bosluDepo = { oku: function () { return durum; }, yaz: function (y) { durum = y; kaydet(); } };
 
@@ -1112,6 +1112,7 @@
     try { localStorage.setItem(BOSLUK_GECICI, JSON.stringify({ tarih: bg, ertelenen: l })); } catch (e) { }
   }
   function bosluOgeAnahtar(oge) { return oge.tur + ':' + oge.id + (oge.ekstra ? ':e' + oge.onceki : ''); }
+  function ekstraGorulenAnahtar(oge) { return (oge.ekstraTur === 'bildi' ? 'b:' : 'u:') + oge.id; } // iki tekrar listesi ayrı sayılır
   function bosluYenile() { ciz(); window.scrollTo(0, 0); }
   /* Çift dokunuşun ikinci tıklaması (yeni çizimden hemen sonra, aynı yere) yok sayılır. Asıl koruma mantıkta:
      cevaplanmış öğe için bosluCevapla uygulandi:false döner. */
@@ -1124,7 +1125,8 @@
   /* Cevap: tek yazım; uygulanmadıysa (öğe artık geçerli değil) sessizce yeniden çizilir. Dönüş: uygulandı mı. */
   function bosluCevap(oge, sonuc) {
     var r = L.bosluCevapla(bosluDepo, oge, sonuc, bugun(), Date.now());
-    if (oge.ekstra && bosluOturum.ekstraGorulen.indexOf(oge.id) < 0) bosluOturum.ekstraGorulen.push(oge.id);
+    var gk = ekstraGorulenAnahtar(oge);
+    if (oge.ekstra && bosluOturum.ekstraGorulen.indexOf(gk) < 0) bosluOturum.ekstraGorulen.push(gk);
     return !!(r && r.uygulandi);
   }
   /* Şıklı kip verisi öğe başına bir kez üretilir (yeniden çizimde şıklar karışmasın). null: o kart klasik gösterilir. */
@@ -1147,10 +1149,13 @@
     var bg = bugun(), ayar = L.bosluAyar(durum.ayar.bosluk), d = L.bosluDurumu(durum, bg);
     var kuy = L.bosluKuyruk(durum, bg, geciciOku(bg));
     var geri = bosluOturum.geri;
-    var oge = geri ? geri.oge : kuy.oge, ekstraKalan = [];
+    var oge = geri ? geri.oge : kuy.oge, bilmeKalan = [], bildiKalan = [];
     if (!geri && !oge) {
-      ekstraKalan = kuy.ekstra.filter(function (x) { return bosluOturum.ekstraGorulen.indexOf(x.id) < 0; });
-      if (bosluOturum.ekstra && ekstraKalan.length) oge = ekstraKalan[0];
+      var gorulmemis = function (x) { return bosluOturum.ekstraGorulen.indexOf(ekstraGorulenAnahtar(x)) < 0; };
+      bilmeKalan = kuy.ekstra.filter(gorulmemis);
+      bildiKalan = kuy.ekstraBildi.filter(gorulmemis);
+      var secili = bosluOturum.ekstra === 'bildi' ? bildiKalan : bosluOturum.ekstra ? bilmeKalan : [];
+      if (secili.length) oge = secili[0];
     }
     bosluOturum.ekranT = Date.now();
     var kok = h('div', { id: 'bosluk-ekran', 'class': 'bosluk-ekran', 'data-oge-tur': oge ? oge.tur : 'bitti', 'data-oge-id': oge ? oge.id : false });
@@ -1163,9 +1168,12 @@
     if (!oge) { // bitti: boş/hata ekranı yok
       govde.appendChild(h('p', { id: 'bosluk-bitti', 'class': 'bosluk-bitti' }, 'bugünlük tamam'));
       govde.appendChild(h('p', { 'class': 'bosluk-alt' }, 'Sırada madde kalmadı. Yarın aynı yerden devam.'));
-      if (ekstraKalan.length) islem.appendChild(h('button', { id: 'bosluk-devam', type: 'button', onclick: bosluTikla(function () {
-        bosluOturum.ekstra = true; bosluYenile();
-      }) }, 'Bugün bilemediklerimi tekrar et (' + ekstraKalan.length + ')'));
+      if (bildiKalan.length) islem.appendChild(h('button', { id: 'bosluk-devam-bildi', type: 'button', onclick: bosluTikla(function () {
+        bosluOturum.ekstra = 'bildi'; bosluYenile();
+      }) }, 'Bugün bildiklerimi tekrar et (' + bildiKalan.length + ')'));
+      if (bilmeKalan.length) islem.appendChild(h('button', { id: 'bosluk-devam', type: 'button', onclick: bosluTikla(function () {
+        bosluOturum.ekstra = 'bilemedi'; bosluYenile();
+      }) }, 'Bugün bilemediklerimi tekrar et (' + bilmeKalan.length + ')'));
       return kok;
     }
 

@@ -3,47 +3,47 @@ TAP version 13
 # Subtest: H1: HAVUZ_SABIT sabit yazılı değerlerle aynı (KOTA 10, ESİK 40)
 ok 1 - H1: HAVUZ_SABIT sabit yazılı değerlerle aynı (KOTA 10, ESİK 40)
   ---
-  duration_ms: 3.354
+  duration_ms: 3.8777
   ...
 # Subtest: H1: havuzAnahtar: kırp + küçük harf; bozuk girdide boş metin
 ok 2 - H1: havuzAnahtar: kırp + küçük harf; bozuk girdide boş metin
   ---
-  duration_ms: 0.1718
+  duration_ms: 0.2159
   ...
 # Subtest: H1: 250 satır → 242 eklendi, 6 yinelenen, 2 geçersiz; sayılar tutar
 ok 3 - H1: 250 satır → 242 eklendi, 6 yinelenen, 2 geçersiz; sayılar tutar
   ---
-  duration_ms: 1.8706
+  duration_ms: 2.6548
   ...
 # Subtest: H1: yeni grup sonda; öğeler en\\ttr; ikinci geçiş ve çakışanlar girmez; kartlar değişmez
 ok 4 - H1: yeni grup sonda; öğeler en\\ttr; ikinci geçiş ve çakışanlar girmez; kartlar değişmez
   ---
-  duration_ms: 0.9574
+  duration_ms: 0.9511
   ...
 # Subtest: H1: aynı metni ikinci kez yüklemek 0 ekler: durum aynı nesne, grup yok
 ok 5 - H1: aynı metni ikinci kez yüklemek 0 ekler: durum aynı nesne, grup yok
   ---
-  duration_ms: 0.7807
+  duration_ms: 1.0647
   ...
 # Subtest: H1: yalnız geçersiz / boş metin → eklendi 0, grup yok, durum aynı nesne
 ok 6 - H1: yalnız geçersiz / boş metin → eklendi 0, grup yok, durum aynı nesne
   ---
-  duration_ms: 0.2412
+  duration_ms: 0.2328
   ...
 # Subtest: H1: uzunluk sınırları: en ≤ 80, tr ≤ 120 geçerli; 81 / 121 geçersiz
 ok 7 - H1: uzunluk sınırları: en ≤ 80, tr ≤ 120 geçerli; 81 / 121 geçersiz
   ---
-  duration_ms: 0.1751
+  duration_ms: 0.1832
   ...
 # Subtest: H1: öğe biçimi: tr içindeki sekme boşluğa çevrilir; sekme ilk ayraçtır; mevcut ayraçlar (-, =, ;) çalışır
 ok 8 - H1: öğe biçimi: tr içindeki sekme boşluğa çevrilir; sekme ilk ayraçtır; mevcut ayraçlar (-, =, ;) çalışır
   ---
-  duration_ms: 0.1489
+  duration_ms: 0.1978
   ...
 # Subtest: H1: bir sonraki yüklemede önceki yüklemenin kelimeleri yinelenen sayılır (gruplar arası)
 ok 9 - H1: bir sonraki yüklemede önceki yüklemenin kelimeleri yinelenen sayılır (gruplar arası)
   ---
-  duration_ms: 0.4609
+  duration_ms: 0.4341
   ...
 1..9
 # tests 9
@@ -53,6 +53,6 @@ ok 9 - H1: bir sonraki yüklemede önceki yüklemenin kelimeleri yinelenen sayı
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 70.9476
+# duration_ms 74.7786
 
 [çıkış 0, 0.1 sn]

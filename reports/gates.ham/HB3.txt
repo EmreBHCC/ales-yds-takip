@@ -1,26 +1,26 @@
 $ node.exe test/gate-hb3-gorunum.mjs
 # HB3 görünüm: taşma, ≥48 px, hareketsiz, kontrast, ilk çizim ≤1000 ms, DOM'a içerik basılmaz
 not  tohum durum: 6.850 havuz + 600 kart, 390807 bayt
-not  [360×640 açık] ilk çizim ms: 59, 58, 57 (ortanca 58)
-ok   [360×640 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 58 ms; en büyük 59)
+not  [360×640 açık] ilk çizim ms: 65, 65, 61 (ortanca 65)
+ok   [360×640 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 65 ms; en büyük 65)
 ok   [360×640 açık] görüntü alanı 360 px (taşma ölçümü anlamlı)
 ok   [360×640 açık] Kelime ekranında yatay taşma 0
 ok   [360×640 açık] #havuz zorunlu öğeleri görünür
-ok   [360×640 açık] #havuz dokunma hedefleri ≥48×48 px (5 öğe)
-ok   [360×640 açık] #havuz kontrast ≥4.5 (10 metin öğesi, en düşük 5.29)
+ok   [360×640 açık] #havuz dokunma hedefleri ≥48×48 px (6 öğe)
+ok   [360×640 açık] #havuz kontrast ≥4.5 (11 metin öğesi, en düşük 5.29)
 ok   [360×640 açık] açılışta kota kadar (10) kelime alındı; havuzda 6840 öğe, kartta 610
 ok   [360×640 açık] sayfa HTML'inde havuzdan YALNIZ ilk 5 İngilizce kısım var (6.835 öğe DOM'da yok)
 ok   [360×640 açık] #havuz içinde yalnız ilk 5 İngilizce kısım; Türkçe karşılık hiçbir havuz öğesinin DOM'da yok
 ok   [360×640 açık] #havuz-ornek "Sıradaki: a, b, c, d, e" kalıbında ve tam 5 kelime
 ok   [360×640 açık] Ayarlar: #havuz-kota ve #havuz-esik görünür, ≥48×48 px
 ok   [360×640 açık] Ayarlar'da yatay taşma 0
-not  [360×640 koyu+azalt] ilk çizim ms: 56, 56, 64 (ortanca 56)
-ok   [360×640 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 56 ms; en büyük 64)
+not  [360×640 koyu+azalt] ilk çizim ms: 59, 60, 69 (ortanca 60)
+ok   [360×640 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 60 ms; en büyük 69)
 ok   [360×640 koyu+azalt] görüntü alanı 360 px (taşma ölçümü anlamlı)
 ok   [360×640 koyu+azalt] Kelime ekranında yatay taşma 0
 ok   [360×640 koyu+azalt] #havuz zorunlu öğeleri görünür
-ok   [360×640 koyu+azalt] #havuz dokunma hedefleri ≥48×48 px (5 öğe)
-ok   [360×640 koyu+azalt] #havuz kontrast ≥4.5 (10 metin öğesi, en düşük 5.63)
+ok   [360×640 koyu+azalt] #havuz dokunma hedefleri ≥48×48 px (6 öğe)
+ok   [360×640 koyu+azalt] #havuz kontrast ≥4.5 (11 metin öğesi, en düşük 5.63)
 ok   [360×640 koyu+azalt] açılışta kota kadar (10) kelime alındı; havuzda 6840 öğe, kartta 610
 ok   [360×640 koyu+azalt] sayfa HTML'inde havuzdan YALNIZ ilk 5 İngilizce kısım var (6.835 öğe DOM'da yok)
 ok   [360×640 koyu+azalt] #havuz içinde yalnız ilk 5 İngilizce kısım; Türkçe karşılık hiçbir havuz öğesinin DOM'da yok
@@ -30,26 +30,26 @@ ok   [360×640 koyu+azalt] yüklemeden 700 ms sonra #havuz'da animasyon 0, genel
 ok   [360×640 koyu+azalt] yükleme sonrası da yatay taşma 0
 ok   [360×640 koyu+azalt] yükleme sonrası #havuz dokunma hedefleri hâlâ ≥48 px
 ok   [360×640 koyu+azalt] yükleme sonrası kontrast ≥4.5
-not  [390×844 açık] ilk çizim ms: 58, 58, 58 (ortanca 58)
-ok   [390×844 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 58 ms; en büyük 58)
+not  [390×844 açık] ilk çizim ms: 61, 59, 65 (ortanca 61)
+ok   [390×844 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 61 ms; en büyük 65)
 ok   [390×844 açık] görüntü alanı 390 px (taşma ölçümü anlamlı)
 ok   [390×844 açık] Kelime ekranında yatay taşma 0
 ok   [390×844 açık] #havuz zorunlu öğeleri görünür
-ok   [390×844 açık] #havuz dokunma hedefleri ≥48×48 px (5 öğe)
-ok   [390×844 açık] #havuz kontrast ≥4.5 (10 metin öğesi, en düşük 5.29)
+ok   [390×844 açık] #havuz dokunma hedefleri ≥48×48 px (6 öğe)
+ok   [390×844 açık] #havuz kontrast ≥4.5 (11 metin öğesi, en düşük 5.29)
 ok   [390×844 açık] açılışta kota kadar (10) kelime alındı; havuzda 6840 öğe, kartta 610
 ok   [390×844 açık] sayfa HTML'inde havuzdan YALNIZ ilk 5 İngilizce kısım var (6.835 öğe DOM'da yok)
 ok   [390×844 açık] #havuz içinde yalnız ilk 5 İngilizce kısım; Türkçe karşılık hiçbir havuz öğesinin DOM'da yok
 ok   [390×844 açık] #havuz-ornek "Sıradaki: a, b, c, d, e" kalıbında ve tam 5 kelime
 ok   [390×844 açık] Ayarlar: #havuz-kota ve #havuz-esik görünür, ≥48×48 px
 ok   [390×844 açık] Ayarlar'da yatay taşma 0
-not  [390×844 koyu+azalt] ilk çizim ms: 62, 57, 68 (ortanca 62)
-ok   [390×844 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 62 ms; en büyük 68)
+not  [390×844 koyu+azalt] ilk çizim ms: 69, 59, 63 (ortanca 63)
+ok   [390×844 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 63 ms; en büyük 69)
 ok   [390×844 koyu+azalt] görüntü alanı 390 px (taşma ölçümü anlamlı)
 ok   [390×844 koyu+azalt] Kelime ekranında yatay taşma 0
 ok   [390×844 koyu+azalt] #havuz zorunlu öğeleri görünür
-ok   [390×844 koyu+azalt] #havuz dokunma hedefleri ≥48×48 px (5 öğe)
-ok   [390×844 koyu+azalt] #havuz kontrast ≥4.5 (10 metin öğesi, en düşük 5.63)
+ok   [390×844 koyu+azalt] #havuz dokunma hedefleri ≥48×48 px (6 öğe)
+ok   [390×844 koyu+azalt] #havuz kontrast ≥4.5 (11 metin öğesi, en düşük 5.63)
 ok   [390×844 koyu+azalt] açılışta kota kadar (10) kelime alındı; havuzda 6840 öğe, kartta 610
 ok   [390×844 koyu+azalt] sayfa HTML'inde havuzdan YALNIZ ilk 5 İngilizce kısım var (6.835 öğe DOM'da yok)
 ok   [390×844 koyu+azalt] #havuz içinde yalnız ilk 5 İngilizce kısım; Türkçe karşılık hiçbir havuz öğesinin DOM'da yok
@@ -64,4 +64,4 @@ ok   konsol hatası/istisna yok
 55/55 geçti
 SONUÇ: PASS
 
-[çıkış 0, 10.4 sn]
+[çıkış 0, 10.8 sn]

@@ -3,37 +3,37 @@ TAP version 13
 # Subtest: H9 iç kontrol: kelime-karşılık satırı tanıma
 ok 1 - H9 iç kontrol: kelime-karşılık satırı tanıma
   ---
-  duration_ms: 1.7213
+  duration_ms: 1.8428
   ...
 # Subtest: H9 iç kontrol: eşik sayımı (99 geçer, 100 yakalanır; fixture 31 satır yakalanır)
 ok 2 - H9 iç kontrol: eşik sayımı (99 geçer, 100 yakalanır; fixture 31 satır yakalanır)
   ---
-  duration_ms: 2.2566
+  duration_ms: 2.0353
   ...
 # Subtest: H9 iç kontrol: ağ desenleri
 ok 3 - H9 iç kontrol: ağ desenleri
   ---
-  duration_ms: 0.9553
+  duration_ms: 0.9475
   ...
 # Subtest: H9 iç kontrol: diff ayrıştırma + hariç tutma (sync.js hariç DEĞİL)
 ok 4 - H9 iç kontrol: diff ayrıştırma + hariç tutma (sync.js hariç DEĞİL)
   ---
-  duration_ms: 0.4357
+  duration_ms: 0.4371
   ...
 # Subtest: H9: izlenen ve izlenmeyen (silinmemiş) dosyalarda ≥100 satırlık kelime listesi yok; fixture/test dosyaları küçük
 ok 5 - H9: izlenen ve izlenmeyen (silinmemiş) dosyalarda ≥100 satırlık kelime listesi yok; fixture/test dosyaları küçük
   ---
-  duration_ms: 162.8936
+  duration_ms: 199.9168
   ...
 # Subtest: H9: temele (4781974) göre eklenen kodda (sync.js dahil) ağ/API/dış alan adı yok
 ok 6 - H9: temele (4781974) göre eklenen kodda (sync.js dahil) ağ/API/dış alan adı yok
   ---
-  duration_ms: 150.3084
+  duration_ms: 175.8833
   ...
 # Subtest: H9: sync.js değişikliği yalnız it() boyut korumasıdır: temele göre eklenen satırlar ağ kodu içermez ve ayarla(hata) iletisi 1 MiB söyler
 ok 7 - H9: sync.js değişikliği yalnız it() boyut korumasıdır: temele göre eklenen satırlar ağ kodu içermez ve ayarla(hata) iletisi 1 MiB söyler
   ---
-  duration_ms: 22.5461
+  duration_ms: 24.1075
   ...
 1..7
 # tests 7
@@ -43,6 +43,6 @@ ok 7 - H9: sync.js değişikliği yalnız it() boyut korumasıdır: temele göre
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 404.8879
+# duration_ms 473.9467
 
 [çıkış 0, 0.5 sn]
