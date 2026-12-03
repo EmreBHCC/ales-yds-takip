@@ -1,0 +1,50 @@
+# Vitrin 5: test PDF turu (20 soru → printToPDF → geri oku → işaretli cevap → puan)
+SINIR: Gerçek ALES/YDS içeriği kullanılmadı (yasak): her girdi sentetik. Gerçek dosyadaki doğruluk ve gerçek telefon kullanımı ölçülmedi (U3/U4, Emre'nin). Sentetik skor gerçek skor değildir.
+tarih: 2026-12-03T09:17:13.581Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: 20 soruluk karışık test hazırlandı
+  ölçüm başlık = Test T-56043 Ara 2026 · 20 soru · T-5604
+  ok   başlıkta T-NNNN ve "20 soru"
+adım 2: Page.printToPDF ile PDF alındı
+  ölçüm bayt = 158837
+adım 3: PDF geri okundu (pdf.js)
+  ölçüm sayfa = 4
+  ölçüm soru blokları = 20
+  ok   20 soru, numaralar 1..20 sırayla
+  ok   soru sırası testler kaydıyla aynı ("Sentetik soru K:" gövdeleri)
+  ok   son sayfada "Optik cevap formu"
+  ok   A4 ve sayfa görüntüsü yok
+adım 4: sahte işaretli cevap yüklendi (14 doğru, 4 yanlış, 2 boş)
+  ölçüm #sbc-sonuc = 14 doğru, 4 yanlış, 2 boş · YDS puanı 70
+  ölçüm beklenen puan (Logic.ydsPuan(14,20)) = 70
+  ok   sonuç 14 doğru, 4 yanlış, 2 boş
+  ok   puan beklenenle aynı
+  ok   soruKayit "sb-<testId>" tek kayıt, soru = 18
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 5: 20 soruluk karışık test hazırlandı
+  ölçüm başlık = Test T-56043 Ara 2026 · 20 soru · T-5604
+  ok   başlıkta T-NNNN ve "20 soru"
+adım 6: Page.printToPDF ile PDF alındı
+  ölçüm bayt = 158837
+adım 7: PDF geri okundu (pdf.js)
+  ölçüm sayfa = 4
+  ölçüm soru blokları = 20
+  ok   20 soru, numaralar 1..20 sırayla
+  ok   soru sırası testler kaydıyla aynı ("Sentetik soru K:" gövdeleri)
+  ok   son sayfada "Optik cevap formu"
+  ok   A4 ve sayfa görüntüsü yok
+adım 8: sahte işaretli cevap yüklendi (14 doğru, 4 yanlış, 2 boş)
+  ölçüm #sbc-sonuc = 14 doğru, 4 yanlış, 2 boş · YDS puanı 70
+  ölçüm beklenen puan (Logic.ydsPuan(14,20)) = 70
+  ok   sonuç 14 doğru, 4 yanlış, 2 boş
+  ok   puan beklenenle aynı
+  ok   soruKayit "sb-<testId>" tek kayıt, soru = 18
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

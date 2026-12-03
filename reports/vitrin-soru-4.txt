@@ -1,0 +1,68 @@
+# Vitrin 4: telefon günü (5 soru, 2 Ayrıldım, kapat-aç, 3 gün)
+SINIR: Gerçek ALES/YDS içeriği kullanılmadı (yasak): her girdi sentetik. Gerçek dosyadaki doğruluk ve gerçek telefon kullanımı ölçülmedi (U3/U4, Emre'nin). Sentetik skor gerçek skor değildir.
+tarih: 2026-12-03T09:17:03.744Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: 5 soruluk banka tohumlandı
+  ölçüm soru = 5
+  ölçüm kuyruk (kimlik sırası) = ["S1:5","S1:1","S1:3","S1:2","S1:4"]
+  not  kuyruk numara sırasında mı: hayır (karışık)
+adım 2: gün 0: Ayrıldım (1)
+adım 3: sekme kapatıp açıldı
+  ok   Ayrıldım sonrası aynı soru en başta
+adım 4: gün 0: Ayrıldım (2)
+adım 5: sekme kapatıp açıldı
+  ok   ikinci Ayrıldım sonrası da aynı soru en başta
+  ok   iki Ayrıldım hiçbir kayıt bırakmadı (soruKayit boş, deneme yok)
+adım 6: gün 0: 2 soru cevaplandı
+  ok   ilk cevaplanan Ayrıldım yapılan soru
+  ok   gün 0 sayacı "bugün 2 soru"
+adım 7: gün 1: yeni gün, sekme açıldı
+  ok   gün 1 sayacı "bugün 0 soru" (yeni gün)
+  ok   kuyruk başı gün 0 cevaplananlardan biri değil
+adım 8: gün 1: 1 soru cevaplandı
+adım 9: gün 2: yeni gün
+adım 10: gün 2: 2 soru cevaplandı
+  ok   5 soru bitince #sm-bos (kuyruk boş) görünür
+  ok   5 soru, her biri TAM BİR kez cevaplandı (tekrar yok)
+  ölçüm gün başına deneme kaydı (tekli-<tarih>) cevap sayıları = [2,1,2]
+  ok   denemeler: üç gün, 2 + 1 + 2 cevap
+  ölçüm soruKayit (tarih, soru) = [["2026-12-03",2],["2026-12-04",1],["2026-12-05",2]]
+  ok   soruKayit: gün başına tek toplam kaydı, 2 + 1 + 2
+  ok   Ayrıldım sayaçlara girmedi: toplam soruKayit = 5 (cevaplanan), 7 değil
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 11: 5 soruluk banka tohumlandı
+  ölçüm soru = 5
+  ölçüm kuyruk (kimlik sırası) = ["S1:3","S1:5","S1:4","S1:1","S1:2"]
+  not  kuyruk numara sırasında mı: hayır (karışık)
+adım 12: gün 0: Ayrıldım (1)
+adım 13: sekme kapatıp açıldı
+  ok   Ayrıldım sonrası aynı soru en başta
+adım 14: gün 0: Ayrıldım (2)
+adım 15: sekme kapatıp açıldı
+  ok   ikinci Ayrıldım sonrası da aynı soru en başta
+  ok   iki Ayrıldım hiçbir kayıt bırakmadı (soruKayit boş, deneme yok)
+adım 16: gün 0: 2 soru cevaplandı
+  ok   ilk cevaplanan Ayrıldım yapılan soru
+  ok   gün 0 sayacı "bugün 2 soru"
+adım 17: gün 1: yeni gün, sekme açıldı
+  ok   gün 1 sayacı "bugün 0 soru" (yeni gün)
+  ok   kuyruk başı gün 0 cevaplananlardan biri değil
+adım 18: gün 1: 1 soru cevaplandı
+adım 19: gün 2: yeni gün
+adım 20: gün 2: 2 soru cevaplandı
+  ok   5 soru bitince #sm-bos (kuyruk boş) görünür
+  ok   5 soru, her biri TAM BİR kez cevaplandı (tekrar yok)
+  ölçüm gün başına deneme kaydı (tekli-<tarih>) cevap sayıları = [2,1,2]
+  ok   denemeler: üç gün, 2 + 1 + 2 cevap
+  ölçüm soruKayit (tarih, soru) = [["2026-12-03",2],["2026-12-04",1],["2026-12-05",2]]
+  ok   soruKayit: gün başına tek toplam kaydı, 2 + 1 + 2
+  ok   Ayrıldım sayaçlara girmedi: toplam soruKayit = 5 (cevaplanan), 7 değil
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

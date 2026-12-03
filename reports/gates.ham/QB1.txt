@@ -1,0 +1,46 @@
+$ node.exe test/gate-qb1-metin-pdf.mjs
+# QB1 metin katmanlı PDF: 80/80, 3 paragraf, rapor, doğrulama, taslak, kapat-aç, sayfa seçici
+ok   sentetik deneme: 80 soru, 3 paragraf grubu (11-15, 36-40, 61-65)
+ok   sentetik PDF metin katmanlı (ham baytta /Font var, gömülü resim yok)
+ok   sentetik PDF çok sayfalı ve sayfa sayısı ham bayttaki /Type /Page ile aynı
+ok   ilk sayfada en az 5 soru var (sayfa seçici sınaması anlamlı)
+ok   #sb-ozet bankanın boş olduğunu söyler (0 soru)
+ok   #sb-dosya gizli dosya girdisi (pdf kabul eder), #sb-dosya-sec görünür düğme
+ok   sayfa seçici: PDF'in 9 sayfası küçük resimle, hepsi varsayılan seçili
+ok   #sb-rapor "80/80 soru bulundu" der (eksik/çift/şık uyarısı yok)
+ok   #sb-rapor role=status
+ok   doğrulama ekranı (#sb-dogrulama) kendiliğinden açıldı
+ok   sinavlar: "Sentetik deneme A" kaydı var (kaynak pdf, tür yds)
+ok   sorular: 80 soru kaydı (hiçbiri sessizce düşmedi)
+ok   1..80 numaralarının hepsi var
+ok   şık metni tam eşleşme oranı ≥ 0.99 (80×5 şık)
+ok   soru gövdeleri ("Sentetik soru N: ...") doğru sorulara ait (ilk 60 karakter)
+ok   paragraflar: 3 kayıt, aralıklar 11-15, 36-40, 61-65
+ok   paragraf bağı: 11-15, 36-40, 61-65 sorularının hepsi kendi paragrafına bağlı, diğerleri bağsız
+ok   paragraf metni sentetik pasajı içerir (ilk 40 karakter)
+ok   hepsi taslak, cevap null, şık 5 (A..E)
+ok   sayfalar: 9 kayıt, yöntem "metin" (OCR'a düşmedi), görüntü ≤ 150000 bayt
+ok   #sb-supheli ("Yalnız şüphelileri göster") var ve varsayılan açık
+ok   her .sd-soru: "taslak" etiketi
+ok   her .sd-soru: img.sd-sayfa, textarea.sd-metin, 5 input.sd-sik, select.sd-cevap, select.sd-konu, .sd-onayla
+ok   doğrulama araçları: #sb-eksik, #sb-aralik(+konu,+uygula), #sb-anahtar(+uygula,+sonuç)
+ok   #sb-ozet "80 soru · 0 onaylı · 80 taslak" (taslak sayısı görünür)
+ok   .sd-onayla: soru "onaylı" etiketine geçer
+ok   onay depoya anında yazıldı (durum "onayli")
+ok   #sb-tumunu-onayla: #sb-ozet "80 soru · 80 onaylı · 0 taslak"
+ok   #sb-dogrulama-kapat doğrulama ekranını kapatır
+ok   banka listesi: .sb-sinav[data-id] içinde sınav adı ve .sb-dogrula, .sb-anahtar-ac, .sb-sil
+ok   sekme kapatılıp açılınca #sb-ozet "80 soru · 80 onaylı"
+ok   yeniden açılışta depoda 80 soru, 3 paragraf, sınav kaydı aynen
+ok   yeniden açılışta .sb-sinav listesinde sınav görünür
+ok   sayfa seçici (#sb-ilk=2): rapor "70/80 soru bulundu"
+ok   rapor ilk sayfanın numaralarını "eksik" olarak sayar (sessizce düşmez)
+ok   B sınavında 70 soru, ilk sayfanın soruları yok
+ok   B sınavında yalnız seçili sayfalar işlendi (sayfalar kaydı = sayfa sayısı − 1)
+not  şifreli PDF vitrini SINANMADI: sistemde qpdf/pikepdf yok (kurulmaz); gerçek şifreli dosya U3 kapısına kalır
+ok   konsol hatası/istisna yok
+
+38/38 geçti
+SONUÇ: PASS
+
+[çıkış 0, 5.6 sn]

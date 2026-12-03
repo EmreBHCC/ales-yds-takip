@@ -1,0 +1,43 @@
+$ node.exe test/gate-qb5-gorunum.mjs
+# QB5 görünüm: taşma, ≥48 px, hareketsiz, kontrast, 2.400 soruda ilk çizim ≤ ILK_CIZIM_MS
+ok   küçük banka tohumlandı: 160 soru, 2 sınav
+ok   [360×640 açık] yatay taşma 0 (11 ekran/durum)
+ok   [360×640 açık] yeni bölümlerde 857 etkileşimli öğe, hepsi ≥ 48×48 px
+ok   [360×640 açık] kontrast ≥ 4,5 (1468 metin öğesi)
+ok   [360×640 koyu+azalt] yatay taşma 0 (11 ekran/durum)
+ok   [360×640 koyu+azalt] yeni bölümlerde 938 etkileşimli öğe, hepsi ≥ 48×48 px
+ok   [360×640 koyu+azalt] kontrast ≥ 4,5 (1563 metin öğesi)
+ok   [360×640 koyu+azalt] animasyon/konfeti/bildirim yok (9 durum)
+ok   [390×844 açık] yatay taşma 0 (11 ekran/durum)
+ok   [390×844 açık] yeni bölümlerde 939 etkileşimli öğe, hepsi ≥ 48×48 px
+ok   [390×844 açık] kontrast ≥ 4,5 (1564 metin öğesi)
+ok   [390×844 koyu+azalt] yatay taşma 0 (11 ekran/durum)
+ok   [390×844 koyu+azalt] yeni bölümlerde 939 etkileşimli öğe, hepsi ≥ 48×48 px
+ok   [390×844 koyu+azalt] kontrast ≥ 4,5 (1564 metin öğesi)
+ok   [390×844 koyu+azalt] animasyon/konfeti/bildirim yok (9 durum)
+ok   gezinti boyunca konsol hatası/istisna yok
+ok   büyük banka: 30 sınav × 80 = 2.400 soru, 600 sayfa görüntüsü
+ok   tohumlama doğrulandı: depoda 2.400 soru, 600 sayfa görüntüsü
+not  IndexedDB/depolama kullanımı ≈ 20.4 MB (tahmin; sayfa görüntüleri ~30.000 bayt × 600)
+not  [360×640 açık] Soru bankası ekranı ilk çizimi: 158, 164, 171 ms
+ok   [360×640 açık] Soru bankası ekranı ilk çizimi (2.400 soru): ortanca 164 ms ≤ 1000 ms
+not  [360×640 açık] Soru modu açılışı: 62, 54, 55 ms
+ok   [360×640 açık] Soru modu açılışı (2.400 soru): ortanca 55 ms ≤ 1000 ms
+not  [360×640 koyu+azalt] Soru bankası ekranı ilk çizimi: 166, 163, 161 ms
+ok   [360×640 koyu+azalt] Soru bankası ekranı ilk çizimi (2.400 soru): ortanca 163 ms ≤ 1000 ms
+not  [360×640 koyu+azalt] Soru modu açılışı: 56, 55, 43 ms
+ok   [360×640 koyu+azalt] Soru modu açılışı (2.400 soru): ortanca 55 ms ≤ 1000 ms
+not  [390×844 açık] Soru bankası ekranı ilk çizimi: 176, 155, 159 ms
+ok   [390×844 açık] Soru bankası ekranı ilk çizimi (2.400 soru): ortanca 159 ms ≤ 1000 ms
+not  [390×844 açık] Soru modu açılışı: 47, 43, 55 ms
+ok   [390×844 açık] Soru modu açılışı (2.400 soru): ortanca 47 ms ≤ 1000 ms
+not  [390×844 koyu+azalt] Soru bankası ekranı ilk çizimi: 164, 159, 146 ms
+ok   [390×844 koyu+azalt] Soru bankası ekranı ilk çizimi (2.400 soru): ortanca 159 ms ≤ 1000 ms
+not  [390×844 koyu+azalt] Soru modu açılışı: 57, 56, 56 ms
+ok   [390×844 koyu+azalt] Soru modu açılışı (2.400 soru): ortanca 56 ms ≤ 1000 ms
+ok   büyük bankada konsol hatası/istisna yok
+
+27/27 geçti
+SONUÇ: PASS
+
+[çıkış 0, 22.7 sn]

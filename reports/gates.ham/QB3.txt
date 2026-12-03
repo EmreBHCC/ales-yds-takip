@@ -1,0 +1,43 @@
+$ node.exe test/gate-qb3-cumle.mjs
+# QB3 cümle: PDF seç → sayfa seç → çıkar → onayla → Soru modu → Ayrıldım → test PDF → cevap yükle → sonuç
+ok   sorular çıktı: rapor "77/80 soru bulundu" (son sayfa seçici dışı)
+ok   dışarıda bırakılan son sayfanın soruları bankaya girmedi
+ok   doğrulama ekranı açık
+ok   cevap anahtarı uygulandı: bulunan her sorunun cevabı doğru harf
+ok   tümü onaylandı (#sb-ozet "77 soru · 77 onaylı")
+ok   Bugün: <a id="soru-modu-ac" href="#soru-modu">Soru modu</a>, ≥48 px, Boşluk düğmesinin yanında
+ok   Soru modunda sekme çubuğu/oyun katmanı kapalı (tam ekran rota)
+ok   kuyruk kuruldu: 77 soru
+ok   karışık: kuyruk numara sırasında değil
+ok   #sm-soru kuyruğun başındaki sorunun metnini gösterir
+ok   5 şık düğmesi (A..E), her biri ≥ 48 px yüksek
+ok   #sm-sayac başlangıçta "bugün 0 soru"
+ok   #sm-ayrildim ("Ayrıldım") her an görünür
+ok   Ayrıldım: "Soru seni bekliyor" (#sm-ayrildi) ve #sm-don görünür
+ok   geri dönünce aynı soru en başta (#sm-soru metni aynı)
+ok   kuyruk başı aynı (meta/tekli.sira[0])
+ok   Ayrıldım hiçbir sayaçta iz bırakmadı: soruKayit aynı, #sm-sayac aynı
+ok   Ayrıldım soruyu cevaplanmış saymadı (denemeler kaydında cevap yok)
+ok   doğru şık seçilince anında .dogru işaretlenir
+ok   #sm-sayac "bugün 1 soru"
+ok   durum.soruKayit: tek gün toplam kaydı, soru 1, kaynak "sb"
+ok   #sm-sonraki sıradaki soruya geçer (kuyruk başı artık ikinci soru)
+ok   önizleme: başlıkta test kimliği T-NNNN ve "10 soru"
+ok   önizleme: 10 .pdf-soru, .pdf-optik var, #pdf-yazdir var, cevap anahtarı yok (varsayılan kapalı)
+ok   testler kaydı: kimlik, 10 soru sırası, kip "pdf", anahtarDahil false
+ok   #sbc-test: yeni test en üstte
+ok   sonuç: 6 doğru, 3 yanlış, 1 boş
+ok   sonuçta YDS puanı Logic.ydsPuan(6, 10) ile aynı
+ok   ilk yüklemede "güncellendi" yok
+ok   #sbc-sonuc role=status
+ok   #sbc-izgara: 1..N optik form ızgarası (10 soru × 5 = 50 .sbc-sik[data-no][data-harf])
+ok   soruKayit: "sb-<testId>" tek kayıt, soru = 9 (cevaplanan, boş değil)
+ok   aynı testin ikinci yüklemesi "güncellendi" der ve yeni sonuç 7 doğru, 3 yanlış, 0 boş
+ok   ikinci yükleme çift saymadı: "sb-<testId>" hâlâ TEK kayıt, soru = 10 (üzerine yazıldı)
+ok   toplam: Soru modunda 1 + testte 10 = 11 (hiçbir şey iki kez sayılmadı)
+ok   konsol hatası/istisna yok
+
+36/36 geçti
+SONUÇ: PASS
+
+[çıkış 0, 4.5 sn]

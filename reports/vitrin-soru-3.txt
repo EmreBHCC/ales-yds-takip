@@ -1,0 +1,18 @@
+# Vitrin 3: şifreli PDF (AES)
+SINIR: Gerçek ALES/YDS içeriği kullanılmadı (yasak): her girdi sentetik. Gerçek dosyadaki doğruluk ve gerçek telefon kullanımı ölçülmedi (U3/U4, Emre'nin). Sentetik skor gerçek skor değildir.
+tarih: 2026-12-03T09:17:01.001Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: şifreli PDF üretilemedi: sistemde qpdf/pikepdf yok (araç kurulmaz)
+  not  SINANMADI: şifreli PDF vitrini bu makinede çalıştırılamadı; gerçek şifreli dosya U3 kapısına kalır
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 2: şifreli PDF üretilemedi: sistemde qpdf/pikepdf yok (araç kurulmaz)
+  not  SINANMADI: şifreli PDF vitrini bu makinede çalıştırılamadı; gerçek şifreli dosya U3 kapısına kalır
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

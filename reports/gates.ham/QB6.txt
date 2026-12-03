@@ -1,0 +1,31 @@
+$ node.exe test/gate-qb6-cevrimdisi.mjs
+# QB6 çevrimdışı + ağ izleme: PDF okuma, OCR, Soru modu çevrimdışı; dış istek yok; vendor önbelleği sürüme bağlı
+ok   sw.js'de `var SURUM = '...'` satırı var
+ok   service worker etkinleşir
+ok   sayfa SW kontrolü altında
+ok   çevrimiçi: metin PDF "80/80 soru bulundu"
+ok   çevrimiçi: OCR tamamlandı (ocrSayac ≥ 1)
+ok   çevrimiçi: Soru modu soru gösterir
+ok   çevrimiçi kullanım boyunca ağ günlüğünde aynı kaynak dışına tek istek yok (sayfa + Worker)
+not  çevrimiçi turda ağ günlüğü: 79 istek, 30 Worker isteği
+ok   önbellek ales-yds-takip-<SURUM> ve yalnız bir tane
+ok   vendor dosyaları (pdf.js, tesseract) ilk kullanımda bu sürümün önbelleğine girdi
+ok   çevrimdışı açılış: Soru çöz sekmesi yüklenir
+ok   çevrimdışı: çevrimiçi içe aktarılan banka duruyor (#sb-ozet ≥ 80 soru)
+ok   çevrimdışı: metin PDF "80/80 soru bulundu" (pdf.js ağsız)
+ok   çevrimdışı: OCR gerçekten çalıştı (ocrSayac = 1)
+ok   çevrimdışı OCR metni üretti (sayfa kaydı yöntem "ocr", kelime doğruluğu ≥ 0,5: ağsız çalıştığının işareti)
+ok   çevrimdışı: Soru modu soru gösterir
+ok   çevrimdışı: Soru modunda cevap kaydedilir (#sm-sayac "bugün 1 soru")
+ok   çevrimdışıyken sunucuya (sw.js dışında) istek gitmedi: pdf.js, OCR ve uygulama önbellekten
+ok   çevrimdışı çalışma boyunca ağ günlüğünde aynı kaynak dışına tek istek yok (sayfa + Worker)
+ok   yeni sürüm yüklenince yeni önbellek oluşur
+ok   yeni SW etkinleşince yalnız yeni sürümün önbelleği kalır, eskisi silinir
+ok   eski sürümün vendor kayıtları hiçbir önbellekte kalmadı (vendor önbelleği sürüme bağlı)
+ok   sürüm değişiminden sonra banka duruyor (IndexedDB silinmedi)
+ok   konsol hatası/istisna yok
+
+23/23 geçti
+SONUÇ: PASS
+
+[çıkış 0, 13.1 sn]

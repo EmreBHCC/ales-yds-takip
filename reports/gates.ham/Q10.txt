@@ -1,0 +1,73 @@
+$ node.exe --test --test-reporter=tap test/gate-q10-kacis.test.js
+TAP version 13
+# Subtest: Q10 taslak soru çözülebilir: hepsi taslak bankada Soru modu soruyu verir, cevap yazılır (anahtarsız → dogru null, hata yok), kuyruk ilerler
+ok 1 - Q10 taslak soru çözülebilir: hepsi taslak bankada Soru modu soruyu verir, cevap yazılır (anahtarsız → dogru null, hata yok), kuyruk ilerler
+  ---
+  duration_ms: 6.2851
+  ...
+# Subtest: Q10 taslak soru testte de çözülür: varsayılan süzgeçte taslaklar gelir, testCevapYukle çalışır (anahtarsız soru anahtarsiz sayılır, kilit yok); taslaksiz süzgeci hepsi taslaksa { hata } döner ama istisna değil ve süzgeçsiz akış sürer
+ok 2 - Q10 taslak soru testte de çözülür: varsayılan süzgeçte taslaklar gelir, testCevapYukle çalışır (anahtarsız soru anahtarsiz sayılır, kilit yok); taslaksiz süzgeci hepsi taslaksa { hata } döner ama istisna değil ve süzgeçsiz akış sürer
+  ---
+  duration_ms: 2.1514
+  ...
+# Subtest: Q10 eksik numara kilitlemez: rapor eksik numarayı söyler, sorulariCikar hata dönmez, kalan sorular çözülebilir ve onaylanabilir
+ok 3 - Q10 eksik numara kilitlemez: rapor eksik numarayı söyler, sorulariCikar hata dönmez, kalan sorular çözülebilir ve onaylanabilir
+  ---
+  duration_ms: 2.9964
+  ...
+# Subtest: Q10 şık sayısı ≠ 5 kilitlemez: uyarılı soru bankada kalır, çözülür, tek tek ve toplu onaylanır (uyarıya rağmen), onaylanınca şüpheli listesinden çıkar
+ok 4 - Q10 şık sayısı ≠ 5 kilitlemez: uyarılı soru bankada kalır, çözülür, tek tek ve toplu onaylanır (uyarıya rağmen), onaylanınca şüpheli listesinden çıkar
+  ---
+  duration_ms: 2.2769
+  ...
+# Subtest: Q10 şık eksik soru Soru modunda çözülür: 4 şıklı soruya cevap verilir (hata yok), soru kuyruktan düşer, sayaç artar
+ok 5 - Q10 şık eksik soru Soru modunda çözülür: 4 şıklı soruya cevap verilir (hata yok), soru kuyruktan düşer, sayaç artar
+  ---
+  duration_ms: 1.4452
+  ...
+# Subtest: Q10 düşük OCR güveni kilitlemez: rapor düşük güvenli soruları sayar, soru bankada ve çözülebilir, hepsi onaylanabilir
+ok 6 - Q10 düşük OCR güveni kilitlemez: rapor düşük güvenli soruları sayar, soru bankada ve çözülebilir, hepsi onaylanabilir
+  ---
+  duration_ms: 1.9817
+  ...
+# Subtest: Q10 tüm uyarılar birden (eksik + çift + şık eksik + düşük güven + kısa gövde): ayrıştırıcı ve akış normal döner, hiçbir soru düşmez, ozet hepsini söyler
+ok 7 - Q10 tüm uyarılar birden (eksik + çift + şık eksik + düşük güven + kısa gövde): ayrıştırıcı ve akış normal döner, hiçbir soru düşmez, ozet hepsini söyler
+  ---
+  duration_ms: 2.9898
+  ...
+# Subtest: Q10 anahtar sayı uyuşmazlığı kilitlemez: 80 soruya 3 harf → uyarı + 3 cevap uygulanır, kalanı cevap: null; fazla harf ve bozuk parça da toptan reddetmez
+ok 8 - Q10 anahtar sayı uyuşmazlığı kilitlemez: 80 soruya 3 harf → uyarı + 3 cevap uygulanır, kalanı cevap: null; fazla harf ve bozuk parça da toptan reddetmez
+  ---
+  duration_ms: 6.1369
+  ...
+# Subtest: Q10 test cevabı sayı uyuşmazlığı (az, fazla, bozuk) kilitlemez: uyarı döner, sonuç hesaplanır, kayıt yazılır
+ok 9 - Q10 test cevabı sayı uyuşmazlığı (az, fazla, bozuk) kilitlemez: uyarı döner, sonuç hesaplanır, kayıt yazılır
+  ---
+  duration_ms: 3.3366
+  ...
+# Subtest: Q10 paket çakışması kilitlemez: aynı kimlikli farklı içerikli paket uyarıyla uygulanır (hata yok, istisna yok), çift kayıt olmaz, sonrasında akış sürer
+ok 10 - Q10 paket çakışması kilitlemez: aynı kimlikli farklı içerikli paket uyarıyla uygulanır (hata yok, istisna yok), çift kayıt olmaz, sonrasında akış sürer
+  ---
+  duration_ms: 4.0606
+  ...
+# Subtest: Q10 sert hata yok: geçersiz kimlik/girdiyle çağrılan HİÇBİR akış istisna fırlatmaz (boş ve dolu bankada); sonra normal akış sürer (kilit yok)
+ok 11 - Q10 sert hata yok: geçersiz kimlik/girdiyle çağrılan HİÇBİR akış istisna fırlatmaz (boş ve dolu bankada); sonra normal akış sürer (kilit yok)
+  ---
+  duration_ms: 2.8914
+  ...
+# Subtest: Q10 ayrıştırıcı ve saf yardımcılar sert hata vermez: anlamsız metin, dev sayılar, yalnız şık satırları, kafa karıştırıcı başlıklar → istisna yok, düzgün biçimli rapor
+ok 12 - Q10 ayrıştırıcı ve saf yardımcılar sert hata vermez: anlamsız metin, dev sayılar, yalnız şık satırları, kafa karıştırıcı başlıklar → istisna yok, düzgün biçimli rapor
+  ---
+  duration_ms: 2.9348
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.6302
+
+[çıkış 0, 0.2 sn]

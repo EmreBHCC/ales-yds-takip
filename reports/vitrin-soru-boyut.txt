@@ -1,0 +1,42 @@
+# Boyut vitrini: 30 sınav × 80 = 2.400 soru + 600 küçültülmüş sayfa görüntüsü
+SINIR: Gerçek ALES/YDS içeriği kullanılmadı (yasak): her girdi sentetik. Gerçek dosyadaki doğruluk ve gerçek telefon kullanımı ölçülmedi (U3/U4, Emre'nin). Sentetik skor gerçek skor değildir.
+tarih: 2026-12-03T09:17:18.603Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: banka tohumlandı
+  ölçüm tohumlama ms = 2391
+  ölçüm soru = 2400
+  ölçüm sayfa görüntüsü = 600
+  ölçüm sayfa görüntüleri toplam bayt = 18000000
+  ölçüm IndexedDB/depolama kullanımı (storage.estimate, tahmin) MB = 20
+  ölçüm metin kayıtları (JSON bayt, soru+paragraf+sınav) = 1399471
+  ölçüm Soru bankası ekranı ilk çizimi ms (3 ölçüm) = [145,130,142]
+  ölçüm Soru bankası ekranı ilk çizimi ortanca ms = 142
+  ok   Soru bankası ekranı ilk çizimi: ortanca ≤ 1000 ms
+  ölçüm Soru modu açılışı ms (3 ölçüm) = [70,56,52]
+  ölçüm Soru modu açılışı ortanca ms = 56
+  ok   Soru modu açılışı: ortanca ≤ 1000 ms
+  not  Emre telefonunda test YOK: ölçüm masaüstü headless Chrome'dadır; telefondaki süre farklı olacaktır.
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 2: banka tohumlandı
+  ölçüm tohumlama ms = 2422
+  ölçüm soru = 2400
+  ölçüm sayfa görüntüsü = 600
+  ölçüm sayfa görüntüleri toplam bayt = 18000000
+  ölçüm IndexedDB/depolama kullanımı (storage.estimate, tahmin) MB = 20
+  ölçüm metin kayıtları (JSON bayt, soru+paragraf+sınav) = 1399471
+  ölçüm Soru bankası ekranı ilk çizimi ms (3 ölçüm) = [132,138,134]
+  ölçüm Soru bankası ekranı ilk çizimi ortanca ms = 134
+  ok   Soru bankası ekranı ilk çizimi: ortanca ≤ 1000 ms
+  ölçüm Soru modu açılışı ms (3 ölçüm) = [72,52,51]
+  ölçüm Soru modu açılışı ortanca ms = 52
+  ok   Soru modu açılışı: ortanca ≤ 1000 ms
+  not  Emre telefonunda test YOK: ölçüm masaüstü headless Chrome'dadır; telefondaki süre farklı olacaktır.
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

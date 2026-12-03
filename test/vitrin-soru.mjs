@@ -172,7 +172,7 @@ await senaryo('vitrin-soru-4.txt', 'Vitrin 4: telefon günü (5 soru, 2 Ayrıld�
   R.adim('5 soruluk banka tohumlandı'); R.olc('soru', (await sorular(ctx.s)).length);
   const tarihler = [0, 1, 2].map(g => fx.bugunMetin(g));
   const cevaplanan = [];
-  const bas = async () => { const t = (await depoOku(ctx.s, 'meta')).find(x => x.id === 'tekli'); return t ? t.sira[0] : null; };
+  const bas = async () => { const t = (await depoOku(ctx.s, 'meta')).find(x => x.id === 'tekli'); return t ? (t.sira[t.konum || 0] || null) : null; };
   const cevapla = async () => {
     const id = await bas(); const soru = (await sorular(ctx.s)).find(x => x.id === id);
     await tikla(ctx.s, `#sm-sikler .sm-sik[data-harf="${soru.cevap}"]`);

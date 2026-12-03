@@ -3,42 +3,42 @@ TAP version 13
 # Subtest: A4: BOSLUK_SABIT değerleri sabit yazılı değerlerle aynı (3, 10, 1, 50, 48)
 ok 1 - A4: BOSLUK_SABIT değerleri sabit yazılı değerlerle aynı (3, 10, 1, 50, 48)
   ---
-  duration_ms: 0.7825
+  duration_ms: 0.8697
   ...
 # Subtest: A4: geçerli değerler olduğu gibi, uyarısız
 ok 2 - A4: geçerli değerler olduğu gibi, uyarısız
   ---
-  duration_ms: 0.888
+  duration_ms: 0.8134
   ...
 # Subtest: A4: geçersiz taban → 3/10 + uyarı (boş, undefined, null, NaN, 0, negatif, 51, ondalık, metin, sonsuz)
 ok 3 - A4: geçersiz taban → 3/10 + uyarı (boş, undefined, null, NaN, 0, negatif, 51, ondalık, metin, sonsuz)
   ---
-  duration_ms: 0.8341
+  duration_ms: 0.2369
   ...
 # Subtest: A4: geçersiz hedef → 3/10 + uyarı
 ok 4 - A4: geçersiz hedef → 3/10 + uyarı
   ---
-  duration_ms: 0.1672
+  duration_ms: 0.1483
   ...
 # Subtest: A4: geçerli biri geçersiz diğerini varsayılana indirir (ikisi birlikte)
 ok 5 - A4: geçerli biri geçersiz diğerini varsayılana indirir (ikisi birlikte)
   ---
-  duration_ms: 0.1109
+  duration_ms: 0.1589
   ...
 # Subtest: A4: taban > hedef → 3/10 + uyarı; taban = hedef geçerli
 ok 6 - A4: taban > hedef → 3/10 + uyarı; taban = hedef geçerli
   ---
-  duration_ms: 0.1015
+  duration_ms: 0.1029
   ...
 # Subtest: A4: ham tümüyle eksik (undefined, null, {}, [], metin, sayı): istisna yok, varsayılan + uyarı
 ok 7 - A4: ham tümüyle eksik (undefined, null, {}, [], metin, sayı): istisna yok, varsayılan + uyarı
   ---
-  duration_ms: 0.295
+  duration_ms: 0.2714
   ...
 # Subtest: A4: girdi nesnesi değişmez
 ok 8 - A4: girdi nesnesi değişmez
   ---
-  duration_ms: 0.264
+  duration_ms: 0.249
   ...
 1..8
 # tests 8
@@ -48,6 +48,6 @@ ok 8 - A4: girdi nesnesi değişmez
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 73.1231
+# duration_ms 71.3728
 
 [çıkış 0, 0.1 sn]

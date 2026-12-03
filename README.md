@@ -52,6 +52,8 @@ Statik site olduğu için sunucu yok; senkron Firebase Auth + Firestore ile (üc
 
 Senkron kapalıyken kayıtlar tarayıcıya özeldir. Ayarlar → **Yedeği indir** ile JSON alın, **Yedekten yükle** ile geri getirin. Okunamayan bir kayıt bulunursa üzerine yazılmadan `ales-yds-takip:v1:bozuk` anahtarına kopyalanır. Repoda kişisel puan/veri yoktur.
 
+**Soru bankası:** sorular senin PDF'lerinden cihazında çıkar, repoda soru yok.
+
 ## Geliştirme
 
 `index.html`, `style.css`, `app.js` (arayüz), `logic.js` (saf mantık), `sync.js` + `firebase-config.js` (senkron), `sw.js` + `manifest.webmanifest` (çevrimdışı; çekirdek dosya değişince `node test/surum-guncelle.mjs`).

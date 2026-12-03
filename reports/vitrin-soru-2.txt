@@ -1,0 +1,44 @@
+# Vitrin 2: taranmış sentetik deneme (metin katmansız, OCR, 3 sayfa)
+SINIR: Gerçek ALES/YDS içeriği kullanılmadı (yasak): her girdi sentetik. Gerçek dosyadaki doğruluk ve gerçek telefon kullanımı ölçülmedi (U3/U4, Emre'nin). Sentetik skor gerçek skor değildir.
+tarih: 2026-12-03T09:16:38.030Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: metin katmansız PDF üretildi (sayfa görüntülerinden)
+  ölçüm sayfa = 3
+  ölçüm dpi = 200
+  not  ZAYIF YER: sentetik görüntü temiz, düz ve yüksek çözünürlüklü; gerçek taramalar eğik, gürültülü, bulanık olur ve doğruluk daha düşük çıkar. Bu skor gerçek skor DEĞİLDİR; gerçek doğruluğu Emre U3 kapısında ölçer.
+adım 2: OCR tamamlandı
+  ölçüm toplam süre ms = 8963
+  ölçüm rapor = 29/80 soru bulundu, eksik: 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80
+  ölçüm OCR kelime doğruluğu (sentetik, temiz) = 1
+  ölçüm sayfa güvenleri = [0.94,0.94,0.94]
+  ölçüm OCR süreleri ms (sayfa → ms) = {"1":2898,"2":2724,"3":2569}
+  ölçüm ocrSayac = 3
+  ok   kelime doğruluğu ≥ 0.95 (YALNIZ sentetik)
+  ok   3 sayfa "ocr" yöntemiyle kaydedildi
+  ölçüm OCR sonrası çıkan soru sayısı (3 sayfada 29 soru var) = 29
+  ok   çıkan soruların hepsi taslak
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 3: metin katmansız PDF üretildi (sayfa görüntülerinden)
+  ölçüm sayfa = 3
+  ölçüm dpi = 200
+  not  ZAYIF YER: sentetik görüntü temiz, düz ve yüksek çözünürlüklü; gerçek taramalar eğik, gürültülü, bulanık olur ve doğruluk daha düşük çıkar. Bu skor gerçek skor DEĞİLDİR; gerçek doğruluğu Emre U3 kapısında ölçer.
+adım 4: OCR tamamlandı
+  ölçüm toplam süre ms = 8740
+  ölçüm rapor = 29/80 soru bulundu, eksik: 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80
+  ölçüm OCR kelime doğruluğu (sentetik, temiz) = 1
+  ölçüm sayfa güvenleri = [0.94,0.94,0.94]
+  ölçüm OCR süreleri ms (sayfa → ms) = {"1":2817,"2":2530,"3":2520}
+  ölçüm ocrSayac = 3
+  ok   kelime doğruluğu ≥ 0.95 (YALNIZ sentetik)
+  ok   3 sayfa "ocr" yöntemiyle kaydedildi
+  ölçüm OCR sonrası çıkan soru sayısı (3 sayfada 29 soru var) = 29
+  ok   çıkan soruların hepsi taslak
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

@@ -1,0 +1,78 @@
+$ node.exe --test --test-reporter=tap test/gate-q3-cevap-puan.test.js
+TAP version 13
+# Subtest: Q3 numaralı biçimler (-, ., ), :, boşluk; boşluk/virgül/satır ayraçlı) aynı sonucu verir ve bicim "numarali"
+ok 1 - Q3 numaralı biçimler (-, ., ), :, boşluk; boşluk/virgül/satır ayraçlı) aynı sonucu verir ve bicim "numarali"
+  ---
+  duration_ms: 2.2367
+  ...
+# Subtest: Q3 düz biçimler: "ACEBD", "A C E B D", küçük harf; numarasız giriş 1'den sıralanır, bicim "duz"
+ok 2 - Q3 düz biçimler: "ACEBD", "A C E B D", küçük harf; numarasız giriş 1'den sıralanır, bicim "duz"
+  ---
+  duration_ms: 0.2939
+  ...
+# Subtest: Q3 boş cevap: X, x, -, _ hem düz hem numaralı biçimde null harf olur (bir harf sayılmaz, uyarı değil)
+ok 3 - Q3 boş cevap: X, x, -, _ hem düz hem numaralı biçimde null harf olur (bir harf sayılmaz, uyarı değil)
+  ---
+  duration_ms: 0.1742
+  ...
+# Subtest: Q3 bozuk parça UYARI olur, giriş reddedilmez: geçerli parçalar uygulanır, bozuk numara harf kazanmaz
+ok 4 - Q3 bozuk parça UYARI olur, giriş reddedilmez: geçerli parçalar uygulanır, bozuk numara harf kazanmaz
+  ---
+  duration_ms: 0.3349
+  ...
+# Subtest: Q3 tekrar eden numara: sonuncusu geçerli + "tekrar" uyarısı, numara başına tek kayıt
+ok 5 - Q3 tekrar eden numara: sonuncusu geçerli + "tekrar" uyarısı, numara başına tek kayıt
+  ---
+  duration_ms: 0.157
+  ...
+# Subtest: Q3 sayı uyuşmazlığı: uyarı + yine uygulanır; uyuşunca ya da sayi yokken uyarı yok
+ok 6 - Q3 sayı uyuşmazlığı: uyarı + yine uygulanır; uyuşunca ya da sayi yokken uyarı yok
+  ---
+  duration_ms: 0.2311
+  ...
+# Subtest: Q3 80 soruluk gerçekçi anahtar (5 numaralı biçim + düz) birebir okunur
+ok 7 - Q3 80 soruluk gerçekçi anahtar (5 numaralı biçim + düz) birebir okunur
+  ---
+  duration_ms: 0.4202
+  ...
+# Subtest: Q3 hiçbir giriş istisna fırlatmaz; boş/anlamsız metin → cevaplar [] ve düzgün biçim
+ok 8 - Q3 hiçbir giriş istisna fırlatmaz; boş/anlamsız metin → cevaplar [] ve düzgün biçim
+  ---
+  duration_ms: 3.0234
+  ...
+# Subtest: Q3 puanla YDS 80 soru: puan = Logic.ydsPuan = doğru × 1,25 (her doğru sayısı için), net null; yanlış puanı düşürmez
+ok 9 - Q3 puanla YDS 80 soru: puan = Logic.ydsPuan = doğru × 1,25 (her doğru sayısı için), net null; yanlış puanı düşürmez
+  ---
+  duration_ms: 3.4121
+  ...
+# Subtest: Q3 puanla ALES: net = Logic.alesNet = doğru − yanlış/4 (sayısal ve sözel), puan null
+ok 10 - Q3 puanla ALES: net = Logic.alesNet = doğru − yanlış/4 (sayısal ve sözel), puan null
+  ---
+  duration_ms: 0.505
+  ...
+# Subtest: Q3 puanla: anahtarsız soru (cevap var, anahtar null) doğru/yanlışa girmez, ayrı sayılır; puan paydası yine soru sayısı; boş = cevap null
+ok 11 - Q3 puanla: anahtarsız soru (cevap var, anahtar null) doğru/yanlışa girmez, ayrı sayılır; puan paydası yine soru sayısı; boş = cevap null
+  ---
+  duration_ms: 0.2708
+  ...
+# Subtest: Q3 puanla: boş girdi çökmez (0 soru); anahtarda olmayan kimlik ve eksik cevap anahtarı yok sayılmaz
+ok 12 - Q3 puanla: boş girdi çökmez (0 soru); anahtarda olmayan kimlik ve eksik cevap anahtarı yok sayılmaz
+  ---
+  duration_ms: 0.1329
+  ...
+# Subtest: Q3 uçtan uca: cevapAyristir çıktısı puanla ile birleşince YDS puanı beklenenle aynı (yanlış + boş + doğru karışık)
+ok 13 - Q3 uçtan uca: cevapAyristir çıktısı puanla ile birleşince YDS puanı beklenenle aynı (yanlış + boş + doğru karışık)
+  ---
+  duration_ms: 0.3651
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.4939
+
+[çıkış 0, 0.1 sn]

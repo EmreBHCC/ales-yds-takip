@@ -1,0 +1,29 @@
+$ node.exe test/gate-qb7-paket-tasima.mjs
+# QB7 iki profil: A'da banka kur ve paketi dışa aktar, B'de içe aktar
+ok   iki ayrı Chrome profili (farklı user-data-dir)
+ok   A: 80/80 soru bulundu
+ok   A: #sb-ozet "80 soru · 40 onaylı · 40 taslak"
+ok   A: depoda 80 soru, ≥ 2 deneme (tekli + test), 1 test
+ok   A: #sb-paket-resim kapalı (varsayılan, sayfa görüntüsü yok)
+ok   #sb-paket-disa bir dosya indirdi
+ok   paket geçerli JSON: tur "ales-yds-soru-paketi", surum 1
+ok   paket 80 soru, 3 paragraf, 1 sınav, 1 test içerir; sayfa görüntüsü yok
+ok   paket boyutu makul (< 2 MB: görüntüsüz)
+ok   B: boş banka (#sb-ozet "0 soru")
+ok   B: #sb-paket-sonuc role=status
+ok   B: 80 soru, aynı deneme ve test sayısı
+ok   B: sorular aynı (metin, şıklar, cevap, paragraf bağı, ONAY DURUMU)
+ok   B: onay durumları korundu (40 onaylı, 40 taslak)
+ok   B: paragraflar ve sınav kaydı aynı
+ok   B: denemeler aynı (kimlik, kip, her cevap: soru/seçim/doğru)
+ok   B: test aynı (kimlik, soru sırası, cevap, sonuç)
+ok   B: #sbc-test listesinde T-7207 var (cevap yükleme B'de de mümkün)
+ok   B: aynı paket ikinci kez içe aktarılınca çift kayıt yok (sayılar ve içerik aynı)
+ok   B: Soru modu açılır ve taşınan bir soruyu gösterir
+ok   B: gösterilen soru "Sentetik soru N" (taşınan içerik)
+ok   konsol hatası/istisna yok (A ve B)
+
+22/22 geçti
+SONUÇ: PASS
+
+[çıkış 0, 9.9 sn]

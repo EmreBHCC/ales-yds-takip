@@ -496,3 +496,39 @@ A katmanı: `gate-q1-ayristirici` … `gate-q10-kacis` (`node --test`, Node 22; 
 - **SK5 Ayrıldım hiçbir şey yazmaz:** `tekliAyrildim` depo ve durum yazımı yapmaz; kuyruk baştaki soruyu zaten başta tutar.
 - **SK6 Paketle taşıma:** Firestore alt koleksiyonu kural değişikliği ister (Emre yapacak); şimdilik "Soru paketi" JSON dosyası, sayfa görüntüsü isteğe bağlı (varsayılan kapalı).
 - **SK7 Kütüphane seçimi `vendor/vendor.js` ile sabitlenir:** uygulama kodu yolları dizgi olarak bilir; seçilen sürüm, varyant ve boyut "Sapmalar"da yazılır.
+
+## Sapmalar (Soru bankası)
+
+- **Kütüphane sürümleri ve boyut:** pdf.js 6.5.438 `legacy` derlemesi, tesseract.js 7.0.0, tesseract.js-core 7.0.0 tek varyant `simd-lstm`, tessdata_fast 4.1.0 `eng` + `tur`. `vendor/` toplam 14.654.738 bayt (tavan 20.000.000; kesme sırasındaki 1. madde, `tur`, kesilmedi, sığdı). SHA-256'lar `vendor/SHA256SUMS`'ta, kapı Q8 denetler.
+- **pdf.js yükleme biçimi:** eski H9/A5 kapıları yeni kodda `import(` desenini yasaklar; kapı gevşetilmedi. Modül, `soru-ice.js` içinden `<script type="module" src="soru-pdfjs.js">` ile yüklenir; `soru-pdfjs.js` (vendor dışı, 2 satır) `vendor/pdfjs-6.5.438/pdf.min.mjs`'i içe alıp `window.__soruPdfjs`'e koyar. Sürüm değişirse `vendor/vendor.js` ve `soru-pdfjs.js` birlikte güncellenir.
+- **Metin katmanı eşiği:** sayfada ≥ `METIN_KATMANI_MIN` = 200 karakter ve soru numarası kalıbı varsa doğrudan metin, yoksa 200 dpi OCR (`OCR_DPI`).
+- **OCR süreleri (sentetik, taranmış 3 sayfa, headless Chrome masaüstü, `eng`):** sayfa başına ≈ 2,5-2,9 sn (2.832 / 2.518 / 2.463 ms), toplam ≈ 8,6 sn. Gerçek tarama, eğik/gürültülü sayfa ve telefon bundan yavaş olur; ölçülmedi.
+- **Boyut vitrini (2.400 soru + 600 sayfa görüntüsü, masaüstü headless Chrome):** tohumlama ≈ 2,6 sn; Soru bankası ilk çizimi ortanca 148 ms, Soru modu açılışı ortanca 55 ms (hedef ≤ 1.000); metin kayıtları JSON 1.399.471 bayt, sayfa görüntüleri toplam 18.000.000 bayt (sentetik, sayfa başı ≈ 30 KB), `storage.estimate` ≈ 20 MB (tahmin). Gerçek telefonda sınanmadı.
+- **QB6 (12-03):** OCR/service worker kilitlenmesi yoktu; kök neden dosya seçimi işleyicisinde yeni dosya yüklenirken eski sayfa küçük resimlerinin DOM'da kalmasıydı (kapı yardımcısı onları "yeni dosya hazır" sanıp kapalı düğmeye tıklıyordu). Ürün düzeltmesi: `sayfalar.textContent = ''` (commit 35ea499). Yan etki iyileşme: eski dosyanın seçici resimleri artık yeni dosya okunurken ekranda kalmaz.
+- **Vitrin 4 (12-03):** vitrin dosyası kuyruk başını `meta.tekli.sira[0]` diye okuyordu; ürün `sira`'yı bozmaz, `konum`'u ilerletir (SK5 ile uyumlu). Vitrin `sira[konum]` okuyacak şekilde düzeltildi (test/vitrin-soru.mjs); ürün kodu değişmedi.
+- **Şifreli PDF (AES) vitrini SINANMADI:** sistemde `qpdf` ve `pikepdf` yok (araç kurulmaz). Vitrin dosyası "PASS" yazar çünkü sınanacak bir şey yoktu; bu bir geçiş değildir. pdf.js legacy derlemesi AESV2/AESV3 sınıflarını içerir ama gerçek şifreli dosyayla doğrulanmadı: U3'e kalır.
+- **Çözülmeyen ayrıştırma biçimleri:** tanınmayan blok atılmaz, `taslak` + "ayrıştırılamadı" etiketiyle ham metniyle tutulur. ALES şekil/tablo soruları metinde kaybolur; kaynak sayfa görüntüsü doğrulama ekranında yanındadır.
+
+## Denetim (Soru bankası)
+
+Komut: `node test/gates.mjs` · commit `eb1f2dd` (dal `soru-bankasi`) · 2026-12-03 09:14 UTC · **48 PASS / 0 FAIL / 0 KESİLDİ** · tablo ve ham kanıt: `reports/gates.md`, `reports/gates.json`, `reports/gates.ham/`. Q11 (eski 30 kapı, 29 birim test, ui-smoke 40/40, hedef dondurma) PASS. Kapı koşuları `reports/denemeler.md` "Soru bankası" bölümünde (S1: 42/48, S2: 48/48; bütçe 2/12).
+
+| Kapılar | Sonuç | Kanıt |
+| --- | --- | --- |
+| Q1-Q10 (A katmanı birim) | PASS | `reports/gates.ham/Q1.txt` … `Q10.txt` |
+| Q11 regresyon | PASS | `reports/gates.ham/Q11.txt` |
+| QB1 metin PDF, QB2 OCR, QB3 Emre cümlesi, QB4 PDF çıktısı | PASS | `QB1.txt` … `QB4.txt` |
+| QB5 görünüm, QB6 çevrimdışı, QB7 paket taşıma | PASS | `QB5.txt` … `QB7.txt` |
+
+Vitrinler (`node test/vitrin-soru.mjs`, 360×640 ve 390×844, ham çıktı `reports/vitrin-soru-1.txt` … `-5.txt`, `-boyut.txt`): 1, 2, 4, 5, boyut PASS; **3 (şifreli PDF) SINANMADI**. Vitrin 1: 80/80 soru, 3 paragraf grubu (11-15, 36-40, 61-65), şık tam eşleşme oranı 1.
+
+**Açık maddeler:** U1 (Boşluk modu telefonda), U2 (A01 kelime listesi, bir hafta kota), **U3** (Emre kendi bir deneme PDF'sini yükler, doğrulama ekranında hata oranını kabul edilebilir bulur, soruları çözer), **U4** (Soru modunu iş yerinde bir gün kullanır; test PDF'sinden bir test çözüp cevaplarını yükler). U3 ve U4 makineyle geçilemez. Bu iş "teslim edildi, U1-U4 açık"tır, "bitti" değildir. Emre yapacak: ALES sınav tarihi ve geçmiş puanlar; soru girişinin seriye/XP'ye sayılması kararı; Firestore alt koleksiyonu kural değişikliği (otomatik cihazlar arası senkron için).
+
+**Dürüst sınırlar:** gerçek ALES/YDS PDF'iyle sınanmadı (yasak ve Emre'nin işi, U3); OCR doğruluğu yalnız sentetik, temiz, 200 dpi, İngilizce (gerçek tarama daha düşük çıkar, eşik gerçeğe göre ayarlanmadı); şifreli PDF sınanmadı; gerçek telefonda sınanmadı; Firestore alt koleksiyonu yok, cihazlar arası taşıma elle "Soru paketi" ile.
+
+**Emre'nin yapıştıracağı iki komut (ben çalıştırmadım):**
+
+```
+git checkout main && git merge soru-bankasi
+git push
+```

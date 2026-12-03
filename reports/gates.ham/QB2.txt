@@ -1,0 +1,32 @@
+$ node.exe test/gate-qb2-ocr.mjs
+# QB2 OCR: doğruluk, uzun görev, ilerleme, iptal, devam
+ok   sentetik PDF görüntü tabanlı (ham baytta /Subtype /Image var, /Font yok)
+ok   taranmış PDF 3 sayfa, ~200 dpi
+ok   window.__soru.ice.ocrSayac sayaç olarak var (0)
+ok   #sb-ilerleme sayfa sayısını söyler ("Sayfa n/3")
+ok   #sb-ilerleme yöntemi söyler ("· OCR")
+ok   #sb-ilerleme role=progressbar
+ok   sayfalar: 3 kayıt, hepsi yöntem "ocr" ve güven 0..1
+ok   OCR kelime doğruluğu ≥ 0.95 (sentetik, 200 dpi, İngilizce; gerçek tarama daha düşük çıkar)
+not  OCR doğruluğu = 100% (sentetik temiz görüntü; gerçek doğruluk U3 kapısı, Emre'nin)
+ok   ocrSayac = 3 (her sayfa bir kez OCR'landı)
+ok   window.__soru.ice.ocrSureleri sayfa → ms kaydı tutar
+ok   uzun görev ölçümü çalışıyor (PerformanceObserver longtask destekli)
+not  OCR boyunca 0 uzun görev (>50 ms), en uzunu 0 ms
+ok   OCR sırasında ana iş parçacığında 250 ms üstünde görev yok (OCR Worker'da)
+ok   OCR sürerken #sb-iptal görünür ve etkin
+ok   iptal: OCR durur (iptalden 9 sn sonra yeni sayfa kaydı yok)
+ok   iptal: tüm sayfalar bitmeden durdu (1/3); bitenler kayıtlı
+ok   iptal: arayüz iptalden sonra yanıt verir (#sb-ilerleme ya da #sb-rapor iptali söyler / sayfa donmadı)
+not  iptalde biten sayfa: 1, ocrSayac: 1
+ok   yeniden yüklemeden sonra ocrSayac 0'dan başlar
+ok   yeniden yükleme: 1 biten sayfa depoda duruyor
+ok   devam: ocrSayac = 2 (yalnız eksik sayfalar OCR'landı, biten 1 sayfa tekrarlanmadı)
+ok   devam: aynı imza aynı sınavı sürdürdü (tek "Sentetik tarama B" sınavı, 3 sayfa kaydı)
+ok   devamdan sonra da doğruluk ≥ hedef (yarım kalan sayfa bozuk kaydedilmedi)
+ok   konsol hatası/istisna yok
+
+22/22 geçti
+SONUÇ: PASS
+
+[çıkış 0, 32.7 sn]

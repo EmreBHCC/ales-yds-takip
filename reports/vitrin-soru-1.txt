@@ -1,0 +1,56 @@
+# Vitrin 1: metin katmanlı sentetik deneme (80 soru, iki sütun, 3 paragraf)
+SINIR: Gerçek ALES/YDS içeriği kullanılmadı (yasak): her girdi sentetik. Gerçek dosyadaki doğruluk ve gerçek telefon kullanımı ölçülmedi (U3/U4, Emre'nin). Sentetik skor gerçek skor değildir.
+tarih: 2026-12-03T09:16:27.027Z
+
+
+## ekran 360×640 (mobil)
+  ölçüm ekran = 360×640
+adım 1: sentetik PDF üretildi (Chrome printToPDF)
+  ölçüm sayfa = 9
+  ölçüm ilk sayfadaki soru = 10
+adım 2: PDF seçildi, tüm sayfalar işaretli, "Soruları çıkar"
+  ölçüm süre ms = 1446
+  ölçüm rapor = 80/80 soru bulundu
+  ok   rapor "80/80 soru bulundu"
+  ölçüm soru = 80
+  ölçüm şık tam eşleşme oranı = 1
+  ok   şık metni tam eşleşme ≥ 0.99
+  ölçüm paragraf grupları = ["11-15","36-40","61-65"]
+  ok   3 paragraf grubu (11-15, 36-40, 61-65), bağlı sorularıyla
+  ok   hepsi taslak (otomatik doğru sayılmadı)
+adım 3: tümü onaylandı
+  ölçüm #sb-ozet = 80 soru · 80 onaylı · 0 taslak · 0 deneme
+adım 4: sekme kapatılıp yeniden açıldı
+  ölçüm #sb-ozet = 80 soru · 80 onaylı · 0 taslak · 0 deneme
+  ok   yeniden açılışta 80 soru, 80 onaylı duruyor
+adım 5: sayfa seçici: ilk sayfa dışarıda
+  ölçüm rapor = 70/80 soru bulundu, eksik: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+  ok   rapor 70/80 der ve ilk sayfanın numaralarını eksik sayar
+  ok   konsol hatası/istisna yok
+
+## ekran 390×844 (mobil)
+  ölçüm ekran = 390×844
+adım 6: sentetik PDF üretildi (Chrome printToPDF)
+  ölçüm sayfa = 9
+  ölçüm ilk sayfadaki soru = 10
+adım 7: PDF seçildi, tüm sayfalar işaretli, "Soruları çıkar"
+  ölçüm süre ms = 1422
+  ölçüm rapor = 80/80 soru bulundu
+  ok   rapor "80/80 soru bulundu"
+  ölçüm soru = 80
+  ölçüm şık tam eşleşme oranı = 1
+  ok   şık metni tam eşleşme ≥ 0.99
+  ölçüm paragraf grupları = ["11-15","36-40","61-65"]
+  ok   3 paragraf grubu (11-15, 36-40, 61-65), bağlı sorularıyla
+  ok   hepsi taslak (otomatik doğru sayılmadı)
+adım 8: tümü onaylandı
+  ölçüm #sb-ozet = 80 soru · 80 onaylı · 0 taslak · 0 deneme
+adım 9: sekme kapatılıp yeniden açıldı
+  ölçüm #sb-ozet = 80 soru · 80 onaylı · 0 taslak · 0 deneme
+  ok   yeniden açılışta 80 soru, 80 onaylı duruyor
+adım 10: sayfa seçici: ilk sayfa dışarıda
+  ölçüm rapor = 70/80 soru bulundu, eksik: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+  ok   rapor 70/80 der ve ilk sayfanın numaralarını eksik sayar
+  ok   konsol hatası/istisna yok
+
+SONUÇ: PASS (0 başarısız kontrol)

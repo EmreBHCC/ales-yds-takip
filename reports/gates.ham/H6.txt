@@ -3,47 +3,47 @@ TAP version 13
 # Subtest: H6: HAVUZ_SABIT dondurulmuş ve değerleri sabit yazılı değerlerle aynı
 ok 1 - H6: HAVUZ_SABIT dondurulmuş ve değerleri sabit yazılı değerlerle aynı
   ---
-  duration_ms: 3.364
+  duration_ms: 3.2326
   ...
 # Subtest: H6: geçerli değerler olduğu gibi, uyarısız (kota 0 dahil)
 ok 2 - H6: geçerli değerler olduğu gibi, uyarısız (kota 0 dahil)
   ---
-  duration_ms: 0.742
+  duration_ms: 0.7251
   ...
 # Subtest: H6: geçersiz KOTA → 10 + uyarı; geçerli ESİK korunur
 ok 3 - H6: geçersiz KOTA → 10 + uyarı; geçerli ESİK korunur
   ---
-  duration_ms: 0.4238
+  duration_ms: 0.3189
   ...
 # Subtest: H6: geçersiz ESİK → 40 + uyarı; geçerli KOTA korunur
 ok 4 - H6: geçersiz ESİK → 40 + uyarı; geçerli KOTA korunur
   ---
-  duration_ms: 0.1817
+  duration_ms: 0.1752
   ...
 # Subtest: H6: iki alan da geçersiz → 10 / 40 ve iki uyarı
 ok 5 - H6: iki alan da geçersiz → 10 / 40 ve iki uyarı
   ---
-  duration_ms: 0.1167
+  duration_ms: 0.122
   ...
 # Subtest: H6: ham tümüyle eksik (undefined, null, {}, [], metin, sayı): istisna yok, 10 / 40 + tek uyarı
 ok 6 - H6: ham tümüyle eksik (undefined, null, {}, [], metin, sayı): istisna yok, 10 / 40 + tek uyarı
   ---
-  duration_ms: 0.271
+  duration_ms: 0.2491
   ...
 # Subtest: H6: girdi nesnesi değişmez
 ok 7 - H6: girdi nesnesi değişmez
   ---
-  duration_ms: 0.2483
+  duration_ms: 0.2397
   ...
 # Subtest: H6: kota 0 geçerlidir ve alma duraksar (neden duraklat, kart yok, aynı nesne)
 ok 8 - H6: kota 0 geçerlidir ve alma duraksar (neden duraklat, kart yok, aynı nesne)
   ---
-  duration_ms: 0.4801
+  duration_ms: 0.4798
   ...
 # Subtest: H6: bozuk kayıtlı ayar kullanıcıyı kilitlemez: alma alan başına varsayılanla sürer
 ok 9 - H6: bozuk kayıtlı ayar kullanıcıyı kilitlemez: alma alan başına varsayılanla sürer
   ---
-  duration_ms: 1.6786
+  duration_ms: 1.7133
   ...
 1..9
 # tests 9
@@ -53,6 +53,6 @@ ok 9 - H6: bozuk kayıtlı ayar kullanıcıyı kilitlemez: alma alan başına va
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 73.1846
+# duration_ms 70.2297
 
 [çıkış 0, 0.1 sn]
