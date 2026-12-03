@@ -176,13 +176,17 @@
   }
   /* Boşluk modu rotası: sekme değil; kapak, sekme çubuğu ve oyun katmanı bu rotada kapalıdır. */
   function bosluRota() { return location.hash === '#bosluk'; }
+  /* Soru bankası rotaları (tam ekran; Boşluk gibi kapak/sekme/oyun katmanı kapalı): soru-modu, soru-test, soru-kart, soru-pdf. */
+  function soruRota() { var m = /^#(soru-modu|soru-test|soru-kart|soru-pdf)$/.exec(location.hash || ''); return m ? m[1] : null; }
   var bosluktaydi = false;
   function ciz() {
     if (zamanlayiciTik) { clearInterval(zamanlayiciTik); zamanlayiciTik = null; }
     var bosluk = bosluRota();
     if (bosluk && !bosluktaydi) bosluOturumSifirla(); // girişte "Göster", geri bildirim, ekstra kuyruğu bellekte kalmaz
     bosluktaydi = bosluk;
-    document.body.classList.toggle('bosluk-modu', bosluk);
+    var soruR = soruRota();
+    document.body.classList.toggle('bosluk-modu', bosluk || !!soruR);
+    document.body.classList.toggle('soru-rota', !!soruR);
     var k = aktifSekme();
     var nav = document.getElementById('nav'), eskiKayma = nav.scrollLeft; nav.textContent = '';
     SEKMELER.forEach(function (s) {
@@ -227,6 +231,14 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sekmeKaydir);
     tema(); hareketUygula();
     var ana = document.getElementById('ana');
+    if (soruR) {
+      // Soru bankası rotası: oyun katmanı (bildirim, konfeti) çalışmaz; ekranı soru-ekran.js + kayıtlı rota dosyaları çizer.
+      bildirimTemizle();
+      ana.textContent = '';
+      ana.appendChild(window.SoruEkran.rotaCiz(soruR));
+      uyar();
+      return;
+    }
     if (bosluk) {
       // Boşluk modu: oyun katmanı (seviye/rozet bildirimi, konfeti) çalışmaz; oyunHafiza dokunulmaz, bildirim Bugün'e dönünce gelir.
       bildirimTemizle();
@@ -453,6 +465,7 @@
   function ekranBugun() {
     var bg = bugun(), kok = h('div');
     kok.appendChild(bosluGiris(bg));
+    kok.appendChild(h('a', { id: 'soru-modu-ac', 'class': 'soru-ac', href: '#soru-modu' }, h('strong', {}, 'Soru modu'), h('span', { 'class': 'soluk' }, ' · tek soru, karışık sıra')));
     kok.appendChild(h('h2', {}, 'Bugün'));
     var bas = kartBasvuru(bg); if (bas) kok.appendChild(bas);
     kok.appendChild(kartPlan(bg));
@@ -628,6 +641,7 @@
     var oneri = h('datalist', { id: 'soru-konu-oneri' });
     KONULAR.forEach(function (g) { g.konular.forEach(function (k) { oneri.appendChild(h('option', { value: k })); }); });
     kok.appendChild(oneri);
+    kok.appendChild(window.SoruEkran.banka()); // Soru bankası bölümü (soru-ekran.js + panel dosyaları)
 
     // Tek soru kronometresi
     var sinavSec = h('select', {}, secenekler(CALISMA_ALANLARI, 'yds'));
@@ -1350,13 +1364,26 @@
   var EKRANLAR = { bugun: ekranBugun, calis: ekranCalis, soru: ekranSoru, deneme: ekranDeneme, hata: ekranHata, kelime: ekranKelime, konu: ekranKonu, ayar: ekranAyar };
   window.addEventListener('hashchange', function () { havuzSonuc = ''; ciz(); window.scrollTo(0, 0); document.getElementById('ana').focus({ preventScroll: true }); });
   window.__takip = { durum: function () { return durum; } }; // salt okunur kanca: ui-smoke testi
+  /* Soru bankası arayüzü: banka IndexedDB'de (ana durum dışında); yalnız durum okuma/yazma kancası verilir. */
+  function cihazId() {
+    try {
+      var c = localStorage.getItem(L.SORU_SABIT.CIHAZ_ANAHTAR);
+      if (!c) { c = Math.random().toString(36).slice(2, 6); while (c.length < 4) c += '0'; localStorage.setItem(L.SORU_SABIT.CIHAZ_ANAHTAR, c); }
+      return c;
+    } catch (e) { return 'x' + Math.random().toString(36).slice(2, 5); }
+  }
+  window.SoruEkran.kur({
+    h: h, ekle: ekle, durum: function () { return durum; },
+    durumDegistir: function (fn) { var y = fn(durum); if (y) { durum = y; kaydet(); } },
+    kaydet: kaydet, yenile: yenile, bugun: bugun, onayla: onayla, KONULAR: KONULAR, tarihTR: tarihTR, id: id, cihaz: cihazId()
+  });
   havuzAlmaDene(); // açılış: ilk çizimden önce, tek yazım
   ciz();
   /* Gün değişimi: uygulama açık kalmışsa yeni günün kotası gelsin (hepsi L.bugun() ile; alma yoksa yazım ve çizim yok). */
   function gunKontrol() {
     if (!havuzAlmaDene()) return;
     var a = document.activeElement;
-    if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !bosluRota()) yenile();
+    if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !bosluRota() && !soruRota()) yenile();
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) gunKontrol(); });
   window.addEventListener('focus', gunKontrol);
