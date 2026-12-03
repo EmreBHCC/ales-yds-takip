@@ -5,7 +5,7 @@
           bitişik, numara sırasıyla ve paragraflı gelir (paragraf grubu ayrılmaz, `sayi` sınırı da bölmez); tekliSimdiki paragrafı birlikte döner.
    İHLALDE: soru paragrafından kopar (paragraf: null), grup karışır/bölünür, paragraf metni şık ya da soru gövdesine sızar, sayfa sınırında paragraf kaybolur.
    Sentetik veri: test/soru-fixture.js. Modül yoksa require hatası = FAIL.
-   VARSAYIM: paragraf kimliği sinavId+':p'+a+'-'+b (veri modeli), soru.paragraf bu kimliği taşır. tekliSimdiki().paragraf nesne ya da kimlik olabilir (ikisi de kabul).
+   VARSAYIM: paragraf kimliği sinavId+':p'+a+'-'+b (veri modeli), soru.paragraf bu kimliği taşır. tekliSimdiki() soru ve paragraf NESNE (şef kararı).
    VARSAYIM: paragraf başlık satırı bir önceki sorunun E şıkkına sızmaz (başlık satırı blok bitirir). */
 'use strict';
 const test = require('node:test');
@@ -21,7 +21,7 @@ const noyla = (r, no) => r.sorular.filter(s => s.no === no)[0];
 
 test('Q2: "Questions 11-15 are based on..." altındaki 5 soru tek paragrafa bağlanır; paragraf metni/aralığı/başlığı doğru', () => {
   const f = fx.sentetikSayfalar({ soru: 80, paragraflar: PAR }), r = ayristir(f);
-  assert.equal(r.paragraflar.length, 3);
+  assert.equal(r.paragraflar.length, 3); assert.deepEqual(r.ham, [], "paragraf başlığı/cümleleri ham'a düşmemeli");
   PAR.forEach(([a, b]) => {
     const p = r.paragraflar.find(x => x.aralik[0] === a && x.aralik[1] === b);
     assert.ok(p, 'paragraf ' + a + '-' + b + ' yok'); assert.equal(p.id, 'S1:p' + a + '-' + b);
@@ -117,7 +117,8 @@ test('Q2 tekliSimdiki: paragraflı soruda paragraf döner, paragrafsızda null; 
   const gorulen = [];
   for (let i = 0; i < 80; i++) {
     const k = await Akis.tekliSimdiki(ctx); assert.ok(k, i + '. soru yok');
-    const no = noOf(k.soru), pid = k.paragraf ? fx.soruId(k.paragraf) : null;
+    assert.equal(typeof k.soru, 'object'); assert.equal(typeof k.soru.id, 'string'); assert.ok(k.paragraf === null || (typeof k.paragraf === 'object' && typeof k.paragraf.id === 'string' && Array.isArray(k.paragraf.aralik)), 'paragraf nesne ya da null olmalı');
+    const no = noOf(k.soru), pid = k.paragraf ? k.paragraf.id : null;
     const beklenen = PAR.find(([a, b]) => no >= a && no <= b);
     assert.equal(pid, beklenen ? sinavId + ':p' + beklenen[0] + '-' + beklenen[1] : null, 'soru ' + no + ' paragraf bağı');
     gorulen.push(no); await Akis.tekliCevapla(ctx, fx.soruId(k.soru), 'A', 3);

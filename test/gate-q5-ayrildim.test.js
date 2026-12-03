@@ -5,7 +5,7 @@
           adla aç) kuyruk konumunu ve cevapları korur; tekliSonra kayıt yazmaz (yalnız kuyruk, meta deposu).
    İHLALDE: ayrılan soru sayılır (soruKayit/XP/seri artar), ayrılma sessizce bir şey yazar, cevap yeniden açılışta kaybolur, "sonra" cevap kaydı üretir.
    Bellek depo: SoruDepo.ac({ bellek: true, ad }); sahte ctx: test/soru-fixture.js sahteCtx (yazım sayaçlı). Modül yoksa require hatası = FAIL.
-   VARSAYIM: geçersiz seçim = A..E dışı metin/sayı (null/boş seçim sınanmaz); `kalan` semantiği sınanmaz.
+   Şef kararı: geçersiz seçim (null/boş/sayı/çok harf dahil) → { hata }, yazım yok.
    VARSAYIM: tekliSimdiki().soru nesne ya da kimlik olabilir (fx.soruId ikisini de çözer). soruKayit toplamı = kayıtların `soru` alanı toplamı. */
 'use strict';
 const test = require('node:test');
@@ -24,7 +24,7 @@ async function kur(ek) {
   await Akis.tekliKur(ctx, { tohum: 7 });
   return ctx;
 }
-const simdi = async (ctx) => fx.soruId((await Akis.tekliSimdiki(ctx)).soru);
+const simdi = async (ctx) => { const k = await Akis.tekliSimdiki(ctx); assert.equal(typeof k.soru, 'object', 'tekliSimdiki().soru nesne (şef kararı)'); return k.soru.id; };
 
 test('Q5 tekliAyrildim: depo içeriği, durum JSON\'u, soruKayit toplamı, XP ve seri önce/sonra aynı; hiçbir yazım çağrısı yok; baştaki soru başta', async () => {
   const ctx = await kur(), once = { depo: await fx.depoDokum(ctx.depoHam), s: sayaclar(ctx), ilk: await simdi(ctx) };
@@ -89,8 +89,12 @@ test('Q5 tekliSonra: kayıt yazmaz (durum, denemeler, sorular aynı; yalnız met
   assert.equal(meta.sira[meta.sira.length - 1], once.ilk); assert.notEqual(await simdi(ctx), once.ilk); assert.equal(await Akis.tekliSayac(ctx), 0);
 });
 
-test('Q5 geçersiz seçimle tekliCevapla hiçbir şey yazmaz (sözleşme); "Ayrıldım"dan farksız: durum ve depo aynı, soru başta', async () => {
-  const ctx = await kur(), id = await simdi(ctx), once = { d: await fx.depoDokum(ctx.depoHam), s: sayaclar(ctx) };
-  for (const gecersiz of ['Z', 7, 'AB', 'F']) { let r; try { r = await Akis.tekliCevapla(ctx, id, gecersiz, 3); } catch (e) { assert.fail('istisna fırlattı: ' + e.message); } assert.ok(r); }
-  assert.equal(await fx.depoDokum(ctx.depoHam), once.d); assert.deepEqual(sayaclar(ctx), once.s); assert.equal(await simdi(ctx), id);
+test('Q5 geçersiz seçim (null, boş metin, sayı, birden çok harf, A..E dışı) tekliCevapla → { hata } ve HİÇBİR yazım (durum, depo, sayaç); soru başta kalır', async () => {
+  const ctx = await kur(), id = await simdi(ctx), once = { d: await fx.depoDokum(ctx.depoHam), s: sayaclar(ctx) }, yazim = ctx.yazimlar.depo.length, dyazim = ctx.yazimlar.durum;
+  for (const gecersiz of [null, undefined, '', 7, 'AB', 'Z', 'F', 'a ', {}]) {
+    let r; try { r = await Akis.tekliCevapla(ctx, id, gecersiz, 3); } catch (e) { assert.fail('istisna fırlattı: ' + e.message); }
+    assert.ok(r && r.hata, 'hata dönmeli: ' + JSON.stringify(gecersiz));
+  }
+  assert.equal(ctx.yazimlar.depo.length, yazim); assert.equal(ctx.yazimlar.durum, dyazim);
+  assert.equal(await fx.depoDokum(ctx.depoHam), once.d); assert.deepEqual(sayaclar(ctx), once.s); assert.equal(await simdi(ctx), id); assert.equal(await Akis.tekliSayac(ctx), 0);
 });

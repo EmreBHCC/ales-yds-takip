@@ -39,7 +39,7 @@ test('Q7 gidiş-dönüş kayıpsız: A cihazının paketi boş B cihazına aktar
   const { ctx: A } = await kaynak(), paket = JSON.parse(JSON.stringify(await Akis.paketDisa(A, {}))), B = await bosCtx();
   assert.equal(paket.tur, 'ales-yds-soru-paketi'); assert.equal(paket.surum, 1); assert.ok(paket.tarih);
   const r = await Akis.paketIce(B, JSON.stringify(paket));
-  assert.ok(!r.hata, 'hata: ' + r.hata); assert.ok(r.rapor && typeof r.rapor === 'object'); assert.ok(Array.isArray(r.uyarilar));
+  assert.ok(!r.hata, 'hata: ' + r.hata); assert.ok(r.rapor && typeof r.rapor === 'object'); assert.ok(Array.isArray(r.uyarilar)); ['eklendi', 'atlandi', 'korunan', 'uyarilar'].forEach(k => assert.ok(k in r.rapor, 'rapor.' + k + ' yok'));
   assert.deepEqual(await dokum(B), await dokum(A)); assert.deepEqual(await Akis.bankaOzet(B), await Akis.bankaOzet(A));
   const ozet = await Akis.bankaOzet(B); assert.equal(ozet.sinav, 2); assert.equal(ozet.soru, 50); assert.equal(ozet.onayli, 30); assert.equal(ozet.taslak, 20); assert.equal(ozet.paragraf, 1); assert.equal(ozet.test, 1); assert.ok(ozet.deneme >= 2);
 });

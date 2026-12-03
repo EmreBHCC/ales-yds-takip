@@ -5,7 +5,7 @@
           tekliKur/tekliSimdiki/tekliIlerle/tekliSonra/tekliAyrildim girdiyi DEĞİŞTİRMEZ; rastgele(tohum) mulberry32'dir; cozumDurumu son cevabı bulur.
    İHLALDE: soru tekrarlanır, süzgeç dışı soru gelir, sıra girdi sırasına bağlı olur (aynı tohum iki cihazda farklı), boş havuz istisna fırlatır, grup bölünür.
    Modül yoksa require hatası = FAIL.
-   VARSAYIM: `toplam` yalnız sayi'siz çağrıda sira.length'e eşitlenir (sayi'li çağrıda süzgeçten geçen havuz mu, sira mı belirsiz; sınanmaz).
+   Şef kararı: toplam = süzgeçten geçen havuzun soru sayısı (sayi sınırından ÖNCE); sira.length ≤ toplam.
    VARSAYIM: `konu` süzgeci soru.konu === konu (tam eşitlik); `cozulmemis` süzgeci cozum'de kaydı olan her soruyu (dogru/yanlis/cevapsiz) eler. */
 'use strict';
 const test = require('node:test');
@@ -66,7 +66,7 @@ test('Q4 boş havuz çökmez: boş girdi, süzgeç hepsini eler, olmayan konu �
 
 test('Q4 sayi sınırı: tekli sorularda tam sayi kadar; sınır havuzdan büyükse hepsi; tekrar yok; aynı tohum aynı kırpma', () => {
   const tekli = fx.sentetikSoruNesneleri(40).sorular;
-  [1, 5, 17, 40, 100].forEach(n => { const s = Soru.cekilis(tekli, { tohum: 3, sayi: n }).sira; assert.equal(s.length, Math.min(n, 40)); assert.equal(new Set(s).size, s.length); });
+  [1, 5, 17, 40, 100].forEach(n => { const rr = Soru.cekilis(tekli, { tohum: 3, sayi: n }), s = rr.sira; assert.equal(rr.toplam, 40, 'toplam sayi sınırından önceki havuz'); assert.ok(s.length <= rr.toplam); assert.equal(s.length, Math.min(n, 40)); assert.equal(new Set(s).size, s.length); });
   assert.deepEqual(Soru.cekilis(tekli, { tohum: 3, sayi: 10 }).sira, Soru.cekilis(fx.permute(tekli, 8), { tohum: 3, sayi: 10 }).sira);
 });
 
@@ -132,4 +132,30 @@ test('Q4 cozumDurumu: yalnız seçimi dolu cevaplar; son = en büyük t; n = cev
   assert.deepEqual(c.a, { n: 2, son: 'dogru', t: 30 }); assert.deepEqual(c.c, { n: 1, son: 'cevapsiz', t: 12 }); assert.deepEqual(c.d, { n: 2, son: 'yanlis', t: 5 });
   const ters = Soru.cozumDurumu(den.slice().reverse()); assert.deepEqual(ters.a, c.a, 'deneme sırası sonucu değiştirmemeli (t belirler)');
   assert.deepEqual(Soru.cozumDurumu([]), {});
+});
+
+test('Q4 toplam süzgeçli havuzun boyutudur (sayi sınırından ÖNCE): süzgeç + sayi birlikte', () => {
+  const r = cek({ konu: 'Tenses', sayi: 3 }), havuz = idler(s => s.konu === 'Tenses');
+  assert.equal(r.toplam, havuz.length); assert.ok(r.sira.length < r.toplam);
+});
+
+test('Q4 karıştırma gerçekten karıştırır: 60 birimde 40 tohum → farklı sıralar; çıktı ne girdi ne id sırası; ilk/son birim en az 10 farklı değer; konum dağılımı düzgün; aynı tohum aynı sıra', () => {
+  const tekli = fx.sentetikSoruNesneleri(60).sorular, girdiSirasi = id(tekli), idSirali = girdiSirasi.slice().sort();
+  const sirlar = [], ilkler = new Set(), sonlar = new Set();
+  for (let t = 1; t <= 40; t++) {
+    const s = Soru.cekilis(tekli, { tohum: t }).sira; sirlar.push(s.join()); ilkler.add(s[0]); sonlar.add(s[59]);
+    assert.notEqual(s.join(), girdiSirasi.join(), 'tohum ' + t + ' girdi sırasını verdi'); assert.notEqual(s.join(), idSirali.join(), 'tohum ' + t + ' id sırasını verdi');
+    assert.equal(Soru.cekilis(tekli, { tohum: t }).sira.join(), s.join());
+  }
+  assert.equal(new Set(sirlar).size, 40, 'farklı tohumlar aynı sırayı verdi'); assert.ok(ilkler.size >= 10, 'ilk sıradaki birim çeşitliliği: ' + ilkler.size); assert.ok(sonlar.size >= 10, 'son sıradaki birim çeşitliliği: ' + sonlar.size);
+  const ortalamaYer = (hedef) => { let top = 0; for (let t = 1; t <= 40; t++) top += Soru.cekilis(tekli, { tohum: t }).sira.indexOf(hedef); return top / 40; };
+  [girdiSirasi[0], girdiSirasi[59], idSirali[0], idSirali[59]].forEach(h => { const o = ortalamaYer(h); assert.ok(o > 15 && o < 45, h + ' ortalama konumu ' + o + ' (düzgün karışmada ~29.5)'); });
+  const gruplu = fx.sentetikSoruNesneleri(60, { paragraflar: [[1, 5], [6, 10]] }).sorular, bs = new Set();
+  for (let t = 1; t <= 40; t++) bs.add(Soru.cekilis(gruplu, { tohum: t }).sira.join()); assert.ok(bs.size >= 38, 'paragraflı havuzda da karışmalı: ' + bs.size);
+});
+
+test('Q4 karıştırma tüm permütasyonlara ulaşır: 5 birimde 3000 tohum → 120 farklı sıra (Fisher-Yates son adımı eksik/önyargılı olmamalı)', () => {
+  const kucuk = fx.sentetikSoruNesneleri(5).sorular, gor = new Set(), say = {};
+  for (let t = 1; t <= 3000; t++) { const k = Soru.cekilis(kucuk, { tohum: t }).sira.join(); gor.add(k); say[k] = (say[k] || 0) + 1; }
+  assert.equal(gor.size, 120, 'ulaşılan permütasyon: ' + gor.size); const en = Math.max.apply(null, Object.values(say)); assert.ok(en < 70, 'önyargılı dağılım, en sık sıra ' + en + ' kez (beklenen ~25)');
 });

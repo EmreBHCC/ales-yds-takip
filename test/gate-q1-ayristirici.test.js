@@ -7,7 +7,7 @@
             iki sütunlu sayfada satırlar iç içe geçer, 199 karakterlik sayfa "metin" sayılır.
    Sentetik veri: test/soru-fixture.js (gerçek içerik yok). Modül yoksa require hatası = FAIL (SKIP yok).
    VARSAYIM: soru kimliği sinavId+':'+no (sinav 'S1'); çift numaranın ikincisi 'S1:40b'. Soru gövdesi çok satırlıysa parçaların hepsi `metin`de geçer (boşluk normalize).
-   VARSAYIM: `rapor.sicrama` içeriğinin hangi numarayı (atlanan sonrası mı) taşıdığı sözleşmede açık değil: yalnız uzunluğu ve soru uyarısı sınanır. */
+   Şef kararı (Sözleşme açıklamaları): rapor.sicrama = atlanandan sonraki sorunun numarası; şıksız numaralı satır önceki bloğun devamıdır (önceki yoksa ham). */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -74,7 +74,7 @@ test('Q1: numara sıçraması uyarısı atlanan sonrası soruda; sayfa başında
   const r = ayristir(fx.sentetikSayfalar(ASIL));
   assert.ok(noyla(r, 24)[0].uyarilar.includes('numara-sicramasi')); assert.ok(noyla(r, 62)[0].uyarilar.includes('numara-sicramasi'));
   assert.equal(r.sorular.filter(s => s.uyarilar.includes('numara-sicramasi')).length, 2);
-  assert.equal(r.rapor.sicrama.length, 2);
+  assert.deepEqual(r.rapor.sicrama, [24, 62], 'sicrama = atlanandan SONRAKİ sorunun numarası');
   const basta = ayristir(fx.sentetikSayfalar({ soru: 40, eksik: [21], sayfaBasinaSoru: 10 }), { beklenen: 40 });
   assert.deepEqual(basta.rapor.eksik, [21], 'eksik yine raporlanır');
   assert.equal(basta.sorular.filter(s => s.uyarilar.includes('numara-sicramasi')).length, 0, 'yeni sayfa başında sıçrama uyarısı yok');
@@ -109,21 +109,31 @@ test('Q1: cümle içi sayılar soru başı sayılmaz (250. > SORU_NO_UST, "15 ö
   assert.equal(r.sorular.some(s => s.no === 250 || s.no === 15 && s.id !== 'S1:15'), false);
 });
 
-test('Q1: tanınmayan blok kaybolmaz: soru öncesi başlık, kapak sayfası ve şıksız numaralı blok ham/sorular içinde korunur', () => {
+test('Q1: tanınmayan metin kaybolmaz: soru öncesi başlık ve kapak sayfası ham\'a; şıksız numaralı satır önceki bloğun devamı olur', () => {
   const f = fx.sentetikSayfalar({ soru: 10, sayfaBasinaSoru: 5, onSatir: { 1: ['SENTETIK KAPAK satiri alfa', 'sentetik yonerge satiri beta'] }, sonSatirlar: ['11. sentetik siksiz son blok gama'] });
-  const r = ayristir(f, { beklenen: 10 }), hepsi = fx.norm(JSON.stringify({ s: r.sorular, h: r.ham }));
-  ['SENTETIK KAPAK satiri alfa', 'sentetik yonerge satiri beta', 'sentetik siksiz son blok gama'].forEach(t => assert.ok(hepsi.includes(t), 'metin kayboldu: ' + t));
+  const r = ayristir(f, { beklenen: 10 }), hamMetin = fx.norm(JSON.stringify(r.ham));
+  assert.ok(hamMetin.includes('SENTETIK KAPAK satiri alfa') && hamMetin.includes('sentetik yonerge satiri beta'), 'başlık ham\'a girmeli');
   assert.ok(Array.isArray(r.ham) && r.ham.every(h => typeof h.sayfa === 'number' && typeof h.metin === 'string'), 'ham öğeleri { sayfa, metin }');
+  assert.equal(r.sorular.length, 10, 'şıksız numaralı satır ayrı soru olmaz'); assert.ok(!noyla(r, 11).length);
+  assert.ok(fx.norm(JSON.stringify(noyla(r, 10)[0])).includes('sentetik siksiz son blok gama'), 'önceki bloğun devamı olmalı');
   const kapak = Soru.ayristir([{ no: 1, metin: 'Sentetik kapak sayfasi\nsadece sentetik baslik' }, { no: 2, metin: '1. Sentetik tek soru gövdesi uzun\nA) bir\nB) iki\nC) üç\nD) dört\nE) beş' }], { sinav: 'S1' });
   assert.equal(kapak.ham.length >= 1 && kapak.ham[0].sayfa, 1); assert.equal(kapak.sorular.length, 1);
 });
 
-test('Q1: şıksız numaralı blok (başka soru bloğu önünde yok) ayristirilamadi uyarısıyla soru olarak korunur ve raporda sayılır', () => {
+test('Q1: önceki blok yokken şıksız numaralı satır ham\'a girer (kaybolmaz, soru olmaz); yalnız A bulunan tutarsız blok ayristirilamadi + sik-sayisi uyarısıyla korunur', () => {
   const r = Soru.ayristir([{ no: 1, metin: '1. Sentetik şıksız soru gövdesi tek başına\nsentetik devam satırı' }], { sinav: 'S1', beklenen: 1 });
-  const metin = fx.norm(JSON.stringify({ s: r.sorular, h: r.ham }));
-  assert.ok(metin.includes('Sentetik şıksız soru gövdesi tek başına'), 'blok kayboldu');
-  const s = r.sorular.find(x => x.no === 1);
-  if (s) { assert.ok(s.uyarilar.includes('ayristirilamadi')); assert.equal(s.durum, 'taslak'); assert.equal(r.rapor.ayristirilamayan, 1); }
+  assert.equal(r.sorular.length, 0); assert.ok(fx.norm(JSON.stringify(r.ham)).includes('Sentetik şıksız soru gövdesi tek başına') && fx.norm(JSON.stringify(r.ham)).includes('sentetik devam satırı'));
+  const a = Soru.ayristir([{ no: 1, metin: '1. Sentetik yalnız A şıklı soru gövdesi\nA) sentetik bir\nC) sentetik üç\nD) sentetik dört' }], { sinav: 'S1', beklenen: 1 }), s = a.sorular[0];
+  assert.equal(a.sorular.length, 1); assert.ok(s.uyarilar.includes('ayristirilamadi') && s.uyarilar.includes('sik-sayisi')); assert.equal(s.durum, 'taslak'); assert.equal(a.rapor.ayristirilamayan, 1);
+  assert.ok(fx.norm(JSON.stringify(s)).includes('sentetik üç') && fx.norm(JSON.stringify(s)).includes('sentetik dört'), 'metin kaybolmamalı');
+});
+
+test('Q1: A şıkkı soru başından en çok 14 satır sonra olmalı: 14. satırda soru başı, 15. satırda değil (metin yine kaybolmaz)', () => {
+  const NL = String.fromCharCode(10);
+  const uret = (dolgu) => '1. Sentetik uzak şıklı soru gövdesi' + NL + Array.from({ length: dolgu }, (_, i) => 'sentetik dolgu satiri ' + i).join(NL) + NL + ['A) sentetik bir', 'B) sentetik iki', 'C) sentetik üç', 'D) sentetik dört', 'E) sentetik beş'].join(NL);
+  const tam = Soru.ayristir([{ no: 1, metin: uret(13) }], { sinav: 'S1', beklenen: 1 }), uzak = Soru.ayristir([{ no: 1, metin: uret(14) }], { sinav: 'S1', beklenen: 1 });
+  assert.equal(tam.sorular.length, 1, 'A tam 14. satırda: soru başı sayılmalı'); assert.equal(tam.sorular[0].sikSayisi, 5);
+  assert.equal(uzak.sorular.length, 0, 'A 15. satırda: soru başı sayılmamalı'); assert.ok(fx.norm(JSON.stringify(uzak.ham)).includes('Sentetik uzak şıklı soru gövdesi'), "metin ham'da korunmalı");
 });
 
 test('Q1: kısa gövde (11 karakter) "kisa" uyarısı, 12 karakter uyarısız; ozet "çok kısa: …" der', () => {

@@ -90,10 +90,12 @@ test('Q6 yanlış girişi düzeltmek mümkün: ikinci yükleme eski cevapları e
   assert.equal(kayitlar(ctx, t)[0].soru, 4, 'daha az cevap girilince kayıt küçülür (üzerine yazma, toplama değil)'); assert.equal(r3.sonuc.bos, 16);
 });
 
-test('Q6 cevap girdisi nesne ({soruId: harf}) de kabul edilir ve metinle aynı sonucu verir; uyuşmazlık uyarı döner, kilit yok', async () => {
+test('Q6 cevap girdisi nesne: anahtar soru kimliği ya da testteki sıra numarası (ikisi de metinle aynı sonuç, tek kayıt); uyuşmazlık uyarı döner, kilit yok', async () => {
   const { ctx } = await kur(30), t = await Akis.testHazirla(ctx, { sayi: 10, filtre: {}, tohum: 5, kip: 'pdf' }), dizi = cevapDizisi(t, 6, 2);
-  const nesne = {}; t.sorular.forEach((id, i) => { nesne[id] = dizi[i]; });
-  const a = await Akis.testCevapYukle(ctx, t.id, nesne); assert.ok(!a.hata); assert.deepEqual([a.sonuc.dogru, a.sonuc.yanlis, a.sonuc.bos], [6, 2, 2]);
+  const kimlikli = {}, sirali = {}; t.sorular.forEach((id, i) => { kimlikli[id] = dizi[i]; sirali[i + 1] = dizi[i]; });
+  const a = await Akis.testCevapYukle(ctx, t.id, kimlikli), b = await Akis.testCevapYukle(ctx, t.id, sirali), c = await Akis.testCevapYukle(ctx, t.id, metinOf(dizi));
+  [a, b, c].forEach(r => { assert.ok(!r.hata); assert.deepEqual([r.sonuc.dogru, r.sonuc.yanlis, r.sonuc.bos, r.sonuc.anahtarsiz, r.sonuc.soru], [6, 2, 2, 0, 10]); assert.equal(r.sonuc.puan, Logic.ydsPuan(6, 10)); });
+  assert.equal(a.guncellendi, false); assert.equal(b.guncellendi, true); assert.equal(c.guncellendi, true); assert.equal(kayitlar(ctx, t).length, 1); assert.equal(kayitlar(ctx, t)[0].soru, 8);
   const kisa = await Akis.testCevapYukle(ctx, t.id, '1-' + dizi[0] + ' 2-' + dizi[1] + ' 3-' + dizi[2]);
   assert.ok(!kisa.hata && Array.isArray(kisa.uyarilar) && kisa.uyarilar.some(u => u.tur === 'sayi-uyusmuyor'), 'sayı uyuşmazlığı uyarısı beklenir, kilit değil');
   assert.equal(kisa.sonuc.bos, 7); assert.equal(kayitlar(ctx, t).length, 1);

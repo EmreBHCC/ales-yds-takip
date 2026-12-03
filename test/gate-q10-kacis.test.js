@@ -61,7 +61,7 @@ test('Q10 şık sayısı ≠ 5 kilitlemez: uyarılı soru bankada kalır, çöz�
   await Akis.soruGuncelle(ctx, s5.id, { sik: { A: 'a', B: 'b', C: 'c', D: 'd', E: 'e' } });
   const duz = await ctx.depoHam.al('sorular', s5.id); assert.equal(duz.durum, 'taslak', 'soruGuncelle durumu değiştirmez'); assert.ok(!(await Akis.onayla(ctx, s5.id)).hata);
   const onayli = await ctx.depoHam.al('sorular', s5.id); assert.equal(onayli.durum, 'onayli'); assert.ok(!Soru.supheliMi(onayli), 'onaylı soru şüpheli değil (uyarı kalsa da)');
-  assert.ok(await Akis.tumunuOnayla(ctx, id) >= 19, 'kalan 19 soru (uyarılı olanlar dahil) onaylanır'); assert.ok((await ctx.depoHam.hepsi('sorular')).filter(s => s.sinav === id).every(s => s.durum === 'onayli'), 'tumunuOnayla uyarılı soruyu atladı');
+  assert.equal(await Akis.tumunuOnayla(ctx, id), 19, 'o çağrıda yeni onaylanan: kalan 19 soru (uyarılı olanlar dahil)'); assert.equal(await Akis.tumunuOnayla(ctx, id), 0, 'hepsi zaten onaylı → 0'); assert.ok((await ctx.depoHam.hepsi('sorular')).filter(s => s.sinav === id).every(s => s.durum === 'onayli'), 'tumunuOnayla uyarılı soruyu atladı');
   await Akis.tekliKur(ctx, { tohum: 4 }); for (let i = 0; i < 3; i++) assert.ok(!(await Akis.tekliCevapla(ctx, await simdi(ctx), 'A', 2)).hata);
 });
 
