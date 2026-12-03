@@ -10,7 +10,7 @@
    - İki sütun (OCR): sayfa önce küçük bir gri kopyada taranır; ortada belirgin boş bir dikey şerit varsa sayfa iki yarıya bölünür ve yarılar
      sırayla (sol, sağ) okunur. Şerit yoksa tek parça okunur. (Tesseract'ın kendi sayfa bölümlemesi sütun sırasını garanti etmez.)
    - Saklanan sayfa görüntüsü JPEG; genişlik/kalite basamaklı düşürülerek SAYFA_RESIM_UST_BAYT altında kalır.
-   - Ağ çağrısı yok: pdf.js import() ile, tesseract betik etiketiyle ve kendi Worker'ıyla yerel vendor/ dosyalarından yüklenir. */
+   - Ağ çağrısı yok: pdf.js modül etiketiyle (soru-pdfjs.js), tesseract betik etiketiyle ve kendi Worker'ıyla yerel vendor/ dosyalarından yüklenir. */
 (function (root) {
   'use strict';
 
@@ -30,6 +30,15 @@
     return new Promise(function (coz, red) {
       var s = document.createElement('script');
       s.src = yol; s.async = true;
+      s.onload = function () { coz(); };
+      s.onerror = function () { red(new Error('Yüklenemedi: ' + yol)); };
+      document.head.appendChild(s);
+    });
+  }
+  function modulYukle(yol) {
+    return new Promise(function (coz, red) {
+      var s = document.createElement('script');
+      s.type = 'module'; s.src = yol;
       s.onload = function () { coz(); };
       s.onerror = function () { red(new Error('Yüklenemedi: ' + yol)); };
       document.head.appendChild(s);
@@ -66,7 +75,9 @@
   function pdfjsYukle() {
     if (!pdfSoz) {
       pdfSoz = vendorHazir().then(function (V) {
-        return import(mutlak(V.pdfjs.modul)).then(function (m) {
+        return modulYukle('soru-pdfjs.js').then(function () {
+          var m = root.__soruPdfjs;
+          if (!m) throw new Error('pdf.js yüklenemedi');
           m.GlobalWorkerOptions.workerSrc = mutlak(V.pdfjs.worker);
           return m;
         });

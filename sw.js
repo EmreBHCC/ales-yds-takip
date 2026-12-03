@@ -20,6 +20,7 @@ var CEKIRDEK = [
   'soru-depo.js',
   'soru-akis.js',
   'soru-ice.js',
+  'soru-pdfjs.js',
   'soru-ekran.js',
   'soru-coz.js',
   'soru-pdf.js',
