@@ -80,3 +80,9 @@ label.sbp-onay { display: flex; gap: .5rem; align-items: center; min-height: 44p
   #pdf-sayfa .pdf-optik-izgara { column-count: 2; }
   #pdf-sayfa .pdf-anahtar-liste { column-count: 4; }
 }
+
+/* ---------- Dokunma >= 48 px ve pasif düğme kontrastı (QB5) ---------- */
+.sbp button, .sbp select, .sbp input:not([type="file"]), .sbp textarea { min-height: 48px; min-width: 48px; max-width: 100%; }
+.sbp input[type="checkbox"] { width: 48px; height: 48px; flex: none; margin: 0; }
+label.sbp-onay { min-height: 48px; }
+.sbp button:disabled, .sbp button.ana:disabled { opacity: 1; background: var(--yuzey2); color: var(--soluk); border: 2px dashed var(--cizgi); box-shadow: none; cursor: not-allowed; }
