@@ -198,7 +198,7 @@ export async function pdfGeriOku(sayfa, bayt, sunucuUrl) {
     const yol=(p)=>'/'+String(p).replace(/^\\.?\\/+/,'');
     const pdfjs=await import(yol(V.pdfjs.modul));
     pdfjs.GlobalWorkerOptions.workerSrc=yol(V.pdfjs.worker);
-    const doc=await pdfjs.getDocument({data:u8,isEvalSupported:false}).promise;
+    const gorev=pdfjs.getDocument({data:u8,isEvalSupported:false}); const doc=await gorev.promise;
     const OPS=pdfjs.OPS||{}; const resimOps=['paintImageXObject','paintInlineImageXObject','paintImageMaskXObject','paintJpegXObject','paintImageXObjectRepeat','paintImageMaskXObjectRepeat','paintImageMaskXObjectGroup','paintSolidColorImageMask'].map(a=>OPS[a]).filter(x=>typeof x==='number');
     const sayfalar=[];
     for(let i=1;i<=doc.numPages;i++){
@@ -207,7 +207,7 @@ export async function pdfGeriOku(sayfa, bayt, sunucuUrl) {
       const ol=await p.getOperatorList(); const resim=ol.fnArray.some(f=>resimOps.includes(f));
       sayfalar.push({genislik:vp.width,yukseklik:vp.height,ogeler,resim});
     }
-    await doc.destroy();
+    try { if (typeof doc.destroy === 'function') await doc.destroy(); else if (gorev && typeof gorev.destroy === 'function') await gorev.destroy(); } catch (e) {}
     return {sayfalar};`);
 }
 

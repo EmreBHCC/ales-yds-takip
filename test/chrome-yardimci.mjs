@@ -199,7 +199,8 @@ export async function tarayiciBaslat() {
         throw new Error('zaman aşımı: ' + (ad || kosul) + (sonHata ? ' (' + sonHata.message.split('\n')[0] + ')' : ''));
       },
       async _merkez(secici) {
-        const r = await S.calistir(`const e=q(${JSON.stringify(secici)}); if(!e) return {yok:true}; e.scrollIntoView({block:'center'}); await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const b=e.getBoundingClientRect(); const x=b.left+b.width/2, y=b.top+b.height/2; const t=document.elementFromPoint(x,y); return {x,y,w:b.width,h:b.height,kapali:!(t===e||e.contains(t)), neyle: t?(t.id?'#'+t.id:t.tagName):null};`);
+        await gonder('Page.bringToFront'); // ikinci sekme açıldıysa bu sekme gizli olabilir (rAF çalışmaz)
+        const r = await S.calistir(`const e=q(${JSON.stringify(secici)}); if(!e) return {yok:true}; e.scrollIntoView({block:'center'}); await new Promise(r=>{ const z=setTimeout(r,150); requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(z);r();})); }); const b=e.getBoundingClientRect(); const x=b.left+b.width/2, y=b.top+b.height/2; const t=document.elementFromPoint(x,y); return {x,y,w:b.width,h:b.height,kapali:!(t===e||e.contains(t)), neyle: t?(t.id?'#'+t.id:t.tagName):null};`);
         if (r.yok) throw new Error('dokunulacak öğe yok: ' + secici);
         if (r.kapali) throw new Error('öğe başka bir öğenin altında kalıyor (' + secici + ' ← ' + r.neyle + ')');
         return r;

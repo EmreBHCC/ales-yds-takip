@@ -46,6 +46,7 @@ await K.calistir(async () => {
   tarayici = await tarayiciBaslat();
   const s = await tarayici.sayfaAc({ genislik: 1000, yukseklik: 900, mobil: false });
   const okuma = await tarayici.sayfaAc({ genislik: 800, yukseklik: 600, mobil: false });
+  await s.gonder('Page.bringToFront'); // ikinci sekme açılınca ilk sekme gizli kalır (rAF/zamanlayıcılar durur)
   await durumYukle(s, sunucu.url, tohumDurum({}));
   await s.git(sunucu.url + 'index.html#soru');
   try { await s.bekle(`q('#sb-dosya') && q('#sb-pdf-hazirla')`, { ms: 8000, ad: 'Soru bankası bölümü' }); }
