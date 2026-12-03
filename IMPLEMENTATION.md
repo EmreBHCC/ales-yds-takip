@@ -471,6 +471,21 @@ Rotalar: mevcut sekmeler aynı; yeni rotalar sekme çubuğuyla birlikte kapak ve
 
 A katmanı: `gate-q1-ayristirici` … `gate-q10-kacis` (`node --test`, Node 22; `soru.js`, `soru-depo.js` bellek arka ucu, `soru-akis.js`). Q11 = eski 30 kapı + birim + ui-smoke (koşucuda türetilir). B katmanı: `gate-qb1-metin-pdf.mjs` … `gate-qb7-paket-tasima.mjs` (gerçek headless Chrome, CDP). Sentetik girdi: `test/soru-fixture.js` (saf, damgalı) ve `test/soru-pdf-uret.mjs` (Chrome `Page.printToPDF` ile sentetik PDF; taranmış sürüm sayfa görüntülerinden). Dondurulan hedefler `test/hedefler.json` (kanıt koşusundan önce commit'li).
 
+## Sözleşme açıklamaları (test yazarı belirsizlikleri, şef kararı 12-03; sözleşmeyle birlikte bağlayıcı)
+
+- `tekliSimdiki(ctx)` → `{ soru: soruNESNESİ, paragraf: paragrafNESNESİ|null, konum, kalan }` (kimlik değil, depodaki kayıt).
+- `rapor.sicrama`: sıçramaya neden olan, yani önceki numaradan farkı > 1 olan sorunun numarası (atlanandan SONRAKİ soru); sayfa başındaki soruda sıçrama sayılmaz.
+- `cekilis().toplam`: süzgeçten geçen havuzun soru sayısı (`sayi` sınırından ÖNCE); `sira.length` ≤ `toplam`.
+- `tekliSonra`: `sira[konum]` sona taşınır, `konum` aynı kalır.
+- `tumunuOnayla(ctx, sinavId)` → o çağrıda YENİ onaylanan soru sayısı (hepsi zaten onaylıysa 0).
+- `sayfaKaydet(ctx, sinavId, sayfa)` `id` (`sinavId+':'+no`) ve `sinav` alanlarını kendisi doldurur; çağıran göndermişse üzerine yazar.
+- `testCevapYukle(ctx, testId, girdi)`: metin girdisinde numara = testteki sıra (1..N); nesne girdisinde anahtar soru kimliği ya da testteki sıra numarası olabilir; dönen `sonuc` `puanla` alanlarını (`dogru, yanlis, bos, anahtarsiz, soru, puan, net`) taşır.
+- Şıksız numaralı satır (sonraki 14 satırda `A` şık işareti yok): ayrı soru olmaz, önceki bloğun devamıdır (önceki blok yoksa `ham`'a girir); `ayristirilamadi` uyarısı, soru başı kuralını geçen ama şıkları tutarsız (örn. yalnız `A` bulunup sıra bozulan) bloklarda verilir. Hiçbir metin kaybolmaz.
+- `tekliCevapla`: `secim` `A..E` dışı (null, boş metin, sayı, birden çok harf dahil) ise hiçbir şey yazmaz, `{ hata }` döner.
+- `anahtarUygula`: `cevapAyristir`e sınavın soru sayısını `sayi` olarak geçirir ve uyarıları `uyarilar`da döndürür (uyuşmazlıkta da uygular).
+- `paketIce` `rapor` alanları: `{ eklendi, atlandi, korunan, uyarilar }`, her biri sayı ya da dizi (`uyarilar` dizi); sayılar kayıt türleri toplamıdır.
+- Büyük banka testleri (2.400 soru) 25 sn içinde bitecek hızda olmalı: `sorulariCikar`/`sinavAc` tek işlemde toplu yazım yapar (soru başına ayrı işlem bekleme yok).
+
 ## Karar kaydı (Soru bankası)
 
 - **SK1 Dal ve kimlik:** dal `soru-bankasi`, `main` 8cb0f7f'ten; commit kimliği Emre + GitHub noreply, imza satırı yok; `main`'e birleştirme Emre'nin.
