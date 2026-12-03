@@ -1,1 +1,76 @@
-/* soru-coz.css: kod parcasi doldurur */
+/* soru-coz.css: Soru modu, ekran testi, kart kipi ve Cöz formu. Renkler style.css degiskenlerinden; animasyon/gecis yok.
+   Tüm düğme, girdi ve onay kutulari >= 48 px (Logic.SORU_SABIT.DOKUNMA_PX). */
+.sc-ekran { display: flex; flex-direction: column; gap: .75rem; min-height: calc(100vh - 1.75rem); min-height: calc(100dvh - 1.75rem); overflow-wrap: anywhere; }
+.sc-ekran [hidden], .sc-coz [hidden] { display: none !important; }
+.sc-ekran *, .sc-coz * { transition: none !important; animation: none !important; }
+.sc-ekran button, .sc-ekran .dugme, .sc-ekran input, .sc-ekran select, .sc-coz button, .sc-coz .dugme, .sc-coz input, .sc-coz select { min-height: 48px; }
+
+.sc-ust { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 56px; padding: .25rem 0; background: var(--bg); }
+.sc-ust-sol { min-width: 0; }
+.sc-ust > button, .sc-ust > .dugme { flex: none; min-width: 96px; }
+.sc-sayac { margin: 0; font-family: var(--piksel); font-weight: 700; font-size: 1.1rem; color: var(--metin); min-width: 0; }
+.sc-baslik { margin: 0; font-family: var(--piksel); font-weight: 700; font-size: 1.05rem; color: var(--metin); }
+.sc-sat { margin: 0; }
+.sc-soluk { color: var(--soluk); font-size: .9rem; }
+.sc-govde { flex: 1; display: flex; flex-direction: column; gap: .75rem; min-width: 0; padding: .25rem 0 .5rem; }
+.sc-govde p, .sc-ekran p { margin: 0; }
+.sc-islem { display: grid; gap: .6rem; padding-bottom: .5rem; }
+.sc-islem > button, .sc-islem > .dugme { width: 100%; min-height: 56px; font-size: 1.05rem; }
+.sc-islem-yan { grid-template-columns: 1fr 1fr; }
+.sc-islem > .sc-islem-yan { display: grid; gap: .6rem; }
+.sc-islem > .sc-islem-yan > button { min-height: 56px; width: 100%; font-size: 1.05rem; }
+.sc-etiket { align-self: flex-start; padding: .15rem .6rem; border: 2px solid var(--uyari); border-radius: 6px; background: var(--uyari-bg); color: var(--uyari); font-size: .9rem; font-weight: 600; }
+.sc-paragraf, .st-paragraf { padding: .75rem; border: 2px solid var(--cizgi); border-radius: 6px; background: var(--yuzey); color: var(--metin); font-size: 1rem; line-height: 1.5; white-space: pre-line; }
+.sc-soru, .st-metin { font-size: clamp(1.1rem, 5vw, 1.3rem); line-height: 1.45; white-space: pre-line; color: var(--metin); }
+.st-no { font-family: var(--piksel); font-weight: 700; }
+.sc-bos { font-family: var(--piksel); font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: var(--metin); }
+.sc-not { padding: .5rem .75rem; border-left: 4px solid var(--cizgi); color: var(--metin); font-size: 1rem; }
+.sc-uyari { padding: .75rem; border: 2px solid var(--uyari); border-radius: 6px; background: var(--uyari-bg); color: var(--metin); display: grid; gap: .6rem; }
+
+/* siklar */
+.sc-sikler { display: grid; gap: .6rem; }
+.sc-sik { justify-content: flex-start; align-items: flex-start; gap: .75rem; width: 100%; min-height: 56px; padding: .65rem .85rem; text-align: left; white-space: normal; overflow-wrap: anywhere; font-weight: 500; font-size: 1.05rem; line-height: 1.4; }
+.sc-sik-oku { display: flex; border: 2px solid var(--cizgi); border-radius: 6px; background: var(--yuzey2); color: var(--metin); box-shadow: none; }
+.sc-harf { flex: none; display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; border: 2px solid var(--cizgi); border-radius: 50%; background: var(--bg); color: var(--metin); font-family: var(--piksel); font-weight: 700; }
+.sc-sik-metin { flex: 1; min-width: 0; padding-top: .2rem; }
+.sc-sik[aria-disabled="true"] { cursor: default; }
+.sc-sik.secili { border-color: var(--ana); border-width: 3px; background: var(--ana-acik); }
+.sc-sik.dogru { border-color: var(--iyi); border-width: 3px; background: var(--ana-acik); }
+.sc-sik.yanlis { border-color: var(--hata); border-width: 3px; background: var(--uyari-bg); }
+.sc-sik.dogru::after { content: "✓"; flex: none; margin-left: auto; font-weight: 700; }
+.sc-sik.yanlis::after { content: "✗"; flex: none; margin-left: auto; font-weight: 700; }
+
+/* ekran testi */
+.sc-liste { display: grid; gap: 1.5rem; }
+.st-soru { display: grid; gap: .6rem; padding-bottom: 1rem; border-bottom: 2px solid var(--cizgi); }
+.st-optik { display: grid; gap: .25rem; margin-top: 1rem; }
+.st-optik-satir { display: flex; align-items: center; gap: 4px; }
+.st-optik-no { flex: none; min-width: 48px; width: 48px; padding: 0; font-family: var(--piksel); }
+.st-optik-satir.aktif .st-optik-no { border-color: var(--ana); border-width: 3px; }
+.st-optik-sik { flex: none; width: 48px; min-width: 48px; height: 48px; padding: 0; border-radius: 50%; font-family: var(--piksel); font-weight: 700; box-shadow: none; }
+.st-optik-sik.secili { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); }
+.st-optik-sik.dogru { border-color: var(--iyi); border-width: 4px; }
+.st-optik-sik.yanlis { border-color: var(--hata); border-width: 3px; border-style: dashed; background: var(--uyari-bg); color: var(--metin); }
+.sc-sonuc { padding: .75rem; border: 2px solid var(--cizgi); border-radius: 6px; background: var(--yuzey); color: var(--metin); }
+.sc-sonuc h2 { margin-bottom: .5rem; }
+.sc-sayilar { font-weight: 600; font-size: 1.1rem; }
+.sc-puan { font-family: var(--piksel); font-weight: 700; font-size: 1.4rem; color: var(--metin); }
+.sc-sonuc-kok { display: grid; gap: .75rem; }
+
+/* onay kutusu ve alanlar (kart kipi + Cöz formu) */
+.sc-onay { display: flex; align-items: center; gap: .75rem; min-height: 56px; margin: 0; font-size: 1rem; font-weight: 500; color: var(--metin); }
+.sc-onay input[type="checkbox"] { flex: none; width: 48px; height: 48px; min-height: 48px; margin: 0; }
+.sc-onay span { flex: 1; min-width: 0; }
+
+/* Cöz formu */
+.sc-coz { display: grid; gap: .6rem; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--cizgi); }
+.sc-coz h4 { margin: 0; font-family: var(--piksel); font-size: 1.05rem; }
+.sc-alan { min-width: 0; }
+.sc-alan label { margin-bottom: .25rem; }
+.sc-iki { display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; }
+.sc-coz .sc-islem > button, .sc-coz .sc-islem > .dugme, .sc-pdf > button { min-height: 52px; width: 100%; }
+.sc-pdf { display: grid; gap: .5rem; padding-top: .5rem; border-top: 2px solid var(--yuzey2); }
+.sc-coz input:disabled { opacity: .6; }
+
+/* kaynak sayfa */
+.sc-sayfa-alan img { display: block; max-width: 100%; height: auto; border: 2px solid var(--cizgi); border-radius: 6px; background: #fff; }
