@@ -1,1 +1,82 @@
-/* soru-pdf.css: kod parcasi doldurur */
+/* soru-pdf.css: test PDF'si (#soru-pdf, #pdf-sayfa), cevap yükle (#sb-cevap) ve paket (#sb-paket) panelleri.
+   Her sayfada yüklenir: ekran kuralları #soru-pdf / #sb-cevap / #sb-paket kapsamlıdır, uygulamanın başka yerine dokunmaz.
+   Yazdırma: yalnız #pdf-sayfa görünür (uygulama kromu ve düğmeler gizli), A4, iki sütun, soru/şık/paragraf bölünmez. */
+
+/* ---------- Ekran: panel ortak ---------- */
+.sbp { border-top: 2px solid var(--cizgi); margin-top: 1rem; padding-top: .75rem; }
+.sbp h4 { margin: 0 0 .4rem; font-family: var(--piksel); font-size: 1.05rem; }
+.sbc-not { margin: 0 0 .6rem; font-size: .9rem; color: var(--soluk); }
+.sbp .satir { margin: .6rem 0; }
+.sbp textarea { font-family: ui-monospace, Consolas, monospace; }
+
+/* ---------- Ekran: cevap yükle ---------- */
+.sbc-izgara-kap { margin: .6rem 0 0; }
+#sbc-izgara { max-height: 24rem; overflow-y: auto; overscroll-behavior: contain; border: 2px solid var(--cizgi); border-radius: 6px; padding: .35rem; background: var(--bg); }
+#sbc-izgara:empty { display: none; }
+.sbc-satir { display: grid; grid-template-columns: 2rem repeat(5, minmax(48px, 1fr)); gap: 2px; align-items: center; margin-bottom: 2px; }
+.sbc-no { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--soluk); text-align: right; padding-right: .3rem; font-size: .85rem; }
+.sbc-sik { min-width: 48px; min-height: 48px; padding: 0; border-radius: 24px; font-weight: 700; box-shadow: none; background: var(--yuzey); }
+.sbc-sik[aria-pressed="true"] { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); }
+.sbc-sonuc { margin: .6rem 0 0; font-weight: 700; min-height: 1.4em; overflow-wrap: anywhere; }
+.sbc-uyari { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .88rem; color: var(--uyari); }
+.sbc-uyari:empty { display: none; }
+
+/* ---------- Ekran: paket ---------- */
+label.sbp-onay { display: flex; gap: .5rem; align-items: center; min-height: 44px; font-weight: 500; color: var(--metin); }
+.sbp-ice { align-items: center; }
+.sbp-ad { flex: 1 1 8rem; min-width: 0; font-size: .85rem; color: var(--soluk); overflow-wrap: anywhere; }
+.sbp-sonuc { margin: .5rem 0 0; font-size: .92rem; overflow-wrap: anywhere; }
+.sbp-sonuc:empty { display: none; }
+
+/* ---------- Ekran: #soru-pdf önizleme ---------- */
+#soru-pdf .pdf-arac { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+#soru-pdf .pdf-arac > * { min-height: 48px; }
+#soru-pdf .pdf-not { margin: 0 0 .8rem; font-size: .88rem; color: var(--soluk); }
+#pdf-sayfa {
+  background: #fff; color: #111; max-width: 210mm; margin: 0 auto; padding: clamp(12px, 4vw, 14mm);
+  border: 1px solid #999; box-shadow: 0 4px 0 var(--golge);
+  font: 10pt/1.38 Arial, Helvetica, sans-serif; overflow-wrap: anywhere;
+}
+#pdf-sayfa p { margin: 0; }
+#pdf-sayfa a { color: #0b4f9c; }
+#pdf-sayfa .pdf-yukleniyor, #pdf-sayfa .pdf-bos { padding: 1rem 0; }
+#pdf-sayfa .pdf-baslik { border-bottom: 2px solid #111; margin-bottom: 4mm; padding-bottom: 2mm; }
+#pdf-sayfa .pdf-test-ad { margin: 0; font-size: 15pt; line-height: 1.2; }
+#pdf-sayfa .pdf-meta { color: #333; font-size: 9pt; margin-top: 1mm; }
+#pdf-sayfa .pdf-govde { column-count: 2; column-gap: 8mm; column-rule: 1px solid #bbb; }
+@media screen and (max-width: 640px) { #pdf-sayfa .pdf-govde, #pdf-sayfa .pdf-optik-izgara, #pdf-sayfa .pdf-anahtar-liste { column-count: 1; column-rule: 0; } }
+#pdf-sayfa .pdf-soru { break-inside: avoid; page-break-inside: avoid; margin: 0 0 3.5mm; }
+#pdf-sayfa .pdf-soru-metin { margin-bottom: 1mm; white-space: pre-line; }
+#pdf-sayfa .pdf-no { font-weight: 700; }
+#pdf-sayfa .pdf-sik { padding-left: 4mm; text-indent: -4mm; margin-left: 0; white-space: pre-line; }
+#pdf-sayfa .pdf-grup { margin: 0 0 1mm; }
+#pdf-sayfa .pdf-paragraf { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; border: 1px solid #555; padding: 2mm; margin: 0 0 3mm; background: #f4f4f4; }
+#pdf-sayfa .pdf-par-baslik { font-weight: 700; margin-bottom: 1mm; }
+#pdf-sayfa .pdf-par-metin { white-space: pre-line; }
+#pdf-sayfa .pdf-optik, #pdf-sayfa .pdf-anahtar { margin-top: 8mm; padding-top: 3mm; border-top: 2px solid #111; }
+#pdf-sayfa .pdf-optik h2, #pdf-sayfa .pdf-anahtar h2 { margin: 0 0 1mm; font-size: 14pt; }
+#pdf-sayfa .pdf-optik-izgara { column-count: 2; column-gap: 10mm; margin-top: 4mm; }
+#pdf-sayfa .pdf-optik-satir { break-inside: avoid; display: flex; align-items: center; gap: 2.2mm; height: 6mm; margin: 0 0 .6mm; }
+#pdf-sayfa .pdf-optik-no { width: 7mm; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+#pdf-sayfa .pdf-daire { display: inline-flex; align-items: center; justify-content: center; width: 5mm; height: 5mm; border: 1px solid #111; border-radius: 50%; font-size: 7pt; line-height: 1; }
+#pdf-sayfa .pdf-anahtar-liste { column-count: 4; column-gap: 8mm; margin-top: 4mm; }
+#pdf-sayfa .pdf-anahtar-satir { break-inside: avoid; display: flex; gap: 3mm; padding: .6mm 0; border-bottom: 1px solid #ddd; }
+#pdf-sayfa .pdf-anahtar-no { width: 8mm; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+#pdf-sayfa .pdf-anahtar-harf { font-weight: 700; }
+
+/* ---------- Yazdırma: yalnız #pdf-sayfa ---------- */
+@page { size: A4; margin: 14mm; }
+@media print {
+  body.soru-rota { background: #fff !important; }
+  html:has(body.soru-rota) { background: #fff !important; }
+  body.soru-rota .kapak, body.soru-rota .ust, body.soru-rota .alt, body.soru-rota .bocekler,
+  body.soru-rota #bildirim, body.soru-rota #uyari, body.soru-rota .konfeti { display: none !important; }
+  body.soru-rota main { max-width: none; margin: 0; padding: 0; }
+  #soru-pdf .pdf-arac, #soru-pdf .pdf-not { display: none !important; }
+  #pdf-sayfa { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; background: #fff; color: #000; font-size: 9.5pt; }
+  #pdf-sayfa .pdf-govde { column-count: 2; column-gap: 8mm; column-fill: auto; }
+  #pdf-sayfa .pdf-optik { break-before: page; page-break-before: always; margin-top: 0; border-top: 0; padding-top: 0; }
+  #pdf-sayfa .pdf-anahtar { break-before: page; page-break-before: always; margin-top: 0; border-top: 0; padding-top: 0; }
+  #pdf-sayfa .pdf-optik-izgara { column-count: 2; }
+  #pdf-sayfa .pdf-anahtar-liste { column-count: 4; }
+}
