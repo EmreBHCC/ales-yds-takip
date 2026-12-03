@@ -11,9 +11,9 @@
 
 /* ---------- Ekran: cevap yükle ---------- */
 .sbc-izgara-kap { margin: .6rem 0 0; }
-#sbc-izgara { max-height: 24rem; overflow-y: auto; overscroll-behavior: contain; border: 2px solid var(--cizgi); border-radius: 6px; padding: .35rem; background: var(--bg); }
+#sbc-izgara { display: block; }
 #sbc-izgara:empty { display: none; }
-.sbc-satir { display: grid; grid-template-columns: 2rem repeat(5, minmax(48px, 1fr)); gap: 2px; align-items: center; margin-bottom: 2px; }
+.sbc-satir { display: grid; grid-template-columns: 1.7rem repeat(5, minmax(48px, 1fr)); gap: 2px; align-items: center; margin-bottom: 2px; }
 .sbc-no { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--soluk); text-align: right; padding-right: .3rem; font-size: .85rem; }
 .sbc-sik { min-width: 48px; min-height: 48px; padding: 0; border-radius: 24px; font-weight: 700; box-shadow: none; background: var(--yuzey); }
 .sbc-sik[aria-pressed="true"] { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); }
