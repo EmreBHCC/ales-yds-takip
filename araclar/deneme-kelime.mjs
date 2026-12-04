@@ -114,8 +114,38 @@ async function pdfSayfalari(yol) {
   return sayfalar;
 }
 
+/* Daha önce karar verilmiş / listeye eklenmiş kelimeler tekrar aday çıkmasın:
+   1) liste klasöründeki D*.txt (denemelerden listeye eklenenler),
+   2) başka denemelerin Kelimeler tablolarında Karar sütunu "+" ya da "-" olan satırlar (çıktı dosyasının kendisi hariç). */
+function oncekiKararlar(listeYolu, ciktiYolu) {
+  const ekli = new Set(), karar = new Set();
+  const listeKlasor = path.dirname(path.resolve(listeYolu));
+  for (const ad of fs.readdirSync(listeKlasor)) {
+    if (/^D\d+.*\.txt$/i.test(ad)) for (const k of listeOku(path.join(listeKlasor, ad))) ekli.add(k);
+  }
+  const kelimeKlasor = path.resolve(listeKlasor, '..', 'Deneme-Kelimeleri');
+  if (fs.existsSync(kelimeKlasor)) {
+    for (const ad of fs.readdirSync(kelimeKlasor)) {
+      const yol = path.join(kelimeKlasor, ad);
+      if (!ad.endsWith('.md') || ad === 'Index.md' || path.resolve(yol) === path.resolve(ciktiYolu)) continue;
+      for (const satir of fs.readFileSync(yol, 'utf8').split(/\r?\n/)) {
+        const m = /^\|\s*([+-])\s*\|\s*([^|\s]+)\s*\|/.exec(satir);
+        if (m) karar.add(m[2].toLowerCase());
+      }
+    }
+  }
+  return { ekli, karar };
+}
+
 const { pdf, liste: listeYolu, cikti, baslik } = argumanlar();
 const liste = listeOku(listeYolu);
+/* Koruma: çıktı dosyasında Emre'nin yazdığı Karar işaretleri varsa üzerine yazma (başka ad ver ya da dosyayı sil). */
+if (fs.existsSync(cikti) && /^\|\s*[+-]\s*\|/m.test(fs.readFileSync(cikti, 'utf8'))) {
+  console.error(`Durdu: ${cikti} içinde Karar işaretleri (+/-) var, üzerine yazılmaz. Farklı bir çıktı adı ver.`);
+  process.exit(3);
+}
+const { ekli, karar } = oncekiKararlar(listeYolu, cikti);
+for (const k of ekli) liste.add(k);
 const sayfalar = await pdfSayfalari(pdf);
 const sonuc = Soru.ayristir(sayfalar, {});
 
@@ -139,6 +169,7 @@ const turkceMi = (m) => {
 };
 const ROMEN = /^(i{1,3}|iv|v|vi{0,3}|ix|x)$/;
 
+const eskiKarar = new Set();
 const sayac = new Map(), sikta = new Set(), ornek = new Map(), benzersiz = new Set(), kaynaklar = new Map();
 for (const pr of parcalar) {
   if (turkceMi(pr.metin)) continue;
@@ -147,6 +178,7 @@ for (const pr of parcalar) {
     if (k.length < 3 || TABAN.has(k) || ROMEN.test(k)) continue;
     benzersiz.add(k);
     if (bilinenMi(k, liste)) continue;
+    if ([...kokAdaylari(k)].some((a) => karar.has(a))) { eskiKarar.add(k); continue; }
     const onceki = pr.metin.slice(0, m.index).trimEnd();
     const cumleBasi = m.index === 0 || /[.!?:]$/.test(onceki);
     if (/^[A-Z]/.test(ham) && !cumleBasi && ham !== ham.toUpperCase()) continue;   // özel ad sezgisi
@@ -167,7 +199,8 @@ const esc = (s) => s.replace(/\|/g, '/');
 let md = `# Kelimeler: ${baslik}\n\n`;
 md += `- Ayrıştırıcı: ${sonuc.rapor.ozet}\n`;
 md += `- Sınavda geçen benzersiz kelime (≥3 harf, işlev kelimeleri hariç): **${benzersiz.size}**\n`;
-md += `- Listede (ya da kök biçimiyle) bulunan: **${benzersiz.size - adaylar.length}**\n`;
+md += `- Listede (ya da kök biçimiyle) bulunan: **${benzersiz.size - adaylar.length - eskiKarar.size}** (denemelerden eklenen D*.txt dahil: ${ekli.size} kelime)\n`;
+md += `- Başka denemelerde \`+\`/\`-\` kararı verilmiş, tekrar sorulmayan: **${eskiKarar.size}**\n`;
 md += `- **Listede olmayan aday: ${adaylar.length}** (şıkta geçen: ${adaylar.filter((k) => sikta.has(k)).length})\n\n`;
 md += 'Sütunlar: `şık` = bir şıkta geçiyor (sorulan kelime olma ihtimali yüksek, üstte); `sayı` = sınavda kaç kez; `nerede` = soru no / paragraf aralığı. ';
 md += "**Karar sütunu Emre'nin:** `+` listeye ekle, `-` gereksiz / özel ad / liste zaten kapsıyor, boş = bakılmadı. Eklenecekse Türkçe karşılığı son sütuna.\n\n";
@@ -182,4 +215,4 @@ md += '- Özel adlar büyük harf sezgisiyle ayıklanır; cümle başındaki öz
 md += '- "Listede" yalnız `TUMU-6K.txt`\'te geçmek demektir; Emre\'nin uygulamaya yüklediği kısım ayrıdır.\n';
 md += '- Ayrıştırılamayan ya da eksik soru varsa yukarıdaki ayrıştırıcı satırında yazar; o sorulardaki kelimeler eksik kalır.\n';
 fs.writeFileSync(cikti, md, 'utf8');
-console.log(`${sonuc.rapor.ozet} | benzersiz=${benzersiz.size} kapsanan=${benzersiz.size - adaylar.length} aday=${adaylar.length} sikta=${adaylar.filter((k) => sikta.has(k)).length}`);
+console.log(`${sonuc.rapor.ozet} | benzersiz=${benzersiz.size} kapsanan=${benzersiz.size - adaylar.length - eskiKarar.size} aday=${adaylar.length} sikta=${adaylar.filter((k) => sikta.has(k)).length}`);
