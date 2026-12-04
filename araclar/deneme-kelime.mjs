@@ -96,11 +96,24 @@ for (const s of sonuc.sorular) {
   for (const [h, t] of Object.entries(s.sik)) parcalar.push({ kaynak: `soru ${s.no}`, sik: true, harf: h, metin: t });
 }
 
+/* Türkçe parça (çeviri soruları): harflerin %3'ünden fazlası Türkçeye özgü, ya da sözcüklerin %5'inden fazlası yaygın Türkçe sözcük.
+   Oran eşiği: İngilizce paragrafta tek "ü" (Tübingen) paragrafı elemesin. Bu parçalar taranmaz. */
+const TR_HARF = /[çğıöşüÇĞİÖŞÜ]/g;
+const TR_SOZ = new Set('bir ve bu ile için olarak daha çok gibi ancak fakat veya ama de da ki ne mi'.split(' '));
+const turkceMi = (m) => {
+  const harf = (m.match(/\p{L}/gu) || []).length || 1, tr = (m.match(TR_HARF) || []).length;
+  const soz = m.toLowerCase().match(/\p{L}+/gu) || [];
+  const trSoz = soz.filter((w) => TR_SOZ.has(w)).length;
+  return tr / harf > 0.03 || (trSoz >= 2 && trSoz / Math.max(1, soz.length) > 0.05);
+};
+const ROMEN = /^(i{1,3}|iv|v|vi{0,3}|ix|x)$/;
+
 const sayac = new Map(), sikta = new Set(), ornek = new Map(), benzersiz = new Set(), kaynaklar = new Map();
 for (const pr of parcalar) {
+  if (turkceMi(pr.metin)) continue;
   for (const m of pr.metin.matchAll(KELIME)) {
     const ham = m[0], k = ham.toLowerCase();
-    if (k.length < 3 || TABAN.has(k)) continue;
+    if (k.length < 3 || TABAN.has(k) || ROMEN.test(k)) continue;
     benzersiz.add(k);
     if (bilinenMi(k, liste)) continue;
     const onceki = pr.metin.slice(0, m.index).trimEnd();
