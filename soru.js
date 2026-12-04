@@ -69,17 +69,32 @@
   function sayfaYontemi(metin) {
     var m = typeof metin === 'string' ? metin : '';
     if (m.replace(/\s/g, '').length < S.METIN_KATMANI_MIN) return 'ocr';
-    var n = 0;
-    m.split(/\r?\n/).forEach(function (s) { if (/^\s*\d{1,3}\s*[.)]\s/.test(s)) n++; });
-    return n >= 2 ? 'metin' : 'ocr';
+    var n = 0, tek = 0, sik = 0;
+    m.split(/\r?\n/).forEach(function (s) {
+      if (/^\s*\d{1,3}\s*[.)]\s/.test(s)) n++;
+      else if (/^\s*\d{1,3}\s*[.)]\s*$/.test(s)) tek++;   // paragraf sorusunda numara tek başına satırdır ("17.")
+      if (/^\s*[A-E]\s*\)\s/.test(s)) sik++;
+    });
+    /* Tek soruluk sayfa (uzun şıklı çeviri, son soru) ve numarası tek başına duran paragraf sayfası da metin katmanıdır:
+       OCR'a düşerse filigranlı resmî PDF'te metin bozulur. Şık satırı kanıtı olmadan tek numara yetmez. */
+    return (n + tek >= 2 || (n + tek >= 1 && sik >= 1)) ? 'metin' : 'ocr';
   }
 
   /* ---------- Soru ayrıştırıcı ---------- */
+  /* Şıktan sonra boşluk ya da satır sonu gelir; "C)III" gibi romen rakamlı şıkta (hangisi alakasız cümle) boşluk yoktur, romen rakamı da kabul. */
+  var SIK_SON = '(?=\\s|$|[IVX]{1,4}(?:\\s|$))';
   var SIK_RE = {};
-  HARFLER.forEach(function (h) { SIK_RE[h] = new RegExp('(^|\\s)(\\(' + h + '\\)|' + h + '\\)|' + h + '\\.)(?=\\s|$)'); });
+  HARFLER.forEach(function (h) { SIK_RE[h] = new RegExp('(^|\\s)(\\(' + h + '\\)|' + h + '\\)|' + h + '\\.)' + SIK_SON); });
   var SIK_BASTA = {};
-  HARFLER.forEach(function (h) { SIK_BASTA[h] = new RegExp('^\\s*(\\(' + h + '\\)|' + h + '\\)|' + h + '\\.)(?=\\s|$)'); });
-  var SORU_BASI = /^\s*(\d{1,3})\s*[.)]\s+(\S.*)$/;
+  HARFLER.forEach(function (h) { SIK_BASTA[h] = new RegExp('^\\s*(\\(' + h + '\\)|' + h + '\\)|' + h + '\\.)' + SIK_SON); });
+  /* Numara satırı: "17. metin" ya da paragraf sorusunda tek başına "17." (şıklar altında). */
+  var SORU_BASI = /^\s*(\d{1,3})\s*[.)](?:\s+(\S.*))?$/;
+  var SORU_PENCERE = 30;   // numaradan sonra ilk şık en çok bu kadar satır içinde gelir (uzun diyalog sorusu 17 satır sürer)
+  /* "17-21: For these questions, ..." grup başlığı (iki satıra yayılabilir). */
+  var GRUP_BASLIK = /^\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\s*:\s*(.*)$/;
+  var ORTAK_PARCA = /(according to the passage|spaces? in the passage|the following passage)/i;
+  var SINAV_SONU = /^\s*(END OF THE TEST|CHECK YOUR ANSWERS|TEST[İI] B[İI]T[İI]RD[İI]N[İI]Z|CEVAPLARINIZI KONTROL ED[İI]N[İI]Z)\.?\s*$/i;
+  var ANAHTAR_SATIR = /^\s*(\d{1,3})\s*[.):\-]?\s+([A-Ea-e])\s*$/;
   var BASLIK_EN = /questions?\s+(\d+)\s*[-–]\s*(\d+)\s+(?:are|is)\s+based\s+on/i;
   var BASLIK_TR = /(\d+)\s*[-–]\s*(\d+)\.?\s*sorular[ıi]/i;
 
@@ -136,23 +151,70 @@
   function ayristir(sayfalar, secenek) {
     secenek = nesneMi(secenek) ? secenek : {};
     var sinav = typeof secenek.sinav === 'string' && secenek.sinav ? secenek.sinav : 'S1';
-    var satirlar = [];
+    var satirlar = [], anahtar = {}, anahtarSayisi = 0;
     dizi(sayfalar).forEach(function (p) {
       if (!p || typeof p !== 'object') return;
       var guven = sayiMi(p.guven) ? p.guven : 1;
       var metin = typeof p.metin === 'string' ? p.metin : '';
+      var sayfaSatirlari = [];
       metin.split(/\r?\n/).forEach(function (t) {
         t = t.replace(/\s+/g, ' ').trim();
-        if (t) satirlar.push({ s: t, sayfa: p.no, guven: guven });
+        if (t) sayfaSatirlari.push({ s: t, sayfa: p.no, guven: guven });
       });
+      /* Cevap anahtarı sayfası ("1. C", "2. E", ...): en az 10 satır; son sorunun şıkkına karışmasın diye soru akışından çıkarılır. */
+      var anahtarSatirlari = sayfaSatirlari.filter(function (l) { return ANAHTAR_SATIR.test(l.s); });
+      if (anahtarSatirlari.length >= 10) {
+        anahtarSatirlari.forEach(function (l) {
+          var m = ANAHTAR_SATIR.exec(l.s), no = parseInt(m[1], 10);
+          if (no >= 1 && no <= S.SORU_NO_UST && !anahtar[no]) { anahtar[no] = m[2].toUpperCase(); anahtarSayisi++; }
+        });
+        /* Kesici sayfanın BAŞINA konur: anahtar başlığı ("CEVAP ANAHTARI" gibi) önceki sorunun şıkkına yapışmasın. */
+        sayfaSatirlari = [{ s: '', kes: true, sayfa: p.no, guven: guven }].concat(sayfaSatirlari.filter(function (l) { return !ANAHTAR_SATIR.test(l.s); }));
+      }
+      sayfaSatirlari.forEach(function (l) { satirlar.push(l); });
     });
+
+    /* Sayfa üst/alt bilgisi: çoğu sayfada aynen tekrarlanan kısa satır ("2021-YDS/1/ENGLISH", "Go on to the next page.") ve sayfa numarası.
+       Ayıklanmazsa sayfanın son sorusunun son şıkkına yapışır. Soru/şık/grup başlığı kalıbındaki satır hiçbir zaman gürültü sayılmaz. */
+    (function gurultuAyikla() {
+      var sayfaKumesi = {}, tekrar = {}, adaylar = {}, farklar = {};
+      satirlar.forEach(function (l) { if (!l.kes) sayfaKumesi[l.sayfa] = true; });
+      var sayfaAdedi = Object.keys(sayfaKumesi).length;
+      if (sayfaAdedi < 6) return;
+      var anahtarYap = function (s) { return s.toLowerCase().replace(/^\d{1,3}\s+(?=\D)/, '').replace(/\s+\d{1,3}$/, ''); };
+      var korunur = function (s) { return SORU_BASI.test(s) || GRUP_BASLIK.test(s) || HARFLER.some(function (h) { return SIK_BASTA[h].test(s); }); };
+      satirlar.forEach(function (l) {
+        if (l.kes) return;
+        var k = anahtarYap(l.s); (tekrar[k] = tekrar[k] || {})[l.sayfa] = true;
+        if (/^\d{1,3}$/.test(l.s)) { (adaylar[l.sayfa] = adaylar[l.sayfa] || []).push(parseInt(l.s, 10)); }
+      });
+      var esik = Math.max(4, Math.ceil(sayfaAdedi * 0.3));
+      Object.keys(adaylar).forEach(function (sf) { adaylar[sf].forEach(function (v) { var f = v - parseInt(sf, 10); farklar[f] = (farklar[f] || 0) + 1; }); });
+      var enIyi = null, enCok = 0;
+      Object.keys(farklar).forEach(function (f) { if (farklar[f] > enCok) { enCok = farklar[f]; enIyi = parseInt(f, 10); } });
+      var numaraVar = enCok >= esik;   // sayfa numarası dizisi (değer − sayfa sırası sabit) bulunduysa o satırlar atılır
+      satirlar = satirlar.filter(function (l) {
+        if (l.kes) return true;
+        if (numaraVar && /^\d{1,3}$/.test(l.s) && parseInt(l.s, 10) - l.sayfa === enIyi) return false;
+        if (l.s.length <= 80 && !korunur(l.s) && Object.keys(tekrar[anahtarYap(l.s)]).length >= esik) return false;
+        return true;
+      });
+    })();
+    /* Sınav sonu işaretleri: soruyu keser, kendisi şıka karışmaz. */
+    satirlar = satirlar.map(function (l) { return SINAV_SONU.test(l.s) ? { s: '', kes: true, sayfa: l.sayfa, guven: l.guven } : l; });
 
     function soruBasiMi(i) {
       var m = SORU_BASI.exec(satirlar[i].s);
       if (!m) return null;
       var no = parseInt(m[1], 10);
       if (no < 1 || no > S.SORU_NO_UST) return null;
-      for (var j = i + 1; j <= i + 14 && j < satirlar.length; j++) if (SIK_RE.A.test(satirlar[j].s)) return { no: no, kalan: m[2] };
+      for (var j = i + 1; j <= i + SORU_PENCERE && j < satirlar.length; j++) {
+        var t = satirlar[j];
+        if (t.kes || GRUP_BASLIK.test(t.s)) return null;
+        if (SIK_RE.A.test(t.s)) return { no: no, kalan: m[2] || '' };
+        var nm = SORU_BASI.exec(t.s);   // sıradaki sorunun numarası şıksız göründüyse bu numara soru başı değildir
+        if (nm && parseInt(nm[1], 10) === no + 1) return null;
+      }
       return null;
     }
 
@@ -162,7 +224,24 @@
     for (var i = 0; i < satirlar.length; i++) {
       var L = satirlar[i];
       if (i === 0 || L.sayfa !== sonSayfa) { sayfaIcSoru = false; sonSayfa = L.sayfa; }
+      if (L.kes) { cur = null; parTopla = false; continue; }
       var bas = baslikBul(L.s);
+      var grup = bas ? null : GRUP_BASLIK.exec(L.s);
+      if (grup && parseInt(grup[1], 10) >= 1 && parseInt(grup[2], 10) > parseInt(grup[1], 10) && parseInt(grup[2], 10) <= S.SORU_NO_UST) {
+        /* "17-21: For these questions, ..." başlığı bir soru grubunu açar; önceki sorunun son şıkkına yapışmaz. Başlık iki-üç satıra yayılabilir.
+           Ortak parça içeren gruplarda ("according to the passage", "spaces in the passage") parça metni sonraki satırlardan toplanır. */
+        var ga = parseInt(grup[1], 10), gb = parseInt(grup[2], 10), gmetin = grup[3] || '', gj = i + 1;
+        while (gj < satirlar.length && gj <= i + 3 && !/[.?!]\s*$/.test(gmetin) && !satirlar[gj].kes && !soruBasiMi(gj)) { gmetin += ' ' + satirlar[gj].s; gj++; }
+        cur = null; par = null; parTopla = false;
+        if (ORTAK_PARCA.test(gmetin)) {
+          var gid = sinav + ':p' + ga + '-' + gb;
+          if (parId[gid]) { var gek = parId[gid]; parId[gid]++; gid += String.fromCharCode(96 + gek); } else parId[gid] = 2;
+          par = { a: ga, b: gb, metinler: [], obj: { id: gid, sinav: sinav, aralik: [ga, gb], baslik: ga + '-' + gb + ': ' + gmetin.trim(), metin: '', sayfa: L.sayfa } };
+          paragraflar.push(par); parTopla = true;
+        }
+        i = gj - 1;
+        continue;
+      }
       if (bas) {
         cur = null;
         var pid = sinav + ':p' + bas.a + '-' + bas.b;
@@ -176,7 +255,7 @@
         if (par && (sb.no < par.a || sb.no > par.b)) par = null;
         parTopla = false;
         var onceki = bloklar.length ? bloklar[bloklar.length - 1].no : 0;
-        cur = { no: sb.no, satirlar: [sb.kalan], sayfa: L.sayfa, guven: L.guven, paragraf: par ? par.obj.id : null, sicrama: !!bloklar.length && sb.no - onceki > 1 && sayfaIcSoru };
+        cur = { no: sb.no, satirlar: sb.kalan ? [sb.kalan] : [], sayfa: L.sayfa, guven: L.guven, paragraf: par ? par.obj.id : null, sicrama: !!bloklar.length && sb.no - onceki > 1 && sayfaIcSoru };
         bloklar.push(cur); sayfaIcSoru = true;
         continue;
       }
@@ -197,7 +276,8 @@
       var id = sinav + ':' + b.no + (k === 0 ? '' : (k < 26 ? String.fromCharCode(97 + k) : '_' + k));
       var sikSayisi = Object.keys(c.sik).length;
       if (sikSayisi !== HARFLER.length) { uyarilar.push('sik-sayisi'); sikEksik.push(b.no); }
-      if (c.govde.length < S.KISA_MIN) { uyarilar.push('kisa'); kisa.push(b.no); }
+      /* Boşluk doldurma paragrafında soru gövdesi yoktur (numara tek başına, bağlam paragrafta): paragrafa bağlı boş gövde kusur değildir. */
+      if (c.govde.length < S.KISA_MIN && !(c.govde === '' && b.paragraf)) { uyarilar.push('kisa'); kisa.push(b.no); }
       if (b.guven < S.GUVEN_ESIK) { uyarilar.push('guven-dusuk'); dusuk.push(b.no); }
       if (b.sicrama) { uyarilar.push('numara-sicramasi'); sicrama.push(b.no); }
       if (k > 0) uyarilar.push('kopya-numara');
@@ -222,7 +302,7 @@
     if (rapor.kisa.length) ozet += ', çok kısa: ' + rapor.kisa.join(', ');
     if (rapor.dusukGuven.length) ozet += ', düşük güven: ' + rapor.dusukGuven.join(', ');
     rapor.ozet = ozet;
-    return { sorular: sorular, paragraflar: paragraflar.map(function (p) { return p.obj; }), ham: ham, rapor: rapor };
+    return { sorular: sorular, paragraflar: paragraflar.map(function (p) { return p.obj; }), ham: ham, rapor: rapor, anahtar: anahtar, anahtarSayisi: anahtarSayisi };
   }
 
   function supheliMi(soru) { return !!soru && Array.isArray(soru.uyarilar) && soru.uyarilar.length > 0 && soru.durum !== 'onayli'; }

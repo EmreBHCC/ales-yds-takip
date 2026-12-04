@@ -128,12 +128,12 @@ test('Q1: önceki blok yokken şıksız numaralı satır ham\'a girer (kaybolmaz
   assert.ok(fx.norm(JSON.stringify(s)).includes('sentetik üç') && fx.norm(JSON.stringify(s)).includes('sentetik dört'), 'metin kaybolmamalı');
 });
 
-test('Q1: A şıkkı soru başından en çok 14 satır sonra olmalı: 14. satırda soru başı, 15. satırda değil (metin yine kaybolmaz)', () => {
+test('Q1: A şıkkı soru başından en çok 30 satır sonra olmalı: 30. satırda soru başı, 31. satırda değil (gerçek YDS diyalog sorusunda 17 satır) (metin yine kaybolmaz)', () => {
   const NL = String.fromCharCode(10);
   const uret = (dolgu) => '1. Sentetik uzak şıklı soru gövdesi' + NL + Array.from({ length: dolgu }, (_, i) => 'sentetik dolgu satiri ' + i).join(NL) + NL + ['A) sentetik bir', 'B) sentetik iki', 'C) sentetik üç', 'D) sentetik dört', 'E) sentetik beş'].join(NL);
-  const tam = Soru.ayristir([{ no: 1, metin: uret(13) }], { sinav: 'S1', beklenen: 1 }), uzak = Soru.ayristir([{ no: 1, metin: uret(14) }], { sinav: 'S1', beklenen: 1 });
-  assert.equal(tam.sorular.length, 1, 'A tam 14. satırda: soru başı sayılmalı'); assert.equal(tam.sorular[0].sikSayisi, 5);
-  assert.equal(uzak.sorular.length, 0, 'A 15. satırda: soru başı sayılmamalı'); assert.ok(fx.norm(JSON.stringify(uzak.ham)).includes('Sentetik uzak şıklı soru gövdesi'), "metin ham'da korunmalı");
+  const tam = Soru.ayristir([{ no: 1, metin: uret(29) }], { sinav: 'S1', beklenen: 1 }), uzak = Soru.ayristir([{ no: 1, metin: uret(30) }], { sinav: 'S1', beklenen: 1 });
+  assert.equal(tam.sorular.length, 1, 'A tam 30. satırda: soru başı sayılmalı'); assert.equal(tam.sorular[0].sikSayisi, 5);
+  assert.equal(uzak.sorular.length, 0, 'A 31. satırda: soru başı sayılmamalı'); assert.ok(fx.norm(JSON.stringify(uzak.ham)).includes('Sentetik uzak şıklı soru gövdesi'), "metin ham'da korunmalı");
 });
 
 test('Q1: kısa gövde (11 karakter) "kisa" uyarısı, 12 karakter uyarısız; ozet "çok kısa: …" der', () => {

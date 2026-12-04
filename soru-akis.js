@@ -81,12 +81,14 @@
       var sonuc = Soru.ayristir(sayfalar, { sinav: sinavId, beklenen: sinav.beklenen > 0 ? sinav.beklenen : undefined });
       var eski = {}, eskiler = await sinavSorulari(ctx, sinavId);
       eskiler.forEach(function (s) { eski[s.id] = s; });
-      var yeniIds = {}, yaz = [], simdi = ctx.simdi();
+      var yeniIds = {}, yaz = [], simdi = ctx.simdi(), anahtarlanan = 0;
       sonuc.sorular.forEach(function (s) {
         yeniIds[s.id] = true;
         var e = eski[s.id];
         if (e && (e.durum === 'onayli' || e.elle)) return; // onaylı ve elle düzenlenmiş soruya dokunulmaz
         if (e) { s.cevap = e.cevap === undefined ? null : e.cevap; s.konu = e.konu || ''; }
+        /* PDF'in kendi sonunda resmî cevap anahtarı sayfası varsa (ayrıştırıcı bulur) boş cevaplar oradan dolar; kullanıcının yazdığına dokunulmaz. */
+        if (!s.cevap && sonuc.anahtar && s.id === sinavId + ':' + s.no && sonuc.anahtar[s.no]) { s.cevap = sonuc.anahtar[s.no]; anahtarlanan++; }
         s.guncel = simdi;
         yaz.push(s);
       });
@@ -100,6 +102,10 @@
       await toplu(ctx, 'paragraflar', sonuc.paragraflar);
       await topluSilme(ctx, 'sorular', silinecek);
       await topluSilme(ctx, 'paragraflar', parSil);
+      if (sonuc.anahtarSayisi > 0) {
+        sonuc.rapor.anahtar = sonuc.anahtarSayisi; sonuc.rapor.anahtarUygulanan = anahtarlanan;
+        sonuc.rapor.ozet += '. PDF’te cevap anahtarı sayfası var: ' + sonuc.anahtarSayisi + ' cevap okundu, ' + anahtarlanan + ' soruya yazıldı (doğrulama ekranında karşılaştır)';
+      }
       sinav.rapor = sonuc.rapor; sinav.guncel = ctx.simdi();
       await ctx.depo.koy('sinavlar', sinav);
       return sonuc.rapor;

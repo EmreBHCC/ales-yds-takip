@@ -147,6 +147,7 @@ const KAPILAR = [
   { kod: 'Q8', ad: 'soru: depo temiz + kütüphane bütünlüğü', komutlar: [nodeTest('test/gate-q8-depo-vendor.test.js')], dogrula: dogrulaTest },
   { kod: 'Q9', ad: 'soru: ana durum korunur', komutlar: [nodeTest('test/gate-q9-ana-durum.test.js')], dogrula: dogrulaTest },
   { kod: 'Q10', ad: 'soru: kaçış yolu (kilit yok)', komutlar: [nodeTest('test/gate-q10-kacis.test.js')], dogrula: dogrulaTest },
+  { kod: 'Q12', ad: 'soru: resmî sınav PDF düzeni (üst/alt bilgi, grup başlığı, tek başına numara, romen şık, cevap anahtarı)', komutlar: [nodeTest('test/gate-q12-resmi-bicim.test.js')], dogrula: dogrulaTest },
   { kod: 'Q11', ad: 'regresyon: eski 30 kapı PASS + birim testler + ui-smoke 40/40 + hedef dondurma denetimi', regresyon: ESKI_30,
     komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]], dogrula: dogrulaQ11 },
   { kod: 'QB1', ad: 'soru: metin katmanlı PDF içe aktarma (gerçek Chrome)', komutlar: [[process.execPath, ['test/gate-qb1-metin-pdf.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
