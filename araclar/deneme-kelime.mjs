@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+/* Deneme PDF'inden "listede olmayan" kelimeleri çıkarır.
+   Kullanım:
+     node araclar/deneme-kelime.mjs <deneme.pdf> <TUMU-6K.txt> <cikti.md> [--baslik "2021-YDS/1"]
+
+   Ne yapar: PDF'i uygulamanın kendi okuyucusuyla (vendor/pdf.js + soru.js ayrıştırıcısı) sorulara böler;
+   soru köklerindeki, paragraflardaki ve şıklardaki bütün benzersiz İngilizce kelimeleri kök biçimine indirir
+   (çoğul, -ed, -ing, -ly ...); kelime listesindeki ve çok yaygın işlev kelimeleri taban sözlüğündeki
+   kelimeleri eler; kalanı "listeye eklenecek adaylar" olarak soru numarası ve bağlamıyla yazar.
+   Yapay zekâ/ağ çağrısı yok; aynı girdi aynı çıktıyı verir.
+
+   Veri kuralı: sınav PDF'i (ÖSYM telifi) ve kelime listesi (CC BY-SA, kişisel kullanım) bu depoya girmez;
+   yollar argümandır, çıktı vault'ta durur. Cevap anahtarlı PDF verme (anahtar sayfası ayrıştırıcıda atlanır ama baz çözülmeden bakılmamalı). */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const Soru = require(path.join(KOK, 'soru.js'));
+
+const TABAN = new Set(`a about above across after again against all almost alone along already also although always am among an and
+another any anyone anything are around as at away back be became because become becomes been before behind being below
+between both but by can cannot could did do does doing done down during each either else enough even ever every
+everyone everything few for from further get gets given gives go goes going gone got had has have having he her here hers
+herself him himself his how however if in into is it its itself just last least less let like many may me might more
+most much must my myself neither never no nobody none nor not nothing now of off often on once one only onto or other
+others otherwise our ours ourselves out over own per perhaps quite rather same shall she should since so some someone
+something sometimes still such than that the their theirs them themselves then there therefore these they this those
+though through thus to together too toward towards under unless until up upon us very was we well were what whatever
+when whenever where whereas whether which while who whom whose why will with within without would yes yet you your yours
+yourself first second third four five six seven eight nine ten hundred thousand million`.split(/\s+/));
+
+const KELIME = /[A-Za-z]+(?:[-'][A-Za-z]+)*/g;
+
+function argumanlar() {
+  const a = process.argv.slice(2), poz = [];
+  let baslik = 'Deneme';
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === '--baslik') baslik = a[++i]; else poz.push(a[i]);
+  }
+  if (poz.length !== 3) { console.error('Kullanım: node araclar/deneme-kelime.mjs <deneme.pdf> <TUMU-6K.txt> <cikti.md> [--baslik "..."]'); process.exit(2); }
+  return { pdf: poz[0], liste: poz[1], cikti: poz[2], baslik };
+}
+
+function listeOku(yol) {
+  const k = new Set();
+  for (const s of fs.readFileSync(yol, 'utf8').split(/\r?\n/)) {
+    const b = s.split(' - ')[0].trim().toLowerCase();
+    if (b) k.add(b);
+  }
+  return k;
+}
+
+function kokAdaylari(k) {
+  const a = new Set([k]);
+  if (k.endsWith("'s")) a.add(k.slice(0, -2));
+  const kurallar = [['ies', 'y'], ['ied', 'y'], ['ier', 'y'], ['iest', 'y'], ['ily', 'y'], ['ves', 'f'], ['ves', 'fe'], ['es', ''], ['s', ''],
+    ['ed', ''], ['ed', 'e'], ['ing', ''], ['ing', 'e'], ['ly', ''], ['er', ''], ['er', 'e'], ['est', ''], ['est', 'e'], ['ness', ''], ['ment', ''],
+    ['ally', ''], ['ically', 'ic']];
+  for (const [son, yeni] of kurallar) if (k.endsWith(son) && k.length - son.length >= 3) a.add(k.slice(0, -son.length) + yeni);
+  for (const son of ['ed', 'ing', 'er', 'est']) {
+    if (k.endsWith(son) && k.length - son.length >= 4 && k[k.length - son.length - 1] === k[k.length - son.length - 2]) a.add(k.slice(0, -son.length - 1));
+  }
+  return a;
+}
+const bilinenMi = (k, liste) => [...kokAdaylari(k)].some((a) => liste.has(a) || TABAN.has(a));
+
+async function pdfSayfalari(yol) {
+  const pdfjs = await import(pathToFileURL(path.join(KOK, 'vendor/pdfjs-6.5.438/pdf.min.mjs')).href);
+  pdfjs.GlobalWorkerOptions.workerSrc = pathToFileURL(path.join(KOK, 'vendor/pdfjs-6.5.438/pdf.worker.min.mjs')).href;
+  const veri = new Uint8Array(fs.readFileSync(yol));
+  const doc = await pdfjs.getDocument({ data: veri, isEvalSupported: false }).promise;
+  const sayfalar = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const p = await doc.getPage(i), vp = p.getViewport({ scale: 1 }), tc = await p.getTextContent();
+    const ogeler = tc.items.filter((it) => typeof it.str === 'string').map((it) => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height || Math.abs(it.transform[3]) }));
+    const t = Soru.sayfaMetni(ogeler, { genislik: vp.width });
+    sayfalar.push({ no: i, metin: t.metin, guven: 1 });
+  }
+  try { if (typeof doc.destroy === 'function') await doc.destroy(); } catch (e) { /* kapanış hatası önemsiz */ }
+  return sayfalar;
+}
+
+const { pdf, liste: listeYolu, cikti, baslik } = argumanlar();
+const liste = listeOku(listeYolu);
+const sayfalar = await pdfSayfalari(pdf);
+const sonuc = Soru.ayristir(sayfalar, {});
+
+/* Metin parçaları: [{ kaynak: 'soru N' | 'paragraf a-b', sik: bool, metin }] */
+const parcalar = [];
+for (const p of sonuc.paragraflar) parcalar.push({ kaynak: `paragraf ${p.aralik[0]}-${p.aralik[1]}`, sik: false, metin: p.metin });
+for (const s of sonuc.sorular) {
+  parcalar.push({ kaynak: `soru ${s.no}`, sik: false, metin: s.metin });
+  for (const [h, t] of Object.entries(s.sik)) parcalar.push({ kaynak: `soru ${s.no}`, sik: true, harf: h, metin: t });
+}
+
+const sayac = new Map(), sikta = new Set(), ornek = new Map(), benzersiz = new Set(), kaynaklar = new Map();
+for (const pr of parcalar) {
+  for (const m of pr.metin.matchAll(KELIME)) {
+    const ham = m[0], k = ham.toLowerCase();
+    if (k.length < 3 || TABAN.has(k)) continue;
+    benzersiz.add(k);
+    if (bilinenMi(k, liste)) continue;
+    const onceki = pr.metin.slice(0, m.index).trimEnd();
+    const cumleBasi = m.index === 0 || /[.!?:]$/.test(onceki);
+    if (/^[A-Z]/.test(ham) && !cumleBasi && ham !== ham.toUpperCase()) continue;   // özel ad sezgisi
+    sayac.set(k, (sayac.get(k) || 0) + 1);
+    if (pr.sik) sikta.add(k);
+    if (!kaynaklar.has(k)) kaynaklar.set(k, new Set());
+    kaynaklar.get(k).add(pr.kaynak.replace(/^(soru|paragraf) /, ''));
+    if (!ornek.has(k)) {
+      const b = Math.max(0, m.index - 55);
+      const ek = pr.sik ? ` [şık ${pr.harf}]` : '';
+      ornek.set(k, { kaynak: pr.kaynak, baglam: (b ? '…' : '') + pr.metin.slice(b, m.index + ham.length + 55).trim() + '…' + ek });
+    }
+  }
+}
+
+const adaylar = [...sayac.keys()].sort((x, y) => (sikta.has(y) - sikta.has(x)) || (sayac.get(y) - sayac.get(x)) || (x < y ? -1 : 1));
+const esc = (s) => s.replace(/\|/g, '/');
+let md = `# Kelimeler: ${baslik}\n\n`;
+md += `- Ayrıştırıcı: ${sonuc.rapor.ozet}\n`;
+md += `- Sınavda geçen benzersiz kelime (≥3 harf, işlev kelimeleri hariç): **${benzersiz.size}**\n`;
+md += `- Listede (ya da kök biçimiyle) bulunan: **${benzersiz.size - adaylar.length}**\n`;
+md += `- **Listede olmayan aday: ${adaylar.length}** (şıkta geçen: ${adaylar.filter((k) => sikta.has(k)).length})\n\n`;
+md += 'Sütunlar: `şık` = bir şıkta geçiyor (sorulan kelime olma ihtimali yüksek, üstte); `sayı` = sınavda kaç kez; `nerede` = soru no / paragraf aralığı. ';
+md += "**Karar sütunu Emre'nin:** `+` listeye ekle, `-` gereksiz / özel ad / liste zaten kapsıyor, boş = bakılmadı. Eklenecekse Türkçe karşılığı son sütuna.\n\n";
+md += '| Karar | Kelime | şık | sayı | nerede | İlk bağlam | Türkçe (eklenecekse) |\n| --- | --- | --- | --- | --- | --- | --- |\n';
+for (const k of adaylar) {
+  const o = ornek.get(k);
+  md += `| | ${k} | ${sikta.has(k) ? '✓' : ''} | ${sayac.get(k)} | ${[...kaynaklar.get(k)].slice(0, 4).join(', ')} | ${esc(o.baglam)} | |\n`;
+}
+md += '\n## Sınırlar\n\n';
+md += '- Kök indirgeme sezgiseldir: listede olan bir kelimenin çekimi aday çıkabilir; `-` ile geç.\n';
+md += '- Özel adlar büyük harf sezgisiyle ayıklanır; cümle başındaki özel adlar aday görünebilir.\n';
+md += '- "Listede" yalnız `TUMU-6K.txt`\'te geçmek demektir; Emre\'nin uygulamaya yüklediği kısım ayrıdır.\n';
+md += '- Ayrıştırılamayan ya da eksik soru varsa yukarıdaki ayrıştırıcı satırında yazar; o sorulardaki kelimeler eksik kalır.\n';
+fs.writeFileSync(cikti, md, 'utf8');
+console.log(`${sonuc.rapor.ozet} | benzersiz=${benzersiz.size} kapsanan=${benzersiz.size - adaylar.length} aday=${adaylar.length} sikta=${adaylar.filter((k) => sikta.has(k)).length}`);
