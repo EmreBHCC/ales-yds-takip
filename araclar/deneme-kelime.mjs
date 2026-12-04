@@ -53,15 +53,46 @@ function listeOku(yol) {
   return k;
 }
 
-function kokAdaylari(k) {
-  const a = new Set([k]);
+/* Düzensiz çekimler (en yaygınlar). */
+const DUZENSIZ = Object.fromEntries(`was:be were:be been:be am:be is:be are:be had:have has:have did:do done:do does:do went:go gone:go goes:go made:make
+said:say saw:see seen:see took:take taken:take came:come gave:give given:give got:get gotten:get knew:know known:know thought:think found:find told:tell
+felt:feel kept:keep left:leave brought:bring began:begin begun:begin held:hold stood:stand heard:hear ran:run wrote:write written:write bought:buy
+built:build caught:catch chose:choose chosen:choose drew:draw drawn:draw drove:drive driven:drive ate:eat eaten:eat fell:fall fallen:fall flew:fly flown:fly
+forgot:forget forgotten:forget grew:grow grown:grow hid:hide hidden:hide lost:lose met:meet paid:pay read:read rose:rise risen:rise sold:sell sent:send
+set:set sat:sit spoke:speak spoken:speak spent:spend taught:teach threw:throw thrown:throw understood:understand woke:wake won:win wore:wear worn:wear
+broke:break broken:break children:child men:man women:woman people:person feet:foot teeth:tooth mice:mouse lives:life wives:wife better:good best:good
+worse:bad worst:bad led:lead`.split(/\s+/).map((p) => p.split(':')));
+
+const SONEKLER = [['ies', 'y'], ['ied', 'y'], ['ier', 'y'], ['iest', 'y'], ['ily', 'y'], ['ves', 'f'], ['ves', 'fe'], ['es', ''], ['s', ''],
+  ['ed', ''], ['ed', 'e'], ['ing', ''], ['ing', 'e'], ['ly', ''], ['er', ''], ['er', 'e'], ['est', ''], ['est', 'e'], ['ness', ''], ['ment', ''],
+  ['ally', ''], ['ically', 'ic']];
+
+/* Tek adım: bir sözcüğün olası kökleri. Kök (yeni ek dahil) en az 3 harf olmalı ('used' -> 'use'). */
+function birAdim(k) {
+  const a = new Set();
   if (k.endsWith("'s")) a.add(k.slice(0, -2));
-  const kurallar = [['ies', 'y'], ['ied', 'y'], ['ier', 'y'], ['iest', 'y'], ['ily', 'y'], ['ves', 'f'], ['ves', 'fe'], ['es', ''], ['s', ''],
-    ['ed', ''], ['ed', 'e'], ['ing', ''], ['ing', 'e'], ['ly', ''], ['er', ''], ['er', 'e'], ['est', ''], ['est', 'e'], ['ness', ''], ['ment', ''],
-    ['ally', ''], ['ically', 'ic']];
-  for (const [son, yeni] of kurallar) if (k.endsWith(son) && k.length - son.length >= 3) a.add(k.slice(0, -son.length) + yeni);
+  if (DUZENSIZ[k]) a.add(DUZENSIZ[k]);
+  for (const [son, yeni] of SONEKLER) if (k.endsWith(son) && k.length - son.length + yeni.length >= 3) a.add(k.slice(0, -son.length) + yeni);
   for (const son of ['ed', 'ing', 'er', 'est']) {
     if (k.endsWith(son) && k.length - son.length >= 4 && k[k.length - son.length - 1] === k[k.length - son.length - 2]) a.add(k.slice(0, -son.length - 1));
+  }
+  return a;
+}
+
+/* İngiliz yazımı -> Amerikan (liste Amerikan yazımlı): behaviour -> behavior, organise -> organize, centre -> center. */
+function amerikan(k) {
+  const a = new Set();
+  const b = k.replace(/our(s|ed|ing|able)?$/, 'or$1').replace(/is(e|es|ed|ing|ation|ations)$/, 'iz$1').replace(/yse(s|d)?$/, 'yze$1').replace(/tre(s)?$/, 'ter$1');
+  if (b !== k) a.add(b);
+  return a;
+}
+
+/* Kök adayları: iki adım (feelings -> feeling -> feel), düzensiz biçimler ve İngiliz yazımı dahil. */
+function kokAdaylari(k) {
+  const a = new Set([k]);
+  for (const x of [...amerikan(k)]) a.add(x);
+  for (let tur = 0; tur < 2; tur++) {
+    for (const x of [...a]) { for (const y of birAdim(x)) a.add(y); for (const y of amerikan(x)) a.add(y); }
   }
   return a;
 }
