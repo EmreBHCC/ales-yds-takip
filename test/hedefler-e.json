@@ -1,0 +1,11 @@
+{
+  "SORU_BOS_UST_PX": 1700,
+  "SORU_DOLU_UST_PX": 2000,
+  "DENEME_UST_PX": 2200,
+  "HATA_UST_PX": 2200,
+  "DOKUNMA_PX": 48,
+  "KONTRAST_MIN": 4.5,
+  "TASMA_PX": 0,
+  "taban": { "SORU_BOS_PX": 3763, "SORU_DOLU_PX": 4331, "DENEME_PX": 1899, "HATA_PX": 2563 },
+  "olcum": "Paket E tabani: main b236af1 koduyla, 390x844 mobil, saat 2026-12-08 (taklit), test/bugun-fixture.js (14 gun calisma, 40 kart, 9 hata, 6 deneme); Soru cöz dolu banka = test/netlik-fixture.js bankaDolu() (3 sinav x 80 soru, onayli); belge yuksekligi = max(documentElement.scrollHeight, body.scrollHeight); iki kosuda ayni. Tavanlar sozlesme (goal-prompt-e bolum 10) degerleridir; taban bilgidir."
+}
