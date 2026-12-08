@@ -472,7 +472,7 @@
 
   /* ---------- Ana duruma düşen kayıtlar ---------- */
   function konuAnahtar(konu) {
-    var s = String(konu === undefined || konu === null ? '' : konu).replace(/İ/g, 'i').toLowerCase().replace(/[^a-z0-9çğıöşüâîû]+/g, '-').slice(0, 24);
+    var s = String(konu === undefined || konu === null ? '' : konu).toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşüâîû]+/g, '-').slice(0, 24);
     return s === '' || s === '-' ? 'x' : s;
   }
   function kayitUret(durum, bilgi, simdi) {
@@ -505,15 +505,19 @@
       neden: 'Bilgi eksiği', not: sinavAd + ' #' + soru.no, cozuldu: false
     };
   }
-  function testKimligi(tohum, varOlanlar) {
+  /* cihaz verilirse kimlik T-<cihaz>-NNNN: iki cihaz aynı kimliği üretemez (sb-<testId> deneme kimliği senkronda çakışıp bir denemeyi yutmasın, B2).
+     Cihaz verilmezse eski T-NNNN biçimi; eski kayıtlı T-NNNN testler olduğu gibi çalışır. */
+  function testKimligi(tohum, varOlanlar, cihaz) {
     var var_ = {}; dizi(varOlanlar).forEach(function (x) { var_[x] = true; });
+    var on = 'T-' + (cihaz ? String(cihaz).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) + '-' : '');
+    if (on === 'T--') on = 'T-';
     var n = Math.floor(rastgele(tohum)() * 9000) + 1000;
     for (var k = 0; k < 9000; k++) {
-      var id = 'T-' + n;
+      var id = on + n;
       if (!var_[id]) return id;
       n = n >= 9999 ? 1000 : n + 1;
     }
-    for (n = 10000; ; n++) if (!var_['T-' + n]) return 'T-' + n;
+    for (n = 10000; ; n++) if (!var_[on + n]) return on + n;
   }
 
   /* ---------- Paket ---------- */

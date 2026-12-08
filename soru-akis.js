@@ -317,7 +317,7 @@
       var r = Soru.cekilis(sorular, { sinav: filtre.sinav, konu: filtre.konu, cozulmemis: filtre.cozulmemis, yanlis: filtre.yanlis, taslaksiz: filtre.taslaksiz, sayi: o.sayi, tohum: tohum, cozum: cozum });
       if (!r.sira.length) return { hata: 'Süzgece uyan soru yok' };
       var testler = await ctx.depo.hepsi('testler'), simdi = ctx.simdi();
-      var id = Soru.testKimligi(tohum, testler.map(function (t) { return t.id; }));
+      var id = Soru.testKimligi(tohum, testler.map(function (t) { return t.id; }), ctx.cihaz);
       var test = {
         id: id, ad: typeof o.ad === 'string' && o.ad.trim() ? o.ad.trim() : 'Test ' + id, tarih: ctx.bugun(), kip: kip, sorular: r.sira, tohum: tohum,
         anahtarDahil: !!o.anahtarDahil, sureDk: typeof o.sureDk === 'number' && o.sureDk > 0 ? o.sureDk : 0, bitti: false, cevap: null, sonuc: null, olustu: simdi, guncel: simdi
@@ -396,8 +396,16 @@
         kayit.guncel = simdi;
         mevcut[kayit.id] = true; yeni.push(kayit);
       }
-      if (yeni.length) ctx.durumDegistir(function (d) { return Object.assign({}, d, { hata: dizi(d.hata).concat(yeni), guncel: Math.max(simdi, (d.guncel || 0) + 1) }); });
-      return { eklenen: yeni.length };
+      var eklenen = 0;
+      if (yeni.length) ctx.durumDegistir(function (d) {
+        // yazma anında mevcut kimliklere göre yeniden süz: await sırasında başka bir çağrı (çift dokunuş) aynı kayıtları eklemiş olabilir (B1)
+        var var_ = {}; dizi(d.hata).forEach(function (x) { var_[x.id] = true; });
+        var gercek = yeni.filter(function (k) { return !var_[k.id]; });
+        eklenen = gercek.length;
+        if (!gercek.length) return d;
+        return Object.assign({}, d, { hata: dizi(d.hata).concat(gercek), guncel: Math.max(simdi, (d.guncel || 0) + 1) });
+      });
+      return { eklenen: eklenen };
     } catch (e) { return hata(e); }
   }
   async function testler(ctx) {
