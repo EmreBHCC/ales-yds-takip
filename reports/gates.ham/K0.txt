@@ -1,0 +1,224 @@
+$ node.exe --test --test-reporter=tap test/logic.test.js test/v2.test.js test/rpg.test.js
+TAP version 13
+# Subtest: YDS puan ve harf: 64 doğru = 80 = B
+ok 1 - YDS puan ve harf: 64 doğru = 80 = B
+  ---
+  duration_ms: 1.0727
+  ...
+# Subtest: ALES net: 4 yanlış 1 doğruyu götürür
+ok 2 - ALES net: 4 yanlış 1 doğruyu götürür
+  ---
+  duration_ms: 0.1174
+  ...
+# Subtest: tarih yardımcıları
+ok 3 - tarih yardımcıları
+  ---
+  duration_ms: 1.689
+  ...
+# Subtest: haftalık dakika ve seri
+not ok 4 - haftalık dakika ve seri
+  ---
+  duration_ms: 1.2207
+  location: 'E:\\Github\\ales-yds-takip\\test\\logic.test.js:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\Github\ales-yds-takip\test\logic.test.js:36:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: Leitner kartı
+ok 5 - Leitner kartı
+  ---
+  duration_ms: 0.2744
+  ...
+# Subtest: kelime ayıklama
+ok 6 - kelime ayıklama
+  ---
+  duration_ms: 0.2871
+  ...
+# Subtest: deneme doğrulama
+ok 7 - deneme doğrulama
+  ---
+  duration_ms: 0.1468
+  ...
+# Subtest: içe aktarma denetimi
+ok 8 - içe aktarma denetimi
+  ---
+  duration_ms: 0.2764
+  ...
+# Subtest: boş kayıt: 0 XP, seviye 1, tüm rozetler kilitli
+ok 9 - boş kayıt: 0 XP, seviye 1, tüm rozetler kilitli
+  ---
+  duration_ms: 1.399
+  ...
+# Subtest: XP kuralı: dakika, deneme, çözülen hata, kart kutusu, konu
+ok 10 - XP kuralı: dakika, deneme, çözülen hata, kart kutusu, konu
+  ---
+  duration_ms: 1.0642
+  ...
+# Subtest: seviye eşikleri 50·(n−1)²: 49 XP sv1, 50 XP sv2, 200 XP sv3
+ok 11 - seviye eşikleri 50·(n−1)²: 49 XP sv1, 50 XP sv2, 200 XP sv3
+  ---
+  duration_ms: 0.3611
+  ...
+# Subtest: seviye içi ilerleme yüzdesi 0–100 aralığında, eşikte sıfırlanır
+ok 12 - seviye içi ilerleme yüzdesi 0–100 aralığında, eşikte sıfırlanır
+  ---
+  duration_ms: 0.1576
+  ...
+# Subtest: negatif ya da bozuk dakika/kutu XP düşürmez
+ok 13 - negatif ya da bozuk dakika/kutu XP düşürmez
+  ---
+  duration_ms: 0.1142
+  ...
+# Subtest: en uzun seri: aradaki boşlukta sıfırlanır, geçmişteki en iyi korunur
+ok 14 - en uzun seri: aradaki boşlukta sıfırlanır, geçmişteki en iyi korunur
+  ---
+  duration_ms: 0.1717
+  ...
+# Subtest: rozetler: koşulda açılır, açılan rozet seri bozulunca kapanmaz
+ok 15 - rozetler: koşulda açılır, açılan rozet seri bozulunca kapanmaz
+  ---
+  duration_ms: 0.8585
+  ...
+# Subtest: konu rozeti: toplam konu sayısı verilmezse açılmaz
+ok 16 - konu rozeti: toplam konu sayısı verilmezse açılmaz
+  ---
+  duration_ms: 0.202
+  ...
+# Subtest: ünvan ve fidan aşaması seviyeyle yükselir
+ok 17 - ünvan ve fidan aşaması seviyeyle yükselir
+  ---
+  duration_ms: 0.2849
+  ...
+# Subtest: takvim: 7 sınav, başvuru pencereleri sınavdan önce
+ok 18 - takvim: 7 sınav, başvuru pencereleri sınavdan önce
+  ---
+  duration_ms: 1.9662
+  ...
+# Subtest: takvimiBirlestir: eski kaydı korur, eksik sınavı ekler, kullanıcı tarihine dokunmaz
+ok 19 - takvimiBirlestir: eski kaydı korur, eksik sınavı ekler, kullanıcı tarihine dokunmaz
+  ---
+  duration_ms: 0.8612
+  ...
+# Subtest: başvuru durumu: yakın, açık, geçmiş
+ok 20 - başvuru durumu: yakın, açık, geçmiş
+  ---
+  duration_ms: 0.4153
+  ...
+# Subtest: ALES tahmini: sonuç yoksa null, uydurma yok
+ok 21 - ALES tahmini: sonuç yoksa null, uydurma yok
+  ---
+  duration_ms: 0.2474
+  ...
+# Subtest: ALES tahmini: tek sonuç -> geniş aralık, aynı netde sonucun kendisi
+ok 22 - ALES tahmini: tek sonuç -> geniş aralık, aynı netde sonucun kendisi
+  ---
+  duration_ms: 0.2266
+  ...
+# Subtest: ALES tahmini: birkaç sonuçtan eğim öğrenir, aralık daralır
+ok 23 - ALES tahmini: birkaç sonuçtan eğim öğrenir, aralık daralır
+  ---
+  duration_ms: 0.1593
+  ...
+# Subtest: günlük plan: boş durumda çalışma payı + ilk deneme, kart yok
+ok 24 - günlük plan: boş durumda çalışma payı + ilk deneme, kart yok
+  ---
+  duration_ms: 1.2245
+  ...
+# Subtest: günlük plan: bekleyen kart ve açık hata maddeleri, bitince işaretlenir
+ok 25 - günlük plan: bekleyen kart ve açık hata maddeleri, bitince işaretlenir
+  ---
+  duration_ms: 0.4715
+  ...
+# Subtest: günlük plan: yaklaşan sınav alanı önde, aşırı yüklenmişse diğerine geçer
+ok 26 - günlük plan: yaklaşan sınav alanı önde, aşırı yüklenmişse diğerine geçer
+  ---
+  duration_ms: 0.4388
+  ...
+# Subtest: haftalık özet ve ara mesajı
+ok 27 - haftalık özet ve ara mesajı
+  ---
+  duration_ms: 0.6426
+  ...
+# Subtest: hedef yolu: kalan hafta ve haftalık gereken artış
+ok 28 - hedef yolu: kalan hafta ve haftalık gereken artış
+  ---
+  duration_ms: 0.4006
+  ...
+# Subtest: birleştirme: iki cihaz birleşir, silinen geri gelmez, yeni kazanır
+ok 29 - birleştirme: iki cihaz birleşir, silinen geri gelmez, yeni kazanır
+  ---
+  duration_ms: 0.5277
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 28
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.5531
+
+[çıkış 1, 0.1 sn]
+
+$ node.exe test/ui-smoke.mjs
+ok   Bugün açılır, 3 varsayılan sınav sayacı
+ok   Başlık kırık değil
+ok   YDS 81/80 reddedilir
+ok   YDS 56/80 kaydedilir
+ok   Tablo 70 (C) gösterir
+ok   Grafik SVG çizilir (nokta + hedef çizgisi)
+ok   ALES 30+25>50 reddedilir
+ok   ALES net 38
+ok   Geçersiz süre reddedilir
+ok   Çalışma kaydedilir
+ok   XSS çalışmaz, metin olarak görünür
+ok   Bugün: hafta 45 dk + seri 1
+ok   Hata eklenir
+ok   Çözüldü işaretlenir
+ok   Kelime eklenir, kart gelir
+ok   Cevap açılır
+ok   Kutu 1'e çıkar, yarına ertelenir
+ok   Toplu ekleme (ilk "Ekle" düğmesi tekli form olabilir; sayı >=1)
+ok   Konu durumu Çalıştım olur
+ok   Aralık dışı hedef reddedilir
+ok   Hedef güncellenir
+ok   Yenilemeden sonra veri kalır
+ok   Bozuk kayıtla açılır, boş durum, uyarı + ham kopya
+ok   390px yatay taşma yok: bugun
+ok   390px yatay taşma yok: calis
+ok   390px yatay taşma yok: deneme
+ok   390px yatay taşma yok: hata
+ok   390px yatay taşma yok: kelime
+ok   390px yatay taşma yok: konu
+ok   390px yatay taşma yok: ayar
+ok   Eski veri göçü: 7 sınav, doğrulandı işareti korunur, ALES tahmini alanı var
+ok   Bugün: günün planı kartı ve en az 2 madde
+ok   Planda çalışma payı tamamlanınca işaretlenir
+ok   ALES sonuç yokken tahmin gösterilmez
+ok   Gerçek ALES sonucu kaydedilir
+ok   Sonuç girilince deneme netine puan aralığı yazılır (≈ a–b puan)
+ok   Geçersiz ALES puanı reddedilir
+ok   Silinen kayıt iz bırakır (senkronda geri gelmesin)
+ok   Ayarlar: başvuru penceresi ve senkron kartı (config yoksa "Kapalı", varsa giriş düğmesi)
+ok   Konsol hatası/istisna yok
+
+40/40 geçti
+
+[çıkış 0, 10.8 sn]

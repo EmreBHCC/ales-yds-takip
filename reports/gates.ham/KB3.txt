@@ -1,0 +1,33 @@
+$ node.exe test/gate-kb3-bugun.mjs
+# KB3 Bugün: yükseklik ≤ hedef, <details> katlama, tam kart + tek satır sınav
+ok   [390×844] saat taklidi: bugün 2026-12-08
+not  [390×844] belge yüksekliği (details kapalı): 3289 px
+FAIL [390×844] belge yüksekliği 3289 ≤ 2000 px (eskiden 3.150) {"yuk":3289,"tas":[390,390,390]}
+ok   [390×844] yatay taşma ≤ 0 (kapalı)
+ok   [390×844] Boşluk girişi, Soru modu, günün planı, hedefe yol, haftanın özeti yerinde
+FAIL [390×844] en yakın sınav (YDS/1, 110 gün) tam kart: "110 gün kaldı" {"tam":[{"h":144,"satir":6,"etiket":"DIV.kart"}],"satir":[],"kaldi":["110 gün kaldı","131 gün kaldı","215 gün kaldı"]}
+FAIL [390×844] tam kart yalnız bir tane ("gün kaldı" bir kez geçer) ["110 gün kaldı","131 gün kaldı","215 gün kaldı"]
+FAIL [390×844] diğerleri tek satır: "ALES/1 · 131 gün" ve "ALES/2 · 215 gün" aynı satırda []
+ok   [390×844] tam kart tek satırdan belirgin yüksek (≥ 80 px)
+ok   [390×844] fixture rozet sayısı 6/12
+FAIL [390×844] rozet rafı <details> içinde ve özeti "Rozetler 6/12" {"acik":6,"toplam":12,"adlar":12,"rozetDetVar":false,"ozet":null,"rozetKapali":null,"adVar":0,"adGorunur":0,"yedekVar":true,"yedekDetVar":false,"yedekKapali":null,"yedekGorunur":true,"ayniDetails":false}
+FAIL [390×844] rozet <details> varsayılan KAPALI; rozet adları DOM'da var ama görünmez {"acik":6,"toplam":12,"adlar":12,"rozetDetVar":false,"ozet":null,"rozetKapali":null,"adVar":0,"adGorunur":0,"yedekVar":true,"yedekDetVar":false,"yedekKapali":null,"yedekGorunur":true,"ayniDetails":false}
+FAIL [390×844] yedek hatırlatması (Henüz yedek almadın) <details> içinde, varsayılan kapalı ve görünmez {"acik":6,"toplam":12,"adlar":12,"rozetDetVar":false,"ozet":null,"rozetKapali":null,"adVar":0,"adGorunur":0,"yedekVar":true,"yedekDetVar":false,"yedekKapali":null,"yedekGorunur":true,"ayniDetails":false}
+ok   [360×640] saat taklidi: bugün 2026-12-08
+not  [360×640] belge yüksekliği (details kapalı): 3662 px
+ok   [360×640] yatay taşma ≤ 0 (kapalı)
+ok   [360×640] Boşluk girişi, Soru modu, günün planı, hedefe yol, haftanın özeti yerinde
+FAIL [360×640] en yakın sınav (YDS/1, 110 gün) tam kart: "110 gün kaldı" {"tam":[{"h":144,"satir":6,"etiket":"DIV.kart"}],"satir":[],"kaldi":["110 gün kaldı","131 gün kaldı","215 gün kaldı"]}
+FAIL [360×640] tam kart yalnız bir tane ("gün kaldı" bir kez geçer) ["110 gün kaldı","131 gün kaldı","215 gün kaldı"]
+FAIL [360×640] diğerleri tek satır: "ALES/1 · 131 gün" ve "ALES/2 · 215 gün" aynı satırda []
+ok   [360×640] tam kart tek satırdan belirgin yüksek (≥ 80 px)
+ok   [360×640] fixture rozet sayısı 6/12
+FAIL [360×640] rozet rafı <details> içinde ve özeti "Rozetler 6/12" {"acik":6,"toplam":12,"adlar":12,"rozetDetVar":false,"ozet":null,"rozetKapali":null,"adVar":0,"adGorunur":0,"yedekVar":true,"yedekDetVar":false,"yedekKapali":null,"yedekGorunur":true,"ayniDetails":false}
+FAIL [360×640] rozet <details> varsayılan KAPALI; rozet adları DOM'da var ama görünmez {"acik":6,"toplam":12,"adlar":12,"rozetDetVar":false,"ozet":null,"rozetKapali":null,"adVar":0,"adGorunur":0,"yedekVar":true,"yedekDetVar":false,"yedekKapali":null,"yedekGorunur":true,"ayniDetails":false}
+FAIL [360×640] yedek hatırlatması (Henüz yedek almadın) <details> içinde, varsayılan kapalı ve görünmez {"acik":6,"toplam":12,"adlar":12,"rozetDetVar":false,"ozet":null,"rozetKapali":null,"adVar":0,"adGorunur":0,"yedekVar":true,"yedekDetVar":false,"yedekKapali":null,"yedekGorunur":true,"ayniDetails":false}
+ok   konsol hatası/istisna yok
+
+11/24 geçti
+SONUÇ: FAIL
+
+[çıkış 1, 3.1 sn]

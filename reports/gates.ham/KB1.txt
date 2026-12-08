@@ -1,0 +1,10 @@
+$ node.exe test/gate-kb1-klavye.mjs
+# KB1 klavye: Boşluk/Enter/1-2-3/1-4/hata/odak (gerçek tuş olayları)
+ok   A: ilk ekranda Göster var, cevap kapalı, kayıt 0
+ok   A: cevap KAPALIYKEN 1/2/3 kayıt üretmez ve kartı açmaz
+FAIL A: Boşluk tuşu kartı gösterir (#bosluk-arka görünür) klavye işleyicisi yok ya da Boşluk gösterme yapmıyor
+
+2/3 geçti
+SONUÇ: FAIL
+
+[çıkış 1, 4.6 sn]

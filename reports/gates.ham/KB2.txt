@@ -1,0 +1,8 @@
+$ node.exe test/gate-kb2-gorunum.mjs
+# KB2 görünüm: ipucu görünür, 3 düğme ≥48 px, taşma 0, ipucu kontrastı ≥4,5
+FAIL [360×640 açık kısa kart] Logic.kartIpucu (sayfada) Logic.kartIpucu yok: ipucu mantığı henüz yazılmadı
+
+0/1 geçti
+SONUÇ: FAIL
+
+[çıkış 1, 2.1 sn]

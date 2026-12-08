@@ -1,0 +1,9 @@
+$ node.exe test/gate-kb4-seri.mjs
+# KB4 seri vitrini: dinlenme günün var/kullanıldı, seri 0 → Toplam N gün çalıştın
+ok   önkoşul: senaryo verisi 28 günde 24 çalışılan gün
+FAIL Logic.seriDetay (sayfada) Logic.seriDetay yok: esnek seri mantığı henüz yazılmadı
+
+1/2 geçti
+SONUÇ: FAIL
+
+[çıkış 1, 1.9 sn]
