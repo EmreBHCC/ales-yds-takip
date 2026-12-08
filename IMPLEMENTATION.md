@@ -991,16 +991,16 @@ Hepsi yalnız beklenen değer; kapı silinmedi, kapı sayısı aynı. Doğrulama
 
 Güncellemesi **gerekmeyen** (karşılık incelendi): `gate-a2-kuyruk.test.js` "sıra: vadesi gelmiş kartlar…" (bütün kartların kutusu 1; oran sıralaması eski `sonraki` sıralamasıyla aynı sonucu verir), `gate-p1-emin.test.js`, `gate-q5`/`q9` (önce/sonra), `rpg.test.js` (en uzun seri 4; rozetler), `ui-smoke.mjs` ("1 gün" metni "N günlük" ya da "1 gün" olsa da geçer), `vitrinler.mjs` (kapı değil).
 
-## ÖNGÖRÜLEN ÇAKIŞMA (kapı yazarının yetkisi dışında, ŞEF KARARI GEREKİR)
+## B1 ve P4 güncellemeleri (şef kararı, izinli liste genişletildi)
 
-Referans uygulamayla (yalnız `logic.js` esnek seri + göreli sıra; atılan kopya, depoya girmedi) eski Chrome kapıları koşuldu. **B1 ve P4 kırılır**; K0 izinli listesinde yoklar, bu yüzden dokunulmadı:
+**Sözleşme dışı karar: izinli liste B1 ve P4 ile genişletildi (şef).** Gerekçe: göreli gecikme sırası kasıtlı davranış değişikliği; bu iki Chrome kapısının tohum verisi eski sıraya (sonraki artan) dayanıyordu. Kapı silinmedi, sayı azalmadı, iddialar gevşetilmedi: kutu 2 kartı ve "kutu 2→0" / "kutu değişmedi (2)" iddiaları AYNEN duruyor. Yöntem: kutusu 2 olan kartın `sonraki` tarihi bugüne göre hesaplanır (sabit tarih değil), böylece oran gün geçtikçe kaymaz ve beklenen sıra değişmez. (Bu bölüm, önceki "öngörülen çakışma" bölümünün yerini alır.)
 
-| Kapı | Neden kırılır | Önerilen en küçük düzeltme (onay gerekir) |
-| --- | --- | --- |
-| B1 (`gate-b1-cumle.mjs`) | tohum kartları kutu 0, `sonraki` 2020-01-0i; `k2` kutu 2. Yeni sırada `k2` (oran gecikme/3) `k3`-`k5`'in (gecikme/1) arkasına düşer: beklenen k1,k2,k3, gerçek k1,k3,k4 | tohumda `k2`'nin kutusunu 2 yerine 0 yapıp "kutu 2→0" iddiasını başka bir yoldan sınamak; ya da beklenen sırayı yeni kurala göre yazmak (k1,k3,k4,k5,k2). Not: oran tarih-bağımlıdır (sonraki 2020 sabit, bugün kayar), bu yüzden `k2`'ye sihirli tarih verilmemeli |
-| P4 (`gate-p4-ui.mjs`) | klasik akışta `k1` kutu 2, `k2..` kutu 0: ilk kart artık `k2`; "tek kayıt: k1, emin" kırılır | aynı yaklaşım: `k1` kutusunu 0 tut, "kutu değişmedi" iddiasını başka bir kartta kutu 2 ile sına |
+| Test | Eski tohum / neden kırılırdı | Yeni tohum (kontroller aynı) | Gerekçe |
+| --- | --- | --- | --- |
+| `gate-b1-cumle.mjs`: k2 kutu 2, sonraki 2020-01-02 | oran = gecikme/3 en küçük olur; yeni sıra k1,k3,k4,k5,k2: "1-3. madde k1,k2,k3" ve "k2 bilemedi" kırılırdı | k2.sonraki = bugün − (3 × gecikme(k1) − 1) gün: oranı k1'in hemen altında, k3'ün üstünde; sıra k1,k2,k3,k4,k5 kalır; 34 kontrol değişmedi | kutu 2 kartı aynı yerde kalsın, "kutu 2→0" iddiası düşmesin |
+| `gate-p4-ui.mjs` [klasik]: k1 kutu 2, sonraki 2020-01-01 | k1'in oranı k2'ninkinden küçük olur; ilk kart k2 çıkar, "tek kayıt: k1, emin" kırılırdı | k1.sonraki = bugün − (3 × gecikme(k2) + 3) gün: oranı k2'nin üstünde, k1 ilk kalır; 50 kontrol değişmedi | "kutu değişmedi (2)" iddiası aynen sınanır |
 
-Diğer eski Chrome kapıları referansla PASS: B2, B3 (sürüm güncellendikten sonra), B4, HB1-HB4, QB1-QB7, A6'nın ui-smoke kısmı (40/40). Kırılma kümesi (referansla): A3 ve A6 (izinli güncellemeler), B1, P4 (onay bekliyor); H10 türetilmiş olarak A3/A6/B1/P4'ü izler, Q11 zaten H9'dan kırmızı.
+Doğrulama: referans `logic.js` (göreli sıra) uygulanmış atılan kopyada B1 34/34 ve P4 50/50 PASS. Mevcut (eski sıralı) kodda B1 kırmızıdır (ilk madde k2): A3 ve A6 gibi, mantık ajanı sırayı yazana kadar beklenen. P4 mevcut kodda da geçer (eski sırada k1 zaten ilk). Eski kapılardan kırmızı kalanlar: A3, A6, B1 (+ türetilmiş H10, K0, Q11'in zaten kırmızı H9'u).
 
 ## Pozitif kontrol (kapılar geçilebilir mi?)
 

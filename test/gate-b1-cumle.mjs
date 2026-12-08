@@ -5,8 +5,12 @@
 //
 // VARSAYIM: "dokunuş" = gerçek fare girdisi (Input.dispatchMouseEvent), uygulama açıkken sayılır; ≤1 şartı #bosluk-ac içindir.
 // VARSAYIM: yeniden açış `#bosluk` adresinedir (manifest start_url); Bugün'e dönüşte #bosluk-ac metni de "bugün 3/10" içerir.
-// VARSAYIM: kuyruk sırası sözleşmedeki gibidir: tohum kartlarında sonraki artan olduğundan k1, k2, k3, k4... sırası beklenir.
+// VARSAYIM: kuyruk sırası göreli gecikme oranına göredir (arayuz-ab); tohum, k1,k2,k3,k4... sırasını verecek biçimde kurulur (k2'nin tarihi bugüne göre hesaplanır).
 // VARSAYIM: sabit değerler (hedef 10) elle yazılıdır.
+// [arayuz-ab] Göreli gecikme sırası (oran = gecikme / max(1, KUTU_GUN[kutu])): kutusu >0 olan kart sırada geride kalırdı. Kartı beklenen yerinde tutmak için
+// sonraki tarihi BUGÜNE GÖRE hesaplanır (sabit tarih değil): oran gün geçtikçe kaymaz.
+const yerelGun = (fark) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - fark); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const gecikmeOnce = (tarih) => Math.round((Date.now() - new Date(tarih + 'T12:00:00').getTime()) / 86400000);
 import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, tohumKart, durumYukle } from './chrome-yardimci.mjs';
 
 const K = kontrolYarat('B1 cümle: 390×844 tek dokunuş → 3 cevap → sekme kapat → yeniden aç');
@@ -18,7 +22,9 @@ await K.calistir(async () => {
   let s = await tarayici.sayfaAc({ genislik: 390, yukseklik: 844, mobil: true });
 
   // Tohum: eski kullanıcı durumu (bosluk alanı yok), 5 vadesi gelmiş kart; k2 kutu 2 (bilemedi → 0 olacak)
-  const kartlar = [tohumKart(1), tohumKart(2, { kutu: 2 }), tohumKart(3), tohumKart(4), tohumKart(5)];
+  // [arayuz-ab] k2'nin gecikmesi = 3 × k1'in gecikmesi − 1 (kutu 2 → gün aralığı 3): oranı k1'in hemen altında, k3'ün üstünde → sıra eskisi gibi k1,k2,k3,k4,k5
+  const k2Sonraki = yerelGun(3 * gecikmeOnce('2020-01-01') - 1);
+  const kartlar = [tohumKart(1), tohumKart(2, { kutu: 2, sonraki: k2Sonraki }), tohumKart(3), tohumKart(4), tohumKart(5)];
   await durumYukle(s, sunucu.url, tohumDurum({ kartlar }));
   await s.git(sunucu.url + 'index.html#bugun');
   await s.bekle(`q('#ana') && q('#ana').children.length>0`, { ad: 'Bugün çizildi' });

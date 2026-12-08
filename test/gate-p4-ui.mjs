@@ -9,6 +9,10 @@
 // VARSAYIM: şıklı kipte öğe başına dokunuş ≤2 (şık + Sonraki). Klasik emin: ≤2 (Göster + Emin).
 // VARSAYIM: Geri bildirim, sayfa yenilenince kaybolur; yenilemeden sonra sıradaki öğe şıklarıyla gelir; kayıt korunur.
 // VARSAYIM: geri bildirim metni doğru cevabın metnini içerir (hem doğru hem yanlış seçimde).
+// [arayuz-ab] Göreli gecikme sırası (oran = gecikme / max(1, KUTU_GUN[kutu])): kutusu >0 olan kart sırada geride kalırdı. Kartı beklenen yerinde tutmak için
+// sonraki tarihi BUGÜNE GÖRE hesaplanır (sabit tarih değil): oran gün geçtikçe kaymaz.
+const yerelGun = (fark) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - fark); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const gecikmeOnce = (tarih) => Math.round((Date.now() - new Date(tarih + 'T12:00:00').getTime()) / 86400000);
 import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, tohumKart, durumYukle, DOKUNMA_TARA_JS, sleep } from './chrome-yardimci.mjs';
 
 const K = kontrolYarat('P4 arayüz: emin değilim, anlam şıkları, cümle boşluğu (390×844)');
@@ -93,7 +97,9 @@ await K.calistir(async () => {
   const s = await tarayici.sayfaAc({ genislik: 390, yukseklik: 844, mobil: true });
 
   // ---- klasik: Emin değilim ----
-  await durumYukle(s, sunucu.url, tohumDurum({ kartlar: [tohumKart(1, { kutu: 2 }), tohumKart(2), tohumKart(3)] }));
+  // [arayuz-ab] k1 kutu 2: oranı (gecikme/3) k2'nin oranından büyük kalsın diye gecikmesi 3 × k2'nin gecikmesi + 3 gün (bugüne göre; sabit tarih değil)
+  const k1Sonraki = yerelGun(3 * gecikmeOnce('2020-01-02') + 3);
+  await durumYukle(s, sunucu.url, tohumDurum({ kartlar: [tohumKart(1, { kutu: 2, sonraki: k1Sonraki }), tohumKart(2), tohumKart(3)] }));
   await s.git(sunucu.url + 'index.html#bosluk');
   try { await s.bekle(BOSLUK_BEKLE, { ms: 5000, ad: 'Boşluk ekranı' }); } catch (e) { K.dur('[klasik] Boşluk ekranı açılır', 'Boşluk modu henüz yok ya da açılmadı'); }
   const bg = await s.calistir(`return bg()`);
