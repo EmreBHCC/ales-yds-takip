@@ -163,7 +163,7 @@ function dogrulaKB5(r, sonuclar) {
 const ESKI_60 = ESKI_49.concat(['K0', 'K1', 'K2', 'K3', 'K4', 'K5', 'KB1', 'KB2', 'KB3', 'KB4', 'KB5']);
 const E0_KONTROL = ESKI_60.filter(kod => !K0_BILINEN_FAIL.includes(kod) && kod !== 'H10'); // H9, Q11 bilinen FAIL; H10 türetilmiş (eski 16 kapıdan zaten kapsanır)
 const NF = createRequire(import.meta.url)('./netlik-fixture.js');
-/* test/hedefler-e.json denetimi netlik-fixture.js'te (NB6 ile ORTAK): git'te izlenir ve temiz, değerler sözleşmeyle aynı, son değişiklik commit'i bu daldaki İLK ürün-kodu commit'inden ve ilk N*/NB*/E0 kanıtından ESKİ. */
+/* test/hedefler-e.json denetimi netlik-fixture.js'te (NB6 ile ORTAK): git'te izlenir ve temiz, değerler sözleşmeyle aynı, son değişiklik commit'i bu daldaki İLK ürün-kodu commit'inden ve ilk N, NB ve E0 kanıtından ESKİ. */
 function dogrulaE0(r, sonuclar) {
   if (r[0].zamanAsimi || r[1].zamanAsimi) return { gecti: false, neden: 'zaman aşımı' };
   const kayip = ESKI_60.filter(kod => !KAPILAR.some(k => k.kod === kod));
