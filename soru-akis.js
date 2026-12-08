@@ -44,7 +44,11 @@
         }
       }
       var cihaz = String(ctx.cihaz || 'x'), onek = 'S-' + cihaz + '-', en = 0;
-      tum.forEach(function (s) { if (typeof s.id === 'string' && s.id.indexOf(onek) === 0) en = Math.max(en, parseInt(s.id.slice(onek.length), 10) || 0); });
+      var gor = function (id) { if (typeof id === 'string' && id.indexOf(onek) === 0) en = Math.max(en, parseInt(id.slice(onek.length), 10) || 0); };
+      tum.forEach(function (s) { gor(s.id); });
+      /* Silinen sınavın kimliği yeniden verilirse denemeler/testlerde kalan eski soru kimlikleri yeni sınavın sorularına yapışır; geride iz kalan kimlikler de sayılır. */
+      (await ctx.depo.hepsi('denemeler')).forEach(function (d) { dizi(d && d.cevaplar).forEach(function (c) { gor(c && c.soru); }); });
+      (await ctx.depo.hepsi('testler')).forEach(function (t) { dizi(t && t.sorular).forEach(gor); });
       var simdi = ctx.simdi(), id = onek + (en + 1);
       await ctx.depo.koy('sinavlar', {
         id: id, ad: String(girdi.ad || 'Adsız sınav'), tur: TURLER.indexOf(girdi.tur) >= 0 ? girdi.tur : 'yds', imza: girdi.imza ? String(girdi.imza) : id,
@@ -219,8 +223,17 @@
     try {
       secenek = nesneMi(secenek) ? secenek : {};
       var var_ = await ctx.depo.al('meta', 'tekli');
-      if (var_ && !secenek.yeniden) return var_;
+      /* Boş kuyruk (banka boşken kurulmuş) "kurulu" sayılmaz: soru eklenince Soru modu "Sıra bitti" gösterip kalmasın. */
       var sorular = await ctx.depo.hepsi('sorular'), cozum = await cozumHaritasi(ctx);
+      if (var_ && !secenek.yeniden && Array.isArray(var_.sira) && var_.sira.length) {
+        /* Kuyruk kurulduktan sonra içe aktarılan (kuyrukta hiç olmamış, çözülmemiş) sorular sona eklenir; yoksa ikinci sınav Soru modunda hiç görünmez. */
+        var bilinen = {}; var_.sira.forEach(function (id) { bilinen[id] = true; });
+        var ek = Soru.tekliKur(sorular.filter(function (s) { return !bilinen[s.id]; }), { tohum: var_.tohum, cozum: cozum }).sira;
+        if (!ek.length) return var_;
+        var genis = Object.assign({}, var_, { sira: var_.sira.concat(ek) });
+        await ctx.depo.koy('meta', genis);
+        return genis;
+      }
       var k = Soru.tekliKur(sorular, { tohum: typeof secenek.tohum === 'number' ? secenek.tohum : ctx.simdi(), cozum: cozum });
       var meta = { id: 'tekli', tohum: k.tohum, sira: k.sira, konum: k.konum, filtre: { cozulmemis: true } };
       await ctx.depo.koy('meta', meta);
