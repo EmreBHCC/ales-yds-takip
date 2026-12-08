@@ -1,0 +1,44 @@
+$ node.exe test/gate-nb5-deneme-hata-ekran.mjs
+# NB5 Deneme ve Hata defteri: ilk ekran, bozuk kayıt, ui-smoke
+ok   ui-smoke 40/40 geçer (çıkış 0)
+ok   [390×844] Deneme boş: ilk 844 px'te #deneme-adim görünür ([data-adim] >= 1)
+ok   [390×844] Deneme boş: ilk ekranda görünür .ana <= 1 (şimdi 1)
+ok   [390×844] Deneme boş: yatay taşma 0
+ok   [390×844] Deneme boş: yeni düğme/bağlantı/özet >= 48 px (3 öğe)
+ok   [390×844] Deneme 6 kayıt: ilk 844 px'te #deneme-adim görünür ([data-adim] >= 1)
+ok   [390×844] Deneme 6 kayıt: ilk ekranda görünür .ana <= 1 (şimdi 1)
+ok   [390×844] Deneme 6 kayıt: yatay taşma 0
+ok   [390×844] Deneme 6 kayıt: yeni düğme/bağlantı/özet >= 48 px (3 öğe)
+ok   [390×844] Hata boş: ilk 844 px'te #hata-adim görünür ([data-adim] >= 1)
+ok   [390×844] Hata boş: ilk ekranda görünür .ana <= 1 (şimdi 0)
+ok   [390×844] Hata boş: yatay taşma 0
+ok   [390×844] Hata boş: yeni düğme/bağlantı/özet >= 48 px (2 öğe)
+ok   [390×844] Hata 9 kayıt: ilk 844 px'te #hata-adim görünür ([data-adim] >= 1)
+ok   [390×844] Hata 9 kayıt: ilk ekranda görünür .ana <= 1 (şimdi 1)
+ok   [390×844] Hata 9 kayıt: yatay taşma 0
+ok   [390×844] Hata 9 kayıt: yeni düğme/bağlantı/özet >= 48 px (11 öğe)
+ok   [360×640] Deneme boş: ilk 844 px'te #deneme-adim görünür ([data-adim] >= 1)
+ok   [360×640] Deneme boş: ilk ekranda görünür .ana <= 1 (şimdi 0)
+ok   [360×640] Deneme boş: yatay taşma 0
+ok   [360×640] Deneme boş: yeni düğme/bağlantı/özet >= 48 px (3 öğe)
+ok   [360×640] Deneme 6 kayıt: ilk 844 px'te #deneme-adim görünür ([data-adim] >= 1)
+ok   [360×640] Deneme 6 kayıt: ilk ekranda görünür .ana <= 1 (şimdi 1)
+ok   [360×640] Deneme 6 kayıt: yatay taşma 0
+ok   [360×640] Deneme 6 kayıt: yeni düğme/bağlantı/özet >= 48 px (3 öğe)
+ok   [360×640] Hata boş: ilk 844 px'te #hata-adim görünür ([data-adim] >= 1)
+ok   [360×640] Hata boş: ilk ekranda görünür .ana <= 1 (şimdi 0)
+ok   [360×640] Hata boş: yatay taşma 0
+ok   [360×640] Hata boş: yeni düğme/bağlantı/özet >= 48 px (2 öğe)
+ok   [360×640] Hata 9 kayıt: ilk 844 px'te #hata-adim görünür ([data-adim] >= 1)
+ok   [360×640] Hata 9 kayıt: ilk ekranda görünür .ana <= 1 (şimdi 1)
+ok   [360×640] Hata 9 kayıt: yatay taşma 0
+ok   [360×640] Hata 9 kayıt: yeni düğme/bağlantı/özet >= 48 px (11 öğe)
+ok   bozuk `sinav` kayıtlı durumda Deneme ekranı çizilir (boş değil)
+ok   bozuk `sinav` kayıtlı durumda #deneme-adim görünür
+ok   bozuk `sinav` kayıtlı durumda konsol hatası/istisna yok
+ok   konsol hatası/istisna yok (tüm koşu)
+
+37/37 geçti
+SONUÇ: PASS
+
+[çıkış 0, 23.1 sn]

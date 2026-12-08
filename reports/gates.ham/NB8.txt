@@ -1,0 +1,4 @@
+$ node.exe test/surum-guncelle.mjs --kontrol
+güncel: v-fb2034cd09 (21 dosya)
+
+[çıkış 0, 0.1 sn]

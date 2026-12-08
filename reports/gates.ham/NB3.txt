@@ -1,0 +1,40 @@
+$ node.exe test/gate-nb3-hata-akis.mjs
+# NB3 Hata defteri: Şimdi kartı, konu satırları, konudan çöz, tekrar çöz, süzgeç
+ok   #hata-adim toplam açık hata sayısını söyler (8)
+ok   #hata-adim en çok hata yapılan konuyu söyler (Tenses)
+ok   beş konu satırının hepsi var
+ok   satır sırası: açık sayısı azalan, eşitte konu adı (Tenses > Relative clauses > Konu belirtilmemiş > Prepositions > Yaş problemleri)
+ok   "Tenses" satırı "3 açık" der
+ok   "Relative clauses" satırı "2 açık" der
+ok   "Konu belirtilmemiş" satırı "1 açık" der
+ok   "Prepositions" satırı "1 açık" der
+ok   "Yaş problemleri" satırı "1 açık" der
+ok   Tenses satırında neden adları (Bilgi eksiği, Dikkat hatası)
+ok   boş konulu kayıt "Konu belirtilmemiş" satırında
+ok   .hata-tekrar-coz yalnız sbh- kayıtlarında: 3 görünür (elle girilen 6 kayıtta yok)
+ok   süzgeçsiz kayıt listesi 8 açık kaydı gösterir
+ok   "Kayıtları göster" yalnız Tenses kayıtlarını bırakır (3 açık)
+ok   süzgeci kaldıran "×" düğmesi görünür
+ok   × tam listeyi geri getirir (8)
+ok   "Bu konudan çöz" #soru?konu=Tenses adresine götürür
+ok   #sbf-konu önceden seçili (Tenses)
+ok   başlatılan test YALNIZ Tenses sorularından (12 soru)
+ok   bankada o konu yokken #sb-konu-yok "Bu konuda soru yok" der
+ok   "Testi başlat" konu bulunamayınca da çalışır (tüm sorulardan)
+ok   tekrar çöz #soru-modu?soru=S1:6 adresine götürür
+ok   #sm-soru o soruyu gösterir ("Sentetik soru 6:")
+ok   bankada olmayan soru için istisna/konsol hatası YOK
+ok   bankada olmayan soru için anlaşılır ileti
+ok   çıkış yolu var (Çık / Geri / Hata defteri / Soru çöz bağlantısı)
+ok   [hiç kayıt yok] "Açık hata yok" yazar
+ok   [hiç kayıt yok] Soru çöz bağlantısı (#soru) var
+ok   [hepsi çözülmüş] "Açık hata yok" yazar
+ok   [hepsi çözülmüş] Soru çöz bağlantısı (#soru) var
+ok   Logic.hataOzet var (yama uygulandı)
+ok   SÖZ KAPISI: konu satırı açık sayısı Logic.hataOzet çıktısından (yama +100: Tenses "103 açık")
+ok   konsol hatası/istisna yok (tüm koşu, bilinçli bankada-olmayan-soru hariç)
+
+33/33 geçti
+SONUÇ: PASS
+
+[çıkış 0, 14.3 sn]

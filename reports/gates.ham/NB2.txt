@@ -1,0 +1,40 @@
+$ node.exe test/gate-nb2-deneme-akis.mjs
+# NB2 Deneme: ne yapacağım, sonuç kartı, hataya bağ, öneri cümleleri
+ok   boş durumda "İlk denemen baz çizgin" yazar
+ok   boş durumda #deneme-ekle-detay AÇIK ve form alanları görünür
+ok   ilk denemeden sonra form KAPALI
+ok   ilk denemeden sonra #deneme-sonuc görünür
+ok   ilk deneme: değer 57,5 sonuç kartında görünür
+ok   ikinci deneme: değer 65, önceki 57,5, fark 7,5, son 3 ort. 61,25, hedefe 15 kalan sonuç kartında
+ok   YDS sonuçta #deneme-hataya YOK
+ok   ALES kaydı: net 28 sonuç kartında
+ok   ALES kaydında yanlış > 0: #deneme-hataya görünür
+ok   üç kayıt durumda
+ok   #deneme-hataya Hata sekmesine götürür
+ok   Hata ekle formu (#hata-ekle-detay) AÇIK
+ok   Alan = ALES, Tarih = deneme tarihi
+ok   #deneme-adim [ilk] /İlk denemen baz çizgin/
+ok   [ilk] "Test çöz" görünür ve etkin
+ok   [ilk] "Sonucu gir" görünür ve etkin
+ok   #deneme-adim [bekle (3 gün)] /Son deneme\s+3\s+gün önce/
+ok   #deneme-adim [bekle (3 gün)] /sıradaki\s*~\s*4\s+gün sonra/
+ok   [bekle (3 gün)] "Test çöz" görünür ve etkin
+ok   [bekle (3 gün)] "Sonucu gir" görünür ve etkin
+ok   #deneme-adim [zamanı geldi (7 gün)] /Son denemenin üstünden\s+7\s+gün oldu/
+ok   [zamanı geldi (7 gün)] "Test çöz" görünür ve etkin
+ok   [zamanı geldi (7 gün)] "Sonucu gir" görünür ve etkin
+ok   #deneme-adim [zamanı geldi (12 gün)] /Son denemenin üstünden\s+12\s+gün oldu/
+ok   [zamanı geldi (12 gün)] "Test çöz" görünür ve etkin
+ok   [zamanı geldi (12 gün)] "Sonucu gir" görünür ve etkin
+ok   deneme varken #deneme-ekle-detay KAPALI
+ok   "Sonucu gir" formu açar ve görünür yapar
+ok   "Test çöz" Soru çöz sekmesine götürür
+ok   Logic.denemeOnerisi ve Logic.denemeSonuc var (yama uygulandı)
+ok   SÖZ KAPISI: #deneme-adim sayıları Logic.denemeOnerisi çıktısından (yama +40: "43 gün önce", "~44 gün sonra")
+ok   SÖZ KAPISI: #deneme-sonuc değeri Logic.denemeSonuc çıktısından (yama +100: 50 + 100 = 150)
+ok   konsol hatası/istisna yok
+
+33/33 geçti
+SONUÇ: PASS
+
+[çıkış 0, 16.1 sn]

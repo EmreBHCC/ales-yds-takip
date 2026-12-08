@@ -1,0 +1,26 @@
+$ node.exe test/gate-nb1-test-akis.mjs
+# NB1 testten deneme ve hata akışı: tek kayıt, tekrar yok, bağlar
+ok   YDS testi çözüldü: 14 doğru, 4 yanlış, 2 boş
+ok   sonuç ekranı 14/4/2 gösterir
+ok   Logic.testtenDeneme var (yama uygulanabildi)
+ok   bir dokunuş TEK deneme kaydı ekler
+ok   kayıt: yds, soru 20, dogru 14, yanlis 0, tarih 2026-12-08
+ok   kayıt Logic.testtenDeneme ÇIKTISIDIR (söz kapısı: yama izi not alanında)
+ok   kayıt Logic.dogrula geçer
+ok   ikinci dokunuş yeni kayıt EKLEMEZ
+ok   ikinci dokunuşta "Zaten kayıtlı" gösterilir (düğme yerinde kalır, gizlenmez)
+ok   #st-hata-ekle 4 yanlış için 4 sbh- kaydı ekler
+ok   #st-deneme-gor Deneme sekmesine götürür (#deneme)
+ok   #deneme-sonuc yeni denemenin değerini gösterir (70)
+ok   grafikte yeni nokta var (svg işaretleyici >= 1)
+ok   ALES testi çözüldü: 12 doğru, 5 yanlış, 3 boş
+ok   hızlı çift dokunuş TEK kayıt üretir
+ok   ALES kaydı: ales-sayisal, dogru 12, yanlis 5, soru 20
+ok   #st-hata-gor Hata sekmesine götürür (#hata)
+ok   Hata defterinde yeni yanlışlar görünür (>= 5 kayıt satırı)
+ok   konsol hatası/istisna yok
+
+19/19 geçti
+SONUÇ: PASS
+
+[çıkış 0, 11.0 sn]

@@ -1121,3 +1121,10 @@ Dosyalar: `app.js` (rota çözücü, `ekranSoru`, `ekranDeneme`, `ekranHata`, `e
 
 ### Kestiklerim
 Hiçbir şey kesilmedi: Konular rozeti, "Soruyu tekrar çöz", son-3 ortalaması/hedef farkı ve hata kayıtlarının kart düzeni dahil.
+
+### Denetim (Arayüz ajanı, Paket E)
+
+Komut: `node test/gates.mjs --sadece E0,NB1,NB2,NB3,NB4,NB5,NB6,NB7,NB8`, commit `0fb1f49`, 2026-12-08. Sonuç: 65 PASS, 1 FAIL (NB7, yalnız "satırında rozet" 4 kontrolü: kapı yanlış, yukarı bak), 0 KESİLDİ. E0 PASS (57 eski kapı + 29 birim + ui-smoke 40/40; H9/Q11 bu koşuda FAIL çıkmadı). N5/N6 `node --test` PASS. NB1-NB6 ve NB8 PASS. Yükseklikler (390 px): Soru çöz boş 862 (tavan 1700), dolu 1076 (2000), Deneme 1373 (2200), Hata 2170 (2200; 1 sıkıştırma turu, `reports/denemeler.md`). Vitrinler: `reports/e-vitrin-1.txt` (Soru çöz boş/dolu, 390x844 ve 360x640), `-2` (test → deneme → hata → konu → tekrar çöz), `-3` (kâğıt deneme, #deneme-adim durumları).
+Söz kapısı: NB1/NB2/NB3 yamalı Logic çıktısını (testtenDeneme, denemeSonuc, denemeOnerisi, hataOzet) ekranda görüyor; ekran kendi hesabını yapmıyor.
+SINIR: hiçbiri gerçek telefonda ve gerçek iş yeri kullanımında sınanmadı; konu bağı sentetik bankada sınandı (gerçek PDF'ten çıkan sorular konusuz olabilir: "Bu konudan çöz" sık sık "Bu konuda soru yok" der, ekran bunu uyarı + normal akışla karşılar). "Yeterince net" Emre'nin gözüne bağlı; makine ölçüsü yalnız ilk-ekran kuralı ve yükseklik tavanları. U7 ve U8 açık.
+Küçük notlar: "Son deneme 0 gün önce" aynı gün kaydında böyle yazar (sözleşme cümlesi); hata kayıt satırındaki uzun not tek satırda kesilir (tam metin `title`ta, uzun basışla görünmez); QB5 köküne (`#soru-banka`) yalnız banka panelleri girer, Soru kronometresi/Süresiz ekle/özet/geçmiş kökün dışında kalır (eski kapı kapsamı korundu).

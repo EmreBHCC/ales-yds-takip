@@ -1,0 +1,68 @@
+$ node.exe test/gate-nb4-soru-ekran.mjs
+# NB4 Soru çöz: karar ekranı, üç kart, katlı bakım bölümleri
+ok   [390×844] boş banka: ilk ekranda tam BİR görünür [data-adim]
+ok   [390×844] boş banka: ilk ekranda tam BİR görünür .ana (şimdi 1)
+ok   [390×844] boş banka: "Soru ekle" görünür
+ok   [390×844] boş banka: #sc-hizli görünmez
+ok   [390×844] boş banka: #sc-test görünmez
+ok   [390×844] boş banka: #sc-kagit görünmez
+ok   [390×844] boş banka: yatay taşma 0
+ok   [390×844] dolu banka: ilk ekranda tam BİR görünür .ana
+ok   [390×844] dolu banka: "Ne yapmak istiyorsun?" görünür
+ok   [390×844] dolu banka: #sc-hizli görünür
+ok   [390×844] dolu banka: #sc-test görünür
+ok   [390×844] dolu banka: #sc-kagit görünür
+ok   [390×844] #sd-ekle <details>, varsayılan KAPALI, içeriği görünmez
+ok   [390×844] #sd-kagit <details>, varsayılan KAPALI, içeriği görünmez
+ok   [390×844] #sd-paket <details>, varsayılan KAPALI, içeriği görünmez
+ok   [390×844] dolu banka: yatay taşma 0
+ok   [390×844] yeni kart ve özetler >= 48 px (6 öğe)
+ok   [390×844] yeni metinlerde kontrast >= 4.5 (en düşük 5.29, 9 metin)
+ok   [390×844] koyu temada kontrast >= 4.5 (en düşük 9.29)
+ok   [390×844] #sc-hizli Soru moduna götürür (#soru-modu)
+ok   [390×844] #sc-test #sbf-kip ve #sb-test-baslat'ı gösterir
+ok   [390×844] #sc-kagit #sd-kagit'i açar
+ok   [390×844] açık #sd-kagit'te soru kronometresi ve "Süresiz ekle" görünür
+ok   Süresiz ekle gerçekten bir soruKayit ekler (7 soru)
+ok   [390×844] açık #sd-kagit ile yatay taşma 0
+ok   [390×844] #sd-ekle özetine dokununca açılır ve #sb-dosya-sec görünür
+ok   [390×844] #sd-ekle açıkken yatay taşma 0
+ok   [390×844] #sd-ekle yeniden dokununca kapanır
+ok   [390×844] #sd-paket özetine dokununca açılır ve #sb-paket-resim görünür
+ok   [390×844] #sd-paket açıkken yatay taşma 0
+ok   [390×844] #sd-paket yeniden dokununca kapanır
+ok   [360×640] boş banka: ilk ekranda tam BİR görünür [data-adim]
+ok   [360×640] boş banka: ilk ekranda tam BİR görünür .ana (şimdi 1)
+ok   [360×640] boş banka: "Soru ekle" görünür
+ok   [360×640] boş banka: #sc-hizli görünmez
+ok   [360×640] boş banka: #sc-test görünmez
+ok   [360×640] boş banka: #sc-kagit görünmez
+ok   [360×640] boş banka: yatay taşma 0
+ok   [360×640] dolu banka: ilk ekranda tam BİR görünür .ana
+ok   [360×640] dolu banka: "Ne yapmak istiyorsun?" görünür
+ok   [360×640] dolu banka: #sc-hizli görünür
+ok   [360×640] dolu banka: #sc-test görünür
+ok   [360×640] dolu banka: #sc-kagit görünür
+ok   [360×640] #sd-ekle <details>, varsayılan KAPALI, içeriği görünmez
+ok   [360×640] #sd-kagit <details>, varsayılan KAPALI, içeriği görünmez
+ok   [360×640] #sd-paket <details>, varsayılan KAPALI, içeriği görünmez
+ok   [360×640] dolu banka: yatay taşma 0
+ok   [360×640] yeni kart ve özetler >= 48 px (6 öğe)
+ok   [360×640] yeni metinlerde kontrast >= 4.5 (en düşük 5.29, 9 metin)
+ok   [360×640] #sc-hizli Soru moduna götürür (#soru-modu)
+ok   [360×640] #sc-test #sbf-kip ve #sb-test-baslat'ı gösterir
+ok   [360×640] #sc-kagit #sd-kagit'i açar
+ok   [360×640] açık #sd-kagit'te soru kronometresi ve "Süresiz ekle" görünür
+ok   [360×640] açık #sd-kagit ile yatay taşma 0
+ok   [360×640] #sd-ekle özetine dokununca açılır ve #sb-dosya-sec görünür
+ok   [360×640] #sd-ekle açıkken yatay taşma 0
+ok   [360×640] #sd-ekle yeniden dokununca kapanır
+ok   [360×640] #sd-paket özetine dokununca açılır ve #sb-paket-resim görünür
+ok   [360×640] #sd-paket açıkken yatay taşma 0
+ok   [360×640] #sd-paket yeniden dokununca kapanır
+ok   konsol hatası/istisna yok
+
+61/61 geçti
+SONUÇ: PASS
+
+[çıkış 0, 18.8 sn]

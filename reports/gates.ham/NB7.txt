@@ -1,0 +1,32 @@
+$ node.exe test/gate-nb7-rota.mjs
+# NB7 Rota ve bağlar: Konular rozeti, parametreli adresler, geri
+FAIL "Tenses" satırında rozet: "3 açık hata" {"r":{"konu":"Tenses","metin":"3 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
+FAIL "Relative clauses" satırında rozet: "2 açık hata" {"r":{"konu":"Relative clauses","metin":"2 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
+FAIL "Prepositions" satırında rozet: "1 açık hata" {"r":{"konu":"Prepositions","metin":"1 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
+FAIL "Yaş problemleri" satırında rozet: "1 açık hata" {"r":{"konu":"Yaş problemleri","metin":"1 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
+ok   açık hatası olmayan konularda rozet YOK (toplam rozet = 4)
+ok   "Konu belirtilmemiş" kaydı Konular listesinde rozet doğurmaz (listede böyle konu yok)
+ok   rozet #hata?konu=Tenses adresini açar
+ok   sekme çubuğunda Hata defteri etkin
+ok   liste yalnız Tenses açık kayıtlarını gösterir (3 kayıt, hepsi Tenses)
+ok   geri düğmesi Konular sekmesine döner (#konu)
+ok   #bosluk → #bosluk-ekran çizilir
+ok   #bosluk?x=1 → #bosluk-ekran çizilir
+ok   #soru-modu → #sm-ekran çizilir
+ok   #soru-modu?soru=S1:6 → #sm-ekran çizilir
+ok   #soru-test → #st-ekran çizilir
+ok   #soru-kart → #sk-ekran çizilir
+ok   #soru-pdf → #pdf-sayfa çizilir
+ok   #soru-modu?soru=S1:6 o soruyu açar (#sm-soru "Sentetik soru 6:")
+ok   #ayar Ayarlar sekmesini açar
+ok   #hata?konu=… Hata defteri sekmesini açar
+ok   bilinmeyen rota Bugün sekmesine düşer
+ok   bozuk %-kodlu adres uygulamayı çökertmez (Hata defteri açık, konsol hatası yok)
+ok   parametreli Hata rotasından geri: #hata (Hata defteri)
+ok   bir geri daha: Bugün
+ok   konsol hatası/istisna yok
+
+21/25 geçti
+SONUÇ: FAIL
+
+[çıkış 1, 12.3 sn]
