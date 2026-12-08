@@ -91,21 +91,65 @@
     return set;
   }
 
-  /* Seri: bugün (ya da bugün boşsa dünden) geriye ardışık çalışılan gün sayısı.
-     bosluk/taban isteğe bağlı: o günkü Boşluk cevabı sayısı >= taban da günü sayar. */
-  function seri(calisma, bugunTarihi, bosluk, taban) {
-    var set = calisilanGunler(calisma, bosluk, taban);
-    var t = set[bugunTarihi] ? bugunTarihi : gunEkle(bugunTarihi, -1);
-    var n = 0;
-    while (set[t]) { n++; t = gunEkle(t, -1); }
-    return n;
+  /* Esnek seri (hepsi kayıttan türer, saklanan alan yok). Takvim haftası (Pzt-Paz) başına çalışılmamış
+     en çok BİR gün (dinlenme) seriyi kırmaz. Seri yalnız çalışılan günleri sayar. Bugün çalışılmadıysa
+     bugün ne sayılır ne dinlenme sayılır: zincir dünden başlar. Zincirin en eski günü daima çalışılmış gündür.
+     İç hesap tam sayı gün numarasıyla (UTC) yapılır: gün 0 = 1970-01-01 (Perşembe). */
+  var TARIH_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function gunNo(tarih) { var p = tarih.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
+  function gunNoTarih(n) { var d = new Date(n * 86400000); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function haftaNo(n) { return Math.floor((n + 3) / 7); } // Pazartesi başlangıçlı hafta
+  /* Gün numarası kümesi (çalışılan günler) + sadece geçerli tarihler. */
+  function calisilanNolar(calisma, bosluk, taban) {
+    var set = {};
+    Object.keys(calisilanGunler(calisma, bosluk, taban)).forEach(function (t) { if (TARIH_RE.test(t)) set[gunNo(t)] = true; });
+    return set;
   }
-
-  /* ISKELET (arayuz-ab): imzalar sabit; gercek mantik sonraki commit'te. */
+  /* son gününden geriye en uzun geçerli zincir: { seri, dinlenme: [gün no] }. */
+  function zincir(set, son, enEski) {
+    var hafta = {}, n = 0, din = [], bekleyen = [], t;
+    for (t = son; t >= enEski; t--) {
+      if (set[t]) { n++; din = din.concat(bekleyen); bekleyen = []; continue; }
+      var w = haftaNo(t);
+      if (hafta[w]) break;
+      hafta[w] = true; bekleyen.push(t);
+    }
+    return { seri: n, dinlenme: din };
+  }
   function seriDetay(calisma, bugunTarihi, bosluk, taban) {
-    return { seri: seri(calisma, bugunTarihi, bosluk, taban), dinlenme: [], hakVar: true, toplamGun: 0 };
+    var bos = { seri: 0, dinlenme: [], hakVar: true, toplamGun: 0 };
+    if (typeof bugunTarihi !== 'string' || !TARIH_RE.test(bugunTarihi)) return bos;
+    var set = calisilanNolar(calisma, bosluk, taban), bg = gunNo(bugunTarihi);
+    var gunler = Object.keys(set).map(Number).filter(function (n) { return n <= bg; });
+    if (!gunler.length) return bos;
+    var enEski = Math.min.apply(null, gunler);
+    var z = zincir(set, set[bg] ? bg : bg - 1, enEski);
+    var hb = haftaNo(bg);
+    return {
+      seri: z.seri,
+      dinlenme: z.dinlenme.slice().sort(function (a, b) { return a - b; }).map(gunNoTarih),
+      hakVar: !z.dinlenme.some(function (g) { return haftaNo(g) === hb; }),
+      toplamGun: gunler.length
+    };
   }
-  function kartIpucu(kart, bg) { return { bilmedi: '', emin: '', bildi: '' }; }
+  /* Seri: esnek seri sayısı (bkz. seriDetay). bosluk/taban isteğe bağlı: o günkü Boşluk cevabı sayısı >= taban da günü sayar. */
+  function seri(calisma, bugunTarihi, bosluk, taban) { return seriDetay(calisma, bugunTarihi, bosluk, taban).seri; }
+
+  /* Düğme altı ipucu: kartCevapla / kartEmin'in GERÇEK çıktısından türer (ayrı gün tablosu yok). */
+  function kartIpucu(kart, bg) {
+    var k = Object.assign({}, kart);
+    if (typeof k.kutu !== 'number' || !isFinite(k.kutu) || k.kutu < 0) k.kutu = 0;
+    var bildiGun = gunFarki(bg, kartCevapla(k, true, bg).sonraki);
+    var eminGun = gunFarki(bg, kartEmin(k, bg, 0).sonraki);
+    var y = kartCevapla(k, false, bg);
+    var listede = bosluKuyruk({ kelime: [Object.assign({}, y, { id: 'ipucu' })], bosluk: [] }, bg).ekstra.length === 1;
+    var goreli = function (n) { return n <= 0 ? 'bugün' : n === 1 ? 'yarın' : n + ' gün sonra'; };
+    return {
+      bilmedi: listede ? 'Bugün tekrar gelir' : goreli(gunFarki(bg, y.sonraki)) + ' tekrar gelir',
+      emin: goreli(eminGun) + ' tekrar gelir',
+      bildi: goreli(bildiGun) + ' gelir'
+    };
+  }
 
   /* Leitner: bildi -> bir kutu ilerle, bilemedi -> kutu 0. Yeni durum döner. */
   function kartCevapla(kart, bildi, bugunTarihi) {
@@ -383,15 +427,13 @@
   function unvan(sv) { var u = UNVANLAR[0][1]; UNVANLAR.forEach(function (x) { if (sv >= x[0]) u = x[1]; }); return u; }
   function fidanAsama(sv) { return sv < 3 ? 0 : sv < 6 ? 1 : sv < 10 ? 2 : 3; }
 
+  /* Geçmişteki EN UZUN esnek seri: çalışılan her gün d için seri(d) değerlerinin en büyüğü (çalışılan gün yoksa 0).
+     Açılan rozet seri bozulunca kapanmaz; rozet ile Bugün'deki seri aynı tanımı kullanır. */
   function enUzunSeri(calisma, bosluk, taban) {
-    var gunler = calisilanGunler(calisma, bosluk, taban), liste = Object.keys(gunler);
-    liste.sort();
-    var en = 0, n = 0, onceki = null;
-    liste.forEach(function (t) {
-      n = onceki && gunFarki(onceki, t) === 1 ? n + 1 : 1;
-      if (n > en) en = n;
-      onceki = t;
-    });
+    var set = calisilanNolar(calisma, bosluk, taban), liste = Object.keys(set).map(Number);
+    if (!liste.length) return 0;
+    var enEski = Math.min.apply(null, liste), en = 0;
+    liste.forEach(function (g) { var n = zincir(set, g, enEski).seri; if (n > en) en = n; });
     return en;
   }
 
@@ -399,9 +441,9 @@
   function rozetTaban(d) { return bosluAyar(d && d.ayar && d.ayar.bosluk).taban; }
   var ROZETLER = [
     { id: 'ilk-adim', ad: 'İlk adım', nasil: 'İlk çalışma kaydını gir', simge: '▲', kosul: function (d) { return d.calisma.some(function (c) { return c.dk > 0; }); } },
-    { id: 'seri-3', ad: 'Isınma', nasil: '3 gün üst üste çalış', simge: '♦', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 3; } },
-    { id: 'seri-7', ad: 'Bir hafta', nasil: '7 gün üst üste çalış', simge: '★', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 7; } },
-    { id: 'seri-30', ad: 'Demirci', nasil: '30 gün üst üste çalış', simge: '✦', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 30; } },
+    { id: 'seri-3', ad: 'Isınma', nasil: '3 günlük seri', simge: '♦', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 3; } },
+    { id: 'seri-7', ad: 'Bir hafta', nasil: '7 günlük seri', simge: '★', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 7; } },
+    { id: 'seri-30', ad: 'Demirci', nasil: '30 günlük seri', simge: '✦', kosul: function (d) { return enUzunSeri(d.calisma, d.bosluk, rozetTaban(d)) >= 30; } },
     { id: 'saat-10', ad: 'On saat', nasil: 'Toplam 10 saat çalış', simge: '●', kosul: function (d) { return dkTumu(d) >= 600; } },
     { id: 'saat-50', ad: 'Elli saat', nasil: 'Toplam 50 saat çalış', simge: '◆', kosul: function (d) { return dkTumu(d) >= 3000; } },
     { id: 'ilk-deneme', ad: 'Sınav provası', nasil: 'İlk denemeni gir', simge: '✚', kosul: function (d) { return d.deneme.length >= 1; } },
@@ -483,11 +525,18 @@
     });
     return grup.filter(function (x) { return !goruldu[x.id]; }).concat(ek);
   }
+  function kutuPayda(k) { // bozuk/eksik kutuda 1
+    var g = typeof k.kutu === 'number' && k.kutu >= 0 && k.kutu < KUTU_GUN.length && k.kutu % 1 === 0 ? KUTU_GUN[k.kutu] : 0;
+    return Math.max(1, g);
+  }
   /* Sıra durumdan türer (durumsuz): vadesi gelmiş kartlar, sonra çözülmemiş hatalar; ertelenen grubun sonuna. */
   function bosluKuyruk(durum, bg, ertelenen) {
     durum = durum || {};
     var kartlar = diziAl(durum.kelime).filter(function (k) { return k && k.sonraki <= bg; })
-      .sort(function (a, b) { return kucuktenBuyuge(a.sonraki, b.sonraki) || kucuktenBuyuge(a.id, b.id); })
+      .sort(function (a, b) { // göreli gecikme: gecikme / max(1, KUTU_GUN[kutu]) büyükten küçüğe (tam kesir), sonra sonraki, id
+        var sol = gunFarki(a.sonraki, bg) * kutuPayda(b), sag = gunFarki(b.sonraki, bg) * kutuPayda(a);
+        return (sag - sol) || kucuktenBuyuge(a.sonraki, b.sonraki) || kucuktenBuyuge(a.id, b.id);
+      })
       .map(function (k) { return { tur: 'kart', id: k.id, kart: k }; });
     var hatalar = diziAl(durum.hata).filter(function (h) { return h && !h.cozuldu; })
       .sort(function (a, b) { return kucuktenBuyuge(a.tarih, b.tarih) || kucuktenBuyuge(a.id, b.id); })

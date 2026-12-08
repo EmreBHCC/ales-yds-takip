@@ -1005,3 +1005,11 @@ Doğrulama: referans `logic.js` (göreli sıra) uygulanmış atılan kopyada B1 
 ## Pozitif kontrol (kapılar geçilebilir mi?)
 
 Atılan kopyada (`scratchpad`, depoya girmedi) referans `logic.js` + referans `app.js` yaması (ipucu, klavye, `<details>`, tek satır sınav, seri kartı) uygulandı: K1 8/8, K2 13/13, K3 17/17, K4 11/11, K5 5/5 PASS; KB1 37/37, KB2 135/135, KB4 13/13 PASS; KB3 yalnız yükseklikte düştü (31/32; naif yamada 2.341 px, "Son denemeler" de `<details>` yapılınca 2.006 px: hedef ulaşılabilir ama sıkı). K1 söz kapısı bozup düştüğü gösterildi: (a) kutu 3 için "15 gün" yazan sahte `kartIpucu` → 2 test düştü; (b) doğru değerli ama `KUTU_GUN`'dan bağımsız ayrı tablo → söz kapısı testi düştü.
+
+## Mantık ajanı kararları (logic.js, Arayüz A+B)
+
+- **kartIpucu(kart, bg)**: metin gerçek fonksiyonlardan türer: `bildi` = `kartCevapla(kart,true,bg).sonraki` ile bg farkı (`KUTU_GUN` değişirse ipucu da değişir; ayrı tablo yok); `emin` = `kartEmin(...).sonraki`; `bilmedi` = `kartCevapla(kart,false,bg)` sonucu `bosluKuyruk(...).ekstra`'ya girerse "Bugün tekrar gelir" (girmezse göreli güne düşer). Neden: düğme altı söz, gerçek sonucun aynısı olmalı. Bozuk/eksik `kutu` 0 sayılır.
+- **bosluKuyruk sırası**: vadesi gelmiş kartlar `gecikme / max(1, KUTU_GUN[kutu])` büyükten küçüğe; karşılaştırma çapraz çarpımla tam kesirdir (kayan nokta yok); eşitte `sonraki`, sonra `id`. Bozuk kutuda payda 1 (`kutuPayda`). Hata sırası ve ertelenen kuralı değişmedi.
+- **seriDetay / seri**: hesap UTC gün numarası üzerinde, bugünden (çalışılmadıysa dünden) geriye yürür; her takvim haftasında (Pzt-Paz) ikinci çalışılmamış gün zinciri keser; zincirin en eski ucundaki köprülenmemiş boş günler `dinlenme`ye girmez. `seri` artık `seriDetay(...).seri`'dir (sayı). Geçersiz tarih metni sıfır sonuç döner, istisna yok. Yeni saklanan alan yok.
+- **enUzunSeri esnek**: çalışılan her gün için o günde biten esnek zincirin en büyüğü (K4'ün kararı). Rozet metinleri "3/7/30 günlük seri"; XP ve seviye formülüne dokunulmadı.
+- K5 mantık tarafı: `logic.js`'te "Seri bitti" ve suçlayıcı metin yok. K5'in kalan testi ("Toplam N gün çalıştın", "dinlenme günün") `app.js` metnidir: arayüz ajanının işi.
