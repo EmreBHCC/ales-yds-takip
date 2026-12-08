@@ -7,11 +7,20 @@
    Panel sıraları: 10 özet/liste, 20 içe aktar, 30 doğrulama (bu dosya), 40 çöz formu, 50 cevap yükle, 60 paket (başka dosyalar). */
 (function (root) {
   'use strict';
-  var paneller = [], rotalar = {}, ui = null;
+  var paneller = [], rotalar = {}, ui = null, dinleyiciler = [];
   var api = {
     ui: null, hazir: null,
     panelEkle: function (ad, sira, fn) { paneller.push({ ad: ad, sira: sira, fn: fn }); },
     rotaEkle: function (ad, fn) { rotalar[ad] = fn; },
+    /* Paket E: tek paneli ayrı kurar (Soru çöz ekranı bölümleri kendi <details>'ine yerleştirir). Panel yoksa null. */
+    panel: function (ad) {
+      var h = ui.h, p = paneller.filter(function (x) { return x.ad === ad; })[0];
+      if (!p) return null;
+      try { return p.fn(ui); }
+      catch (e) { return h('p', { 'class': 'hata-metni', role: 'alert' }, 'Bölüm açılamadı (' + ad + '): ' + (e && e.message || e)); }
+    },
+    /* Banka özeti her yenilendiğinde fn({soru, sinav, onayli, taslak, hata}) çağrılır; fn false dönerse düşer (ekran kapanmış). */
+    dinle: function (fn) { dinleyiciler.push(fn); },
     rotaVar: function (ad) { return !!rotalar[ad]; },
     kur: function (u) {
       ui = u; api.ui = u; u.ctx = null;
@@ -55,6 +64,7 @@
   var bus = { ozetYenile: function () { return Promise.resolve(); }, dogrulamaAc: function () { return Promise.resolve(); } };
   api.dogrulamaAc = function (sinavId, secenek) { return bus.dogrulamaAc(sinavId, secenek); };
   api.ozetYenile = function () { return bus.ozetYenile(); };
+  function dinleyicilereHaber(o) { dinleyiciler = dinleyiciler.filter(function (f) { try { return f(o) !== false; } catch (e) { return false; } }); }
 
   function bosluklar(s) { return String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function kaydir(el) { try { el.scrollIntoView({ block: 'start' }); } catch (e) { /* eski tarayıcı */ } }
@@ -101,7 +111,7 @@
 
     function yenile() {
       return ui.hazir.then(function (ctx) {
-        if (!ctx) { ozet.textContent = 'Soru bankası açılamadı' + (ui.hataMetni ? ': ' + ui.hataMetni : '.'); return; }
+        if (!ctx) { ozet.textContent = 'Soru bankası açılamadı' + (ui.hataMetni ? ': ' + ui.hataMetni : '.'); dinleyicilereHaber({ soru: 0, sinav: 0, onayli: 0, taslak: 0, hata: true }); return; }
         return Promise.all([ctx.depo.hepsi('sinavlar'), ctx.depo.hepsi('sorular'), ctx.depo.hepsi('sayfalar'), ctx.depo.say('denemeler')]).then(function (r) {
           var sinavlar = r[0], sorular = r[1], sayfalar = r[2], deneme = r[3], onayli = 0, sayim = {};
           sorular.forEach(function (q) {
@@ -109,6 +119,7 @@
             c.soru++; if (q.durum === 'onayli') onayli++; else c.taslak++;
           });
           sayfalar.forEach(function (p) { var c = sayim[p.sinav] || (sayim[p.sinav] = { soru: 0, taslak: 0, sayfa: 0 }); c.sayfa++; });
+          dinleyicilereHaber({ soru: sorular.length, sinav: sinavlar.length, onayli: onayli, taslak: sorular.length - onayli, hata: false });
           ozet.textContent = sorular.length + ' soru · ' + onayli + ' onaylı · ' + (sorular.length - onayli) + ' taslak · ' + deneme + ' deneme';
           liste.textContent = '';
           if (!sinavlar.length) { liste.appendChild(h('p', { 'class': 'soluk' }, 'Henüz sınav yok. Aşağıdan bir PDF ya da resim içe aktar.')); return; }
@@ -508,6 +519,7 @@
         return yukle().then(function () {
           if (!V.sinav) { kok.hidden = true; return; }
           ustYaz(); listeCiz(); kok.hidden = false;
+          for (var d = kok.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true; // katlı bölümde kendiliğinden açılır
           if (secenek && secenek.anahtar) { toplu.open = true; kaydir(anahtarBlok); anahtar.focus({ preventScroll: true }); }
           else kaydir(kok);
         });

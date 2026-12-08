@@ -170,14 +170,16 @@
     ['kelime', 'Kelime'], ['konu', 'Konular'], ['ayar', 'Ayarlar']
   ];
   var zamanlayiciTik = null;
+  function rotaCoz() { return L.hashCoz(location.hash || ''); }
+  function hashParam() { var r = rotaCoz(); return (r && r.parametre) || {}; }
   function aktifSekme() {
-    var k = (location.hash || '').replace('#', '');
+    var k = L.hashCoz(location.hash || '').sekme;
     return SEKMELER.some(function (s) { return s[0] === k; }) ? k : 'bugun';
   }
   /* Boşluk modu rotası: sekme değil; kapak, sekme çubuğu ve oyun katmanı bu rotada kapalıdır. */
-  function bosluRota() { return location.hash === '#bosluk'; }
+  function bosluRota() { return L.hashCoz(location.hash || '').rota === 'bosluk'; }
   /* Soru bankası rotaları (tam ekran; Boşluk gibi kapak/sekme/oyun katmanı kapalı): soru-modu, soru-test, soru-kart, soru-pdf. */
-  function soruRota() { var m = /^#(soru-modu|soru-test|soru-kart|soru-pdf)$/.exec(location.hash || ''); return m ? m[1] : null; }
+  function soruRota() { var r = L.hashCoz(location.hash || '').rota; return /^(soru-modu|soru-test|soru-kart|soru-pdf)$/.test(r) ? r : null; }
   var bosluktaydi = false;
   function ciz() {
     if (zamanlayiciTik) { clearInterval(zamanlayiciTik); zamanlayiciTik = null; }
@@ -188,6 +190,7 @@
     document.body.classList.toggle('bosluk-modu', bosluk || !!soruR);
     document.body.classList.toggle('soru-rota', !!soruR);
     var k = aktifSekme();
+    if (k !== 'deneme') sonDenemeId = null;
     var nav = document.getElementById('nav'), eskiKayma = nav.scrollLeft; nav.textContent = '';
     SEKMELER.forEach(function (s) {
       nav.appendChild(h('a', { href: '#' + s[0], 'aria-current': s[0] === k ? 'page' : false }, s[1]));
@@ -651,10 +654,10 @@
   function snMetin(sn) { return sn >= 3600 ? Math.floor(sn / 3600) + ':' + ('0' + Math.floor(sn % 3600 / 60)).slice(-2) + ':' + ('0' + sn % 60).slice(-2) : Math.floor(sn / 60) + ':' + ('0' + sn % 60).slice(-2); }
   function ekranSoru() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Soru çöz'));
+    var E = window.SoruEkran, par = hashParam();
     var oneri = h('datalist', { id: 'soru-konu-oneri' });
     KONULAR.forEach(function (g) { g.konular.forEach(function (k) { oneri.appendChild(h('option', { value: k })); }); });
     kok.appendChild(oneri);
-    kok.appendChild(window.SoruEkran.banka()); // Soru bankası bölümü (soru-ekran.js + panel dosyaları)
 
     // Tek soru kronometresi
     var sinavSec = h('select', {}, secenekler(CALISMA_ALANLARI, 'yds'));
@@ -690,11 +693,11 @@
     iptal.addEventListener('click', function () { if (!onayla('Bu sorunun süresi kaydedilmeden silinsin mi?')) return; soruYaz(null); guncelle(); });
     guncelle();
     zamanlayiciTik = setInterval(guncelle, 1000);
-    kok.appendChild(h('div', { 'class': 'kart' }, h('h3', {}, 'Soru kronometresi'),
+    var kronometre = h('div', { 'class': 'sd-blok' }, h('h3', {}, 'Soru kronometresi'),
       h('div', { 'class': 'form' }, alan('Alan', sinavSec), alan('Konu', konuGirdi)),
       zamanGoster, sayacGoster,
       h('div', { 'class': 'satir', style: 'justify-content:center;margin-top:.5rem' }, baslat, sonraki, durdur, iptal),
-      h('p', { 'class': 'soluk', style: 'text-align:center;margin-top:.5rem' }, 'Her soru için süre tutulur; “Çözüldü, sonraki” kaydeder ve yeni soruyu hemen başlatır. Sayfayı yenilesen de devam eder.')));
+      h('p', { 'class': 'soluk', style: 'text-align:center;margin-top:.5rem' }, 'Her soru için süre tutulur; “Çözüldü, sonraki” kaydeder ve yeni soruyu hemen başlatır. Sayfayı yenilesen de devam eder.'));
 
     // Süresiz hızlı giriş
     var hSinav = h('select', {}, secenekler(CALISMA_ALANLARI, 'yds'));
@@ -702,7 +705,7 @@
     var hSoru = h('input', { type: 'number', min: '1', max: '2000', step: '1', inputmode: 'numeric', value: '10', required: true });
     var hTarih = h('input', { type: 'date', value: bugun(), max: bugun(), required: true });
     var hHata = h('p', { 'class': 'hata-metni', role: 'alert' });
-    kok.appendChild(h('form', { 'class': 'kart', novalidate: true, onsubmit: function (e) {
+    var suresiz = h('form', { 'class': 'sd-blok', novalidate: true, onsubmit: function (e) {
       e.preventDefault();
       var n = Math.round(sayi(hSoru.value));
       if (!(n >= 1 && n <= 2000)) { hHata.textContent = 'Soru sayısını 1–2000 arasında gir.'; hSoru.focus(); return; }
@@ -713,7 +716,7 @@
       h('h3', {}, 'Süresiz ekle'),
       h('p', { 'class': 'soluk', style: 'margin-top:0' }, 'Süre tutmadan, “şu konudan şu kadar soru çözdüm” diye gir. Çalışma süresine/XP’ye eklenmez.'),
       h('div', { 'class': 'form' }, alan('Tarih', hTarih), alan('Alan', hSinav), alan('Konu', hKonu), alan('Soru sayısı', hSoru),
-        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Soruları ekle'))), hHata));
+        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Soruları ekle'))), hHata);
 
     // Konuya göre özet
     var konuSay = {};
@@ -724,16 +727,15 @@
       if (r.sn > 0) { o.sn += r.sn; o.sure += r.soru; }
     });
     var konuListe = Object.keys(konuSay).map(function (k) { return konuSay[k]; }).sort(function (a, b) { return b.soru - a.soru; });
-    if (konuListe.length) kok.appendChild(h('div', { 'class': 'kart' }, h('h3', {}, 'Konuya göre çözülen sorular'),
-      h('div', { 'class': 'kaydir' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Alan'), h('th', {}, 'Konu'), h('th', { 'class': 'sayi' }, 'Bugün'), h('th', { 'class': 'sayi' }, 'Toplam'), h('th', { 'class': 'sayi' }, 'Ort. süre'))),
-        h('tbody', {}, konuListe.map(function (o) {
-          return h('tr', {}, h('td', {}, h('span', { 'class': 'rozet ' + o.sinav }, CALISMA_ALANLARI[o.sinav] || o.sinav)), h('td', {}, o.ad),
-            h('td', { 'class': 'sayi' }, o.bugun ? String(o.bugun) : '—'), h('td', { 'class': 'sayi' }, String(o.soru)),
-            h('td', { 'class': 'sayi soluk' }, o.sure ? snMetin(Math.round(o.sn / o.sure)) : '—'));
-        }))))));
+    var ozetKart = konuListe.length ? h('div', { 'class': 'kaydir' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Alan'), h('th', {}, 'Konu'), h('th', { 'class': 'sayi' }, 'Bugün'), h('th', { 'class': 'sayi' }, 'Toplam'), h('th', { 'class': 'sayi' }, 'Ort. süre'))),
+      h('tbody', {}, konuListe.map(function (o) {
+        return h('tr', {}, h('td', {}, h('span', { 'class': 'rozet ' + o.sinav }, CALISMA_ALANLARI[o.sinav] || o.sinav)), h('td', {}, o.ad),
+          h('td', { 'class': 'sayi' }, o.bugun ? String(o.bugun) : '—'), h('td', { 'class': 'sayi' }, String(o.soru)),
+          h('td', { 'class': 'sayi soluk' }, o.sure ? snMetin(Math.round(o.sn / o.sure)) : '—'));
+      })))) : h('div', { 'class': 'bos' }, 'Henüz çözülen soru kaydı yok.');
 
     // Geçmiş
-    var gecmis = h('div', { 'class': 'kart' }, h('h3', {}, 'Soru geçmişi'));
+    var gecmis = h('div', {});
     if (!durum.soruKayit.length) gecmis.appendChild(h('div', { 'class': 'bos' }, 'Henüz soru kaydı yok.'));
     else {
       var topSoru = durum.soruKayit.reduce(function (a, r) { return a + r.soru; }, 0);
@@ -753,7 +755,45 @@
             } }, 'Sil')));
         })))));
     }
-    kok.appendChild(gecmis);
+
+    // Katlı bölümler: hiçbir işlev kaybolmaz, yalnız katlanır (kimlikler aynı)
+    function bolum(kimlik, baslik, icerik, acik) {
+      var d = h('details', { id: kimlik, 'class': 'kart sd' }, h('summary', {}, baslik), icerik);
+      if (acik) d.open = true;
+      return d;
+    }
+    function ac(d) { d.open = true; try { d.scrollIntoView({ block: 'start' }); } catch (e) { } }
+    var cozPanel = h('div', {}, E.panel('coz'), E.panel('cevap'));
+    var dTest = bolum('sd-test', 'Test çöz: ayarlar', cozPanel, par.ac === 'test' || !!par.konu);
+    var dKagit = bolum('sd-kagit', 'Kâğıttan girdim', [kronometre, suresiz], par.ac === 'kagit');
+    var dEkle = bolum('sd-ekle', 'Soru ekle ve düzenle (PDF, resim, doğrulama)', [E.panel('özet'), E.panel('içe-aktar'), E.panel('doğrulama')], par.ac === 'ekle');
+    var dPaket = bolum('sd-paket', 'Soru paketi (dışa/içe aktar)', E.panel('paket'), false);
+    var dOzet = bolum('sd-ozet', 'Konuya göre çözülen sorular', ozetKart, false);
+    var dGecmis = bolum('sd-gecmis', 'Soru geçmişi', gecmis, false);
+    dTest.hidden = true; // banka boşken görünmez; bankada soru olduğu bilinince açılır
+    var banka = h('section', { id: 'soru-banka', 'class': 'sd-grup' }, dTest, dKagit, dEkle, dPaket, dOzet, dGecmis);
+
+    // Karar kartı: tek soru, üç yol (banka boşsa tek yol)
+    var karar = h('section', { id: 'soru-karar', 'class': 'kart sc-karar', 'data-adim': 'soru' }, h('p', { 'class': 'soluk', style: 'margin:0' }, 'Soru bankasına bakılıyor…'));
+    function kararCiz(o) {
+      karar.textContent = '';
+      dTest.hidden = o.soru === 0;
+      if (o.soru === 0) {
+        karar.appendChild(h('h3', {}, 'Önce soru bankanı kur'));
+        karar.appendChild(h('p', {}, o.hata ? 'Soru bankası açılamadı; kâğıttan çözdüklerini aşağıdan girebilirsin.' : 'Bir deneme PDF’i ya da resmi ekle; sorular cihazında okunur, dışarı çıkmaz.'));
+        karar.appendChild(h('button', { id: 'sc-ekle', 'class': 'ana sc-tek', type: 'button', onclick: function () { ac(dEkle); } }, 'Soru ekle (PDF ya da resim)'));
+        return;
+      }
+      karar.appendChild(h('h3', {}, 'Ne yapmak istiyorsun?'));
+      karar.appendChild(h('p', { id: 'sc-ozet', 'class': 'soluk' }, o.soru + ' soru bankada' + (o.taslak ? ' · ' + o.taslak + ' taslak' : '') + '.'));
+      karar.appendChild(h('div', { 'class': 'sc-kartlar' },
+        h('a', { id: 'sc-hizli', 'class': 'sc-kart ana', href: '#soru-modu' }, h('strong', {}, 'Hızlı çöz'), h('span', {}, 'Tek tek, süresiz; boşluk için')),
+        h('button', { id: 'sc-test', 'class': 'sc-kart', type: 'button', onclick: function () { ac(dTest); } }, h('strong', {}, 'Test çöz'), h('span', {}, 'Süreli test ya da kart kart')),
+        h('button', { id: 'sc-kagit', 'class': 'sc-kart', type: 'button', onclick: function () { ac(dKagit); } }, h('strong', {}, 'Kâğıttan girdim'), h('span', {}, 'Çözdüğün soru sayısını yaz'))));
+    }
+    E.dinle(function (o) { if (!document.body.contains(karar)) return false; kararCiz(o); return true; });
+    kok.appendChild(karar);
+    kok.appendChild(banka);
     return kok;
   }
 
@@ -771,8 +811,8 @@
     var net = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ör. 36,5', required: true });
     var puan = h('input', { type: 'text', inputmode: 'decimal', placeholder: 'ör. 71,2', required: true });
     var hata = h('p', { 'class': 'hata-metni', role: 'alert' });
-    var kart = h('div', { 'class': 'kart' }, h('h3', {}, 'Gerçek ALES sonuçların'),
-      h('p', { 'class': 'soluk' }, 'ÖSYM katsayı yayımlamıyor; puan her oturumun ortalamasına bağlı. Bu yüzden net → puan tahmini yalnız senin gerçek sonuçlarından kurulur: ne kadar çok girersen aralık o kadar daralır. Net = o bölümün (sayısal ya da sözel) neti.'),
+    var kart = h('div', { 'class': 'sd-blok' },
+      h('p', { 'class': 'soluk' }, 'Puan tahmini için: ÖSYM katsayı yayımlamıyor; puan her oturumun ortalamasına bağlı. Bu yüzden net → puan tahmini yalnız senin gerçek sonuçlarından kurulur: ne kadar çok girersen aralık o kadar daralır. Net = o bölümün (sayısal ya da sözel) neti.'),
       h('form', { novalidate: true, onsubmit: function (e) {
         e.preventDefault();
         var n = sayi(net.value), p = sayi(puan.value);
@@ -795,8 +835,55 @@
     return kart;
   }
   var denemeGrafikSinav = 'yds';
+  var sonDenemeId = null; // yalnız bellekte: Deneme sekmesindeki "son kayıt" sonuç kartı (saklanan alan değil)
+  function sinavVar(k) { return Object.prototype.hasOwnProperty.call(SINAVLAR, k); }
+  function sayiYaz(v) { return typeof v === 'number' && isFinite(v) ? String(Math.round(v * 100) / 100).replace('.', ',') : '—'; }
+  function farkYaz(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + sayiYaz(Math.abs(v)); }
   function ekranDeneme() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Denemeler'));
+    var par = hashParam();
+    if (par.son) sonDenemeId = par.son;
+    // bozuk/bilinmeyen sınav anahtarlı kayıtlar atlanır (ekran boş kalmaz)
+    var gecerli = durum.deneme.filter(function (d) { return d && sinavVar(d.sinav); });
+
+    // Sıradaki adım: yalnız ipucu, hiçbir şeyi engellemez; sayılar Logic.denemeOnerisi çıktısından
+    var oner = L.denemeOnerisi(gecerli, bugun()) || {};
+    var cumle = oner.durum === 'bekle' ? 'Son deneme ' + oner.gun + ' gün önce, sıradaki ~' + oner.kalan + ' gün sonra'
+      : oner.durum === 'zamani-geldi' ? 'Son denemenin üstünden ' + oner.gun + ' gün oldu' : 'İlk denemen baz çizgin';
+    var alt = oner.durum === 'ilk' || !oner.durum ? 'Bu ilk nokta, sonraki denemelerin kıyas noktası olur.' : 'İstersen şimdi bir test çöz, istersen kâğıt denemenin sonucunu gir.';
+    var detay = h('details', { id: 'deneme-ekle-detay', 'class': 'kart sd' });
+    if (!gecerli.length) detay.open = true;
+    var adim = h('section', { id: 'deneme-adim', 'class': 'kart sc-karar', 'data-adim': 'deneme' },
+      h('h3', {}, cumle), h('p', { 'class': 'soluk' }, alt),
+      h('div', { 'class': 'satir sc-ikili' },
+        h('a', { 'class': 'dugme' + (gecerli.length ? ' ana' : ''), href: '#soru?ac=test' }, 'Test çöz'),
+        h('button', { type: 'button', onclick: function () {
+          detay.open = true;
+          try { detay.scrollIntoView({ block: 'start' }); } catch (e) { }
+          var g = detay.querySelector('input,select'); if (g) { try { g.focus({ preventScroll: true }); } catch (e) { } }
+        } }, 'Sonucu gir')));
+    kok.appendChild(adim);
+
+    // Kayıt sonrası sonuç kartı
+    var sonD = sonDenemeId ? durum.deneme.filter(function (d) { return d.id === sonDenemeId; })[0] : null;
+    var sonuc = sonD && sinavVar(sonD.sinav) ? L.denemeSonuc(durum.deneme, sonD, durum.ayar) : null;
+    if (sonuc) {
+      var yd = sonD.sinav === 'yds', birim = sonuc.birim || (yd ? 'puan' : 'net');
+      var satirlar = [];
+      if (typeof sonuc.onceki === 'number') {
+        satirlar.push(h('li', {}, 'Önceki ' + SINAVLAR[sonD.sinav].kisa + ': ', h('strong', {}, sayiYaz(sonuc.onceki) + ' ' + birim), typeof sonuc.fark === 'number' ? ' · fark ' + farkYaz(sonuc.fark) : ''));
+      } else satirlar.push(h('li', {}, 'Bu, ' + SINAVLAR[sonD.sinav].kisa + ' için ilk kayıt: sonrakiler bununla kıyaslanır.'));
+      if (typeof sonuc.son3Ort === 'number') satirlar.push(h('li', {}, 'Son 3 deneme ortalaması: ', h('strong', {}, sayiYaz(sonuc.son3Ort) + ' ' + birim)));
+      if (typeof sonuc.hedefFark === 'number') satirlar.push(h('li', {}, sonuc.hedefFark > 0 ? 'Hedefe kalan: ' : 'Hedefin üstünde: ', h('strong', {}, sayiYaz(Math.abs(sonuc.hedefFark)) + ' ' + birim)));
+      var yanlisVar = !yd && sonD.yanlis > 0;
+      kok.appendChild(h('section', { id: 'deneme-sonuc', 'class': 'kart', role: 'status' },
+        h('h3', {}, 'Son kayıt · ' + SINAVLAR[sonD.sinav].kisa + ' · ' + tarihTR(sonD.tarih)),
+        h('p', { 'class': 'dn-buyuk' }, sayiYaz(sonuc.deger) + ' ' + birim, yd ? ' (' + L.ydsHarf(sonuc.deger) + ')' : ''),
+        h('ul', { 'class': 'dn-liste' }, satirlar),
+        yanlisVar ? h('a', { id: 'deneme-hataya', 'class': 'dugme', href: '#hata?ekle=1&alan=ales&tarih=' + encodeURIComponent(sonD.tarih) }, 'Yanlışlarını hata defterine ekle') : null));
+    }
+
+    // Deneme ekle formu (katlı)
     var tarih = h('input', { type: 'date', value: bugun(), max: bugun(), required: true });
     var sinav = h('select', {}, secenekler(SINAVLAR, 'yds'));
     var soru = h('input', { type: 'number', min: '1', max: '200', value: '80', inputmode: 'numeric' });
@@ -809,27 +896,26 @@
       soru.value = SINAVLAR[sinav.value].soru;
       yanlisKutu.hidden = !SINAVLAR[sinav.value].ales;
     });
-    var form = h('form', { 'class': 'kart', novalidate: true, onsubmit: function (e) {
+    detay.appendChild(h('summary', {}, 'Deneme sonucu ekle'));
+    detay.appendChild(h('form', { novalidate: true, onsubmit: function (e) {
       e.preventDefault();
       var d = { sinav: sinav.value, soru: Math.round(sayi(soru.value)), dogru: Math.round(sayi(dogru.value)), yanlis: SINAVLAR[sinav.value].ales ? Math.round(sayi(yanlis.value) || 0) : 0 };
       var hatalar = L.dogrula(d);
       if (!tarih.value) hatalar.unshift('Tarih seç.');
       if (hatalar.length) { hata.textContent = hatalar.join(' '); return; }
       d.id = id(); d.tarih = tarih.value; d.not = notG.value.trim();
-      durum.deneme.push(d); kaydet(); denemeGrafikSinav = d.sinav; yenile();
+      durum.deneme.push(d); kaydet(); denemeGrafikSinav = d.sinav; sonDenemeId = d.id; yenile();
     } },
-      h('h3', {}, 'Deneme ekle'),
       h('div', { 'class': 'form' }, alan('Tarih', tarih), alan('Sınav', sinav), alan('Soru sayısı', soru), alan('Doğru', dogru), yanlisKutu, alan('Not', notG),
         h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Kaydet'))), hata,
-      h('p', { 'class': 'soluk' }, 'YDS: puan = doğru × 1,25 (80 soruda), yanlış doğruyu götürmez. ALES: 4 yanlış 1 doğruyu götürür, net = doğru − yanlış/4. Bölüm denemesinde soru sayısını değiştir.'));
-    kok.appendChild(form);
-    kok.appendChild(kartAlesSonuc());
+      h('p', { 'class': 'soluk' }, 'YDS: puan = doğru × 1,25 (80 soruda), yanlış doğruyu götürmez. ALES: 4 yanlış 1 doğruyu götürür, net = doğru − yanlış/4. Bölüm denemesinde soru sayısını değiştir.')));
+    kok.appendChild(detay);
 
     // Grafik
     var secici = h('div', { 'class': 'sekme-sec', role: 'group', 'aria-label': 'Grafik sınavı' }, Object.keys(SINAVLAR).map(function (k) {
       return h('button', { type: 'button', 'aria-pressed': k === denemeGrafikSinav ? 'true' : 'false', onclick: function () { denemeGrafikSinav = k; yenile(); } }, SINAVLAR[k].kisa);
     }));
-    var seri = durum.deneme.filter(function (d) { return d.sinav === denemeGrafikSinav; }).sort(function (a, b) { return a.tarih < b.tarih ? -1 : (a.tarih > b.tarih ? 1 : 0); });
+    var seri = gecerli.filter(function (d) { return d.sinav === denemeGrafikSinav; }).sort(function (a, b) { return a.tarih < b.tarih ? -1 : (a.tarih > b.tarih ? 1 : 0); });
     var g = h('div', { 'class': 'kart' }, h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Gidişat'), h('span', { 'class': 'bosluk' }), secici));
     if (!seri.length) g.appendChild(h('div', { 'class': 'bos', style: 'margin-top:.75rem' }, 'Bu sınav için deneme yok.'));
     else {
@@ -840,79 +926,136 @@
     }
     kok.appendChild(g);
 
-    var liste = durum.deneme.slice().sort(function (a, b) { return a.tarih < b.tarih ? 1 : (a.tarih > b.tarih ? -1 : 0); });
+    // Tüm denemeler: telefonda kart satırı (tarih + sınav tek satır, sonuç büyük)
+    var liste = gecerli.slice().sort(function (a, b) { return a.tarih < b.tarih ? 1 : (a.tarih > b.tarih ? -1 : 0); });
     var kart = h('div', { 'class': 'kart' }, h('h3', {}, 'Tüm denemeler'));
     if (!liste.length) kart.appendChild(h('div', { 'class': 'bos' }, 'Henüz deneme yok.'));
-    else kart.appendChild(h('div', { 'class': 'kaydir' }, h('table', {},
-      h('thead', {}, h('tr', {}, h('th', {}, 'Tarih'), h('th', {}, 'Sınav'), h('th', { 'class': 'sayi' }, 'D/Y/Soru'), h('th', { 'class': 'sayi' }, 'Sonuç'), h('th', {}, ''))),
-      h('tbody', {}, liste.map(function (d) {
-        var yd = d.sinav === 'yds', v = L.denemeDeger(d);
-        return h('tr', {}, h('td', {}, tarihTR(d.tarih)), h('td', {}, h('span', { 'class': 'rozet ' + SINAVLAR[d.sinav].sinif }, SINAVLAR[d.sinav].kisa), d.not ? h('div', { 'class': 'soluk' }, d.not) : null),
-          h('td', { 'class': 'sayi' }, d.dogru + (yd ? '' : '/' + d.yanlis) + '/' + d.soru),
-          h('td', { 'class': 'sayi' }, yd ? v + ' (' + L.ydsHarf(v) + ')' : v + ' net', (function () { var t = yd ? null : tahminAraligi(d.sinav, v); return t ? h('div', { 'class': 'tahmin' }, t.metin) : null; })()),
-          h('td', {}, h('button', { 'class': 'kucuk tehlike', type: 'button', 'aria-label': 'Denemeyi sil', onclick: function () {
-            if (!onayla('Bu deneme silinsin mi?')) return;
-            sil('deneme', d.id); kaydet(); yenile();
-          } }, 'Sil')));
-      })))));
+    else liste.forEach(function (d) {
+      var yd = d.sinav === 'yds', v = L.denemeDeger(d), t = yd ? null : tahminAraligi(d.sinav, v);
+      kart.appendChild(h('div', { 'class': 'dn-satir' },
+        h('div', { 'class': 'dn-sol' },
+          h('div', {}, tarihTR(d.tarih) + ' ', h('span', { 'class': 'rozet ' + SINAVLAR[d.sinav].sinif }, SINAVLAR[d.sinav].kisa)),
+          h('div', { 'class': 'soluk' }, d.dogru + (yd ? '' : '/' + d.yanlis) + '/' + d.soru + (d.not ? ' · ' + d.not : '')), t ? h('div', { 'class': 'tahmin' }, t.metin) : null),
+        h('div', { 'class': 'dn-sag' }, h('strong', { 'class': 'dn-deger' }, yd ? v + ' (' + L.ydsHarf(v) + ')' : v + ' net')),
+        h('button', { 'class': 'kucuk tehlike dn-sil', type: 'button', 'aria-label': 'Denemeyi sil', onclick: function () {
+          if (!onayla('Bu deneme silinsin mi?')) return;
+          sil('deneme', d.id); kaydet(); yenile();
+        } }, 'Sil')));
+    });
     kok.appendChild(kart);
+
+    // Gerçek ALES sonuçların (puan tahmini için), katlı
+    kok.appendChild(h('details', { id: 'deneme-ales', 'class': 'kart sd' }, h('summary', {}, 'Gerçek ALES sonuçların (puan tahmini için)'), kartAlesSonuc()));
     return kok;
   }
 
   /* ---------- Hata defteri ---------- */
   var hataFiltre = { sinav: 'hepsi', sadeceAcik: true };
+  function konuAnahtar(k) { return String(k === undefined || k === null ? '' : k).trim().toLowerCase(); }
+  /* L.hataOzet nedenler: nesne, [{neden,sayi}] ya da [[neden,adet]] olabilir; "Bilgi eksiği 2, Dikkat hatası 1" metni üretir. */
+  function nedenMetni(n) {
+    var l = [];
+    if (Array.isArray(n)) n.forEach(function (x) { if (Array.isArray(x)) l.push([x[0], x[1]]); else if (x && typeof x === 'object') l.push([x.neden || x.ad || x.metin, x.sayi !== undefined ? x.sayi : x.adet]); });
+    else if (n && typeof n === 'object') Object.keys(n).forEach(function (k) { l.push([k, n[k]]); });
+    l.sort(function (a, b) { return b[1] - a[1]; });
+    return l.map(function (x) { return x[0] + ' ' + x[1]; }).join(', ');
+  }
   function ekranHata() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Hata defteri'));
-    kok.appendChild(h('p', { 'class': 'soluk' }, 'Yanlış ya da tahminle doğru çıkan her soru için: neden yanlış, neyi kaçırdım. Çözdüğünü işaretle.'));
-    var tarih = h('input', { type: 'date', value: bugun(), max: bugun(), required: true });
-    var sinav = h('select', {}, secenekler({ 'ales': 'ALES', 'yds': 'YDS / İngilizce' }, 'yds'));
+    var par = hashParam(), konuSuz = typeof par.konu === 'string' ? par.konu : null;
+    var ozet = L.hataOzet(durum.hata) || [];
+    var acikSatirlar = ozet.filter(function (o) { return o.acik > 0; });
+    var toplamAcik = acikSatirlar.reduce(function (a, o) { return a + o.acik; }, 0);
+
+    // Şimdi kartı: tek soru, tek ana düğme
+    var adim = h('section', { id: 'hata-adim', 'class': 'kart sc-karar', 'data-adim': 'hata' });
+    if (!acikSatirlar.length) {
+      adim.appendChild(h('h3', {}, 'Açık hata yok'));
+      adim.appendChild(h('p', { 'class': 'soluk' }, durum.hata.length ? 'Tüm kayıtlar çözüldü. Soru çözerek yeni hata biriktirebilirsin.' : 'Yanlış yaptığın sorular burada birikir.'));
+      adim.appendChild(h('a', { 'class': 'dugme', href: '#soru' }, 'Soru çöz'));
+    } else {
+      var ilk = acikSatirlar[0];
+      adim.appendChild(h('h3', {}, toplamAcik + ' açık hata'));
+      adim.appendChild(h('p', { 'class': 'soluk' }, 'En çok: ' + ilk.konu + ' (' + ilk.acik + ' açık).'));
+      adim.appendChild(h('a', { 'class': 'dugme ana', href: '#soru?konu=' + encodeURIComponent(ilk.konu === 'Konu belirtilmemiş' ? '' : ilk.konu) }, 'Bu konudan çöz'));
+    }
+    kok.appendChild(adim);
+
+    // Konu grupları
+    if (acikSatirlar.length) {
+      var gr = h('section', { id: 'hata-konular', 'class': 'kart' }, h('h3', {}, 'Konulara göre'));
+      acikSatirlar.forEach(function (o) {
+        var bos = o.konu === 'Konu belirtilmemiş', kp = encodeURIComponent(bos ? '' : o.konu);
+        var nm = nedenMetni(o.nedenler);
+        gr.appendChild(h('div', { 'class': 'hk-satir' },
+          h('div', { 'class': 'hk-bilgi' }, h('strong', {}, o.konu), ' ', h('span', { 'class': 'rozet ' + o.alan }, o.alan === 'ales' ? 'ALES' : 'YDS'),
+            h('div', { 'class': 'soluk' }, o.acik + ' açık' + (nm ? ' · ' + nm : ''))),
+          h('div', { 'class': 'hk-dugmeler' },
+            bos ? null : h('a', { 'class': 'dugme', href: '#soru?konu=' + kp }, 'Bu konudan çöz'),
+            h('a', { 'class': 'dugme', href: '#hata?konu=' + (bos ? encodeURIComponent('Konu belirtilmemiş') : kp) }, 'Kayıtları göster'))));
+      });
+      kok.appendChild(gr);
+    }
+
+    // Hata ekle (katlı; deneme bağından gelince hazır alanlarla açık)
+    var tarih = h('input', { type: 'date', value: par.ekle && par.tarih && /^\d{4}-\d{2}-\d{2}$/.test(par.tarih) && par.tarih <= bugun() ? par.tarih : bugun(), max: bugun(), required: true });
+    var sinav = h('select', {}, secenekler({ 'ales': 'ALES', 'yds': 'YDS / İngilizce' }, par.ekle && par.alan === 'ales' ? 'ales' : 'yds'));
     var konu = h('input', { type: 'text', maxlength: '80', list: 'hata-konu', required: true, placeholder: 'ör. Relative clauses' });
     var oneri = h('datalist', { id: 'hata-konu' }); KONULAR.forEach(function (g) { g.konular.forEach(function (k) { oneri.appendChild(h('option', { value: k })); }); });
     var neden = h('select', {}, NEDENLER.map(function (n) { return h('option', { value: n }, n); }));
     var notG = h('textarea', { maxlength: '600', placeholder: 'Neyi kaçırdım? Doğru mantık ne?' });
     var hata = h('p', { 'class': 'hata-metni', role: 'alert' });
-    kok.appendChild(h('form', { 'class': 'kart', novalidate: true, onsubmit: function (e) {
-      e.preventDefault();
-      if (!konu.value.trim()) { hata.textContent = 'Konu yaz.'; konu.focus(); return; }
-      if (!tarih.value) { hata.textContent = 'Tarih seç.'; return; }
-      durum.hata.push({ id: id(), tarih: tarih.value, sinav: sinav.value, konu: konu.value.trim(), neden: neden.value, not: notG.value.trim(), cozuldu: false });
-      kaydet(); yenile();
-    } }, h('h3', {}, 'Hata ekle'),
-      h('div', { 'class': 'form' }, alan('Tarih', tarih), alan('Alan', sinav), alan('Konu', konu), alan('Neden', neden),
-        h('div', { 'class': 'genis' }, alan('Not', notG)), h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Kaydet'))), oneri, hata));
+    var ekleDetay = h('details', { id: 'hata-ekle-detay', 'class': 'kart sd' }, h('summary', {}, 'Hata ekle'),
+      h('form', { novalidate: true, onsubmit: function (e) {
+        e.preventDefault();
+        if (!konu.value.trim()) { hata.textContent = 'Konu yaz.'; konu.focus(); return; }
+        if (!tarih.value) { hata.textContent = 'Tarih seç.'; return; }
+        durum.hata.push({ id: id(), tarih: tarih.value, sinav: sinav.value, konu: konu.value.trim(), neden: neden.value, not: notG.value.trim(), cozuldu: false });
+        kaydet(); yenile();
+      } },
+        h('div', { 'class': 'form' }, alan('Tarih', tarih), alan('Alan', sinav), alan('Konu', konu), alan('Neden', neden),
+          h('div', { 'class': 'genis' }, alan('Not', notG)), h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Kaydet'))), oneri, hata));
+    if (par.ekle) ekleDetay.open = true;
+    kok.appendChild(ekleDetay);
 
+    // Kayıtlar
     var fSinav = h('select', { 'aria-label': 'Alan süzgeci', onchange: function () { hataFiltre.sinav = fSinav.value; yenile(); } },
       h('option', { value: 'hepsi', selected: hataFiltre.sinav === 'hepsi' }, 'Hepsi'),
       h('option', { value: 'ales', selected: hataFiltre.sinav === 'ales' }, 'ALES'),
       h('option', { value: 'yds', selected: hataFiltre.sinav === 'yds' }, 'YDS'));
     var fAcik = h('input', { type: 'checkbox', id: 'f-acik', checked: hataFiltre.sadeceAcik, onchange: function () { hataFiltre.sadeceAcik = fAcik.checked; yenile(); } });
     var liste = durum.hata.filter(function (x) {
+      if (konuSuz !== null) { var kx = konuAnahtar(x.konu) || 'konu belirtilmemiş'; if (kx !== (konuAnahtar(konuSuz) || 'konu belirtilmemiş')) return false; }
       return (hataFiltre.sinav === 'hepsi' || x.sinav === hataFiltre.sinav) && (!hataFiltre.sadeceAcik || !x.cozuldu);
     }).sort(function (a, b) { return a.tarih < b.tarih ? 1 : (a.tarih > b.tarih ? -1 : 0); });
     var acikSayi = durum.hata.filter(function (x) { return !x.cozuldu; }).length;
 
-    var kart = h('div', { 'class': 'kart' }, h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Kayıtlar (' + acikSayi + ' açık)'), h('span', { 'class': 'bosluk' }),
-      fSinav, h('label', { 'for': 'f-acik', style: 'display:flex;gap:.4rem;align-items:center;margin:0' }, fAcik, 'Yalnız çözülmemiş')));
+    var kart = h('div', { id: 'hata-kayitlar', 'class': 'kart', 'data-kaydir': konuSuz !== null ? '1' : false },
+      h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Kayıtlar (' + acikSayi + ' açık)'), h('span', { 'class': 'bosluk' }),
+        fSinav, h('label', { 'for': 'f-acik', style: 'display:flex;gap:.4rem;align-items:center;margin:0' }, fAcik, 'Yalnız çözülmemiş')));
+    if (konuSuz !== null) kart.appendChild(h('div', { 'class': 'hk-suzgec' }, h('span', {}, 'Konu: ' + (konuSuz || 'Konu belirtilmemiş')),
+      h('a', { 'class': 'dugme', href: '#hata', 'aria-label': 'Konu süzgecini kaldır' }, '×')));
     if (!liste.length) kart.appendChild(h('div', { 'class': 'bos', style: 'margin-top:.75rem' }, durum.hata.length ? 'Süzgece uyan kayıt yok.' : 'Henüz kayıt yok.'));
     else liste.forEach(function (x) {
-      kart.appendChild(h('div', { 'class': 'konu', style: 'align-items:flex-start' },
-        h('div', { 'class': 'ad' }, h('strong', {}, x.konu), ' ', h('span', { 'class': 'rozet ' + x.sinav }, x.sinav === 'ales' ? 'ALES' : 'YDS'), ' ', h('span', { 'class': 'rozet' }, x.neden),
-          h('div', { 'class': 'soluk' }, tarihTR(x.tarih)), x.not ? h('div', {}, x.not) : null),
-        h('div', { 'class': 'satir' },
-          h('button', { 'class': 'kucuk' + (x.cozuldu ? ' d2' : ''), type: 'button', 'aria-pressed': x.cozuldu ? 'true' : 'false', onclick: function () { x.cozuldu = !x.cozuldu; x.cozulduTarih = x.cozuldu ? bugun() : null; x.guncel = Date.now(); kaydet(); yenile(); } }, x.cozuldu ? 'Çözüldü' : 'Çözüldü yap'),
-          h('button', { 'class': 'kucuk tehlike', type: 'button', 'aria-label': 'Kaydı sil', onclick: function () {
-            if (!onayla('Bu hata kaydı silinsin mi?')) return;
-            sil('hata', x.id); kaydet(); yenile();
-          } }, 'Sil'))));
+      var sbh = /^sbh-/.test(String(x.id));
+      kart.appendChild(h('div', { 'class': 'hk-kayit' },
+        h('div', { 'class': 'ad' }, h('strong', {}, x.konu || 'Konu belirtilmemiş'), ' ', h('span', { 'class': 'rozet ' + x.sinav }, x.sinav === 'ales' ? 'ALES' : 'YDS'), ' ', h('span', { 'class': 'rozet' }, x.neden),
+          h('div', { 'class': 'soluk' }, tarihTR(x.tarih)), x.not ? h('div', { 'class': 'hk-not' }, x.not) : null),
+        h('button', { 'class': 'kucuk hk-d' + (x.cozuldu ? ' d2' : ''), type: 'button', 'aria-pressed': x.cozuldu ? 'true' : 'false', onclick: function () { x.cozuldu = !x.cozuldu; x.cozulduTarih = x.cozuldu ? bugun() : null; x.guncel = Date.now(); kaydet(); yenile(); } }, x.cozuldu ? 'Çözüldü' : 'Çözüldü yap'),
+        sbh ? h('a', { 'class': 'dugme hk-d hata-tekrar-coz', href: '#soru-modu?soru=' + encodeURIComponent(String(x.id).slice(4)) }, 'Soruyu tekrar çöz') : null,
+        h('button', { 'class': 'kucuk tehlike hk-d', type: 'button', 'aria-label': 'Kaydı sil', onclick: function () {
+          if (!onayla('Bu hata kaydı silinsin mi?')) return;
+          sil('hata', x.id); kaydet(); yenile();
+        } }, 'Sil')));
     });
     kok.appendChild(kart);
 
-    // Neden dağılımı
+    // Neden dağılımı (katlı)
     if (durum.hata.length >= 3) {
       var say = {}; durum.hata.forEach(function (x) { say[x.neden] = (say[x.neden] || 0) + 1; });
       var ks = Object.keys(say).sort(function (a, b) { return say[b] - say[a]; });
-      kok.appendChild(h('div', { 'class': 'kart' }, h('h3', {}, 'Hangi nedenle yanlış yapıyorum?'),
-        ks.map(function (k) { return h('div', { style: 'margin-bottom:.5rem' }, h('div', { 'class': 'satir' }, k, h('span', { 'class': 'bosluk' }), h('span', { 'class': 'soluk' }, String(say[k]))), h('div', { 'class': 'cubuk' }, h('i', { style: 'width:' + say[k] / durum.hata.length * 100 + '%' }))); })));
+      kok.appendChild(h('details', { 'class': 'kart sd' }, h('summary', {}, 'Hangi nedenle yanlış yapıyorum?'),
+        ks.map(function (k) { return h('div', { style: 'margin:.5rem 0' }, h('div', { 'class': 'satir' }, k, h('span', { 'class': 'bosluk' }), h('span', { 'class': 'soluk' }, String(say[k]))), h('div', { 'class': 'cubuk' }, h('i', { style: 'width:' + say[k] / durum.hata.length * 100 + '%' }))); })));
     }
     return kok;
   }
@@ -1087,6 +1230,8 @@
   function ekranKonu() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Konu listesi'));
     kok.appendChild(h('p', { 'class': 'soluk' }, 'Düğmeye dokun: Başlamadım → Çalıştım → Pekişti. “Pekişti” = soruları hatasız çözebiliyorum.'));
+    var hataSay = {}; // konu (kırpılmış, küçük harf) -> açık hata; sayılar L.hataOzet çıktısından
+    (L.hataOzet(durum.hata) || []).forEach(function (o) { if (o.acik > 0) hataSay[konuAnahtar(o.konu)] = (hataSay[konuAnahtar(o.konu)] || 0) + o.acik; });
     KONULAR.forEach(function (g) {
       var top = g.konular.reduce(function (a, k) { return a + (durum.konu[k] || 0); }, 0);
       var yuzde = top / (g.konular.length * 2) * 100;
@@ -1094,7 +1239,9 @@
         h('div', { 'class': 'cubuk', style: 'margin:.5rem 0' }, h('i', { style: 'width:' + yuzde + '%' })));
       g.konular.forEach(function (k) {
         var d = durum.konu[k] || 0;
+        var hs = hataSay[konuAnahtar(k)];
         kart.appendChild(h('div', { 'class': 'konu' }, h('span', { 'class': 'ad' }, k),
+          hs ? h('a', { 'class': 'konu-hata-rozet', href: '#hata?konu=' + encodeURIComponent(k) }, hs + ' açık hata') : null,
           h('button', { type: 'button', 'class': d ? 'd' + d : '', onclick: function () { durum.konu[k] = (d + 1) % 3; kaydet(); yenile(); }, 'aria-label': k + ': ' + DURUM_AD[d] + ', değiştirmek için bas' }, DURUM_AD[d])));
       });
       kok.appendChild(kart);
@@ -1418,7 +1565,10 @@
   }
 
   var EKRANLAR = { bugun: ekranBugun, calis: ekranCalis, soru: ekranSoru, deneme: ekranDeneme, hata: ekranHata, kelime: ekranKelime, konu: ekranKonu, ayar: ekranAyar };
-  window.addEventListener('hashchange', function () { havuzSonuc = ''; ciz(); window.scrollTo(0, 0); document.getElementById('ana').focus({ preventScroll: true }); });
+  window.addEventListener('hashchange', function () {
+    havuzSonuc = ''; ciz(); window.scrollTo(0, 0); document.getElementById('ana').focus({ preventScroll: true });
+    var kz = document.querySelector('[data-kaydir]'); if (kz && kz.scrollIntoView) { try { kz.scrollIntoView({ block: 'start' }); } catch (e) { } }
+  });
   window.__takip = { durum: function () { return durum; } }; // salt okunur kanca: ui-smoke testi
   /* Soru bankası arayüzü: banka IndexedDB'de (ana durum dışında); yalnız durum okuma/yazma kancası verilir. */
   function cihazId() {
@@ -1431,7 +1581,7 @@
   window.SoruEkran.kur({
     h: h, ekle: ekle, durum: function () { return durum; },
     durumDegistir: function (fn) { var y = fn(durum); if (y) { durum = y; kaydet(); } },
-    kaydet: kaydet, yenile: yenile, bugun: bugun, onayla: onayla, KONULAR: KONULAR, tarihTR: tarihTR, id: id, cihaz: cihazId()
+    kaydet: kaydet, yenile: yenile, bugun: bugun, onayla: onayla, KONULAR: KONULAR, tarihTR: tarihTR, id: id, cihaz: cihazId(), parametre: hashParam
   });
   havuzAlmaDene(); // açılış: ilk çizimden önce, tek yazım
   ciz();

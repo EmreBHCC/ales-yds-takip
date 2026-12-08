@@ -76,17 +76,41 @@
       kartMi ? h('p', { 'class': 'sc-soluk' }, 'Kart kipinde “Bildim” doğru, “Bilemedim” boş sayıldı.') : null));
     var hataSonuc = h('p', { id: 'st-hata-sonuc', 'class': 'sc-soluk', role: 'status' }, '');
     var islem = h('div', { 'class': 'sc-islem sc-islem-yan' });
+    var denemeId = 'sb-' + t.id, L = root.Logic;
+    var denemeMesaj = h('p', { id: 'st-deneme-sonuc', 'class': 'sc-soluk', role: 'status' }, '');
+    var denemeGor = h('a', { id: 'st-deneme-gor', 'class': 'dugme', href: '#deneme?son=' + encodeURIComponent(denemeId), hidden: true }, 'Denemelerde gör');
+    var hataGor = h('a', { id: 'st-hata-gor', 'class': 'dugme', href: '#hata', hidden: true }, 'Hata defterinde gör');
+    function kayitliMi() { return (ui.durum().deneme || []).some(function (x) { return x.id === denemeId; }); }
+    if (kayitliMi()) denemeGor.hidden = false;
+    // test türü sınavın türünden (S1 ales-sayisal, S2 yds ...); sonuçtan bağımsız hesaplanır, kayıt Logic.testtenDeneme çıktısıdır
+    var turSozu = (V.sorular[0] ? ctx.depo.al('sinavlar', V.sorular[0].sinav) : Promise.resolve(null)).then(function (sv) { return sv && sv.tur ? sv.tur : 'yds'; }, function () { return 'yds'; });
+    var isleniyor = false;
+    islem.appendChild(h('button', { id: 'st-deneme-ekle', 'class': 'ana', type: 'button', onclick: function () {
+      if (kayitliMi()) { denemeMesaj.textContent = 'Zaten kayıtlı.'; denemeGor.hidden = false; return; }
+      if (isleniyor) return;
+      isleniyor = true;
+      turSozu.then(function (tur) {
+        var kayit = L.testtenDeneme(sonuc, tur, ctx.bugun(), t.id, t.sorular.length);
+        if (!kayit) { denemeMesaj.textContent = 'Deneme kaydı oluşturulamadı; sonuç yine de burada duruyor.'; return; }
+        ctx.durumDegistir(function (d) { return L.denemeyeEkle(d, kayit); });
+        denemeMesaj.textContent = kayitliMi() ? 'Deneme olarak kaydedildi.' : 'Deneme kaydedilemedi.';
+        denemeGor.hidden = !kayitliMi();
+      }).then(function () { isleniyor = false; }, function () { isleniyor = false; denemeMesaj.textContent = 'Deneme kaydedilemedi.'; });
+    } }, 'Deneme olarak kaydet'));
+    islem.appendChild(denemeGor);
     if ((sonuc.yanlis || 0) > 0) {
       islem.appendChild(h('button', { id: 'st-hata-ekle', type: 'button', onclick: function () {
         akis().hataEkle(ctx, t.id).then(function (r) {
           if (!r || r.hata) { hataSonuc.textContent = 'Eklenemedi.'; return; }
           hataSonuc.textContent = r.eklenen ? r.eklenen + ' hata, hata defterine eklendi.' : 'Bunlar zaten hata defterinde.';
+          hataGor.hidden = false;
         });
       } }, 'Yanlışları hata defterine ekle (' + sonuc.yanlis + ')'));
+      islem.appendChild(hataGor);
     }
     islem.appendChild(h('a', { id: 'st-yeni', 'class': 'dugme', href: '#soru' }, 'Yeni test'));
     islem.appendChild(h('a', { id: 'st-cik', 'class': 'dugme', href: '#bugun' }, 'Çık'));
-    kutu.appendChild(islem); kutu.appendChild(hataSonuc);
+    kutu.appendChild(islem); kutu.appendChild(denemeMesaj); kutu.appendChild(hataSonuc);
     // inceleme: salt okunur, her sorunun secimi ve (varsa) dogru cevabi
     var liste = h('div', { id: 'st-inceleme', 'class': 'sc-liste' });
     t.sorular.forEach(function (id, i) {
@@ -127,15 +151,35 @@
     var h = ui.h, kok = h('div', { id: 'sm-ekran', 'class': 'sc-ekran' });
     var ctx = null, k = null, sayac = 0, geri = null, ayrildi = false, bosNot = '', zaman = null, baslangic = Date.now();
     var cevapliyor = false, ilerliyor = false, sayfaAcik = false, sayfaUrl = null;
+    var tekId = (ui.parametre && ui.parametre().soru) || null; // #soru-modu?soru=<id>: tek soruyla açılır (hata defterinden "Soruyu tekrar çöz")
 
     function canli() { return document.body.contains(kok); }
     function durdur() { if (zaman) { clearTimeout(zaman); zaman = null; } }
     function urlBirak() { if (sayfaUrl && sayfaUrl.serbest) { try { URL.revokeObjectURL(sayfaUrl.url); } catch (e) { } } sayfaUrl = null; }
-    function cikis() { return h('a', { id: 'sm-cik', 'class': 'dugme', href: '#bugun' }, 'Çık'); }
+    function cikis() { return h('a', { id: 'sm-cik', 'class': 'dugme', href: tekId ? '#hata' : '#bugun' }, 'Çık'); }
+    function tekYok() {
+      kok.textContent = '';
+      kok.appendChild(h('div', { 'class': 'sc-ust' }, sayacEl(), cikis()));
+      kok.appendChild(h('div', { 'class': 'sc-govde' },
+        h('p', { id: 'sm-bos', 'class': 'sc-bos', role: 'status' }, 'Bu soru bankada bulunamadı (silinmiş olabilir).'),
+        h('p', { 'class': 'sc-soluk' }, 'Hata kaydın duruyor; istersen başka sorulardan çözebilirsin.'),
+        h('a', { 'class': 'dugme', href: '#hata' }, 'Hata defteri'),
+        h('a', { 'class': 'dugme', href: '#soru-modu' }, 'Soru modu')));
+    }
     function sayacEl() { return h('p', { id: 'sm-sayac', 'class': 'sc-sayac' }, 'bugün ' + sayac + ' soru'); }
 
     function yukle() {
       durdur(); urlBirak(); sayfaAcik = false; geri = null; ilerliyor = false;
+      if (tekId) {
+        return ctx.depo.al('sorular', tekId).then(function (soru) {
+          if (!canli()) return;
+          if (!soru) { tekYok(); return; }
+          return Promise.all([soru.paragraf ? ctx.depo.al('paragraflar', soru.paragraf) : null, akis().tekliSayac(ctx)]).then(function (r) {
+            k = { soru: soru, paragraf: r[0] || null, konum: 0, kalan: 1 }; sayac = r[1]; baslangic = Date.now();
+            if (canli()) ciz();
+          });
+        });
+      }
       return akis().tekliSimdiki(ctx).then(function (x) {
         k = x; return akis().tekliSayac(ctx);
       }).then(function (n) {
@@ -199,7 +243,7 @@
         return akis().tekliSayac(ctx).then(function (n) {
           sayac = n; if (!canli()) return;
           ciz();
-          if (!sayfaAcik) zaman = setTimeout(ileri, S.OTO_SONRAKI_MS);
+          if (!sayfaAcik && !tekId) zaman = setTimeout(ileri, S.OTO_SONRAKI_MS);
         });
       });
     }
@@ -245,8 +289,9 @@
       govde.appendChild(dugme); govde.appendChild(alan);
       kok.appendChild(govde);
       var islem = h('div', { 'class': 'sc-islem' });
-      if (geri) islem.appendChild(h('button', { id: 'sm-sonraki', 'class': 'ana', type: 'button', onclick: ileri }, 'Sonraki'));
-      else islem.appendChild(h('button', { id: 'sm-sonra', type: 'button', onclick: function () {
+      if (geri && tekId) islem.appendChild(h('a', { id: 'sm-hataya-don', 'class': 'dugme ana', href: '#hata' }, 'Hata defterine dön'));
+      else if (geri) islem.appendChild(h('button', { id: 'sm-sonraki', 'class': 'ana', type: 'button', onclick: ileri }, 'Sonraki'));
+      else if (!tekId) islem.appendChild(h('button', { id: 'sm-sonra', type: 'button', onclick: function () {
         durdur(); akis().tekliSonra(ctx).then(function () { if (canli()) yukle(); });
       } }, 'Sonra'));
       islem.appendChild(cikis());
@@ -257,6 +302,7 @@
     ui.hazir.then(function (c) {
       ctx = c;
       if (!c) { hataEkrani(h, kok, 'Soru bankası açılamadı' + (ui.hataMetni ? ': ' + ui.hataMetni : '.')); return; }
+      if (tekId) return yukle();
       return akis().tekliKur(c).then(function (m) {
         if (m && m.hata) { hataEkrani(h, kok, 'Soru sırası kurulamadı.'); return; }
         return yukle();
@@ -540,6 +586,9 @@
     var ileti = h('p', { id: 'sbf-ileti', 'class': 'hata-metni', role: 'alert' }, '');
     var devam = h('a', { id: 'sb-oturum-devam', 'class': 'dugme', href: '#soru-test', hidden: true }, 'Açık testi sürdür');
     var calisiyor = false;
+    /* #soru?konu=<konu> (Hata defterinden): konu önceden seçilir; bankada yoksa uyarı + normal akış (tüm sorulardan) */
+    var istenenKonu = String((ui.parametre && ui.parametre().konu) || '').trim(), konuUygulandi = !istenenKonu;
+    var konuYok = h('p', { id: 'sb-konu-yok', 'class': 'sc-uyari', role: 'status', hidden: true }, 'Bu konuda soru yok; tüm sorulardan çözebilirsin.');
 
     function doldur(sec, ilk, liste) {
       var secili = sec.value; sec.textContent = '';
@@ -557,6 +606,11 @@
         ctx.depo.hepsi('sorular').then(function (l) {
           var m = {}; l.forEach(function (s) { if (s.konu) m[s.konu] = 1; });
           doldur(konuSec, 'Tüm konular', Object.keys(m).sort().map(function (x) { return [x, x]; }));
+          if (!konuUygulandi) {
+            konuUygulandi = true;
+            var bul = Object.keys(m).filter(function (x) { return x.trim().toLowerCase() === istenenKonu.toLowerCase(); })[0];
+            if (bul) konuSec.value = bul; else konuYok.hidden = false;
+          }
         });
         ctx.depo.al('meta', 'oturum').then(function (o) {
           if (!o || !o.testId) return;
@@ -611,6 +665,7 @@
       h('h4', {}, 'Soru çöz'),
       devam,
       alan('Sınav / deneme', 'sbf-sinav', sinavSec),
+      konuYok,
       alan('Konu', 'sbf-konu', konuSec),
       onay('sbf-cozulmemis', 'Yalnız çözülmemişler', false),
       onay('sbf-yanlis', 'Yalnız yanlış yaptıklarım', false),

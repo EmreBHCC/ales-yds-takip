@@ -364,3 +364,46 @@ main .kart.boss { padding: .6rem 1rem; }
 main .kart.boss .cubuk { height: 12px; margin: .4rem 0 0; }
 main .kart.plan { padding: .6rem 1rem; }
 main .kart.plan .plan-satir { padding-top: .35rem; padding-bottom: .35rem; }
+
+/* ---------- Netlik ve bağlar (Paket E): karar kartları, katlı bölümler, Şimdi kartı ---------- */
+.sc-uyari[hidden] { display: none; }
+.sc-karar h3 { margin-bottom: .35rem; }
+.sc-karar p { margin-bottom: .5rem; }
+.sc-kartlar { display: grid; gap: .6rem; }
+.sc-kart { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .1rem; width: 100%; min-height: 56px; padding: .6rem .9rem; text-align: left; text-decoration: none; }
+.sc-kart strong { font-family: var(--piksel); font-size: 1.05rem; }
+.sc-kart span { font-size: .85rem; font-weight: 500; }
+.sc-kart.ana { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); box-shadow: 0 3px 0 var(--ana-koyu); }
+.sc-tek, .sc-karar > .dugme { min-height: 48px; }
+.sc-ikili { gap: .5rem; }
+.sc-ikili > * { flex: 1 1 8rem; min-height: 48px; }
+.sc-ikili > a.ana { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); box-shadow: 0 3px 0 var(--ana-koyu); }
+details.sd { padding: 0; margin: 0 0 .6rem; }
+details.sd > summary { display: flex; align-items: center; min-height: 48px; padding: .5rem 1rem; margin: 0; }
+details.sd[open] > summary { border-bottom: 2px solid var(--yuzey2); }
+details.sd > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+details.sd > :last-child { margin-bottom: 1rem; }
+details.sd > :nth-child(2) { margin-top: .75rem; }
+.sd-grup { margin: 0; scroll-margin-top: 4.5rem; }
+.sd, details.kart { scroll-margin-top: 4.5rem; }
+.sd-blok { padding: .75rem 0; border-top: 2px solid var(--yuzey2); }
+.sd-blok:first-of-type { border-top: 0; }
+.dn-buyuk { font-family: var(--piksel); font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--ana); margin: 0 0 .4rem; }
+.dn-liste { margin: 0 0 .6rem; padding-left: 1.1rem; }
+#deneme-sonuc .dugme, #deneme-hataya { min-height: 48px; }
+.dn-satir { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; align-items: center; padding: .5rem 0; border-bottom: 2px solid var(--yuzey2); }
+.dn-satir:last-child { border-bottom: 0; }
+.dn-deger { font-family: var(--piksel); font-size: 1.15rem; white-space: nowrap; }
+.dn-sil { min-height: 48px; min-width: 48px; }
+.hk-satir { display: grid; gap: .4rem; padding: .5rem 0; border-bottom: 2px solid var(--yuzey2); }
+.hk-satir:last-child { border-bottom: 0; }
+.hk-dugmeler { display: flex; gap: .5rem; }
+.hk-dugmeler > .dugme { flex: 1 1 0; min-height: 48px; padding: .25rem .5rem; font-size: .9rem; text-align: center; }
+.hk-suzgec { display: flex; align-items: center; gap: .6rem; margin: .5rem 0; }
+.hk-suzgec .dugme { min-width: 48px; min-height: 48px; }
+.hk-kayit { display: grid; grid-template-columns: repeat(3, auto); gap: .4rem; padding: .6rem 0; border-top: 2px solid var(--yuzey2); }
+.hk-kayit > .ad { grid-column: 1 / -1; }
+.hk-kayit > .hk-d { min-height: 48px; font-size: .9rem; padding: .25rem .5rem; width: 100%; }
+.hk-not { overflow-wrap: anywhere; }
+.konu-hata-rozet { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 .5rem; font-size: .85rem; font-weight: 600; color: var(--hata); }
+.sc-karar > .dugme.ana, #hata-adim .dugme.ana { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); box-shadow: 0 3px 0 var(--ana-koyu); }
