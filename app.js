@@ -771,7 +771,7 @@
     var dOzet = bolum('sd-ozet', 'Konuya göre çözülen sorular', ozetKart, false);
     var dGecmis = bolum('sd-gecmis', 'Soru geçmişi', gecmis, false);
     dTest.hidden = true; // banka boşken görünmez; bankada soru olduğu bilinince açılır
-    var banka = h('section', { id: 'soru-banka', 'class': 'sd-grup' }, dTest, dKagit, dEkle, dPaket, dOzet, dGecmis);
+    var banka = h('section', { id: 'soru-banka', 'class': 'sd-grup' }, dTest, dEkle, dPaket); // yalnız banka panelleri (QB5 dokunma/kontrast taraması bu kökte)
 
     // Karar kartı: tek soru, üç yol (banka boşsa tek yol)
     var karar = h('section', { id: 'soru-karar', 'class': 'kart sc-karar', 'data-adim': 'soru' }, h('p', { 'class': 'soluk', style: 'margin:0' }, 'Soru bankasına bakılıyor…'));
@@ -794,6 +794,7 @@
     E.dinle(function (o) { if (!document.body.contains(karar)) return false; kararCiz(o); return true; });
     kok.appendChild(karar);
     kok.appendChild(banka);
+    kok.appendChild(dKagit); kok.appendChild(dOzet); kok.appendChild(dGecmis);
     return kok;
   }
 
