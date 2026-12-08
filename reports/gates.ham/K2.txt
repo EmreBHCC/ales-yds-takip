@@ -3,231 +3,76 @@ TAP version 13
 # Subtest: K2: Logic.bosluKuyruk var
 ok 1 - K2: Logic.bosluKuyruk var
   ---
-  duration_ms: 1.3323
+  duration_ms: 1.4518
   ...
 # Subtest: K2: kutu 1'de 1 gün geciken (oran 1,0) kutu 4'te 2 gün gecikenden (0,125) önce; eski "sonraki artan" bunu ters yapardı
-not ok 2 - K2: kutu 1'de 1 gün geciken (oran 1,0) kutu 4'te 2 gün gecikenden (0,125) önce; eski "sonraki artan" bunu ters yapardı
+ok 2 - K2: kutu 1'de 1 gün geciken (oran 1,0) kutu 4'te 2 gün gecikenden (0,125) önce; eski "sonraki artan" bunu ters yapardı
   ---
-  duration_ms: 2.1852
-  location: 'E:\\Github\\ales-yds-takip\\test\\gate-k2-sira.test.js:42:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Expected values to be strictly deep-equal:
-    + actual - expected
-    
-      [
-    +   'a-kutu4-2gun',
-        'b-kutu1-1gun',
-    -   'a-kutu4-2gun'
-      ]
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-    0: 'b-kutu1-1gun'
-    1: 'a-kutu4-2gun'
-  actual:
-    0: 'a-kutu4-2gun'
-    1: 'b-kutu1-1gun'
-  operator: 'deepStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (E:\Github\ales-yds-takip\test\gate-k2-sira.test.js:45:10)
-    Test.runInAsyncScope (node:async_hooks:211:14)
-    Test.run (node:internal/test_runner/test:979:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
-    Test.postRun (node:internal/test_runner/test:1090:19)
-    Test.run (node:internal/test_runner/test:1018:12)
-    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  duration_ms: 1.498
   ...
 # Subtest: K2: kutu 0 için payda 1 (KUTU_GUN[0]=0 → max(1,0)); kutu 1 ile aynı paydada
-not ok 3 - K2: kutu 0 için payda 1 (KUTU_GUN[0]=0 → max(1,0)); kutu 1 ile aynı paydada
+ok 3 - K2: kutu 0 için payda 1 (KUTU_GUN[0]=0 → max(1,0)); kutu 1 ile aynı paydada
   ---
-  duration_ms: 0.3885
-  location: 'E:\\Github\\ales-yds-takip\\test\\gate-k2-sira.test.js:49:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Expected values to be strictly deep-equal:
-    + actual - expected
-    
-      [
-    +   'c2',
-        'c0',
-        'c1',
-    -   'c2'
-      ]
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-    0: 'c0'
-    1: 'c1'
-    2: 'c2'
-  actual:
-    0: 'c2'
-    1: 'c0'
-    2: 'c1'
-  operator: 'deepStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (E:\Github\ales-yds-takip\test\gate-k2-sira.test.js:52:10)
-    Test.runInAsyncScope (node:async_hooks:211:14)
-    Test.run (node:internal/test_runner/test:979:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
-    Test.postRun (node:internal/test_runner/test:1090:19)
-    Test.run (node:internal/test_runner/test:1018:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  duration_ms: 0.3255
   ...
 # Subtest: K2: eşit oranda `sonraki` artan (daha eski tarih önce); oran eşitliği tam kesirdir (kutu 3: 7/7, kutu 4: 16/16, kutu 5: 35/35)
 ok 4 - K2: eşit oranda `sonraki` artan (daha eski tarih önce); oran eşitliği tam kesirdir (kutu 3: 7/7, kutu 4: 16/16, kutu 5: 35/35)
   ---
-  duration_ms: 0.26
+  duration_ms: 0.2685
   ...
 # Subtest: K2: tam eşitlikte (aynı oran, aynı sonraki) id artan, düz metin karşılaştırması
 ok 5 - K2: tam eşitlikte (aynı oran, aynı sonraki) id artan, düz metin karşılaştırması
   ---
-  duration_ms: 0.1858
+  duration_ms: 0.2284
   ...
 # Subtest: K2: vadesi bugün olan (gecikme 0, oran 0) vadesi gelmiş en sona; gelecekteki kart kuyrukta yok
 ok 6 - K2: vadesi bugün olan (gecikme 0, oran 0) vadesi gelmiş en sona; gelecekteki kart kuyrukta yok
   ---
-  duration_ms: 0.1159
+  duration_ms: 0.1333
   ...
 # Subtest: K2: kartlar hatalardan önce gelir (hata çok eski olsa da); hata sırası tarih artan, id (DEĞİŞMEDİ)
 ok 7 - K2: kartlar hatalardan önce gelir (hata çok eski olsa da); hata sırası tarih artan, id (DEĞİŞMEDİ)
   ---
-  duration_ms: 0.3431
+  duration_ms: 0.2722
   ...
 # Subtest: K2: ertelenen kuralı aynen: en gecikmiş oranlı kart ertelenirse kart grubunun sonuna gider; verilen sıra korunur; hata grubu ayrı
 ok 8 - K2: ertelenen kuralı aynen: en gecikmiş oranlı kart ertelenirse kart grubunun sonuna gider; verilen sıra korunur; hata grubu ayrı
   ---
-  duration_ms: 0.3536
+  duration_ms: 0.3134
   ...
 # Subtest: K2: boş / eksik / bozuk girdide istisna yok; boşsa bitti
 ok 9 - K2: boş / eksik / bozuk girdide istisna yok; boşsa bitti
   ---
-  duration_ms: 0.4615
+  duration_ms: 0.396
   ...
 # Subtest: K2: bozuk kutu (eksik, NaN, negatif, >5, metin) istisna atmaz, kart kuyrukta kalır, geçerli kartların göreli sırası bozulmaz
-not ok 10 - K2: bozuk kutu (eksik, NaN, negatif, >5, metin) istisna atmaz, kart kuyrukta kalır, geçerli kartların göreli sırası bozulmaz
+ok 10 - K2: bozuk kutu (eksik, NaN, negatif, >5, metin) istisna atmaz, kart kuyrukta kalır, geçerli kartların göreli sırası bozulmaz
   ---
-  duration_ms: 0.7027
-  location: 'E:\\Github\\ales-yds-takip\\test\\gate-k2-sira.test.js:108:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    geçerli kartların sırası referansla aynı
-    + actual - expected
-    
-      [
-    +   'g4',
-    -   'g1',
-        'g2',
-        'g5',
-    +   'g1',
-    -   'g4',
-        'g3'
-      ]
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-    0: 'g1'
-    1: 'g2'
-    2: 'g5'
-    3: 'g4'
-    4: 'g3'
-  actual:
-    0: 'g4'
-    1: 'g2'
-    2: 'g5'
-    3: 'g1'
-    4: 'g3'
-  operator: 'deepStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (E:\Github\ales-yds-takip\test\gate-k2-sira.test.js:118:10)
-    Test.runInAsyncScope (node:async_hooks:211:14)
-    Test.run (node:internal/test_runner/test:979:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
-    Test.postRun (node:internal/test_runner/test:1090:19)
-    Test.run (node:internal/test_runner/test:1018:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  duration_ms: 0.5088
   ...
 # Subtest: K2: girdi değişmez; aynı girdi aynı çıktı
 ok 11 - K2: girdi değişmez; aynı girdi aynı çıktı
   ---
-  duration_ms: 0.2944
+  duration_ms: 0.8885
   ...
 # Subtest: K2: rastgele (sabit tohumlu) 300 durum: sıra bağımsız tam-kesir referansıyla birebir aynı
-not ok 12 - K2: rastgele (sabit tohumlu) 300 durum: sıra bağımsız tam-kesir referansıyla birebir aynı
+ok 12 - K2: rastgele (sabit tohumlu) 300 durum: sıra bağımsız tam-kesir referansıyla birebir aynı
   ---
-  duration_ms: 0.4606
-  location: 'E:\\Github\\ales-yds-takip\\test\\gate-k2-sira.test.js:129:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    tohum durumu #0: [["id98-0",1,"2026-11-11"],["id17-1",4,"2026-11-10"],["id81-2",5,"2026-11-08"],["id78-3",4,"2026-11-23"],["id23-4",1,"2026-11-13"],["id86-5",1,"2026-11-05"],["id46-6",5,"2026-12-02"],["id27-7",4,"2026-11-22"],["id86-8",2,"2026-10-31"],["id81-9",2,"2026-11-19"]]
-    + actual - expected
-    
-      [
-    +   'id86-8',
-        'id86-5',
-    +   'id81-2',
-    +   'id17-1',
-        'id98-0',
-        'id23-4',
-    -   'id86-8',
-        'id81-9',
-    -   'id17-1',
-    -   'id81-2',
-        'id27-7',
-        'id78-3',
-        'id46-6'
-      ]
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-    0: 'id86-5'
-    1: 'id98-0'
-    2: 'id23-4'
-    3: 'id86-8'
-    4: 'id81-9'
-    5: 'id17-1'
-    6: 'id81-2'
-    7: 'id27-7'
-    8: 'id78-3'
-    9: 'id46-6'
-  actual:
-    0: 'id86-8'
-    1: 'id86-5'
-    2: 'id81-2'
-    3: 'id17-1'
-    4: 'id98-0'
-    5: 'id23-4'
-    6: 'id81-9'
-    7: 'id27-7'
-    8: 'id78-3'
-    9: 'id46-6'
-  operator: 'deepStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (E:\Github\ales-yds-takip\test\gate-k2-sira.test.js:140:12)
-    Test.runInAsyncScope (node:async_hooks:211:14)
-    Test.run (node:internal/test_runner/test:979:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
-    Test.postRun (node:internal/test_runner/test:1090:19)
-    Test.run (node:internal/test_runner/test:1018:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  duration_ms: 13.6893
   ...
 # Subtest: K2: cevaplanan kart vadeden çıkar ve sıradan düşer; kuyruk durumsuz kalır
 ok 13 - K2: cevaplanan kart vadeden çıkar ve sıradan düşer; kuyruk durumsuz kalır
   ---
-  duration_ms: 0.1603
+  duration_ms: 0.1767
   ...
 1..13
 # tests 13
 # suites 0
-# pass 9
-# fail 4
+# pass 13
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 77.2862
+# duration_ms 85.1819
 
-[çıkış 1, 0.1 sn]
+[çıkış 0, 0.1 sn]

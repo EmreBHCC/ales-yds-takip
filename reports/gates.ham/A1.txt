@@ -3,67 +3,67 @@ TAP version 13
 # Subtest: A1: Logic.bosluCevapla var
 ok 1 - A1: Logic.bosluCevapla var
   ---
-  duration_ms: 1.2656
+  duration_ms: 1.3526
   ...
 # Subtest: A1: bildi: yaz tam bir kez, dönmeden önce; kart + bosluk kaydı AYNI yazımda
 ok 2 - A1: bildi: yaz tam bir kez, dönmeden önce; kart + bosluk kaydı AYNI yazımda
   ---
-  duration_ms: 1.5731
+  duration_ms: 1.2155
   ...
 # Subtest: A1: kayıt şeması (id, tarih, t, tur, ref, sonuc, guncel)
 ok 3 - A1: kayıt şeması (id, tarih, t, tur, ref, sonuc, guncel)
   ---
-  duration_ms: 1.4511
+  duration_ms: 0.6089
   ...
 # Subtest: A1: yeniden yükleme sonrası cevap kaydı + kart durumu duruyor (bilemedi: kutu 0, yarına)
 ok 4 - A1: yeniden yükleme sonrası cevap kaydı + kart durumu duruyor (bilemedi: kutu 0, yarına)
   ---
-  duration_ms: 0.2926
+  duration_ms: 0.276
   ...
 # Subtest: A1: hata çözdü: cozuldu/cozulduTarih/guncel + kayıt aynı yazımda
 ok 5 - A1: hata çözdü: cozuldu/cozulduTarih/guncel + kayıt aynı yazımda
   ---
-  duration_ms: 0.2545
+  duration_ms: 0.2472
   ...
 # Subtest: A1: çift dokunuş (aynı öğeye ikinci çağrı): uygulandi:false, yaz yok, çift kayıt 0 — kart
 ok 6 - A1: çift dokunuş (aynı öğeye ikinci çağrı): uygulandi:false, yaz yok, çift kayıt 0 — kart
   ---
-  duration_ms: 0.1853
+  duration_ms: 0.1697
   ...
 # Subtest: A1: çift dokunuş: bilemedi sonrası farklı sonuçla ikinci çağrı da uygulanmaz
 ok 7 - A1: çift dokunuş: bilemedi sonrası farklı sonuçla ikinci çağrı da uygulanmaz
   ---
-  duration_ms: 0.2885
+  duration_ms: 0.2222
   ...
 # Subtest: A1: çift dokunuş — hata
 ok 8 - A1: çift dokunuş — hata
   ---
-  duration_ms: 0.2568
+  duration_ms: 0.2349
   ...
 # Subtest: A1: geçerli olmayan öğe uygulanmaz ve yaz çağrılmaz (vadesi gelmemiş kart, çözülmüş hata, silinmiş öğe)
 ok 9 - A1: geçerli olmayan öğe uygulanmaz ve yaz çağrılmaz (vadesi gelmemiş kart, çözülmüş hata, silinmiş öğe)
   ---
-  duration_ms: 0.3508
+  duration_ms: 0.3502
   ...
 # Subtest: A1: "Sonra" / bilinmeyen sonuç kayıt üretmez, yaz çağrılmaz
 ok 10 - A1: "Sonra" / bilinmeyen sonuç kayıt üretmez, yaz çağrılmaz
   ---
-  duration_ms: 0.3468
+  duration_ms: 0.3393
   ...
 # Subtest: A1: eski durum (bosluk alanı yok) ile de çalışır; kayıt oluşur
 ok 11 - A1: eski durum (bosluk alanı yok) ile de çalışır; kayıt oluşur
   ---
-  duration_ms: 0.2083
+  duration_ms: 0.2
   ...
 # Subtest: A1: n cevap = n yazım = n kayıt, kimlikler benzersiz, öncekiler korunur
 ok 12 - A1: n cevap = n yazım = n kayıt, kimlikler benzersiz, öncekiler korunur
   ---
-  duration_ms: 1.0137
+  duration_ms: 1.0092
   ...
 # Subtest: A1: kartın kutusu mevcut Leitner kuralıyla aynı (bildi kutu+1, bilemedi 0, üst sınır)
 ok 13 - A1: kartın kutusu mevcut Leitner kuralıyla aynı (bildi kutu+1, bilemedi 0, üst sınır)
   ---
-  duration_ms: 0.2386
+  duration_ms: 0.2384
   ...
 1..13
 # tests 13
@@ -73,6 +73,6 @@ ok 13 - A1: kartın kutusu mevcut Leitner kuralıyla aynı (bildi kutu+1, bileme
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 77.4713
+# duration_ms 71.9754
 
 [çıkış 0, 0.1 sn]

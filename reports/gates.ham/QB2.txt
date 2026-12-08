@@ -12,7 +12,7 @@ not  OCR doğruluğu = 100% (sentetik temiz görüntü; gerçek doğruluk U3 kap
 ok   ocrSayac = 3 (her sayfa bir kez OCR'landı)
 ok   window.__soru.ice.ocrSureleri sayfa → ms kaydı tutar
 ok   uzun görev ölçümü çalışıyor (PerformanceObserver longtask destekli)
-not  OCR boyunca 0 uzun görev (>50 ms), en uzunu 0 ms
+not  OCR boyunca 1 uzun görev (>50 ms), en uzunu 51 ms
 ok   OCR sırasında ana iş parçacığında 250 ms üstünde görev yok (OCR Worker'da)
 ok   OCR sürerken #sb-iptal görünür ve etkin
 ok   iptal: OCR durur (iptalden 9 sn sonra yeni sayfa kaydı yok)
@@ -29,4 +29,4 @@ ok   konsol hatası/istisna yok
 22/22 geçti
 SONUÇ: PASS
 
-[çıkış 0, 32.1 sn]
+[çıkış 0, 33.5 sn]

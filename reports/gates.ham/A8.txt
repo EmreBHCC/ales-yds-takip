@@ -3,27 +3,27 @@ TAP version 13
 # Subtest: A8: izlenen dosyalarda .apk/.dex/.so/.smali/.jar yok
 ok 1 - A8: izlenen dosyalarda .apk/.dex/.so/.smali/.jar yok
   ---
-  duration_ms: 22.319
+  duration_ms: 22.25
   ...
 # Subtest: A8: çalışma ağacında (izlenmeyenler dahil) ikili paket dosyası yok
 ok 2 - A8: çalışma ağacında (izlenmeyenler dahil) ikili paket dosyası yok
   ---
-  duration_ms: 1.8087
+  duration_ms: 1.7795
   ...
 # Subtest: A8: çözümlenmiş uygulama kaynağı (apktool/jadx/smali) klasör ya da dosya adı yok
 ok 3 - A8: çözümlenmiş uygulama kaynağı (apktool/jadx/smali) klasör ya da dosya adı yok
   ---
-  duration_ms: 18.668
+  duration_ms: 18.5832
   ...
 # Subtest: A8: izlenen dosyalarda kişi adı geçmiyor (git grep -i)
 ok 4 - A8: izlenen dosyalarda kişi adı geçmiyor (git grep -i)
   ---
-  duration_ms: 53.361
+  duration_ms: 28.9226
   ...
 # Subtest: A8: izlenmeyen/yeni dosyalarda ve yol adlarında kişi adı geçmiyor
 ok 5 - A8: izlenmeyen/yeni dosyalarda ve yol adlarında kişi adı geçmiyor
   ---
-  duration_ms: 37.9048
+  duration_ms: 38.7693
   ...
 1..5
 # tests 5
@@ -33,6 +33,6 @@ ok 5 - A8: izlenmeyen/yeni dosyalarda ve yol adlarında kişi adı geçmiyor
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 196.3434
+# duration_ms 172.3494
 
-[çıkış 0, 0.3 sn]
+[çıkış 0, 0.2 sn]

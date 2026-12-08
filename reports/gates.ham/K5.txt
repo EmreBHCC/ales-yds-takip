@@ -3,68 +3,36 @@ TAP version 13
 # Subtest: K5: Bugün ve Boşluk kaynağında bildirim/konfeti/ses/titreşim/diyalog/throw çağrısı yok
 ok 1 - K5: Bugün ve Boşluk kaynağında bildirim/konfeti/ses/titreşim/diyalog/throw çağrısı yok
   ---
-  duration_ms: 0.9401
+  duration_ms: 0.923
   ...
 # Subtest: K5: bütün app.js'te ses/titreşim/Notification çağrısı yok
 ok 2 - K5: bütün app.js'te ses/titreşim/Notification çağrısı yok
   ---
-  duration_ms: 0.2627
+  duration_ms: 0.2711
   ...
 # Subtest: K5: "Seri bitti" ve kopan seriyi suçlayan metin hiçbir yerde yok; mantıkta da yok
 ok 3 - K5: "Seri bitti" ve kopan seriyi suçlayan metin hiçbir yerde yok; mantıkta da yok
   ---
-  duration_ms: 1.5073
+  duration_ms: 1.8586
   ...
 # Subtest: K5: seri 0 iken gösterilecek "Toplam N gün çalıştın" ve seri kartındaki "dinlenme günün" metinleri kodda var
-not ok 4 - K5: seri 0 iken gösterilecek "Toplam N gün çalıştın" ve seri kartındaki "dinlenme günün" metinleri kodda var
+ok 4 - K5: seri 0 iken gösterilecek "Toplam N gün çalıştın" ve seri kartındaki "dinlenme günün" metinleri kodda var
   ---
-  duration_ms: 0.6808
-  location: 'E:\\Github\\ales-yds-takip\\test\\gate-k5-ceza-yok.test.js:62:1'
-  failureType: 'testCodeFailure'
-  error: `"Toplam N gün çalıştın" metni app.js'te yok`
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
-  stack: |-
-    TestContext.<anonymous> (E:\Github\ales-yds-takip\test\gate-k5-ceza-yok.test.js:63:10)
-    Test.runInAsyncScope (node:async_hooks:211:14)
-    Test.run (node:internal/test_runner/test:979:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
-    Test.postRun (node:internal/test_runner/test:1090:19)
-    Test.run (node:internal/test_runner/test:1018:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  duration_ms: 0.1935
   ...
 # Subtest: K5: klavye işleyicisi var (keydown) ve input/textarea/select odaktayken rakamları yutmaz
-not ok 5 - K5: klavye işleyicisi var (keydown) ve input/textarea/select odaktayken rakamları yutmaz
+ok 5 - K5: klavye işleyicisi var (keydown) ve input/textarea/select odaktayken rakamları yutmaz
   ---
-  duration_ms: 0.2145
-  location: 'E:\\Github\\ales-yds-takip\\test\\gate-k5-ceza-yok.test.js:68:1'
-  failureType: 'testCodeFailure'
-  error: "app.js'te keydown işleyicisi yok: Boşluk klavyesi henüz yazılmadı"
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
-  stack: |-
-    TestContext.<anonymous> (E:\Github\ales-yds-takip\test\gate-k5-ceza-yok.test.js:71:10)
-    Test.runInAsyncScope (node:async_hooks:211:14)
-    Test.run (node:internal/test_runner/test:979:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
-    Test.postRun (node:internal/test_runner/test:1090:19)
-    Test.run (node:internal/test_runner/test:1018:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  duration_ms: 0.2422
   ...
 1..5
 # tests 5
 # suites 0
-# pass 3
-# fail 2
+# pass 5
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 68.8847
+# duration_ms 66.8673
 
-[çıkış 1, 0.1 sn]
+[çıkış 0, 0.1 sn]

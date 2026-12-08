@@ -2,9 +2,43 @@ $ node.exe test/gate-kb1-klavye.mjs
 # KB1 klavye: Boşluk/Enter/1-2-3/1-4/hata/odak (gerçek tuş olayları)
 ok   A: ilk ekranda Göster var, cevap kapalı, kayıt 0
 ok   A: cevap KAPALIYKEN 1/2/3 kayıt üretmez ve kartı açmaz
-FAIL A: Boşluk tuşu kartı gösterir (#bosluk-arka görünür) klavye işleyicisi yok ya da Boşluk gösterme yapmıyor
+ok   A: Boşluk kartı gösterdi; kayıt 0
+ok   A: cevap açıkken Boşluk/Enter (5 basış) HİÇBİR ŞEY yapmaz: kayıt sayısı aynı (0), aynı kart, cevap hâlâ açık
+ok   A: 1 → tam bir kayıt: Bilmiyordum (bilemedi), gösterilen kart için
+ok   A: sonraki kart geldi, cevap kapalı
+ok   A: Enter de kartı gösterir; kayıt hâlâ 1
+ok   A: 2 → Emin değilim (emin), ikinci kart için
+ok   A: 3 → Biliyordum (bildi), üçüncü kart için; toplam tam 3 kayıt
+ok   A: kayıtlar gerçek sonucu doğurdu (bilemedi→kutu 0; emin→kutu 2, yarın; bildi→kutu 3)
+ok   A: dördüncü kartta da Boşluk+Enter çiftleri yalnız gösterir, kayıt 3 kalır
+ok   B: odak Göster'deyken Space cevabı TEK kez gösterir (açık kalır, kapanmaz), kayıt 0
+ok   B: Space ile gösterdikten sonra Boşluk+Enter yine kayıt üretmez (odak nereye giderse gitsin)
+ok   B: odak Göster'deyken Enter cevabı TEK kez gösterir (açık kalır, kapanmaz), kayıt 0
+ok   B: Enter ile gösterdikten sonra Boşluk+Enter yine kayıt üretmez (odak nereye giderse gitsin)
+ok   C: Göster fareyle açıldıktan sonra Enter/Boşluk (4 basış) kayıt üretmez
+ok   C: ardından 3 → bildi kaydı
+ok   D: odak "Çık" bağlantısındayken Enter yerel davranışa bırakılır: #bugun'e gider, kayıt 0
+ok   E: şıklı kipte 4 şık görünür
+ok   E: şık seçilmeden Enter/Boşluk kayıt üretmez ve geri bildirim açmaz
+ok   E: 5 (şık yok) kayıt üretmez
+ok   E: 3 → 3. şık işlendi: kayıt ilgili öğe için, doğruysa bildi / yanlışsa bilemedi ve 3. şık geri bildirimde işaretli
+ok   E: geri bildirim görünür
+ok   E: geri bildirim açıkken 1/4 yeni kayıt üretmez
+ok   E: Enter → Sonraki: yeni öğe, geri bildirim kalktı, kayıt 1
+ok   E: yeni öğede şık seçmeden Enter kayıt üretmez
+ok   E: 4 → 4. şık: ikinci kayıt, yeni öğe için
+ok   E: şıklı kipte düğme altı ipucu yok (A1 yalnız klasik kartta)
+ok   F: hata maddesi açıldı
+ok   F: Boşluk/Enter/3 hata maddesinde kayıt üretmez
+ok   F: 2 → Sonra: kayıt YOK, madde değişti
+ok   F: 1 → Çözdüm: tam 1 kayıt (cozdu), gösterilen maddeyi çözer
+ok   G: textarea odaktayken rakamlar metne yazılır ("123"), kayıt üretmez, cevap açık kalır
+ok   G: input odaktayken rakamlar yazılır ("31"), kayıt yok
+ok   G: select odaktayken rakamlar kayıt üretmez
+ok   G: odak alanlardan çıkınca işleyici yine çalışır: 3 → bildi kaydı
+ok   konsol hatası/istisna yok
 
-2/3 geçti
-SONUÇ: FAIL
+37/37 geçti
+SONUÇ: PASS
 
-[çıkış 1, 4.6 sn]
+[çıkış 0, 15.8 sn]

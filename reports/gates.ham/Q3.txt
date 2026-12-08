@@ -3,67 +3,67 @@ TAP version 13
 # Subtest: Q3 numaralı biçimler (-, ., ), :, boşluk; boşluk/virgül/satır ayraçlı) aynı sonucu verir ve bicim "numarali"
 ok 1 - Q3 numaralı biçimler (-, ., ), :, boşluk; boşluk/virgül/satır ayraçlı) aynı sonucu verir ve bicim "numarali"
   ---
-  duration_ms: 2.6602
+  duration_ms: 2.0554
   ...
 # Subtest: Q3 düz biçimler: "ACEBD", "A C E B D", küçük harf; numarasız giriş 1'den sıralanır, bicim "duz"
 ok 2 - Q3 düz biçimler: "ACEBD", "A C E B D", küçük harf; numarasız giriş 1'den sıralanır, bicim "duz"
   ---
-  duration_ms: 0.2476
+  duration_ms: 0.2421
   ...
 # Subtest: Q3 boş cevap: X, x, -, _ hem düz hem numaralı biçimde null harf olur (bir harf sayılmaz, uyarı değil)
 ok 3 - Q3 boş cevap: X, x, -, _ hem düz hem numaralı biçimde null harf olur (bir harf sayılmaz, uyarı değil)
   ---
-  duration_ms: 0.1746
+  duration_ms: 0.1754
   ...
 # Subtest: Q3 bozuk parça UYARI olur, giriş reddedilmez: geçerli parçalar uygulanır, bozuk numara harf kazanmaz
 ok 4 - Q3 bozuk parça UYARI olur, giriş reddedilmez: geçerli parçalar uygulanır, bozuk numara harf kazanmaz
   ---
-  duration_ms: 0.3413
+  duration_ms: 0.8721
   ...
 # Subtest: Q3 tekrar eden numara: sonuncusu geçerli + "tekrar" uyarısı, numara başına tek kayıt
 ok 5 - Q3 tekrar eden numara: sonuncusu geçerli + "tekrar" uyarısı, numara başına tek kayıt
   ---
-  duration_ms: 0.1438
+  duration_ms: 0.1538
   ...
 # Subtest: Q3 sayı uyuşmazlığı: uyarı + yine uygulanır; uyuşunca ya da sayi yokken uyarı yok
 ok 6 - Q3 sayı uyuşmazlığı: uyarı + yine uygulanır; uyuşunca ya da sayi yokken uyarı yok
   ---
-  duration_ms: 0.217
+  duration_ms: 0.2273
   ...
 # Subtest: Q3 80 soruluk gerçekçi anahtar (5 numaralı biçim + düz) birebir okunur
 ok 7 - Q3 80 soruluk gerçekçi anahtar (5 numaralı biçim + düz) birebir okunur
   ---
-  duration_ms: 0.4164
+  duration_ms: 0.3979
   ...
 # Subtest: Q3 hiçbir giriş istisna fırlatmaz; boş/anlamsız metin → cevaplar [] ve düzgün biçim
 ok 8 - Q3 hiçbir giriş istisna fırlatmaz; boş/anlamsız metin → cevaplar [] ve düzgün biçim
   ---
-  duration_ms: 3.2484
+  duration_ms: 2.9427
   ...
 # Subtest: Q3 puanla YDS 80 soru: puan = Logic.ydsPuan = doğru × 1,25 (her doğru sayısı için), net null; yanlış puanı düşürmez
 ok 9 - Q3 puanla YDS 80 soru: puan = Logic.ydsPuan = doğru × 1,25 (her doğru sayısı için), net null; yanlış puanı düşürmez
   ---
-  duration_ms: 3.2751
+  duration_ms: 3.0017
   ...
 # Subtest: Q3 puanla ALES: net = Logic.alesNet = doğru − yanlış/4 (sayısal ve sözel), puan null
 ok 10 - Q3 puanla ALES: net = Logic.alesNet = doğru − yanlış/4 (sayısal ve sözel), puan null
   ---
-  duration_ms: 0.5012
+  duration_ms: 0.488
   ...
 # Subtest: Q3 puanla: anahtarsız soru (cevap var, anahtar null) doğru/yanlışa girmez, ayrı sayılır; puan paydası yine soru sayısı; boş = cevap null
 ok 11 - Q3 puanla: anahtarsız soru (cevap var, anahtar null) doğru/yanlışa girmez, ayrı sayılır; puan paydası yine soru sayısı; boş = cevap null
   ---
-  duration_ms: 0.2674
+  duration_ms: 0.2809
   ...
 # Subtest: Q3 puanla: boş girdi çökmez (0 soru); anahtarda olmayan kimlik ve eksik cevap anahtarı yok sayılmaz
 ok 12 - Q3 puanla: boş girdi çökmez (0 soru); anahtarda olmayan kimlik ve eksik cevap anahtarı yok sayılmaz
   ---
-  duration_ms: 0.1144
+  duration_ms: 0.1141
   ...
 # Subtest: Q3 uçtan uca: cevapAyristir çıktısı puanla ile birleşince YDS puanı beklenenle aynı (yanlış + boş + doğru karışık)
 ok 13 - Q3 uçtan uca: cevapAyristir çıktısı puanla ile birleşince YDS puanı beklenenle aynı (yanlış + boş + doğru karışık)
   ---
-  duration_ms: 0.3513
+  duration_ms: 0.3391
   ...
 1..13
 # tests 13
@@ -73,6 +73,6 @@ ok 13 - Q3 uçtan uca: cevapAyristir çıktısı puanla ile birleşince YDS puan
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 85.6341
+# duration_ms 80.4743
 
 [çıkış 0, 0.1 sn]

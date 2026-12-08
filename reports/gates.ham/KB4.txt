@@ -1,9 +1,20 @@
 $ node.exe test/gate-kb4-seri.mjs
 # KB4 seri vitrini: dinlenme günün var/kullanıldı, seri 0 → Toplam N gün çalıştın
 ok   önkoşul: senaryo verisi 28 günde 24 çalışılan gün
-FAIL Logic.seriDetay (sayfada) Logic.seriDetay yok: esnek seri mantığı henüz yazılmadı
+ok   1: Logic.seriDetay: seri 24, 4 dinlenme (mantık hazır)
+ok   1: seri kartında "bu hafta dinlenme günün: kullanıldı" yazar
+ok   1: seri kartı 24 sayısını gösterir (dinlenme günleri sayıya girmez: 28 değil)
+ok   1: "Seri bitti" yok; yatay taşma 0
+ok   2: bu haftada boş gün yok → "dinlenme günün: var"
+ok   2: seri 13 gösterilir
+ok   3: Pazartesi henüz çalışılmadı, dün çalışıldı → seri sürer (24), hak "var"
+ok   4: Logic.seriDetay: seri 0, toplamGun 24
+ok   4: ekranda "Toplam 24 gün çalıştın" görünür
+ok   4: seri 0 iken "Seri bitti" YOK ve suçlayıcı metin yok
+ok   4: yatay taşma 0
+ok   konsol hatası/istisna yok
 
-1/2 geçti
-SONUÇ: FAIL
+13/13 geçti
+SONUÇ: PASS
 
-[çıkış 1, 1.9 sn]
+[çıkış 0, 4.9 sn]

@@ -1,8 +1,142 @@
 $ node.exe test/gate-kb2-gorunum.mjs
 # KB2 görünüm: ipucu görünür, 3 düğme ≥48 px, taşma 0, ipucu kontrastı ≥4,5
-FAIL [360×640 açık kısa kart] Logic.kartIpucu (sayfada) Logic.kartIpucu yok: ipucu mantığı henüz yazılmadı
+ok   [360×640 açık kısa kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 açık kısa kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 açık kısa kart] "bilmedi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 açık kısa kart] "bilmedi" düğme + ipucu ilk ekrana sığar (alt 545 ≤ 640)
+ok   [360×640 açık kısa kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [360×640 açık kısa kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 açık kısa kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 açık kısa kart] "emin" düğmesi ≥ 48 px (328×62)
+ok   [360×640 açık kısa kart] "emin" düğme + ipucu ilk ekrana sığar (alt 616 ≤ 640)
+ok   [360×640 açık kısa kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [360×640 açık kısa kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 açık kısa kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 açık kısa kart] "bildi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 açık kısa kart] "bildi" düğme + ipucu ilk ekrana sığar (alt 545 ≤ 640)
+ok   [360×640 açık kısa kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 5.29)
+ok   [360×640 açık kısa kart] yatay taşma ≤ 0
+ok   [360×640 açık kısa kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [360×640 açık kısa kart] ekranın tüm metni kontrast ≥4,5 (11 öğe, en düşük 5.29)
+ok   [360×640 açık uzun kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 açık uzun kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 açık uzun kart] "bilmedi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 açık uzun kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [360×640 açık uzun kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 açık uzun kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 açık uzun kart] "emin" düğmesi ≥ 48 px (328×62)
+ok   [360×640 açık uzun kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [360×640 açık uzun kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 açık uzun kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 açık uzun kart] "bildi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 açık uzun kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 5.29)
+ok   [360×640 açık uzun kart] yatay taşma ≤ 0
+ok   [360×640 açık uzun kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [360×640 açık uzun kart] ekranın tüm metni kontrast ≥4,5 (12 öğe, en düşük 5.29)
+ok   [360×640 koyu+azalt kısa kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 koyu+azalt kısa kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 koyu+azalt kısa kart] "bilmedi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 koyu+azalt kısa kart] "bilmedi" düğme + ipucu ilk ekrana sığar (alt 545 ≤ 640)
+ok   [360×640 koyu+azalt kısa kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [360×640 koyu+azalt kısa kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 koyu+azalt kısa kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 koyu+azalt kısa kart] "emin" düğmesi ≥ 48 px (328×62)
+ok   [360×640 koyu+azalt kısa kart] "emin" düğme + ipucu ilk ekrana sığar (alt 616 ≤ 640)
+ok   [360×640 koyu+azalt kısa kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [360×640 koyu+azalt kısa kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 koyu+azalt kısa kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 koyu+azalt kısa kart] "bildi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 koyu+azalt kısa kart] "bildi" düğme + ipucu ilk ekrana sığar (alt 545 ≤ 640)
+ok   [360×640 koyu+azalt kısa kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 9.29)
+ok   [360×640 koyu+azalt kısa kart] yatay taşma ≤ 0
+ok   [360×640 koyu+azalt kısa kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [360×640 koyu+azalt kısa kart] ekranın tüm metni kontrast ≥4,5 (11 öğe, en düşük 7.87)
+ok   [360×640 koyu+azalt uzun kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 koyu+azalt uzun kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 koyu+azalt uzun kart] "bilmedi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 koyu+azalt uzun kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [360×640 koyu+azalt uzun kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 koyu+azalt uzun kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 koyu+azalt uzun kart] "emin" düğmesi ≥ 48 px (328×62)
+ok   [360×640 koyu+azalt uzun kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [360×640 koyu+azalt uzun kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [360×640 koyu+azalt uzun kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [360×640 koyu+azalt uzun kart] "bildi" düğmesi ≥ 48 px (159×62)
+ok   [360×640 koyu+azalt uzun kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 9.29)
+ok   [360×640 koyu+azalt uzun kart] yatay taşma ≤ 0
+ok   [360×640 koyu+azalt uzun kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [360×640 koyu+azalt uzun kart] ekranın tüm metni kontrast ≥4,5 (12 öğe, en düşük 7.87)
+ok   [390×844 açık kısa kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 açık kısa kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 açık kısa kart] "bilmedi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 açık kısa kart] "bilmedi" düğme + ipucu ilk ekrana sığar (alt 749 ≤ 844)
+ok   [390×844 açık kısa kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [390×844 açık kısa kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 açık kısa kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 açık kısa kart] "emin" düğmesi ≥ 48 px (358×62)
+ok   [390×844 açık kısa kart] "emin" düğme + ipucu ilk ekrana sığar (alt 820 ≤ 844)
+ok   [390×844 açık kısa kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [390×844 açık kısa kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 açık kısa kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 açık kısa kart] "bildi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 açık kısa kart] "bildi" düğme + ipucu ilk ekrana sığar (alt 749 ≤ 844)
+ok   [390×844 açık kısa kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 5.29)
+ok   [390×844 açık kısa kart] yatay taşma ≤ 0
+ok   [390×844 açık kısa kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [390×844 açık kısa kart] ekranın tüm metni kontrast ≥4,5 (11 öğe, en düşük 5.29)
+ok   [390×844 açık uzun kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 açık uzun kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 açık uzun kart] "bilmedi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 açık uzun kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [390×844 açık uzun kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 açık uzun kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 açık uzun kart] "emin" düğmesi ≥ 48 px (358×62)
+ok   [390×844 açık uzun kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 13.2)
+ok   [390×844 açık uzun kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 açık uzun kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 açık uzun kart] "bildi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 açık uzun kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 5.29)
+ok   [390×844 açık uzun kart] yatay taşma ≤ 0
+ok   [390×844 açık uzun kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [390×844 açık uzun kart] ekranın tüm metni kontrast ≥4,5 (12 öğe, en düşük 5.29)
+ok   [390×844 koyu+azalt kısa kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 koyu+azalt kısa kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 koyu+azalt kısa kart] "bilmedi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 koyu+azalt kısa kart] "bilmedi" düğme + ipucu ilk ekrana sığar (alt 749 ≤ 844)
+ok   [390×844 koyu+azalt kısa kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [390×844 koyu+azalt kısa kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 koyu+azalt kısa kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 koyu+azalt kısa kart] "emin" düğmesi ≥ 48 px (358×62)
+ok   [390×844 koyu+azalt kısa kart] "emin" düğme + ipucu ilk ekrana sığar (alt 820 ≤ 844)
+ok   [390×844 koyu+azalt kısa kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [390×844 koyu+azalt kısa kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 koyu+azalt kısa kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 koyu+azalt kısa kart] "bildi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 koyu+azalt kısa kart] "bildi" düğme + ipucu ilk ekrana sığar (alt 749 ≤ 844)
+ok   [390×844 koyu+azalt kısa kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 9.29)
+ok   [390×844 koyu+azalt kısa kart] yatay taşma ≤ 0
+ok   [390×844 koyu+azalt kısa kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [390×844 koyu+azalt kısa kart] ekranın tüm metni kontrast ≥4,5 (11 öğe, en düşük 7.87)
+ok   [390×844 koyu+azalt uzun kart] "bilmedi" ipucu ("Bugün tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 koyu+azalt uzun kart] "bilmedi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 koyu+azalt uzun kart] "bilmedi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 koyu+azalt uzun kart] "bilmedi" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [390×844 koyu+azalt uzun kart] "emin" ipucu ("yarın tekrar gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 koyu+azalt uzun kart] "emin" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 koyu+azalt uzun kart] "emin" düğmesi ≥ 48 px (358×62)
+ok   [390×844 koyu+azalt uzun kart] "emin" ipucu kontrastı ≥ 4.5 (en düşük 9.45)
+ok   [390×844 koyu+azalt uzun kart] "bildi" ipucu ("7 gün sonra gelir") görünür ve kendi düğmesinin altında/içinde
+ok   [390×844 koyu+azalt uzun kart] "bildi" ipucu yatayda ekran içinde (taşmıyor)
+ok   [390×844 koyu+azalt uzun kart] "bildi" düğmesi ≥ 48 px (174×62)
+ok   [390×844 koyu+azalt uzun kart] "bildi" ipucu kontrastı ≥ 4.5 (en düşük 9.29)
+ok   [390×844 koyu+azalt uzun kart] yatay taşma ≤ 0
+ok   [390×844 koyu+azalt uzun kart] etkileşimli öğeler ≥48×48 (4 öğe, en az 4: üç cevap + Çık)
+ok   [390×844 koyu+azalt uzun kart] ekranın tüm metni kontrast ≥4,5 (12 öğe, en düşük 7.87)
+ok   kutu 4 kartında "Biliyordum" altında 35 gün yazar; Emin değilim için "yarın"; Bilmiyordum için "bugün"
+ok   şıklı kipte (anlam) ipucu metni yok (gün sonra / yarın / bugün tekrar)
+ok   konsol hatası/istisna yok
 
-0/1 geçti
-SONUÇ: FAIL
+135/135 geçti
+SONUÇ: PASS
 
-[çıkış 1, 2.1 sn]
+[çıkış 0, 10.1 sn]

@@ -3,52 +3,52 @@ TAP version 13
 # Subtest: H4: HAVUZ_SABIT sabit yazılı değerlerle aynı (ESİK 40, 1..500, KOTA 10)
 ok 1 - H4: HAVUZ_SABIT sabit yazılı değerlerle aynı (ESİK 40, 1..500, KOTA 10)
   ---
-  duration_ms: 3.2707
+  duration_ms: 4.1777
   ...
 # Subtest: H4: bekleyen = ESİK (40) iken kota kadar alınır; 41 iken 0 ve neden esik, aynı nesne
 ok 2 - H4: bekleyen = ESİK (40) iken kota kadar alınır; 41 iken 0 ve neden esik, aynı nesne
   ---
-  duration_ms: 1.3787
+  duration_ms: 1.4551
   ...
 # Subtest: H4: bugün alınmış kartlar bekleyene sayılmaz
 ok 3 - H4: bugün alınmış kartlar bekleyene sayılmaz
   ---
-  duration_ms: 1.2186
+  duration_ms: 1.3756
   ...
 # Subtest: H4: vadesi gelmemiş kartlar bekleyen değildir; sonraki = bugün olan (giris yok) bekleyendir
 ok 4 - H4: vadesi gelmemiş kartlar bekleyen değildir; sonraki = bugün olan (giris yok) bekleyendir
   ---
-  duration_ms: 1.2259
+  duration_ms: 1.2773
   ...
 # Subtest: H4: eşik ayarı kullanılır (esik 5, 1, 500) ve kota ayarıyla birlikte çalışır
 ok 5 - H4: eşik ayarı kullanılır (esik 5, 1, 500) ve kota ayarıyla birlikte çalışır
   ---
-  duration_ms: 1.1429
+  duration_ms: 1.0473
   ...
 # Subtest: H4: kota 0 = duraklat: alma yok, neden duraklat (eşikten önce gelir), aynı nesne
 ok 6 - H4: kota 0 = duraklat: alma yok, neden duraklat (eşikten önce gelir), aynı nesne
   ---
-  duration_ms: 0.3216
+  duration_ms: 0.2846
   ...
 # Subtest: H4: havuzKota nedenleri: alinabilir, esik, dolu, bos, duraklat
 ok 7 - H4: havuzKota nedenleri: alinabilir, esik, dolu, bos, duraklat
   ---
-  duration_ms: 0.304
+  duration_ms: 0.3073
   ...
 # Subtest: H4: telafi yok: iki gün boş, üçüncü gün KOTA kadar (10), 30 değil
 ok 8 - H4: telafi yok: iki gün boş, üçüncü gün KOTA kadar (10), 30 değil
   ---
-  duration_ms: 0.3312
+  duration_ms: 0.3455
   ...
 # Subtest: H4: her gün açılsa da (hiç çalışılmasa) düzenleyici: 10,20,30,40,50 kart, sonra eşik durdurur
 ok 9 - H4: her gün açılsa da (hiç çalışılmasa) düzenleyici: 10,20,30,40,50 kart, sonra eşik durdurur
   ---
-  duration_ms: 0.9401
+  duration_ms: 0.966
   ...
 # Subtest: H4: bir gün atlamak toplamı değiştirmez (alınan günlerin toplamı = gün sayısı x KOTA, telafi yok)
 ok 10 - H4: bir gün atlamak toplamı değiştirmez (alınan günlerin toplamı = gün sayısı x KOTA, telafi yok)
   ---
-  duration_ms: 0.4558
+  duration_ms: 0.5425
   ...
 1..10
 # tests 10
@@ -58,6 +58,6 @@ ok 10 - H4: bir gün atlamak toplamı değiştirmez (alınan günlerin toplamı 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 78.5441
+# duration_ms 80.1787
 
 [çıkış 0, 0.1 sn]

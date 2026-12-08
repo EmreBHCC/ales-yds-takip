@@ -13,7 +13,7 @@ ok   [360×640 açık] kart-arka: zorunlu öğeler görünür
 ok   [360×640 açık] kart-arka: #bosluk'ta yatay taşma 0
 ok   [360×640 açık] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
 ok   [360×640 açık] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
-ok   [360×640 açık] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 5.29)
+ok   [360×640 açık] kart-arka: kontrast ≥4.5 (12 metin öğesi, en düşük 5.29)
 ok   [360×640 açık] hata: durum türü hata
 ok   [360×640 açık] hata: zorunlu öğeler görünür
 ok   [360×640 açık] hata: #bosluk'ta yatay taşma 0
@@ -45,7 +45,7 @@ ok   [360×640 koyu+azalt] kart-arka: zorunlu öğeler görünür
 ok   [360×640 koyu+azalt] kart-arka: #bosluk'ta yatay taşma 0
 ok   [360×640 koyu+azalt] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
 ok   [360×640 koyu+azalt] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
-ok   [360×640 koyu+azalt] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 7.87)
+ok   [360×640 koyu+azalt] kart-arka: kontrast ≥4.5 (12 metin öğesi, en düşük 7.87)
 ok   [360×640 koyu+azalt] hata: durum türü hata
 ok   [360×640 koyu+azalt] hata: zorunlu öğeler görünür
 ok   [360×640 koyu+azalt] hata: #bosluk'ta yatay taşma 0
@@ -77,7 +77,7 @@ ok   [390×844 açık] kart-arka: zorunlu öğeler görünür
 ok   [390×844 açık] kart-arka: #bosluk'ta yatay taşma 0
 ok   [390×844 açık] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
 ok   [390×844 açık] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
-ok   [390×844 açık] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 5.29)
+ok   [390×844 açık] kart-arka: kontrast ≥4.5 (12 metin öğesi, en düşük 5.29)
 ok   [390×844 açık] hata: durum türü hata
 ok   [390×844 açık] hata: zorunlu öğeler görünür
 ok   [390×844 açık] hata: #bosluk'ta yatay taşma 0
@@ -109,7 +109,7 @@ ok   [390×844 koyu+azalt] kart-arka: zorunlu öğeler görünür
 ok   [390×844 koyu+azalt] kart-arka: #bosluk'ta yatay taşma 0
 ok   [390×844 koyu+azalt] kart-arka: etkileşimli öğeler ≥48×48 px (4 öğe)
 ok   [390×844 koyu+azalt] kart-arka: animasyon 0, konfeti 0, #bildirim boş, data-hareket="yok"
-ok   [390×844 koyu+azalt] kart-arka: kontrast ≥4.5 (9 metin öğesi, en düşük 7.87)
+ok   [390×844 koyu+azalt] kart-arka: kontrast ≥4.5 (12 metin öğesi, en düşük 7.87)
 ok   [390×844 koyu+azalt] hata: durum türü hata
 ok   [390×844 koyu+azalt] hata: zorunlu öğeler görünür
 ok   [390×844 koyu+azalt] hata: #bosluk'ta yatay taşma 0
@@ -139,4 +139,4 @@ ok   konsol hatası/istisna yok
 135/135 geçti
 SONUÇ: PASS
 
-[çıkış 0, 26.8 sn]
+[çıkış 0, 26.7 sn]
