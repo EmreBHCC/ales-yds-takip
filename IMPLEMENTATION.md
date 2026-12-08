@@ -1021,3 +1021,39 @@ Atılan kopyada (`scratchpad`, depoya girmedi) referans `logic.js` + referans `a
 - **Bugün (B1):** sıra: Boşluk, Soru modu, (başvuru), plan, en yakın sınav tam kart, diğer sınavlar tek satır, hedefe yol, haftanın özeti, hafta+seri iki sütun, kelime/konu tek satır, `<details>` içinde Son denemeler, Rozetler N/M, Yedek hatırlatması (hepsi varsayılan kapalı). "Bugün" başlığı yalnız ekran okuyucuya (`sr-only`, sekme zaten "Bugün" diyor). "Boss" kartı 150 günlük çubuğu korudu ama inceltildi; taslak tarih uyarısı etiket satırına katlandı. Ölçüm (390×844, fixture): 3.150 → 1.728 px (hedef ≤ 2.000); 360×640'ta 1.787 px; taşma 0. Rozet raf açıkken 2.352 px (kullanıcı isteyerek açar). `summary` dokunma hedefi 48 px (genel kural).
 - **Seri (B2):** kart `Logic.seriDetay`'dan: seri > 0 iken "Bu hafta dinlenme günün: var / kullanıldı"; seri 0 iken "Toplam N gün çalıştın" (N = 0 ise yalnız başlatma cümlesi). "Seri bitti" hiçbir yerde yok. Kapak şeridindeki seri sayısı da `seriDetay.seri` kullanır (kart ve şerit aynı sayıyı söyler); `seriDetay` yoksa eski `L.seri`'ye düşer.
 - **Kapılar:** KB1 37, KB2 135, KB3 32, KB4 13 PASS; K5 5/5; ui-smoke 40/40; B1-B4, P4, HB1-HB4, QB1-QB7 PASS. "kapı yanlış" bulgusu yok.
+
+## Denetim (Arayüz A+B)
+
+Komut: `node test/gates.mjs`. Tarih: 2026-12-08. Dal `arayuz-ab` (`gece-2026-12-08` 4a72bd2'den). Kod commit'i: `716b2ba` (son kod/doküman commit'i), kanıt commit'i: `6c57401`. Sonuç: **58 PASS, 2 FAIL, 0 KESİLDİ**. FAIL kümesi tam {H9, Q11} (taban: `araclar/deneme-kelime.mjs:102` `import(` taraması, Emre'nin kararını bekliyor; bu işe dokunulmadı). Kanıt: `reports/gates.md`, `reports/gates.json`, ham çıktı `reports/gates.ham/<kod>.txt`.
+
+| Kod | Ne sınar | Sonuç |
+| --- | --- | --- |
+| K0 | eski kapıların bütünü + `logic/v2/rpg` birim testleri + `ui-smoke` | PASS |
+| K1 | ipucu gerçeği söyler (söz kapısı; `KUTU_GUN` bozunca düşer) | PASS (8) |
+| K2 | göreli gecikme sırası | PASS (13) |
+| K3 | esnek seri (`seriDetay`, hafta sınırı, şema değişmez) | PASS (17) |
+| K4 | rozet metinleri esnek seri; XP/seviye önce-sonra aynı | PASS (11) |
+| K5 | ceza yok, "Seri bitti" yok, klavye odak kuralı (kaynak taraması) | PASS (5) |
+| KB1 | gerçek tuş olaylarıyla klavye akışı | PASS (37) |
+| KB2 | Boşluk görünümü 360×640 ve 390×844, ≥ 48 px, taşma 0, kontrast | PASS (135) |
+| KB3 | Bugün yüksekliği ≤ 2000 px, `<details>`, tek satır sınav | PASS (32) |
+| KB4 | seri vitrini ("dinlenme günün", "Toplam N gün çalıştın") | PASS (13) |
+| KB5 | çevrimdışı/sürüm (B3, HB4, QB6) | PASS |
+
+Ölçüm (`test/bugun-fixture.js`, 390×844): Bugün belge yüksekliği 3.289 px → 1.728 px (hedef ≤ 2.000; hedefler dosyası yükseltilmedi); 360×640'ta 1.787 px, yatay taşma 0. Rozet rafı açılınca 2.352 px olur (kullanıcı isteyerek açar, kapıda ölçülen kapalı hal). Hedef dondurma: `test/hedefler-ab.json` (`5f3215c`) ilk K*/KB* kanıtından (`27632fd`) önce commit'lendi. Vitrinler (Boşluk kartı, Bugün, seri senaryosu) KB2, KB3, KB4 olarak gerçek headless Chrome'da koşuldu; ham çıktı `reports/gates.ham/KB2-KB4.txt`.
+
+**Sözleşme dışı kararlar (şef, Emre'nin gözden geçirmesi için):**
+1. İzinli eski test listesi B1 (`gate-b1-cumle.mjs`) ve P4 (`gate-p4-ui.mjs`) ile genişletildi: yeni göreli sıra bu iki Chrome kapısının tohum verisini kırdı. İddialar aynen kaldı, yalnız tohum `sonraki` tarihleri yeni kurala uyarlandı (commit `2b0de14`; gerekçe yukarıdaki tablolarda).
+2. `enUzunSeri` de esnek seriye bağlandı (test yazarı kararı, K4 sabitler). Sözleşme yalnız "Bir hafta"/"Demirci" rozetlerini söylüyordu; rozet kazanma koşulu bu yüzden bir gün boşluklu zincirlerde de sağlanabilir.
+3. Genel `summary` yüksekliği 48 px yapıldı (dokunma hedefi); `<details>` kullanan diğer ekranlarda da `summary` büyüdü. Bu yan etki Hata defteri ve Deneme ekranlarında gözle kontrol edilmedi.
+4. Klavyede `e.repeat` ve Ctrl/Alt/Meta yok sayılıyor (tuşa basılı tutunca art arda kayıt olmasın); kapıda sınanmıyor.
+
+**Açık / sınır listesi (gizlenmedi):**
+- **U5 açık:** Emre iş yerinde telefonda ipuçlu Boşluk'u ve yeni Bugün'ü en az bir gün kullanmadı. Yeşil kapı bunu geçmez.
+- **U6 açık:** dinlenme günü hakkı gerçek bir haftada işlemedi; Emre'nin gerçek düzensiz haftasında ne kadar işleyeceği bilinmiyor.
+- Kapılar masaüstü headless Chrome'da koştu; gerçek telefon ve gerçek dokunma sınanmadı. Klavye yalnız masaüstü Chrome'da denendi.
+- Çekirdek dört parça (A1, A2 klasik klavye, B1 katlama, B2 esnek seri) ve kesilebilir parçalar (A3 sıra, şıklı kip/hata klavyesi, tek satır sınav) hepsi yapıldı; KESİLDİ kapı yok.
+- Denetçi (Opus, salt okuma) çalıştırılmadı: isteğe bağlıydı. Kodu zayıf model yazdı; birleştirmeden önce `/code-review` önerilir (seri hafta sınırı kenar durumları, ipucu-metin/gerçek ayrışması, klavye çift tetik).
+- Paket C (karne, bozuk `denemeler` kaydı) ve D (soru bankası/hata defteri) yapılmadı; sıradaki iş C.
+
+Emre'nin çalıştıracağı iki komut (şef çalıştırmadı): `git checkout main && git merge arayuz-ab` ve `git push`.
