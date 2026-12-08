@@ -1128,3 +1128,23 @@ Komut: `node test/gates.mjs --sadece E0,NB1,NB2,NB3,NB4,NB5,NB6,NB7,NB8`, commit
 Söz kapısı: NB1/NB2/NB3 yamalı Logic çıktısını (testtenDeneme, denemeSonuc, denemeOnerisi, hataOzet) ekranda görüyor; ekran kendi hesabını yapmıyor.
 SINIR: hiçbiri gerçek telefonda ve gerçek iş yeri kullanımında sınanmadı; konu bağı sentetik bankada sınandı (gerçek PDF'ten çıkan sorular konusuz olabilir: "Bu konudan çöz" sık sık "Bu konuda soru yok" der, ekran bunu uyarı + normal akışla karşılar). "Yeterince net" Emre'nin gözüne bağlı; makine ölçüsü yalnız ilk-ekran kuralı ve yükseklik tavanları. U7 ve U8 açık.
 Küçük notlar: "Son deneme 0 gün önce" aynı gün kaydında böyle yazar (sözleşme cümlesi); hata kayıt satırındaki uzun not tek satırda kesilir (tam metin `title`ta, uzun basışla görünmez); QB5 köküne (`#soru-banka`) yalnız banka panelleri girer, Soru kronometresi/Süresiz ekle/özet/geçmiş kökün dışında kalır (eski kapı kapsamı korundu).
+
+
+### 2. tur kapıları (denetim bulguları)
+Denetçi (Opus, salt okuma) ilk tur kapılarının kaçırdığı gerçek hataları buldu. Kapılar KODSUZ yazıldı ve ürün HEAD'inde (ec8bf72) hepsi KIRMIZI; düzeltmeyi yapan ajan bu dosyalara dokunamaz. Yeni kapılar `E0`'ın `ESKI_60` listesine girmez (eski taban değişmez). Hepsi DAVRANIŞ sınar (kimlik biçimi ya da etiket dayatmaz); Chrome kapıları gerçek dokunuş (CDP), saat taklidi bayraksız. Ortak dosyalar: `test/netlik2-yardimci.mjs` (senkron kancası, tek `.ana` işaretleme).
+
+| Bulgu | Önem | Kapı (dosya) | Beklenen davranış | HEAD'deki kırmızı sebep |
+| --- | --- | --- | --- | --- |
+| B1 `#st-hata-ekle` çift dokunuş | KRİTİK | NB9 (`gate-nb9-hata-cift-tarih.mjs`) | 6 yanlışlı test: çift/üç dokunuş ve yenileme sonrası durum.hata'da tam 6 tekil `sbh-` kaydı, "6 açık hata", silince bir kayıt gider | 12 kayıt / 6 kimlik, "12 açık hata" |
+| B2 test kimliği cihazlar arası | KRİTİK | N7 (`gate-n7-tekillik-turkce.test.js`) | iki cihaz (farklı `ctx.cihaz`, aynı tohum) farklı kimlik alır; ikisi Deneme olunca birleşimde iki kayıt; eski `T-NNNN` testler çalışır | iki cihaz aynı `T-NNNN`'i alır, birleşimde tek deneme kalır |
+| B3 açık `<details>` kapanıyor | ORTA | NB10 (`gate-nb10-detay-acik.mjs`) | `#sd-kagit` kronometre/Süresiz ekle sonrası, yenilemede (kronometre sürerken) açık; senkron `ata` açık `#deneme-ekle-detay`/`#hata-ekle-detay`'ı kapatmaz | "Çözüldü, sonraki" sonrası bölüm kapanıyor; yenilemede kapalı; onay iletisi yok; ata yenilemesi formları kapatıyor |
+| B4 tek `.ana` niyeti taşımıyor | ORTA | NB11 (`gate-nb11-ana-dugme.mjs`) | `#soru?konu=<konu>` ve `#soru?ac=test` inişinde tek `.ana` dokunuşu konuyu/test formunu taşır, konusuz Soru moduna düşmez | `.ana` = "Hızlı çöz" → `#soru-modu` |
+| B5 konusuz bankada çıkmaz | ORTA | NB11 | konu `Soru bankası` hatalarında `#hata-adim` düğmesi `#sb-konu-yok` göstermez, yanlışlardan çözmeye götürür | `#soru?konu=Soru bankası` → `#sb-konu-yok` görünür |
+| B6 rozet / süzgeç tutarsız | ORTA | NB12 (`gate-nb12-tutarlilik.mjs`) | alan süzgeci ALES iken YDS rozeti "3 açık hata" listesi 3 kayıt gösterir, başlık N görünen satırla aynı | "Süzgece uyan kayıt yok.", başlık 8 açık |
+| B7 deneme tarihi | ORTA | NB9 | test D'de çözülüp D+2'de kaydedilince kayıt tarihi D | tarih D+2 |
+| B8 Türkçe büyük/küçük harf | DÜŞÜK-ORTA | N7 (birim) + NB12 (ekran) | "İşlem yeteneği"/"işlem yeteneği"/"İŞLEM YETENEĞİ" tek satır ve rozet eşleşir | 5 satır, rozet "1 açık hata" |
+| B9 sb- ALES denemesinde `#deneme-hataya` | DÜŞÜK | NB12 | testten gelen ALES denemesinde yok, elle girilen kâğıt denemede var | testten gelende de var |
+| B10 `#sd-kagit` hedef/kontrast | DÜŞÜK | NB10 | bölüm açıkken tüm etkileşimli hedefler >= 48 px, `.zaman` kontrastı >= 4,5 | 44-46 px hedefler, `.zaman` 4,48 |
+
+Atlanan (kapı yazılmadı): aynı gün sıralaması (sözleşmeye uygun), kart/küçük testin tam denemeyle aynı seride kıyaslanması (Emre kararı, açık soru), saati geride kalan cihaz tombstone (olasılık düşük), banka açılamazsa metin/düğme (şüphe).
+Açık noktalar (2. tur): NB10 B3c onay iletisi `[role=status]` ya da "eklendi/kaydedildi/eklenmiş" metni olarak aranır; NB11 B5 kabul edilen üç çıkıştan biri yeter (`#sbf-yanlis` işaretli form, yanlışlarla Soru modu, yalnız o sorulardan test); NB10 B10 tüm `#sd-kagit` hedeflerini (select/input dahil) en ve boy 48 px ister; NB9/B1 yenileme sonrası sonuç ekranının `#soru-test`'te geri gelmesini bekler.

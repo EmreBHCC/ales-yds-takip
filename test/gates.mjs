@@ -279,7 +279,13 @@ const KAPILAR = [
   { kod: 'NB7', ad: 'netlik: rota ve bağlar (Konular rozeti, parametreli adresler, geri)', komutlar: [[process.execPath, ['test/gate-nb7-rota.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'NB8', ad: 'netlik: çevrimdışı (sw.js sürümü güncel + B3, HB4, QB6)', gerektiren: ['B3', 'HB4', 'QB6'], komutlar: [[process.execPath, ['test/surum-guncelle.mjs', '--kontrol']]], dogrula: dogrulaNB8 },
   { kod: 'E0', ad: 'regresyon: eski 60 kapı (H9, Q11 hariç) PASS + birim testler + ui-smoke 40/40 + hedefler-e dondurma', gerektiren: E0_KONTROL,
-    komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]], dogrula: dogrulaE0 }
+    komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]], dogrula: dogrulaE0 },
+  /* 2. tur (denetim bulguları B1-B10): önce kapı, sonra kod; E0'ın ESKI_60 listesine GİRMEZ. */
+  { kod: 'N7', ad: 'netlik 2. tur: test kimliği cihazlar arası tekil (B2), Türkçe harf konu eşleşmesi (B8)', komutlar: [nodeTest('test/gate-n7-tekillik-turkce.test.js')], dogrula: dogrulaTest },
+  { kod: 'NB9', ad: 'netlik 2. tur: hata ekle çift dokunuş (B1), deneme tarihi testin günü (B7)', komutlar: [[process.execPath, ['test/gate-nb9-hata-cift-tarih.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB10', ad: 'netlik 2. tur: açık <details> yeniden çizimde kapanmaz (B3), #sd-kagit hedef boyutu ve kontrast (B10)', komutlar: [[process.execPath, ['test/gate-nb10-detay-acik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB11', ad: 'netlik 2. tur: tek .ana düğmesi konuyu/niyeti taşır (B4), konusuz bankada çıkmaz yok (B5)', komutlar: [[process.execPath, ['test/gate-nb11-ana-dugme.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB12', ad: 'netlik 2. tur: rozet-süzgeç tutarlılığı (B6), Türkçe harf ekranda (B8), sb- denemede hataya bağ yok (B9)', komutlar: [[process.execPath, ['test/gate-nb12-tutarlilik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
 ];
 
 function agacOldur(pid) {
