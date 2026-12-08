@@ -68,7 +68,7 @@ await K.calistir(async () => {
     }
     K.ok(`[${ek}] önizlemede paragraf grubu çıkan bir tohum bulundu (1..8 denendi)`, !!bilgi);
     if (!bilgi) K.dur(`[${ek}] paragraf grubu içeren önizleme yok`);
-    const testId = (bilgi.baslik.match(/T-\d{4}/) || [])[0];
+    const testId = (bilgi.baslik.match(/T-(?:[a-z0-9]{1,8}-)?\d{4}/) || [])[0];
     K.ok(`[${ek}] önizleme başlığı: test kimliği T-NNNN ve "${N} soru"`, !!testId && new RegExp(N + ' soru').test(bilgi.baslik), bilgi.baslik);
     K.ok(`[${ek}] önizleme: ${N} .pdf-soru, data-no 1..${N} sırayla, her soruda 5 .pdf-sik`, JSON.stringify(bilgi.nolar) === JSON.stringify(Array.from({ length: N }, (_, i) => i + 1)) && bilgi.sikSayisi.every(x => x === 5), { nolar: bilgi.nolar.slice(0, 5), sik: bilgi.sikSayisi.slice(0, 5) });
     const test = (await depoOku(s, 'testler')).find(x => x.id === testId);

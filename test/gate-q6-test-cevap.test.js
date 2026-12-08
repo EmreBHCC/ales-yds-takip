@@ -35,7 +35,7 @@ const kayitlar = (ctx, t) => ctx.durum().soruKayit.filter(k => k.id === 'sb-' + 
 test('Q6 testHazirla: kimlik T-NNNN, sıra kalıcı (depoda aynı), tohum/kip/anahtarDahil/sureDk kayıtlı; farklı tohum farklı kimlik ve genelde farklı sıra', async () => {
   const { ctx } = await kur(40);
   const t = await Akis.testHazirla(ctx, { ad: 'Sentetik deneme', sayi: 15, filtre: {}, tohum: 21, kip: 'pdf', anahtarDahil: true, sureDk: 0 });
-  assert.ok(!t.hata); assert.match(t.id, /^T-\d{4}$/); assert.equal(t.sorular.length, 15); assert.equal(new Set(t.sorular).size, 15);
+  assert.ok(!t.hata); assert.match(t.id, /^T-(?:[a-z0-9]{1,8}-)?\d{4,}$/); assert.equal(t.sorular.length, 15); assert.equal(new Set(t.sorular).size, 15);
   const kayit = await ctx.depoHam.al('testler', t.id);
   assert.deepEqual(kayit.sorular, t.sorular); assert.equal(kayit.tohum, 21); assert.equal(kayit.kip, 'pdf'); assert.equal(kayit.anahtarDahil, true); assert.equal(kayit.ad, 'Sentetik deneme'); assert.equal(kayit.bitti, false);
   const t2 = await Akis.testHazirla(ctx, { sayi: 15, filtre: {}, tohum: 22, kip: 'pdf' });

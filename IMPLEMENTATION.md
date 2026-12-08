@@ -1081,6 +1081,11 @@ Yalnız "önce ilgili `<details>`'i aç" adımı eklendi; beklenti gevşetilmedi
 | gate-qb3 "doğrulama ekranı açık" | aynı | aynı adım | aynı |
 | gate-qb5 doğrulama ekranı bekleme (`.sb-sinav .sb-dogrula` sonrası) | `gorunur(#sb-dogrulama)` beklenir | tıklamadan sonra `detayAc(s, '#sb-dogrulama')`, sonra aynı bekleme | aynı |
 | ui-smoke `alanBul` | etiketten alanı bulur | bulduğu alanın kapalı `<details>` atalarını açar (bugün etkisiz) | Deneme ve Hata formları katlanınca ui-smoke akışları (ekle, doğrulama hatası, XSS kaçışı) aynen çalışmalı; 40/40 beklentisi aynı |
+| gate-q6 "test hazırlama" (satır 38) `assert.match(t.id, ...)` | `/^T-\d{4}$/` | `/^T-(?:[a-z0-9]{1,8}-)?\d{4,}$/` (eski `T-NNNN` ve yeni `T-<cihaz>-NNNN`; anlamsız metin yine reddedilir) | Kimlik biçimi cihazlar arası tekillik için değişti (2. tur denetim bulgusu B2, şef onaylı): 9000 değerlik `T-NNNN` uzayında iki cihazın çakışması engellenemez. Eski kapı 4 haneli biçimi aşırı sabitlemişti; niyet (kimlik T- ile başlayan geçerli bir kimlik) korunur. Q6 satır 142/144 (cihazsız `testKimligi`) eski kesin biçimde kalır: cihaz verilmezse eski biçim sözleşmesi |
+| gate-qb3 "önizleme: başlıkta test kimliği ve '10 soru'" (satır 125) `.match(...)` | `/T-\d{4}/` | `/T-(?:[a-z0-9]{1,8}-)?\d{4}/` (rakam kısmı sabit 4: başlık metni `h1` ile tarih `p`'sini boşluksuz birleştirdiği için `\d{4,}` tarihin ilk hanesini kimliğe katar; 10000+ fallback kimliği pratikte yok) | aynı; "10 soru" ve doğrulamalar aynen |
+| gate-qb4 "önizleme başlığı: test kimliği ve 'N soru'" (satır 71) `.match(...)` | `/T-\d{4}/` | `/T-(?:[a-z0-9]{1,8}-)?\d{4}/` (rakam kısmı sabit 4, gerekçe qb3 ile aynı) | aynı; "N soru" ve sayı kontrolleri aynen |
+
+Not: kimlik biçimi kararı 2. tur denetim bulgusu B2'den gelir, şef onaylıdır. qb4'te satır 37 civarı (`onizlemeBilgi`) kimlikle ilgili düzenli ifade içermez, değişmedi.
 
 qb2, qb4, qb6, qb7 ve vitrin-soru değişmedi: `tikla` gerçek dokunuş olmazsa JS tıklamasına düşer ve alan doldurma JS ile olur; görünürlük sınayan yer yok. Katlı bölümlerin gerçek dokunuşla açılması NB4'te sınanır.
 

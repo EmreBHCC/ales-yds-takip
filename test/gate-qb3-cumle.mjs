@@ -122,7 +122,7 @@ await K.calistir(async () => {
   try { await s.bekle(`location.hash==='#soru-pdf' && q('#pdf-sayfa') && q('#pdf-sayfa').querySelectorAll('.pdf-soru').length>0`, { ms: 8000, ad: '#soru-pdf önizleme' }); }
   catch (e) { K.dur('"PDF test hazırla" #soru-pdf önizlemesini açar', e.message); }
   const onizleme = await s.calistir(`const b=q('.pdf-baslik'); return {baslik:b?b.textContent.replace(/\\s+/g,' ').trim():'', soru:qa('#pdf-sayfa .pdf-soru').length, optik:!!q('#pdf-sayfa .pdf-optik'), yazdir:!!q('#pdf-yazdir'), anahtar:!!q('#pdf-sayfa .pdf-anahtar')};`);
-  const testId = (onizleme.baslik.match(/T-\d{4}/) || [])[0];
+  const testId = (onizleme.baslik.match(/T-(?:[a-z0-9]{1,8}-)?\d{4}/) || [])[0];
   K.ok('önizleme: başlıkta test kimliği T-NNNN ve "10 soru"', !!testId && /10 soru/.test(onizleme.baslik), onizleme.baslik);
   K.ok('önizleme: 10 .pdf-soru, .pdf-optik var, #pdf-yazdir var, cevap anahtarı yok (varsayılan kapalı)', onizleme.soru === 10 && onizleme.optik && onizleme.yazdir && !onizleme.anahtar, onizleme);
   const testler = await depoOku(s, 'testler');
