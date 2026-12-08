@@ -367,7 +367,7 @@
       return (q.uyarilar || []).indexOf('ayristirilamadi') >= 0 ? 'ayrıştırılamadı' : 'taslak';
     }
 
-    function karti(q) {
+    function karti(q, gosterilenPar) {
       var sayfa = V.sayfalar[q.sayfa], uyar = q.uyarilar || [], sup = supheliMi(q), ocr = sayfa && sayfa.yontem === 'ocr';
       var etiket = h('span', { 'class': 'sd-etiket' + (q.durum === 'onayli' ? ' onayli' : ''), }, etiketMetni(q));
       var metin = h('textarea', { 'class': 'sd-metin', rows: 4, 'aria-label': 'Soru ' + q.no + ' metni' });
@@ -401,7 +401,11 @@
       var par = null;
       if (q.paragraf && V.paragraflar[q.paragraf]) {
         var p = V.paragraflar[q.paragraf];
-        if (p.aralik && p.aralik[0] === q.no) par = h('details', { 'class': 'sd-paragraf' }, h('summary', {}, 'Paragraf ' + p.aralik[0] + '–' + p.aralik[1]), h('p', {}, p.baslik ? p.baslik + ' ' : '', p.metin));
+        /* Paragraf, listede o paragrafa ait İLK görünen kartta çizilir (şüpheli süzgecinde aralığın ilk sorusu listede olmayabilir). */
+        if (p.aralik && !gosterilenPar[q.paragraf]) {
+          gosterilenPar[q.paragraf] = true;
+          par = h('details', { 'class': 'sd-paragraf' }, h('summary', {}, 'Paragraf ' + p.aralik[0] + '–' + p.aralik[1]), h('p', {}, p.baslik ? p.baslik + ' ' : '', p.metin));
+        }
       }
 
       var kart = h('div', { 'class': 'sd-soru' + (sup ? ' supheli' : ''), 'data-id': q.id, 'data-no': q.no },
@@ -469,7 +473,8 @@
       var s = siraliListe(), n = Math.min(V.limit, s.gorunen.length);
       liste.textContent = '';
       var parca = document.createDocumentFragment();
-      for (var i = 0; i < n; i++) parca.appendChild(karti(s.gorunen[i]));
+      var gosterilenPar = {};
+      for (var i = 0; i < n; i++) parca.appendChild(karti(s.gorunen[i], gosterilenPar));
       liste.appendChild(parca);
       if (s.gorunen.length > n) {
         liste.appendChild(h('button', { type: 'button', 'class': 'sd-devam', onclick: function () { V.limit += 100; listeCiz(); } }, 'Daha fazla göster (' + (s.gorunen.length - n) + ')'));
