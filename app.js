@@ -38,7 +38,7 @@
   function tamamla(o) {
     var v = varsayilan();
     Object.keys(v.ayar).forEach(function (k) { if (o.ayar[k] === undefined) o.ayar[k] = v.ayar[k]; });
-    o.ayar.tarihler = L.takvimiBirlestir(o.ayar.tarihler);
+    o.ayar.tarihler = L.takvimiBirlestir(o.ayar.tarihler, o.silinen && typeof o.silinen === 'object' ? o.silinen : null); // silinen sınav geri gelmez
     var ba = L.bosluAyar(o.ayar.bosluk); // bozuk/eksik değer varsayılana döner
     o.ayar.bosluk = { taban: ba.taban, hedef: ba.hedef, kip: ba.kip };
     var ha = L.havuzAyar(o.ayar.havuz); // eksik/bozuk alan kendi varsayılanına döner
@@ -398,7 +398,7 @@
     var plan = L.gunlukPlan(durum, bg);
     var biten = plan.filter(function (p) { return p.bitti; }).length;
     var tamam = biten === plan.length;
-    var ara = L.araMesaji(durum.calisma, bg);
+    var ara = L.araMesaji(durum.calisma, bg, durum.bosluk, L.bosluAyar(durum.ayar.bosluk).taban);
     var kart = h('div', { 'class': 'kart plan' },
       h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Bugünün planı'), h('span', { 'class': 'bosluk' }), h('span', { 'class': 'soluk' }, biten + ' / ' + plan.length)),
       h('div', { 'class': 'cubuk', style: 'margin:.5rem 0', role: 'progressbar', 'aria-valuenow': biten, 'aria-valuemin': 0, 'aria-valuemax': plan.length, 'aria-label': 'Günün planı' },
@@ -1321,7 +1321,7 @@
       tk.appendChild(h('div', { 'class': 'konu' }, h('span', { 'class': 'ad' }, h('strong', {}, t.ad), ' ', tarihTR(t.tarih),
           t.basvuru ? h('div', { 'class': 'soluk' }, 'Başvuru ' + tarihTR(t.basvuru[0]) + ' – ' + tarihTR(t.basvuru[1]) + (t.sonuc ? ' · sonuç ' + tarihTR(t.sonuc) : '')) : null),
         h('label', { style: 'display:flex;gap:.4rem;align-items:center;margin:0', title: 'ÖSYM’den doğruladım' }, h('input', { type: 'checkbox', checked: !!t.dogrulandi, onchange: function (e) { t.dogrulandi = e.target.checked; kaydet(); } }), 'doğrulandı'),
-        h('button', { 'class': 'kucuk tehlike', type: 'button', 'aria-label': t.ad + ' tarihini sil', onclick: function () { a.tarihler = a.tarihler.filter(function (x) { return x.id !== t.id; }); kaydet(); yenile(); } }, 'Sil')));
+        h('button', { 'class': 'kucuk tehlike', type: 'button', 'aria-label': t.ad + ' tarihini sil', onclick: function () { a.tarihler = a.tarihler.filter(function (x) { return x.id !== t.id; }); durum.silinen['takvim:' + t.ad] = Date.now(); kaydet(); yenile(); } }, 'Sil')));
     });
     var tAd = h('input', { type: 'text', maxlength: '30', placeholder: 'ör. e-YDS' });
     var tTar = h('input', { type: 'date' });

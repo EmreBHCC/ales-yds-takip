@@ -171,9 +171,10 @@
   }
   /* Kayıtlı tarih listesine takvimi ekler; kullanıcının dokunduğu satıra (aynı ad) başvuru/sonuç bilgisini
      yalnız eksikse tamamlar, tarihine ve "doğrulandı" işaretine dokunmaz. Eksik sınavları ekler. */
-  function takvimiBirlestir(tarihler) {
+  function takvimiBirlestir(tarihler, silinen) {
     var cikti = tarihler.map(function (t) { return Object.assign({}, t); });
     TAKVIM_2027.forEach(function (k, i) {
+      if (silinen && silinen['takvim:' + k.ad]) return; // kullanıcı sildi: yeniden eklenmez
       var var_ = cikti.filter(function (t) { return t.ad === k.ad; })[0];
       if (var_) {
         if (!var_.basvuru && var_.tarih === k.tarih) { var_.basvuru = k.basvuru; var_.sonuc = k.sonuc; }
@@ -203,7 +204,7 @@
   /* ÖSYM katsayı yayımlamaz; puan her oturumun ortalama/standart sapmasına bağlı. Bu yüzden tahmin
      yalnızca Emre'nin GERÇEK sonuçlarından kurulur: sonuç yoksa null (uydurma katsayı yok).
      sonuclar: [{tur:'sayisal'|'sozel', net, puan}]. */
-  function alesTahmin(sonuclar, tur, net) {
+  function alesModel(sonuclar, tur) {
     var s = (sonuclar || []).filter(function (x) { return x.tur === tur && x.net >= 0 && x.puan > 0; });
     if (!s.length) return null;
     var n = s.length;
@@ -216,6 +217,12 @@
       s.forEach(function (x) { sxy += (x.net - mx) * (x.puan - my); sxx += (x.net - mx) * (x.net - mx); });
       egim = Math.min(1.5, Math.max(0.3, sxy / sxx));
     }
+    return { s: s, n: n, mx: mx, my: my, egim: egim };
+  }
+  function alesTahmin(sonuclar, tur, net) {
+    var m = alesModel(sonuclar, tur);
+    if (!m) return null;
+    var s = m.s, n = m.n, mx = m.mx, my = m.my, egim = m.egim;
     var orta = my + egim * (net - mx);
     var sd = 0;
     if (n >= 3) {
@@ -229,11 +236,10 @@
 
   /* Hedef puan için gereken net (tahmin doğrusunun tersi). Sonuç yoksa null. */
   function alesHedefNet(sonuclar, tur, hedefPuan) {
-    var a = alesTahmin(sonuclar, tur, 0), b = alesTahmin(sonuclar, tur, 40);
-    if (!a || !b) return null;
-    var egim = (b.orta - a.orta) / 40;
-    if (!(egim > 0)) return null;
-    return Math.round(((hedefPuan - a.orta) / egim) * 10) / 10;
+    /* Kırpılmış (0-100) tahmin uçlarından eğim çıkarılmaz: yüksek puanda eğimi bozar. orta = my + egim·(net − mx). */
+    var m = alesModel(sonuclar, tur);
+    if (!m || !(m.egim > 0)) return null;
+    return Math.round((m.mx + (hedefPuan - m.my) / m.egim) * 10) / 10;
   }
 
   /* ---------- Günün planı ---------- */
@@ -315,9 +321,11 @@
   }
 
   /* Ara verildiyse (son çalışmadan beri ≥2 gün) yumuşak dönüş cümlesi; yoksa null. */
-  function araMesaji(calisma, bg) {
-    if (!calisma.length) return null;
-    var son = calisma.reduce(function (a, c) { return c.tarih > a ? c.tarih : a; }, '0000-00-00');
+  function araMesaji(calisma, bg, bosluk, taban) {
+    // taban kadar Boşluk cevabı olan gün de çalışılmış gündür (seriyle tutarlı)
+    var bosGunler = Object.keys(calisilanGunler([], bosluk, taban)).map(function (t) { return { tarih: t }; });
+    if (!calisma.length && !bosGunler.length) return null;
+    var son = calisma.concat(bosGunler).reduce(function (a, c) { return c.tarih > a ? c.tarih : a; }, '0000-00-00');
     var ara = gunFarki(son, bg);
     return ara >= 2 ? { gun: ara } : null;
   }
@@ -333,7 +341,7 @@
     var yeni = (a.guncel || 0) >= (b.guncel || 0) ? a : b, eski = yeni === a ? b : a;
     var sonuc = Object.assign({}, eski, yeni);
     sonuc.ayar = Object.assign({}, eski.ayar, yeni.ayar);
-    sonuc.ayar.tarihler = takvimiBirlestir(yeni.ayar.tarihler);
+    sonuc.ayar.tarihler = takvimiBirlestir(yeni.ayar.tarihler, sil);
     sonuc.konu = Object.assign({}, eski.konu, yeni.konu);
     DIZILER.forEach(function (ad) {
       var harita = {};
