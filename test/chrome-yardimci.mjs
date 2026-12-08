@@ -424,3 +424,26 @@ export async function soruIceAktar(sayfa, dosyaYollari, secenek = {}, dosyaSec) 
   await sayfa.bekle(`window.__raporSay>0 && q('#sb-rapor') && q('#sb-rapor').textContent.trim().length>0`, { ms, ad: '#sb-rapor (süreklilik raporu)' });
   return normMetin(await sayfa.calistir(`return q('#sb-rapor').textContent`));
 }
+
+/* ======================================================================================================
+   Paket E (netlik ve bağlar) için EKLENEN yardımcı (yukarıdakiler değişmedi). Sözleşme: IMPLEMENTATION.md "Netlik ve bağlar (Paket E)".
+   ====================================================================================================== */
+
+/* detayAc(sayfa, secici): `secici` öğesi kapalı bir <details> içindeyse (öğe özetin kendisi değilse) o details'leri DIŞTAN İÇE, özetine gerçek dokunuşla açar
+   (dokunulamazsa open=true). Öğe zaten görünürse ya da hiç kapalı details yoksa HİÇBİR ŞEY yapmaz. Dönüş: açılan details sayısı. */
+export async function detayAc(sayfa, secici) {
+  const kapaliSay = `const e=q(${JSON.stringify(secici)}); if(!e) return null; const kapali=[]; for(let p=e.parentElement;p;p=p.parentElement){ if(p.tagName==='DETAILS'&&!p.open){ const sm=p.querySelector(':scope > summary'); if(sm&&sm.contains(e)) continue; kapali.push(p); } } return kapali;`;
+  let acilan = 0;
+  for (let tur = 0; tur < 8; tur++) {
+    // en dıştaki kapalı details'in özetini işaretle
+    const isaret = await sayfa.calistir(`${kapaliSay.replace('return kapali;', '')} if(!kapali.length) return 0; const d=kapali[kapali.length-1]; const sm=d.querySelector(':scope > summary'); if(!sm){ d.open=true; return 2; } sm.setAttribute('data-kapi-ozet','1'); return 1;`);
+    if (!isaret) break;
+    if (isaret === 1) {
+      try { await sayfa.dokun('[data-kapi-ozet]'); } catch { await sayfa.calistir(`const sm=q('[data-kapi-ozet]'); if(sm&&sm.parentElement) sm.parentElement.open=true; return true;`); }
+      await sayfa.calistir(`const sm=q('[data-kapi-ozet]'); if(sm){ sm.removeAttribute('data-kapi-ozet'); if(sm.parentElement&&!sm.parentElement.open) sm.parentElement.open=true; } return true;`);
+    }
+    acilan++;
+    await sleep(120);
+  }
+  return acilan;
+}
