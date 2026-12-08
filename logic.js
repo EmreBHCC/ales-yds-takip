@@ -101,6 +101,12 @@
     return n;
   }
 
+  /* ISKELET (arayuz-ab): imzalar sabit; gercek mantik sonraki commit'te. */
+  function seriDetay(calisma, bugunTarihi, bosluk, taban) {
+    return { seri: seri(calisma, bugunTarihi, bosluk, taban), dinlenme: [], hakVar: true, toplamGun: 0 };
+  }
+  function kartIpucu(kart, bg) { return { bilmedi: '', emin: '', bildi: '' }; }
+
   /* Leitner: bildi -> bir kutu ilerle, bilemedi -> kutu 0. Yeni durum döner. */
   function kartCevapla(kart, bildi, bugunTarihi) {
     var kutu = bildi ? Math.min(kart.kutu + 1, KUTU_GUN.length - 1) : 0;
@@ -847,7 +853,7 @@
     XP_KURAL: XP_KURAL, xpHesapla: xpHesapla, seviyeEsik: seviyeEsik, enUzunSeri: enUzunSeri, oyuncu: oyuncu,
     KUTU_GUN: KUTU_GUN, bugun: bugun, gunEkle: gunEkle, gunFarki: gunFarki, haftaBasi: haftaBasi,
     ydsPuan: ydsPuan, ydsHarf: ydsHarf, alesNet: alesNet, denemeDeger: denemeDeger, dogrula: dogrula,
-    haftalik: haftalik, seri: seri, kartCevapla: kartCevapla, bugunTekrar: bugunTekrar,
+    haftalik: haftalik, seri: seri, seriDetay: seriDetay, kartIpucu: kartIpucu, kartCevapla: kartCevapla, bugunTekrar: bugunTekrar,
     kelimeAyikla: kelimeAyikla, geriSayim: geriSayim, durumDogrula: durumDogrula,
     TAKVIM_2027: TAKVIM_2027, takvimTur: takvimTur, takvimiBirlestir: takvimiBirlestir, basvuruDurumu: basvuruDurumu,
     alesTahmin: alesTahmin, alesHedefNet: alesHedefNet, gunlukPlan: gunlukPlan, haftalikOzet: haftalikOzet,
