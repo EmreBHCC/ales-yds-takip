@@ -454,7 +454,8 @@
 
   /* ---------- Bugün ---------- */
   /* Seri: çalışma günleri + (o gün Boşluk cevabı ≥ taban) günleri. */
-  function seriHesapla(bg) { return L.seri(durum.calisma, bg, durum.bosluk, L.bosluAyar(durum.ayar.bosluk).taban); }
+  function seriDetay(bg) { return typeof L.seriDetay === 'function' ? L.seriDetay(durum.calisma, bg, durum.bosluk, L.bosluAyar(durum.ayar.bosluk).taban) : null; }
+  function seriHesapla(bg) { var d = seriDetay(bg); return d ? d.seri : L.seri(durum.calisma, bg, durum.bosluk, L.bosluAyar(durum.ayar.bosluk).taban); }
   /* Tek dokunuşla Boşluk: Bugün'ün en üstünde büyük bağlantı. */
   function bosluGiris(bg) {
     var d = L.bosluDurumu(durum, bg), kalan = L.bosluKuyruk(durum, bg).kalan;
@@ -466,28 +467,38 @@
     var bg = bugun(), kok = h('div');
     kok.appendChild(bosluGiris(bg));
     kok.appendChild(h('a', { id: 'soru-modu-ac', 'class': 'soru-ac', href: '#soru-modu' }, h('strong', {}, 'Soru modu'), h('span', { 'class': 'soluk' }, ' · tek soru, karışık sıra')));
-    kok.appendChild(h('h2', {}, 'Bugün'));
+    kok.appendChild(h('h2', { 'class': 'sr-only' }, 'Bugün'));
     var bas = kartBasvuru(bg); if (bas) kok.appendChild(bas);
     kok.appendChild(kartPlan(bg));
-    var yol = kartYol(bg); if (yol) kok.appendChild(h('div', { style: 'margin-top:1rem' }, yol));
-    var oz = kartOzet(bg); if (oz) kok.appendChild(h('div', { style: 'margin-top:1rem' }, oz));
-    kok.appendChild(h('div', { style: 'margin-top:1rem' }));
 
-    // Sınav geri sayımı
+    // Sınav geri sayımı: en yakın sınav tam kart, diğerleri tek satır
     var tarihler = durum.ayar.tarihler.slice().sort(function (a, b) { return a.tarih < b.tarih ? -1 : 1; });
     var gelecek = tarihler.filter(function (t) { return L.geriSayim(t.tarih, bg) >= 0; });
-    var sayacKartlari = gelecek.slice(0, 3).map(function (t, i) {
-      var g = L.geriSayim(t.tarih, bg);
-      return h('div', { 'class': 'kart boss' },
-        h('div', { 'class': 'etiket' }, (i === 0 ? 'Boss · ' : 'Sıradaki · ') + t.ad + ' · ' + tarihTR(t.tarih)),
-        h('div', { 'class': 'sayac' }, String(g), ' ', h('small', {}, g === 0 ? 'bugün' : 'gün kaldı')),
-        h('div', { 'class': 'cubuk hp', role: 'img', 'aria-label': 'Sınava kalan süre, 150 günlük ölçekte', title: '150 günlük ölçek', style: 'margin:.5rem 0' },
-          h('i', { style: 'width:' + Math.max(2, Math.min(100, g / 150 * 100)) + '%' })),
-        !t.dogrulandi && h('div', { 'class': 'soluk' }, 'Tarih taslak: ÖSYM’den doğrula'));
-    });
-    if (!sayacKartlari.length) sayacKartlari = [h('div', { 'class': 'kart' }, h('div', { 'class': 'etiket' }, 'Sınav tarihi yok'), h('a', { href: '#ayar' }, 'Ayarlar’dan ekle'))];
+    if (!gelecek.length) {
+      kok.appendChild(h('div', { 'class': 'kart' }, h('div', { 'class': 'etiket' }, 'Sınav tarihi yok'), h('a', { href: '#ayar' }, 'Ayarlar’dan ekle')));
+    } else {
+      var t0 = gelecek[0], g0 = L.geriSayim(t0.tarih, bg);
+      kok.appendChild(h('div', { 'class': 'kart boss' },
+        h('div', { 'class': 'etiket' }, 'Boss · ' + t0.ad + ' · ' + tarihTR(t0.tarih) + (t0.dogrulandi ? '' : ' · taslak tarih, ÖSYM’den doğrula')),
+        h('div', { 'class': 'sayac' }, String(g0), ' ', h('small', {}, g0 === 0 ? 'bugün' : 'gün kaldı')),
+        h('div', { 'class': 'cubuk hp', role: 'img', 'aria-label': 'Sınava kalan süre, 150 günlük ölçekte', title: '150 günlük ölçek' },
+          h('i', { style: 'width:' + Math.max(2, Math.min(100, g0 / 150 * 100)) + '%' }))));
+      var digerleri = gelecek.slice(1, 3);
+      if (digerleri.length) {
+        var sat = h('p', { 'class': 'sinav-satir' });
+        digerleri.forEach(function (t, i) {
+          var g = L.geriSayim(t.tarih, bg);
+          if (i) sat.appendChild(document.createTextNode(' · '));
+          sat.appendChild(h('span', {}, t.ad + ' · ' + g + ' gün'));
+        });
+        kok.appendChild(sat);
+      }
+    }
 
-    // Hafta
+    var yol = kartYol(bg); if (yol) kok.appendChild(yol);
+    var oz = kartOzet(bg); if (oz) kok.appendChild(oz);
+
+    // Hafta + seri: yan yana
     var hb = L.haftaBasi(bg), gunler = L.haftalik(durum.calisma, hb);
     var toplam = gunler.reduce(function (a, b) { return a + b; }, 0);
     var hedefDk = durum.ayar.haftalikSaat * 60;
@@ -496,32 +507,34 @@
     var bgIdx = L.gunFarki(hb, bg);
     var hafta = h('div', { 'class': 'kart' },
       h('h3', {}, 'Bu hafta'),
-      h('div', { 'class': 'sayac' }, saatDk(toplam), ' ', h('small', {}, '/ ' + durum.ayar.haftalikSaat + ' sa hedef')),
+      h('div', { 'class': 'sayac' }, saatDk(toplam), ' ', h('small', {}, '/ ' + durum.ayar.haftalikSaat + ' sa')),
       h('div', { 'class': 'cubuk', role: 'progressbar', 'aria-valuenow': Math.min(100, Math.round(toplam / hedefDk * 100)), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': 'Haftalık hedef' },
         h('i', { style: 'width:' + Math.min(100, toplam / hedefDk * 100) + '%' })),
       h('div', { 'class': 'hafta' }, gunler.map(function (dk, i) {
-        return h('div', { 'class': i === bgIdx ? 'bugun' : '', title: saatDk(dk) }, h('i', { style: 'height:' + Math.max(2, dk / enBuyuk * 90) + 'px' }), adlar[i]);
+        return h('div', { 'class': i === bgIdx ? 'bugun' : '', title: saatDk(dk) }, h('i', { style: 'height:' + Math.max(2, dk / enBuyuk * 56) + 'px' }), adlar[i]);
       })));
 
-    var seriN = seriHesapla(bg);
+    var sd = seriDetay(bg), seriN = sd ? sd.seri : seriHesapla(bg);
     var tekrar = L.bugunTekrar(durum.kelime, bg).length;
     var tum = 0, bitti = 0;
     KONULAR.forEach(function (g) { g.konular.forEach(function (k) { tum++; bitti += (durum.konu[k] || 0) / 2; }); });
-    var diger = h('div', { 'class': 'kart' },
-      h('div', { 'class': 'etiket' }, 'Seri'),
+    var seriAlt = null;
+    if (sd) {
+      if (seriN > 0) seriAlt = h('p', { 'class': 'soluk' }, 'Bu hafta dinlenme günün: ' + (sd.hakVar ? 'var' : 'kullanıldı'));
+      else seriAlt = h('p', { 'class': 'soluk' }, sd.toplamGun > 0 ? 'Toplam ' + sd.toplamGun + ' gün çalıştın. Bir çalışma kaydı yeni seriyi başlatır.' : 'Bir çalışma kaydı seriyi başlatır.');
+    } else seriAlt = h('p', { 'class': 'soluk' }, seriN ? 'Bugün çalışırsan seri sürer.' : 'Bir çalışma kaydı seriyi başlatır.');
+    var seri = h('div', { 'class': 'kart', id: 'seri-kart' },
+      h('h3', {}, 'Seri'),
       h('div', { 'class': 'sayac' }, String(seriN), ' ', h('small', {}, 'gün')),
-      h('p', { 'class': 'soluk' }, seriN ? 'Bugün çalışırsan seri sürer.' : 'Bir çalışma kaydı seriyi başlatır.'),
-      h('div', { 'class': 'etiket' }, 'Kelime tekrarı'),
-      h('p', {}, tekrar ? h('a', { href: '#kelime' }, tekrar + ' kart bekliyor') : 'Bekleyen kart yok'),
-      h('div', { 'class': 'etiket' }, 'Konu ilerlemesi'),
-      h('div', { 'class': 'cubuk' }, h('i', { style: 'width:' + (tum ? bitti / tum * 100 : 0) + '%' })),
-      h('p', { 'class': 'soluk' }, Math.round(tum ? bitti / tum * 100 : 0) + '% · ', h('a', { href: '#konu' }, 'konular')));
+      seriAlt);
+    kok.appendChild(h('div', { 'class': 'izgara iki' }, hafta, seri));
 
-    kok.appendChild(h('div', { 'class': 'izgara' }, sayacKartlari));
-    kok.appendChild(h('div', { 'class': 'izgara', style: 'margin-top:1rem' }, hafta, diger));
+    // Kelime tekrarı + konu ilerlemesi: tek satır
+    kok.appendChild(h('p', { 'class': 'bugun-ozet' },
+      tekrar ? h('a', { href: '#kelime' }, tekrar + ' kart bekliyor') : 'Bekleyen kart yok', ' · ',
+      h('a', { href: '#konu' }, 'Konular %' + Math.round(tum ? bitti / tum * 100 : 0))));
 
-    // Son denemeler
-    var son = h('div', { 'class': 'kart', style: 'margin-top:1rem' }, h('h3', {}, 'Son denemeler'));
+    // Son denemeler: katlı
     var satirlar = Object.keys(SINAVLAR).map(function (k) {
       var d = durum.deneme.filter(function (x) { return x.sinav === k; }).sort(function (a, b) { return a.tarih < b.tarih ? 1 : -1; })[0];
       if (!d) return null;
@@ -530,26 +543,26 @@
         h('td', { 'class': 'sayi' }, k === 'yds' ? deger + ' puan (' + L.ydsHarf(deger) + ')' : deger + ' net'),
         h('td', { 'class': 'sayi soluk' }, k === 'yds' ? 'hedef ' + durum.ayar.ydsHedef : (k === 'ales-sayisal' ? 'hedef ' + durum.ayar.alesHedefNet + ' net' : '')));
     }).filter(Boolean);
-    if (satirlar.length) son.appendChild(h('div', { 'class': 'kaydir' }, h('table', {}, h('tbody', {}, satirlar))));
-    else son.appendChild(h('div', { 'class': 'bos' }, 'Henüz deneme yok. İlk deneme baz çizgin olur: ', h('a', { href: '#deneme' }, 'ekle')));
-    kok.appendChild(son);
+    kok.appendChild(h('details', { 'class': 'kart katli', id: 'son-denemeler' }, h('summary', {}, 'Son denemeler'),
+      satirlar.length ? h('div', { 'class': 'kaydir' }, h('table', {}, h('tbody', {}, satirlar)))
+        : h('div', { 'class': 'bos' }, 'Henüz deneme yok. İlk deneme baz çizgin olur: ', h('a', { href: '#deneme' }, 'ekle'))));
 
-    // Rozet rafı
+    // Rozet rafı: katlı
     var oy = L.oyuncu(durum, KONU_TOPLAM), acilan = oy.rozetler.filter(function (r) { return r.acik; }).length;
-    kok.appendChild(h('div', { 'class': 'kart', style: 'margin-top:1rem' },
-      h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Rozetler'), h('span', { 'class': 'bosluk' }), h('span', { 'class': 'soluk' }, acilan + ' / ' + oy.rozetler.length)),
-      h('div', { 'class': 'raf', style: 'margin-top:.75rem' }, oy.rozetler.map(function (r) {
+    kok.appendChild(h('details', { 'class': 'kart katli', id: 'rozet-raf' },
+      h('summary', {}, 'Rozetler ' + acilan + '/' + oy.rozetler.length),
+      h('div', { 'class': 'raf' }, oy.rozetler.map(function (r) {
         return h('div', { 'class': 'raf-rozet ' + (r.acik ? 'acik' : 'kilit') + (yeniRozetler[r.id] ? ' yeni' : '') },
           h('span', { 'class': 'simge', 'aria-hidden': 'true' }, r.acik ? r.simge : '?'),
           h('div', {}, h('b', {}, r.ad), h('small', {}, r.nasil), h('span', { 'class': 'sr-only' }, r.acik ? 'açıldı' : 'kilitli')));
       })),
       h('p', { 'class': 'soluk', style: 'margin:.75rem 0 0' }, 'XP: çalışma dakikası, deneme (+' + L.XP_KURAL.deneme + '), çözülen hata (+' + L.XP_KURAL.hataCozuldu + '), kart kutusu başına +' + L.XP_KURAL.kartKutu + ', konular. Hepsi kayıtlarından hesaplanır; sildiğin kayıt XP’yi de siler.')));
 
-    // Yedek hatırlatması
+    // Yedek hatırlatması: katlı
     var veriVar = durum.calisma.length + durum.deneme.length + durum.hata.length + durum.kelime.length > 0;
     var sy = durum.ayar.sonYedek;
     if (veriVar && (!sy || L.gunFarki(sy, bg) > 14)) {
-      kok.appendChild(h('div', { 'class': 'kart', style: 'border-color:var(--uyari)' },
+      kok.appendChild(h('details', { 'class': 'kart katli uyari-katli', id: 'yedek-hatirlatma' }, h('summary', {}, 'Yedek hatırlatması'),
         h('p', {}, sy ? 'Son yedeğin ' + tarihTR(sy) + '.' : 'Henüz yedek almadın.', ' Tarayıcı verisi silinirse kayıtlar gider.'),
         h('a', { href: '#ayar', 'class': 'dugme' }, 'Yedek al')));
     }
@@ -1158,6 +1171,7 @@
       if (secili.length) oge = secili[0];
     }
     bosluOturum.ekranT = Date.now();
+    bosluOturum.klavye = null; // her çizimde yeniden kurulur; yalnız bu ekrandaki geçerli tuş eşlemesi
     var kok = h('div', { id: 'bosluk-ekran', 'class': 'bosluk-ekran', 'data-oge-tur': oge ? oge.tur : 'bitti', 'data-oge-id': oge ? oge.id : false });
     kok.appendChild(h('div', { 'class': 'bosluk-ust' },
       h('div', { id: 'bosluk-sayac', 'class': 'bosluk-sayac' }, 'bugün ' + d.sayi + '/' + d.hedef, d.tabanTamam ? [' ', h('span', { 'class': 'bosluk-not' }, '· seri korundu')] : null),
@@ -1182,12 +1196,11 @@
       govde.appendChild(h('p', { 'class': 'bosluk-etiket' }, 'Hata defteri · ' + (x.sinav === 'ales' ? 'ALES' : 'YDS') + (x.neden ? ' · ' + x.neden : '')));
       govde.appendChild(h('p', { id: 'bosluk-konu', 'class': 'bosluk-konu' }, x.konu || 'Konu yok'));
       govde.appendChild(h('p', { id: 'bosluk-not', 'class': 'bosluk-notu' }, x.not || 'Not yazılmamış.'));
-      islem.appendChild(h('button', { id: 'bosluk-cozdum', 'class': 'ana', type: 'button', onclick: bosluTikla(function () {
-        bosluCevap(oge, 'cozdu'); bosluYenile();
-      }) }, 'Çözdüm'));
-      islem.appendChild(h('button', { id: 'bosluk-sonra', type: 'button', onclick: bosluTikla(function () {
-        geciciEkle(bg, oge.id); bosluYenile(); // kayıt üretmez
-      }) }, 'Sonra'));
+      var cozdum = function () { bosluCevap(oge, 'cozdu'); bosluYenile(); };
+      var sonra = function () { geciciEkle(bg, oge.id); bosluYenile(); }; // kayıt üretmez
+      islem.appendChild(h('button', { id: 'bosluk-cozdum', 'class': 'ana', type: 'button', onclick: bosluTikla(cozdum) }, 'Çözdüm'));
+      islem.appendChild(h('button', { id: 'bosluk-sonra', type: 'button', onclick: bosluTikla(sonra) }, 'Sonra'));
+      bosluOturum.klavye = { rakam: { '1': cozdum, '2': sonra } };
       return kok;
     }
 
@@ -1202,13 +1215,18 @@
         liste.appendChild(h('button', { type: 'button', 'class': sinif, 'aria-disabled': geri ? 'true' : false, onclick: bosluTikla(function () { bosluSikSec(oge, veri, i); }) }, metin));
       });
       islem.appendChild(liste);
+      if (!geri) { // 1-4 şıkkı seçer; geri bildirim açıkken rakamlar kayıt üretmez
+        var sikRakam = {};
+        veri.secenekler.forEach(function (m, i) { sikRakam[String(i + 1)] = function () { bosluSikSec(oge, veri, i); }; });
+        bosluOturum.klavye = { rakam: sikRakam };
+      }
       if (geri) {
         var dogruMetin = veri.secenekler[veri.dogru];
         govde.appendChild(h('p', { id: 'bosluk-geribildirim', 'class': 'bosluk-geri', role: 'status' }, geri.dogru ? 'Doğru: ' + dogruMetin : 'Yanlış. Doğru cevap: ' + dogruMetin));
         if (veri.kip === 'cumle' && kart.ornek) govde.appendChild(h('p', { 'class': 'bosluk-alt' }, kart.ornek));
-        islem.appendChild(h('button', { id: 'bosluk-sonraki', 'class': 'ana', type: 'button', onclick: bosluTikla(function () {
-          bosluOturum.geri = null; bosluYenile();
-        }) }, 'Sonraki'));
+        var sonraki = function () { bosluOturum.geri = null; bosluYenile(); };
+        islem.appendChild(h('button', { id: 'bosluk-sonraki', 'class': 'ana', type: 'button', onclick: bosluTikla(sonraki) }, 'Sonraki'));
+        bosluOturum.klavye = { enter: sonraki }; // yalnız Enter; Boşluk ve rakamlar yok
       }
       return kok;
     }
@@ -1219,18 +1237,41 @@
     govde.appendChild(h('p', { id: 'bosluk-on', 'class': 'bosluk-en' }, kart.en));
     if (acik) {
       govde.appendChild(h('div', { id: 'bosluk-arka', 'class': 'bosluk-arka' }, h('p', { 'class': 'bosluk-tr' }, kart.tr), kart.ornek ? h('p', { 'class': 'bosluk-alt' }, kart.ornek) : null));
+      // Düğme altı ipucu yalnız klasik kartta; metin Logic.kartIpucu'ndan gelir (burada hesaplanmaz).
+      var ip = typeof L.kartIpucu === 'function' ? L.kartIpucu(kart, bg) : null;
+      var ipucu = function (a) { return ip && ip[a] ? h('span', { 'class': 'bosluk-ipucu' }, ip[a]) : null; };
+      var cevapla = function (sonuc) { return function () { bosluCevap(oge, sonuc); bosluYenile(); }; };
+      var bilmedi = cevapla('bilemedi'), emin = cevapla('emin'), bildi = cevapla('bildi');
       var uc = h('div', { 'class': 'bosluk-uc' });
-      uc.appendChild(h('button', { id: 'bosluk-bilmedi', type: 'button', onclick: bosluTikla(function () { bosluCevap(oge, 'bilemedi'); bosluYenile(); }) }, 'Bilmiyordum'));
-      uc.appendChild(h('button', { id: 'bosluk-emin', type: 'button', onclick: bosluTikla(function () { bosluCevap(oge, 'emin'); bosluYenile(); }) }, 'Emin değilim'));
-      uc.appendChild(h('button', { id: 'bosluk-bildi', 'class': 'ana', type: 'button', onclick: bosluTikla(function () { bosluCevap(oge, 'bildi'); bosluYenile(); }) }, 'Biliyordum'));
+      uc.appendChild(h('button', { id: 'bosluk-bilmedi', type: 'button', onclick: bosluTikla(bilmedi) }, h('span', {}, 'Bilmiyordum'), ipucu('bilmedi')));
+      uc.appendChild(h('button', { id: 'bosluk-emin', type: 'button', onclick: bosluTikla(emin) }, h('span', {}, 'Emin değilim'), ipucu('emin')));
+      uc.appendChild(h('button', { id: 'bosluk-bildi', 'class': 'ana', type: 'button', onclick: bosluTikla(bildi) }, h('span', {}, 'Biliyordum'), ipucu('bildi')));
       islem.appendChild(uc);
+      bosluOturum.klavye = { rakam: { '1': bilmedi, '2': emin, '3': bildi } }; // cevap açıkken Boşluk/Enter hiçbir şey yapmaz
     } else {
-      islem.appendChild(h('button', { id: 'bosluk-goster', 'class': 'ana', type: 'button', onclick: bosluTikla(function () {
-        bosluOturum.gosterKey = bosluOgeAnahtar(oge); bosluYenile(); // yalnız bellekte: yenileyince ön yüz
-      }) }, 'Göster'));
+      var goster = function () { bosluOturum.gosterKey = bosluOgeAnahtar(oge); bosluYenile(); }; // yalnız bellekte: yenileyince ön yüz
+      islem.appendChild(h('button', { id: 'bosluk-goster', 'class': 'ana', type: 'button', onclick: bosluTikla(goster) }, 'Göster'));
+      bosluOturum.klavye = { bosluk: goster, enter: goster };
     }
     return kok;
   }
+
+  /* Klavye (masaüstü): Boşluk/Enter kartı gösterir, 1/2/3 cevaplar, 1-4 şık seçer, Enter Sonraki.
+     Cevap açıkken Boşluk ve Enter hiçbir şey yapmaz (çift basış sessizce kayıt üretmesin). Odak düğme/bağlantı/özetteyse
+     Boşluk ve Enter yerel davranışa bırakılır (çift tetik yok); input/textarea/select odaktayken rakamlar yutulmaz. */
+  document.addEventListener('keydown', function (e) {
+    if (!bosluRota() || !bosluOturum || !bosluOturum.klavye || e.defaultPrevented) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
+    var t = e.target, etiket = t && t.tagName ? t.tagName : '';
+    if (etiket === 'INPUT' || etiket === 'TEXTAREA' || etiket === 'SELECT' || (t && t.isContentEditable)) return;
+    var kl = bosluOturum.klavye, fn = null;
+    if (e.key === ' ' || e.key === 'Spacebar') { if (etiket === 'BUTTON' || etiket === 'A' || etiket === 'SUMMARY') return; fn = kl.bosluk; }
+    else if (e.key === 'Enter') { if (etiket === 'BUTTON' || etiket === 'A' || etiket === 'SUMMARY') return; fn = kl.enter; }
+    else if (kl.rakam && Object.prototype.hasOwnProperty.call(kl.rakam, e.key)) fn = kl.rakam[e.key];
+    if (!fn) return;
+    e.preventDefault();
+    fn();
+  });
 
   /* ---------- Senkron kartı ---------- */
   function syncKart() {

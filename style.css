@@ -337,3 +337,30 @@ body.bosluk-modu main { max-width: 560px; padding: .75rem 16px 1rem; }
 /* Koyu temada .tehlike (--hata, --yuzey2) 4.5 altı kalıyor; burada daha koyu yüzey. Mevcut .tehlike değişmedi. */
 button.havuz-tehlike { color: var(--hata); background: var(--yuzey); }
 #havuz-kota, #havuz-esik { min-height: 48px; }
+
+/* ---------- Boşluk: düğme altı ipucu + klavye (A1/A2) ---------- */
+.bosluk-uc > button { flex-direction: column; gap: .1rem; padding-top: .45rem; padding-bottom: .45rem; }
+.bosluk-ipucu { display: block; font-size: .82rem; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+
+/* ---------- Bugün: kısa düzen (B1/B2) ----------
+   Ana iş (Boşluk) tepede; ikincil kartlar sıkı, rozet/son deneme/yedek <details> içinde varsayılan kapalı. */
+summary { padding: .75rem 0; min-height: 48px; }
+.kart.katli { padding: 0 1rem; margin-bottom: .6rem; }
+.kart.katli[open] { padding-bottom: 1rem; }
+.kart.katli > summary { margin: 0; }
+.kart.katli > details, .kart.katli > .raf { margin-top: 0; }
+.kart.uyari-katli { border-color: var(--uyari); }
+.izgara.iki { grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .6rem; }
+.izgara.iki > .kart { padding: .75rem; min-width: 0; }
+.izgara.iki .hafta { height: 84px; gap: .25rem; margin: .4rem 0 0; }
+.izgara.iki h3 { margin-bottom: .25rem; }
+.izgara.iki .sayac { font-size: 1.7rem; }
+.izgara.iki p { margin: .4rem 0 0; }
+.sinav-satir { margin: -.25rem 0 .75rem; padding: 0 .25rem; color: var(--soluk); font-size: .9rem; }
+.bugun-ozet { margin: 0 0 .6rem; padding: 0 .25rem; font-size: .9rem; }
+.bugun-ozet a { display: inline-block; padding: .65rem .2rem; }
+main .kart.boss, main .kart.plan { margin-bottom: .6rem; }
+main .kart.boss { padding: .6rem 1rem; }
+main .kart.boss .cubuk { height: 12px; margin: .4rem 0 0; }
+main .kart.plan { padding: .6rem 1rem; }
+main .kart.plan .plan-satir { padding-top: .35rem; padding-bottom: .35rem; }
