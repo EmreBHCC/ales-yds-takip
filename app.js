@@ -975,15 +975,14 @@
       adim.appendChild(h('a', { 'class': 'dugme', href: '#soru' }, 'Soru çöz'));
     } else {
       var ilk = acikSatirlar[0];
-      adim.appendChild(h('h3', {}, toplamAcik + ' açık hata'));
-      adim.appendChild(h('p', { 'class': 'soluk' }, 'En çok: ' + ilk.konu + ' (' + ilk.acik + ' açık).'));
+      adim.appendChild(h('h3', {}, toplamAcik + ' açık hata · en çok ' + ilk.konu + ' (' + ilk.acik + ')'));
       adim.appendChild(h('a', { 'class': 'dugme ana', href: '#soru?konu=' + encodeURIComponent(ilk.konu === 'Konu belirtilmemiş' ? '' : ilk.konu) }, 'Bu konudan çöz'));
     }
     kok.appendChild(adim);
 
     // Konu grupları
     if (acikSatirlar.length) {
-      var gr = h('section', { id: 'hata-konular', 'class': 'kart' }, h('h3', {}, 'Konulara göre'));
+      var gr = h('section', { id: 'hata-konular', 'class': 'kart', 'aria-label': 'Konulara göre açık hatalar' });
       acikSatirlar.forEach(function (o) {
         var bos = o.konu === 'Konu belirtilmemiş', kp = encodeURIComponent(bos ? '' : o.konu);
         var nm = nedenMetni(o.nedenler);
@@ -1039,8 +1038,8 @@
     else liste.forEach(function (x) {
       var sbh = /^sbh-/.test(String(x.id));
       kart.appendChild(h('div', { 'class': 'hk-kayit' },
-        h('div', { 'class': 'ad' }, h('strong', {}, x.konu || 'Konu belirtilmemiş'), ' ', h('span', { 'class': 'rozet ' + x.sinav }, x.sinav === 'ales' ? 'ALES' : 'YDS'), ' ', h('span', { 'class': 'rozet' }, x.neden),
-          h('div', { 'class': 'soluk' }, tarihTR(x.tarih)), x.not ? h('div', { 'class': 'hk-not' }, x.not) : null),
+        h('div', { 'class': 'ad' }, h('strong', {}, x.konu || 'Konu belirtilmemiş'), ' ', h('span', { 'class': 'rozet ' + x.sinav }, x.sinav === 'ales' ? 'ALES' : 'YDS'),
+          h('div', { 'class': 'soluk hk-alt', title: x.not || false }, tarihTR(x.tarih) + ' · ' + x.neden + (x.not ? ' · ' + x.not : ''))),
         h('button', { 'class': 'kucuk hk-d' + (x.cozuldu ? ' d2' : ''), type: 'button', 'aria-pressed': x.cozuldu ? 'true' : 'false', onclick: function () { x.cozuldu = !x.cozuldu; x.cozulduTarih = x.cozuldu ? bugun() : null; x.guncel = Date.now(); kaydet(); yenile(); } }, x.cozuldu ? 'Çözüldü' : 'Çözüldü yap'),
         sbh ? h('a', { 'class': 'dugme hk-d hata-tekrar-coz', href: '#soru-modu?soru=' + encodeURIComponent(String(x.id).slice(4)) }, 'Soruyu tekrar çöz') : null,
         h('button', { 'class': 'kucuk tehlike hk-d', type: 'button', 'aria-label': 'Kaydı sil', onclick: function () {
