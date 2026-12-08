@@ -3,57 +3,57 @@ TAP version 13
 # Subtest: H5: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
 ok 1 - H5: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
   ---
-  duration_ms: 4.3194
+  duration_ms: 3.2911
   ...
 # Subtest: H5: dosyaSirala: ad sırası (büyük/küçük harf duyarsız, doğal sayı); yeni dizi; girdi değişmez
 ok 2 - H5: dosyaSirala: ad sırası (büyük/küçük harf duyarsız, doğal sayı); yeni dizi; girdi değişmez
   ---
-  duration_ms: 1.1185
+  duration_ms: 0.9759
   ...
 # Subtest: H5: dosyaSirala: 29 parça rastgele karışık verilse de A01..C09 sırasına gelir
 ok 3 - H5: dosyaSirala: 29 parça rastgele karışık verilse de A01..C09 sırasına gelir
   ---
-  duration_ms: 4.513
+  duration_ms: 4.2083
   ...
 # Subtest: H5: çoklu dosya: ad sırasıyla birleşik tek grup; havuz sırası = dosya sırası
 ok 4 - H5: çoklu dosya: ad sırasıyla birleşik tek grup; havuz sırası = dosya sırası
   ---
-  duration_ms: 0.7437
+  duration_ms: 0.6937
   ...
 # Subtest: H5: kartlar havuza girdikleri sırayla alınır (kota 10, ertesi gün sonraki 10); alanlar doğru
 ok 5 - H5: kartlar havuza girdikleri sırayla alınır (kota 10, ertesi gün sonraki 10); alanlar doğru
   ---
-  duration_ms: 1.9451
+  duration_ms: 1.6729
   ...
 # Subtest: H5: kart kimliği belirli: en büyük/küçük harf korunur, id = h-<anahtar>
 ok 6 - H5: kart kimliği belirli: en büyük/küçük harf korunur, id = h-<anahtar>
   ---
-  duration_ms: 0.2839
+  duration_ms: 0.2586
   ...
 # Subtest: H5: çok yüklemeli havuz: önce eski grup, sonra yeni; tükenen grup boş kalır (silinmez, iptal değil)
 ok 7 - H5: çok yüklemeli havuz: önce eski grup, sonra yeni; tükenen grup boş kalır (silinmez, iptal değil)
   ---
-  duration_ms: 0.3454
+  duration_ms: 0.3072
   ...
 # Subtest: H5: yükleme içinde yinelenen/geçersiz satırlar atlanınca kalanların sırası korunur
 ok 8 - H5: yükleme içinde yinelenen/geçersiz satırlar atlanınca kalanların sırası korunur
   ---
-  duration_ms: 0.1509
+  duration_ms: 0.1449
   ...
 # Subtest: H5: öğe kartlaşınca havuzdan düşer: kelime hem havuzda hem kartta kalmaz
 ok 9 - H5: öğe kartlaşınca havuzdan düşer: kelime hem havuzda hem kartta kalmaz
   ---
-  duration_ms: 0.5452
+  duration_ms: 0.4821
   ...
 # Subtest: H5: tutarsızlık: kelime zaten kartın en anahtarında: havuzdan sessizce düşer, kart üretilmez, alinan'a sayılmaz
 ok 10 - H5: tutarsızlık: kelime zaten kartın en anahtarında: havuzdan sessizce düşer, kart üretilmez, alinan'a sayılmaz
   ---
-  duration_ms: 0.4234
+  duration_ms: 0.4111
   ...
 # Subtest: H5: alınan kart normal Leitner ve Boşluk akışına girer
 ok 11 - H5: alınan kart normal Leitner ve Boşluk akışına girer
   ---
-  duration_ms: 0.8796
+  duration_ms: 0.8002
   ...
 1..11
 # tests 11
@@ -63,6 +63,6 @@ ok 11 - H5: alınan kart normal Leitner ve Boşluk akışına girer
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 84.6897
+# duration_ms 77.6871
 
 [çıkış 0, 0.1 sn]

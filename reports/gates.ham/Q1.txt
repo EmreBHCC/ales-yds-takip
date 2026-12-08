@@ -3,147 +3,147 @@ TAP version 13
 # Subtest: Q1: SORU_SABIT dondurulmuş ve ayrıştırıcının dayandığı değerler sabit yazılı değerle aynı
 ok 1 - Q1: SORU_SABIT dondurulmuş ve ayrıştırıcının dayandığı değerler sabit yazılı değerle aynı
   ---
-  duration_ms: 1.4453
+  duration_ms: 1.8154
   ...
 # Subtest: Q1: 80 sorudan 2 eksik, 1 çift, 1 şık eksik → rapor bulunan 78, eksik [23,61], cift [40], sikEksik [14]
 ok 2 - Q1: 80 sorudan 2 eksik, 1 çift, 1 şık eksik → rapor bulunan 78, eksik [23,61], cift [40], sikEksik [14]
   ---
-  duration_ms: 4.5838
+  duration_ms: 5.0108
   ...
 # Subtest: Q1: ozet metni sözleşmedeki biçimde ("78/80 soru bulundu, eksik: 23, 61, çift numara: 40, şık sayısı 5 olmayan: 14")
 ok 3 - Q1: ozet metni sözleşmedeki biçimde ("78/80 soru bulundu, eksik: 23, 61, çift numara: 40, şık sayısı 5 olmayan: 14")
   ---
-  duration_ms: 2.693
+  duration_ms: 3.0814
   ...
 # Subtest: Q1: hiçbir soru sessizce düşmez: eksik olmayan her numara bulunur, gövde ve 5 şık metni doğru, taslak/cevapsız/konusuz
 ok 4 - Q1: hiçbir soru sessizce düşmez: eksik olmayan her numara bulunur, gövde ve 5 şık metni doğru, taslak/cevapsız/konusuz
   ---
-  duration_ms: 2.9772
+  duration_ms: 2.697
   ...
 # Subtest: Q1: çift numara ikinci kez de korunur (kimlik ...40b, kopya-numara uyarısı); özgün 40 yerinde kalır
 ok 5 - Q1: çift numara ikinci kez de korunur (kimlik ...40b, kopya-numara uyarısı); özgün 40 yerinde kalır
   ---
-  duration_ms: 1.2729
+  duration_ms: 1.58
   ...
 # Subtest: Q1: 4 şıklı soru sikSayisi 4 + "sik-sayisi" uyarısı; ortadan harf eksikse de sessiz 5 sayılmaz ve soru korunur
 ok 6 - Q1: 4 şıklı soru sikSayisi 4 + "sik-sayisi" uyarısı; ortadan harf eksikse de sessiz 5 sayılmaz ve soru korunur
   ---
-  duration_ms: 3.1866
+  duration_ms: 3.9471
   ...
 # Subtest: Q1: numara sıçraması uyarısı atlanan sonrası soruda; sayfa başındaki sıçrama uyarı üretmez
 ok 7 - Q1: numara sıçraması uyarısı atlanan sonrası soruda; sayfa başındaki sıçrama uyarı üretmez
   ---
-  duration_ms: 2.3932
+  duration_ms: 3.175
   ...
 # Subtest: Q1: şık biçimi (A) satır başına bir şık → 30/30 soru, 5 şık, uyarı yok
 ok 8 - Q1: şık biçimi (A) satır başına bir şık → 30/30 soru, 5 şık, uyarı yok
   ---
-  duration_ms: 1.124
+  duration_ms: 0.9813
   ...
 # Subtest: Q1: şık biçimi (A) tek satırda çoklu şık → 30/30 soru, 5 şık, uyarı yok
 ok 9 - Q1: şık biçimi (A) tek satırda çoklu şık → 30/30 soru, 5 şık, uyarı yok
   ---
-  duration_ms: 0.7933
+  duration_ms: 0.6878
   ...
 # Subtest: Q1: şık biçimi A) satır başına bir şık → 30/30 soru, 5 şık, uyarı yok
 ok 10 - Q1: şık biçimi A) satır başına bir şık → 30/30 soru, 5 şık, uyarı yok
   ---
-  duration_ms: 0.7999
+  duration_ms: 0.7605
   ...
 # Subtest: Q1: şık biçimi A) tek satırda çoklu şık → 30/30 soru, 5 şık, uyarı yok
 ok 11 - Q1: şık biçimi A) tek satırda çoklu şık → 30/30 soru, 5 şık, uyarı yok
   ---
-  duration_ms: 0.7111
+  duration_ms: 0.7273
   ...
 # Subtest: Q1: şık biçimi A. satır başına bir şık → 30/30 soru, 5 şık, uyarı yok
 ok 12 - Q1: şık biçimi A. satır başına bir şık → 30/30 soru, 5 şık, uyarı yok
   ---
-  duration_ms: 0.567
+  duration_ms: 0.5734
   ...
 # Subtest: Q1: şık biçimi A. tek satırda çoklu şık → 30/30 soru, 5 şık, uyarı yok
 ok 13 - Q1: şık biçimi A. tek satırda çoklu şık → 30/30 soru, 5 şık, uyarı yok
   ---
-  duration_ms: 0.447
+  duration_ms: 0.4415
   ...
 # Subtest: Q1: çok satırlı şık (E şıkkı alt satıra taşar) ve çok satırlı gövde birleşir, sonraki soruya sızmaz
 ok 14 - Q1: çok satırlı şık (E şıkkı alt satıra taşar) ve çok satırlı gövde birleşir, sonraki soruya sızmaz
   ---
-  duration_ms: 0.2937
+  duration_ms: 0.2867
   ...
 # Subtest: Q1: sayfa sınırı soruyu bölmez: gövde bir sayfada, şıklar sonrakinde → tek soru, 5 şık, sayfa = başladığı sayfa, ham boş
 ok 15 - Q1: sayfa sınırı soruyu bölmez: gövde bir sayfada, şıklar sonrakinde → tek soru, 5 şık, sayfa = başladığı sayfa, ham boş
   ---
-  duration_ms: 0.6142
+  duration_ms: 0.6998
   ...
 # Subtest: Q1: cümle içi sayılar soru başı sayılmaz (250. > SORU_NO_UST, "15 öge" noktasız); blok sayısı değişmez, metin gövdede kalır
 ok 16 - Q1: cümle içi sayılar soru başı sayılmaz (250. > SORU_NO_UST, "15 öge" noktasız); blok sayısı değişmez, metin gövdede kalır
   ---
-  duration_ms: 0.418
+  duration_ms: 0.4785
   ...
 # Subtest: Q1: tanınmayan metin kaybolmaz: soru öncesi başlık ve kapak sayfası ham'a; şıksız numaralı satır önceki bloğun devamı olur
 ok 17 - Q1: tanınmayan metin kaybolmaz: soru öncesi başlık ve kapak sayfası ham'a; şıksız numaralı satır önceki bloğun devamı olur
   ---
-  duration_ms: 0.767
+  duration_ms: 0.7014
   ...
 # Subtest: Q1: önceki blok yokken şıksız numaralı satır ham'a girer (kaybolmaz, soru olmaz); yalnız A bulunan tutarsız blok ayristirilamadi + sik-sayisi uyarısıyla korunur
 ok 18 - Q1: önceki blok yokken şıksız numaralı satır ham'a girer (kaybolmaz, soru olmaz); yalnız A bulunan tutarsız blok ayristirilamadi + sik-sayisi uyarısıyla korunur
   ---
-  duration_ms: 0.35
+  duration_ms: 0.2082
   ...
-# Subtest: Q1: A şıkkı soru başından en çok 14 satır sonra olmalı: 14. satırda soru başı, 15. satırda değil (metin yine kaybolmaz)
-ok 19 - Q1: A şıkkı soru başından en çok 14 satır sonra olmalı: 14. satırda soru başı, 15. satırda değil (metin yine kaybolmaz)
+# Subtest: Q1: A şıkkı soru başından en çok 30 satır sonra olmalı: 30. satırda soru başı, 31. satırda değil (gerçek YDS diyalog sorusunda 17 satır) (metin yine kaybolmaz)
+ok 19 - Q1: A şıkkı soru başından en çok 30 satır sonra olmalı: 30. satırda soru başı, 31. satırda değil (gerçek YDS diyalog sorusunda 17 satır) (metin yine kaybolmaz)
   ---
-  duration_ms: 0.2849
+  duration_ms: 0.2555
   ...
 # Subtest: Q1: kısa gövde (11 karakter) "kisa" uyarısı, 12 karakter uyarısız; ozet "çok kısa: …" der
 ok 20 - Q1: kısa gövde (11 karakter) "kisa" uyarısı, 12 karakter uyarısız; ozet "çok kısa: …" der
   ---
-  duration_ms: 0.1882
+  duration_ms: 0.1672
   ...
 # Subtest: Q1: OCR güveni 0,7 altı "guven-dusuk", tam 0,7 değil; sayfanın tüm soruları raporlanır; ozet "düşük güven: …"; guven alanı sayfanınki
 ok 21 - Q1: OCR güveni 0,7 altı "guven-dusuk", tam 0,7 değil; sayfanın tüm soruları raporlanır; ozet "düşük güven: …"; guven alanı sayfanınki
   ---
-  duration_ms: 0.3576
+  duration_ms: 0.3491
   ...
 # Subtest: Q1: beklenen verilmezse bulunan en büyük numara; sondaki eksikler yalnız beklenen verilince görünür
 ok 22 - Q1: beklenen verilmezse bulunan en büyük numara; sondaki eksikler yalnız beklenen verilince görünür
   ---
-  duration_ms: 2.4126
+  duration_ms: 2.4954
   ...
 # Subtest: Q1: boş / anlamsız girdi istisna fırlatmaz ve düzgün biçimli rapor döner
 ok 23 - Q1: boş / anlamsız girdi istisna fırlatmaz ve düzgün biçimli rapor döner
   ---
-  duration_ms: 0.1375
+  duration_ms: 0.1336
   ...
 # Subtest: Q1 sayfaMetni: iki sütunlu sayfada önce sol sütun yukarıdan aşağı, sonra sağ sütun (öğeler karışık sırada gelse de); sutun 2
 ok 24 - Q1 sayfaMetni: iki sütunlu sayfada önce sol sütun yukarıdan aşağı, sonra sağ sütun (öğeler karışık sırada gelse de); sutun 2
   ---
-  duration_ms: 0.958
+  duration_ms: 1.1407
   ...
 # Subtest: Q1 sayfaMetni: tek sütunda yukarıdan aşağı; aynı satır = dikey fark ≤ h*0,5 (soldan sağa birleşir), daha büyük fark yeni satır
 ok 25 - Q1 sayfaMetni: tek sütunda yukarıdan aşağı; aynı satır = dikey fark ≤ h*0,5 (soldan sağa birleşir), daha büyük fark yeni satır
   ---
-  duration_ms: 0.1035
+  duration_ms: 0.1058
   ...
 # Subtest: Q1 sayfaMetni: sağ öbek öğelerin %20'sinden azsa iki sütun sayılmaz (sutun 1); boş girdi çökmez
 ok 26 - Q1 sayfaMetni: sağ öbek öğelerin %20'sinden azsa iki sütun sayılmaz (sutun 1); boş girdi çökmez
   ---
-  duration_ms: 0.1182
+  duration_ms: 0.1481
   ...
 # Subtest: Q1 sayfaMetni → ayristir: iki sütunlu sayfa soruları iç içe geçirmez (1-4 sol, 5-8 sağ; her şık kendi sorusunda)
 ok 27 - Q1 sayfaMetni → ayristir: iki sütunlu sayfa soruları iç içe geçirmez (1-4 sol, 5-8 sağ; her şık kendi sorusunda)
   ---
-  duration_ms: 0.4754
+  duration_ms: 0.5732
   ...
 # Subtest: Q1 sayfaYontemi: boşluksuz 200 karakter ve ≥ 2 numaralı satır → "metin"; 199 → "ocr" (eşik tam sınırda)
 ok 28 - Q1 sayfaYontemi: boşluksuz 200 karakter ve ≥ 2 numaralı satır → "metin"; 199 → "ocr" (eşik tam sınırda)
   ---
-  duration_ms: 0.2825
+  duration_ms: 0.3232
   ...
 # Subtest: Q1 sayfaYontemi: yeterli karakter ama numaralı satır < 2 ya da kalıp tutmuyorsa "ocr"
 ok 29 - Q1 sayfaYontemi: yeterli karakter ama numaralı satır < 2 ya da kalıp tutmuyorsa "ocr"
   ---
-  duration_ms: 0.1205
+  duration_ms: 0.4121
   ...
 1..29
 # tests 29
@@ -153,6 +153,6 @@ ok 29 - Q1 sayfaYontemi: yeterli karakter ama numaralı satır < 2 ya da kalıp 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 117.1507
+# duration_ms 108.3567
 
 [çıkış 0, 0.2 sn]

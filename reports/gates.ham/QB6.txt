@@ -7,7 +7,7 @@ ok   çevrimiçi: metin PDF "80/80 soru bulundu"
 ok   çevrimiçi: OCR tamamlandı (ocrSayac ≥ 1)
 ok   çevrimiçi: Soru modu soru gösterir
 ok   çevrimiçi kullanım boyunca ağ günlüğünde aynı kaynak dışına tek istek yok (sayfa + Worker)
-not  çevrimiçi turda ağ günlüğü: 79 istek, 30 Worker isteği
+not  çevrimiçi turda ağ günlüğü: 81 istek, 30 Worker isteği
 ok   önbellek ales-yds-takip-<SURUM> ve yalnız bir tane
 ok   vendor dosyaları (pdf.js, tesseract) ilk kullanımda bu sürümün önbelleğine girdi
 ok   çevrimdışı açılış: Soru çöz sekmesi yüklenir
@@ -28,4 +28,4 @@ ok   konsol hatası/istisna yok
 23/23 geçti
 SONUÇ: PASS
 
-[çıkış 0, 13.8 sn]
+[çıkış 0, 12.9 sn]

@@ -1,0 +1,53 @@
+$ node.exe --test --test-reporter=tap test/gate-q12-resmi-bicim.test.js
+TAP version 13
+# Subtest: Q12: resmî düzen: tüm sorular bulunur, hepsi 5 şıklı, rapor temiz
+ok 1 - Q12: resmî düzen: tüm sorular bulunur, hepsi 5 şıklı, rapor temiz
+  ---
+  duration_ms: 5.6798
+  ...
+# Subtest: Q12: şıklara üst bilgi, alt bilgi, sayfa numarası, grup başlığı, sınav sonu ya da cevap anahtarı yapışmaz
+ok 2 - Q12: şıklara üst bilgi, alt bilgi, sayfa numarası, grup başlığı, sınav sonu ya da cevap anahtarı yapışmaz
+  ---
+  duration_ms: 1.3569
+  ...
+# Subtest: Q12: numarası tek başına duran paragraf sorusu ve 17 satır sonra gelen şık soru olarak tanınır; boş gövde "kisa" sayılmaz
+ok 3 - Q12: numarası tek başına duran paragraf sorusu ve 17 satır sonra gelen şık soru olarak tanınır; boş gövde "kisa" sayılmaz
+  ---
+  duration_ms: 0.7586
+  ...
+# Subtest: Q12: romen rakamlı şıklar ("C)III") bütün 5 şıkkı verir
+ok 4 - Q12: romen rakamlı şıklar ("C)III") bütün 5 şıkkı verir
+  ---
+  duration_ms: 0.8014
+  ...
+# Subtest: Q12: yalnız ortak parçası olan gruplar paragraf olur (4-8 ve 11-13); cümle tamamlama, diyalog, alakasız cümle grupları olmaz
+ok 5 - Q12: yalnız ortak parçası olan gruplar paragraf olur (4-8 ve 11-13); cümle tamamlama, diyalog, alakasız cümle grupları olmaz
+  ---
+  duration_ms: 0.9367
+  ...
+# Subtest: Q12: sayfaların sonundaki cevap anahtarı bulunur ve sorulara karışmaz; anahtar yoksa alan boş
+ok 6 - Q12: sayfaların sonundaki cevap anahtarı bulunur ve sorulara karışmaz; anahtar yoksa alan boş
+  ---
+  duration_ms: 1.4162
+  ...
+# Subtest: Q12: sayfaYontemi: tek soru + şık satırı ya da numarası tek başına satır → metin; şıksız tek numara hâlâ ocr
+ok 7 - Q12: sayfaYontemi: tek soru + şık satırı ya da numarası tek başına satır → metin; şıksız tek numara hâlâ ocr
+  ---
+  duration_ms: 0.383
+  ...
+# Subtest: Q12 akış: sorulariCikar anahtardan boş cevapları doldurur, rapora yazar; kullanıcının cevabına ve onaylı soruya dokunmaz
+ok 8 - Q12 akış: sorulariCikar anahtardan boş cevapları doldurur, rapora yazar; kullanıcının cevabına ve onaylı soruya dokunmaz
+  ---
+  duration_ms: 4.5463
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 87.41
+
+[çıkış 0, 0.1 sn]

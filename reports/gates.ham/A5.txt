@@ -3,27 +3,27 @@ TAP version 13
 # Subtest: A5 iç kontrol: bilinen ihlal metinleri yakalanır
 ok 1 - A5 iç kontrol: bilinen ihlal metinleri yakalanır
   ---
-  duration_ms: 1.7019
+  duration_ms: 1.4721
   ...
 # Subtest: A5 iç kontrol: serbest olanlar yakalanmaz
 ok 2 - A5 iç kontrol: serbest olanlar yakalanmaz
   ---
-  duration_ms: 0.2792
+  duration_ms: 0.2187
   ...
 # Subtest: A5 iç kontrol: diff ayrıştırıcı satır numaralarını ve hariç tutmayı doğru işler
 ok 3 - A5 iç kontrol: diff ayrıştırıcı satır numaralarını ve hariç tutmayı doğru işler
   ---
-  duration_ms: 0.4819
+  duration_ms: 0.4279
   ...
 # Subtest: A5 iç kontrol: hariç tutma kuralları
 ok 4 - A5 iç kontrol: hariç tutma kuralları
   ---
-  duration_ms: 0.2526
+  duration_ms: 0.2015
   ...
 # Subtest: A5: eklenen satırlarda ve yeni dosyalarda ağ/API deseni yok
 ok 5 - A5: eklenen satırlarda ve yeni dosyalarda ağ/API deseni yok
   ---
-  duration_ms: 172.3479
+  duration_ms: 235.3175
   ...
 1..5
 # tests 5
@@ -33,6 +33,6 @@ ok 5 - A5: eklenen satırlarda ve yeni dosyalarda ağ/API deseni yok
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 243.5631
+# duration_ms 298.9056
 
-[çıkış 0, 0.3 sn]
+[çıkış 0, 0.4 sn]
