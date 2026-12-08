@@ -38,3 +38,12 @@ Bu hedef için tam koşu bütçesi yeniden başladı (12 tam `node test/gates.mj
 
 - Düzeltmeler: QB5 `.sbp` panellerine 48 px ve pasif düğme kontrastı (436b518, yalnız soru-pdf.css). H9/A5 `import()` yerine yerel `soru-pdfjs.js` sarmalayıcı modülü `<script type="module">` ile yüklenir (24bd896); kapı gevşetilmedi. QB6 kök neden ürün-kapı birleşimi: yeni dosya seçilince eski sayfa küçük resimleri DOM'da kalıyor, kapı yardımcısı onları "yeni dosya hazır" sanıp kapalı düğmeye tıklıyordu; `sayfalar.textContent = ''` ile temizlendi (35ea499), OCR/SW kilitlenmesi yoktu (ajan SW'li/SW'siz ve dinleyicili/dinleyicisiz dört varyantla ayırdı). B3 `node test/surum-guncelle.mjs` ile (eb1f2dd).
 - Geri alınan deneme yok. Kodu yazan ajanlar kapı dosyalarına dokunmadı; kapı dosyaları ve hedefler.json (2641646) kanıt koşularından önce commit'liydi.
+
+## Netlik ve bağlar (Paket E, dal netlik-baglar): yükseklik sıkıştırma
+
+Ölçü: 390x844, test/gate-nb6-yukseklik.mjs (belge yüksekliği). Taban (b236af1): Soru çöz boş 3763, dolu 4331, Deneme 1899, Hata 2563.
+
+| # | Deneme | Ölçülen | Sonuç |
+| --- | --- | --- | --- |
+| E-0 | İlk uygulama (commit 9b329f6): Soru çöz katlı bölümler + karar kartı, Deneme adım kartı/katlı form/kart satırları, Hata Şimdi kartı/konu grupları/kart düzeni | Soru çöz boş 862, dolu 1076, Deneme 1373, Hata 2545 | Üçü tavan altında; Hata 2200'ün 345 px üstünde, sıkıştırma gerekti |
+| E-1 | Hata defteri tur 1: kayıt satırında neden rozeti ve not satırı tek satıra (tarih · neden · not, ellipsis, tam metin title), Şimdi kartı tek başlık (açık sayı + en çok konu), konu kartı başlığı atıldı (aria-label), kart dolgusu daraltıldı | Hata 2170 (kayıt satırı 175 -> 118 px, konu grubu 790 -> 680) | Tutuldu: 2170 <= 2200. Tur 2-3 gerekmedi |
