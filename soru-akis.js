@@ -36,7 +36,12 @@
       if (!nesneMi(girdi) || (!girdi.ad && !girdi.imza)) return { hata: 'Sınav adı ya da imzası yok' };
       var tum = await ctx.depo.hepsi('sinavlar');
       if (girdi.imza) {
-        for (var i = 0; i < tum.length; i++) if (tum[i].imza === girdi.imza) return tum[i].id;
+        for (var i = 0; i < tum.length; i++) if (tum[i].imza === girdi.imza) {
+          /* Sürdürülen sınavda kullanıcının düzelttiği tür ve beklenen soru sayısı yok sayılmaz (yoksa ALES sınavı YDS puanıyla kalır). */
+          var m = tum[i], tur2 = TURLER.indexOf(girdi.tur) >= 0 ? girdi.tur : m.tur, bek2 = +girdi.beklenen > 0 ? +girdi.beklenen : m.beklenen;
+          if (tur2 !== m.tur || bek2 !== m.beklenen) await ctx.depo.koy('sinavlar', Object.assign({}, m, { tur: tur2, beklenen: bek2, guncel: ctx.simdi() }));
+          return m.id;
+        }
       }
       var cihaz = String(ctx.cihaz || 'x'), onek = 'S-' + cihaz + '-', en = 0;
       tum.forEach(function (s) { if (typeof s.id === 'string' && s.id.indexOf(onek) === 0) en = Math.max(en, parseInt(s.id.slice(onek.length), 10) || 0); });

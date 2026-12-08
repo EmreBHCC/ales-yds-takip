@@ -60,8 +60,26 @@
     var ikiSutun = false;
     if (sag.length && sol.length && sag.length >= liste.length * 0.2 && sol.length >= liste.length * 0.2) {
       var sagBas = sag.reduce(function (a, o) { return Math.min(a, o.x); }, Infinity);
-      var kesen = sol.filter(function (o) { return o.x + o.w > sagBas; }).length;
+      /* Belirgin orta boşluk şart: kelime kelime gelen tek sütunlu sayfada sol öğeler sağ öğelerin hemen yanında biter. */
+      var bosluk = genislik * 0.02;
+      var kesen = sol.filter(function (o) { return o.x + o.w > sagBas - bosluk; }).length;
       ikiSutun = kesen <= liste.length * 0.1;
+      if (ikiSutun) {
+        /* Aynı satırda hem sol hem sağ öğe varsa aradaki boşluk sütun boşluğu kadar olmalı; kelime aralığı kadarsa sayfa tek sütundur. */
+        var satirGrup = [], gr = null;
+        liste.slice().sort(function (a, b) { return b.y - a.y; }).forEach(function (o) {
+          if (gr && Math.abs(gr.y - o.y) <= gr.h * 0.5) gr.o.push(o); else { gr = { y: o.y, h: o.h, o: [o] }; satirGrup.push(gr); }
+        });
+        var ortak = 0, dar = 0;
+        satirGrup.forEach(function (g) {
+          var l = g.o.filter(function (o) { return o.x < orta; }), r = g.o.filter(function (o) { return o.x >= orta; });
+          if (!l.length || !r.length) return;
+          ortak++;
+          var bos = Math.min.apply(null, r.map(function (o) { return o.x; })) - Math.max.apply(null, l.map(function (o) { return o.x + o.w; }));
+          if (bos < bosluk) dar++;
+        });
+        if (ortak >= 3 && dar > ortak * 0.5) ikiSutun = false;
+      }
     }
     var satirlar = ikiSutun ? satirlaraKur(sol).concat(satirlaraKur(sag)) : satirlaraKur(liste);
     return { metin: satirlar.join('\n'), sutun: ikiSutun ? 2 : 1 };
@@ -178,14 +196,17 @@
        Ayıklanmazsa sayfanın son sorusunun son şıkkına yapışır. Soru/şık/grup başlığı kalıbındaki satır hiçbir zaman gürültü sayılmaz. */
     (function gurultuAyikla() {
       var sayfaKumesi = {}, tekrar = {}, adaylar = {}, farklar = {};
-      satirlar.forEach(function (l) { if (!l.kes) sayfaKumesi[l.sayfa] = true; });
+      var sayfaSira = {}, sayfaToplam = {};
+      satirlar.forEach(function (l) { if (!l.kes) { sayfaKumesi[l.sayfa] = true; sayfaToplam[l.sayfa] = (sayfaToplam[l.sayfa] || 0) + 1; l.sira = sayfaSira[l.sayfa] = (sayfaSira[l.sayfa] || 0) + 1; } });
+      /* Üst/alt bilgi yalnız sayfanın ilk/son 2 satırındadır; gövdede tekrarlanan satır ("Which of the following is NOT true?") gürültü değildir. */
+      var kenarMi = function (l) { return l.sira <= 2 || l.sira > sayfaToplam[l.sayfa] - 2; };
       var sayfaAdedi = Object.keys(sayfaKumesi).length;
       if (sayfaAdedi < 6) return;
       var anahtarYap = function (s) { return s.toLowerCase().replace(/^\d{1,3}\s+(?=\D)/, '').replace(/\s+\d{1,3}$/, ''); };
       var korunur = function (s) { return SORU_BASI.test(s) || GRUP_BASLIK.test(s) || HARFLER.some(function (h) { return SIK_BASTA[h].test(s); }); };
       satirlar.forEach(function (l) {
         if (l.kes) return;
-        var k = anahtarYap(l.s); (tekrar[k] = tekrar[k] || {})[l.sayfa] = true;
+        var k = anahtarYap(l.s); if (kenarMi(l)) (tekrar[k] = tekrar[k] || {})[l.sayfa] = true;
         if (/^\d{1,3}$/.test(l.s)) { (adaylar[l.sayfa] = adaylar[l.sayfa] || []).push(parseInt(l.s, 10)); }
       });
       var esik = Math.max(4, Math.ceil(sayfaAdedi * 0.3));
@@ -196,7 +217,7 @@
       satirlar = satirlar.filter(function (l) {
         if (l.kes) return true;
         if (numaraVar && /^\d{1,3}$/.test(l.s) && parseInt(l.s, 10) - l.sayfa === enIyi) return false;
-        if (l.s.length <= 80 && !korunur(l.s) && Object.keys(tekrar[anahtarYap(l.s)]).length >= esik) return false;
+        if (kenarMi(l) && l.s.length <= 80 && !korunur(l.s) && Object.keys(tekrar[anahtarYap(l.s)] || {}).length >= esik) return false;
         return true;
       });
     })();
@@ -471,6 +492,7 @@
     for (i = 0; i < liste.length; i++) if (liste[i] && liste[i].id === id) break;
     if (i < liste.length) {
       if (bilgi.tur !== 'test') { kayit.soru = (liste[i].soru || 0) + soru; kayit.sn = (liste[i].sn || 0) + sn; }
+      else if (liste[i].tarih) kayit.tarih = liste[i].tarih;   // cevaplar sonradan düzeltilince çalışma günü kaymaz
       liste[i] = kayit;
     } else liste.push(kayit);
     yeni.soruKayit = liste;
