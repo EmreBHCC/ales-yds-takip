@@ -947,7 +947,7 @@
     hatalar.forEach(function (h) {
       if (!nesneMi(h) || (h.sinav !== 'ales' && h.sinav !== 'yds')) return;
       var konu = typeof h.konu === 'string' ? h.konu.trim() : '';
-      var ad = konu || KONU_YOK, ak = h.sinav + '\u0000' + ad.toLowerCase();
+      var ad = konu || KONU_YOK, ak = h.sinav + '\u0000' + ad.toLocaleLowerCase('tr');
       var s = harita[ak];
       if (!s) { s = harita[ak] = { alan: h.sinav, adlar: Object.create(null), acik: 0, toplam: 0, nedenler: {}, son: null }; anahtarlar.push(ak); }
       s.adlar[ad] = (s.adlar[ad] || 0) + 1;
