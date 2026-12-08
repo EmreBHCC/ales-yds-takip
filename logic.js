@@ -892,7 +892,138 @@
     CIHAZ_ANAHTAR: 'ales-yds-takip:cihaz'
   });
 
+  /* ---------- Netlik ve bağlar (Paket E): hepsi saf, girdiyi değiştirmez, kayıttan türer (saklanan yeni alan yok) ---------- */
+  var DENEME_ARALIK_GUN = 7; // iki deneme arası önerilen gün; ekran ve mantık yalnız bu sabiti okur
+  var DENEME_SINAVLAR = ['yds', 'ales-sayisal', 'ales-sozel'];
+  var SEKME_ID = ['bugun', 'calis', 'soru', 'deneme', 'hata', 'kelime', 'konu', 'ayar'];
+  var KONU_YOK = 'Konu belirtilmemiş';
+  var NEDEN_YOK = 'Neden belirtilmemiş';
+
+  function nesneMi(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function tarihMi(t) { return typeof t === 'string' && TARIH_RE.test(t); }
+  function yuvarla2(n) { return Math.round(n * 100) / 100; }
+  /* Geçerli deneme kaydı: bilinen sınav anahtarı, ISO tarih, soru > 0, doğru >= 0 (bozuk kayıt atlanır). */
+  function denemeKaydiMi(d) {
+    return nesneMi(d) && DENEME_SINAVLAR.indexOf(d.sinav) >= 0 && tarihMi(d.tarih) && d.soru > 0 && d.dogru >= 0 && isFinite(d.soru) && isFinite(d.dogru);
+  }
+  function kayitSirasi(a, b) { // tarih, eşitse id
+    if (a.tarih !== b.tarih) return a.tarih < b.tarih ? -1 : 1;
+    var x = String(a.id), y = String(b.id);
+    return x < y ? -1 : x > y ? 1 : 0;
+  }
+
+  /* Soru bankası test sonucundan Deneme kaydı. `sonuc` = Soru.puanla çıktısı; `tur`: yds | ales-sayisal | ales-sozel;
+     `soruSayisi` testteki soru sayısı (boş ve anahtarsız dahil). Geçersiz girdide null (sahte kayıt uydurulmaz). */
+  function testtenDeneme(sonuc, tur, tarih, testId, soruSayisi) {
+    if (!nesneMi(sonuc) || DENEME_SINAVLAR.indexOf(tur) < 0 || !tarihMi(tarih)) return null;
+    if ((typeof testId !== 'string' && typeof testId !== 'number') || String(testId) === '') return null;
+    var soru = +soruSayisi, dogru = +sonuc.dogru, yanlis = tur === 'yds' ? 0 : +sonuc.yanlis;
+    if (!(soru > 0) || !isFinite(soru) || !(dogru >= 0) || !(yanlis >= 0)) return null;
+    var bos = +sonuc.bos > 0 ? Math.round(+sonuc.bos) : 0, anahtarsiz = +sonuc.anahtarsiz > 0 ? Math.round(+sonuc.anahtarsiz) : 0;
+    var not = 'Soru bankası testi' + (bos ? ', ' + bos + ' boş' : '') + (anahtarsiz ? ', ' + anahtarsiz + ' soruda anahtar yok' : '');
+    var kayit = { id: 'sb-' + testId, sinav: tur, soru: Math.round(soru), dogru: Math.round(dogru), yanlis: Math.round(yanlis), tarih: tarih, not: not.slice(0, 200) };
+    return dogrula(kayit).length ? null : kayit;
+  }
+
+  /* Yeni durum döner (girdi değişmez). Aynı id varsa durum olduğu gibi döner; geçersiz kayıtta da. Yeni kayda senkron damgası `guncel` konur
+     (silinen/tombstone karşılaştırması ve iki cihaz birleşimi için); durum.guncel de ilerler. */
+  function denemeyeEkle(durum, kayit) {
+    if (!nesneMi(durum) || !nesneMi(kayit) || typeof kayit.id !== 'string' || !kayit.id) return durum;
+    if (DENEME_SINAVLAR.indexOf(kayit.sinav) < 0 || !tarihMi(kayit.tarih) || dogrula(kayit).length) return durum;
+    var liste = Array.isArray(durum.deneme) ? durum.deneme : [];
+    for (var i = 0; i < liste.length; i++) if (nesneMi(liste[i]) && liste[i].id === kayit.id) return durum;
+    var damga = Date.now();
+    var yeni = Object.assign({}, kayit);
+    if (!(yeni.guncel > 0)) yeni.guncel = damga;
+    return Object.assign({}, durum, { deneme: liste.concat([yeni]), guncel: Math.max(durum.guncel || 0, yeni.guncel) });
+  }
+
+  /* Hata özeti: konu × alan (hata kaydının `sinav` alanı: ales | yds) satırları. Konu eşleşmesi tam metin, kırpılmış, büyük/küçük harf duyarsız;
+     boş konu "Konu belirtilmemiş". `acik` çözülmemişler, `toplam` hepsi; `nedenler` yalnız AÇIK kayıtların { neden: adet } dağılımı (toplamı acik);
+     `son` satırdaki en yeni tarih (çözülenler dahil) ya da null. Sıra: açık azalan, eşitte konu adı, sonra alan. */
+  function hataOzet(hatalar) {
+    if (!Array.isArray(hatalar)) return [];
+    var harita = Object.create(null), anahtarlar = [];
+    hatalar.forEach(function (h) {
+      if (!nesneMi(h) || (h.sinav !== 'ales' && h.sinav !== 'yds')) return;
+      var konu = typeof h.konu === 'string' ? h.konu.trim() : '';
+      var ad = konu || KONU_YOK, ak = h.sinav + '\u0000' + ad.toLowerCase();
+      var s = harita[ak];
+      if (!s) { s = harita[ak] = { alan: h.sinav, adlar: Object.create(null), acik: 0, toplam: 0, nedenler: {}, son: null }; anahtarlar.push(ak); }
+      s.adlar[ad] = (s.adlar[ad] || 0) + 1;
+      s.toplam++;
+      if (tarihMi(h.tarih) && (s.son === null || h.tarih > s.son)) s.son = h.tarih;
+      if (!h.cozuldu) {
+        s.acik++;
+        var n = typeof h.neden === 'string' && h.neden.trim() ? h.neden.trim() : NEDEN_YOK;
+        if (Object.prototype.hasOwnProperty.call(s.nedenler, n)) s.nedenler[n]++;
+        else Object.defineProperty(s.nedenler, n, { value: 1, writable: true, enumerable: true, configurable: true });
+      }
+    });
+    return anahtarlar.map(function (ak) {
+      var s = harita[ak], en = null; // görünen ad: en sık yazılış, eşitte alfabetik ilk (sıradan bağımsız)
+      Object.keys(s.adlar).forEach(function (a) { if (en === null || s.adlar[a] > s.adlar[en] || (s.adlar[a] === s.adlar[en] && a.localeCompare(en, 'tr') < 0)) en = a; });
+      return { konu: en, alan: s.alan, acik: s.acik, toplam: s.toplam, nedenler: s.nedenler, son: s.son };
+    }).sort(function (a, b) { return (b.acik - a.acik) || a.konu.localeCompare(b.konu, 'tr') || (a.alan < b.alan ? -1 : a.alan > b.alan ? 1 : 0); });
+  }
+
+  /* Deneme sonucu: d'nin değeri, aynı sınavın bir önceki denemesine göre farkı, d dahil son 3 ortalaması, hedefe kalan (hedef - değer).
+     `denemeler` d'yi içerir (içermiyorsa d eklenmiş sayılır). d'den sonraki kayıtlar önceki/ortalamaya girmez. Geçersiz d ya da sınav anahtarı: null. */
+  function denemeSonuc(denemeler, d, ayar) {
+    if (!denemeKaydiMi(d)) return null;
+    var seri = (Array.isArray(denemeler) ? denemeler : []).filter(function (x) { return denemeKaydiMi(x) && x.sinav === d.sinav; });
+    var listede = seri.some(function (x) { return x.id === d.id; });
+    if (!listede) seri = seri.concat([d]);
+    seri = seri.slice().sort(kayitSirasi);
+    var i = -1;
+    for (var k = 0; k < seri.length; k++) if (seri[k].id === d.id) { i = k; break; }
+    var deger = denemeDeger(d), onceki = i > 0 ? denemeDeger(seri[i - 1]) : null;
+    var son = seri.slice(Math.max(0, i - 2), i + 1).map(denemeDeger);
+    var ort = son.reduce(function (a, b) { return a + b; }, 0) / son.length;
+    var a = nesneMi(ayar) ? ayar : {};
+    var hedef = d.sinav === 'yds' ? a.ydsHedef : d.sinav === 'ales-sayisal' ? a.alesHedefNet : null;
+    return {
+      deger: yuvarla2(deger), birim: d.sinav === 'yds' ? 'puan' : 'net', onceki: onceki === null ? null : yuvarla2(onceki),
+      fark: onceki === null ? null : yuvarla2(deger - onceki), son3Ort: yuvarla2(ort),
+      hedefFark: typeof hedef === 'number' && isFinite(hedef) && hedef > 0 ? yuvarla2(hedef - deger) : null
+    };
+  }
+
+  /* Deneme önerisi (yalnız ipucu): son deneme (herhangi bir sınavın en yenisi; bg'den sonrası, yani gelecek tarihli kayıt, sayılmaz) ile bg arası gün.
+     bg dışarıdan gelir (zamanı okumaz). Deneme yok: 'ilk'. gun < aralık: 'bekle' (kalan = aralık - gun). Aksi: 'zamani-geldi' (kalan 0).
+     bg geçersizse sonTarih verilir, gun/kalan null, durum 'zamani-geldi' (engelleyici bir şey yok). */
+  function denemeOnerisi(denemeler, bg) {
+    var gecerliBg = tarihMi(bg), sonTarih = null;
+    (Array.isArray(denemeler) ? denemeler : []).forEach(function (x) {
+      if (!nesneMi(x) || !tarihMi(x.tarih)) return;
+      if (gecerliBg && x.tarih > bg) return;
+      if (sonTarih === null || x.tarih > sonTarih) sonTarih = x.tarih;
+    });
+    if (sonTarih === null) return { durum: 'ilk', sonTarih: null, gun: null, kalan: null };
+    if (!gecerliBg) return { durum: 'zamani-geldi', sonTarih: sonTarih, gun: null, kalan: null };
+    var gun = gunFarki(sonTarih, bg);
+    if (gun < DENEME_ARALIK_GUN) return { durum: 'bekle', sonTarih: sonTarih, gun: gun, kalan: DENEME_ARALIK_GUN - gun };
+    return { durum: 'zamani-geldi', sonTarih: sonTarih, gun: gun, kalan: 0 };
+  }
+
+  /* location.hash çözücü: "#hata?konu=Passive%20voice" -> { rota: 'hata', sekme: 'hata', parametre: { konu: 'Passive voice' } }.
+     rota ham adıdır (çözülmez); sekme yalnız bilinen sekme kimliğiyle tam eşleşirse o, yoksa 'bugun'. Bozuk %-kodlu parametre atlanır. */
+  function hashCoz(hash) {
+    var s = typeof hash === 'string' ? hash : '';
+    if (s.charAt(0) === '#') s = s.slice(1);
+    var q = s.indexOf('?'), rota = q < 0 ? s : s.slice(0, q), ham = q < 0 ? '' : s.slice(q + 1), parametre = {};
+    ham.split('&').forEach(function (parca) {
+      if (!parca) return;
+      var e = parca.indexOf('='), ad = e < 0 ? parca : parca.slice(0, e), deger = e < 0 ? '' : parca.slice(e + 1);
+      try { ad = decodeURIComponent(ad); deger = decodeURIComponent(deger); } catch (hata) { return; }
+      if (ad) Object.defineProperty(parametre, ad, { value: deger, writable: true, enumerable: true, configurable: true });
+    });
+    return { rota: rota, sekme: SEKME_ID.indexOf(rota) >= 0 ? rota : 'bugun', parametre: parametre };
+  }
+
   var api = {
+    DENEME_ARALIK_GUN: DENEME_ARALIK_GUN, testtenDeneme: testtenDeneme, denemeyeEkle: denemeyeEkle, hataOzet: hataOzet,
+    denemeSonuc: denemeSonuc, denemeOnerisi: denemeOnerisi, hashCoz: hashCoz,
     SORU_SABIT: SORU_SABIT,
     HAVUZ_SABIT: HAVUZ_SABIT, havuzAnahtar: havuzAnahtar, havuzAyar: havuzAyar, havuzDogrula: havuzDogrula, havuzSayisi: havuzSayisi,
     havuzYukle: havuzYukle, havuzAl: havuzAl, havuzKota: havuzKota, havuzGeriAl: havuzGeriAl, havuzBosalt: havuzBosalt,
