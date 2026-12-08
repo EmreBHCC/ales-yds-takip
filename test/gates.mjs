@@ -15,6 +15,8 @@
 //   + `node test/ui-smoke.mjs` (40 kontrol) + HEDEF DONDURMA DENETİMİ: test/hedefler.json git'te izlenir ve temizdir; son değişiklik commit'i, reports/gates.ham/ altındaki ilk Q*/QB*
 //   kanıt dosyasının ilk eklendiği commit'ten ESKİDİR (kanıt henüz commit'lenmemişse şimdiki koşudan önce gelmesi yeter); değilse FAIL. `--sadece Q11` eski 30 kapıyı da koşar.
 //   QB kapıları ağır (OCR, 2.400 soruluk banka): zamanAsimiMs uzatıldı. Koşucuda bu kapı kodları eklendi; eski kapı kodları ve sayıları aynıdır.
+// Arayüz A+B (dal arayuz-ab): K1-K5 mantık (node --test), KB1-KB4 gerçek Chrome (CDP), KB5 çevrimdışı (B3/HB4/QB6 + sw.js sürümü), K0 eski 49 kapı + birim testler + ui-smoke + hedefler-ab dondurma.
+//   --sadece K0 ve --sadece KB5 dayandıkları eski kapıları da koşar. Yeni kapı kodları eklendi; eski kodlar ve sayıları aynıdır.
 // Durumlar: PASS | FAIL | KESİLDİ. SKIP yoktur: koşamayan kapı FAIL'dir (zaman aşımı, dosya yok, çökme).
 // KESİLDİ yalnız reports/kesilenler.json içinde {"B3": "gerekçe"} biçiminde ilan edilmiş kod için; o kapı koşulmaz,
 //   raporda ayrı sütunda gerekçesiyle görünür ve FAIL sayılmaz. Varsayılan: boş. Tanınmayan kod ilan edilirse FAIL.
@@ -92,6 +94,67 @@ function dogrulaQ11(r, sonuclar) {
   if (!h.gecti) return { gecti: false, neden: 'hedef dondurma: ' + h.neden, ham };
   return { gecti: true, neden: `30 eski kapı PASS + ${t.pass} birim test + ui-smoke 40/40 + hedef dondurma (${h.neden})`, ham };
 }
+/* ---- Arayüz A+B (dal arayuz-ab): K0-K5 mantık/regresyon (node --test), KB1-KB5 gerçek Chrome. Sözleşme: goal-prompt-ab bölüm 9; IMPLEMENTATION.md "Arayüz A+B".
+   Eski kodlar ve sayıları aynıdır; aşağıdakiler EKLENDİ. ESKI_49 sabittir (eski 49 kapı: ESKI_30 + Q1-Q12 + QB1-QB7): kapı silinmez, sayı azalmaz. */
+const ESKI_49 = ESKI_30.concat(['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12', 'QB1', 'QB2', 'QB3', 'QB4', 'QB5', 'QB6', 'QB7']);
+/* K0'ın doğrudan denetlediği eski kapılar: H9 ve Q11 bilinen FAIL'dir (araclar/deneme-kelime.mjs:102, Emre'nin kararı bekliyor; bu işe dokunulmaz);
+   H10 türetilmiştir ve eski 16 kapıdan (hepsi bu listede) zaten kapsanır. Geri kalan 46 kapı PASS olmalıdır. */
+const K0_BILINEN_FAIL = ['H9', 'Q11'];
+const K0_KONTROL = ESKI_49.filter(kod => !K0_BILINEN_FAIL.includes(kod) && kod !== 'H10');
+const HEDEF_AB = { BUGUN_YUKSEKLIK_UST_PX: 2000, DOKUNMA_PX: 48, KONTRAST_MIN: 4.5, DINLENME_HAKKI_HAFTALIK: 1, TASMA_PX: 0 };
+/* test/hedefler-ab.json: izlenir, temiz, içeriği sözleşmedeki beş değerle AYNI; son değişiklik commit'i, reports/gates.ham/ altındaki ilk K* ve KB* kanıtının
+   ilk commit'inden ESKİ (kanıt henüz commit'li değilse şimdiki koşudan önce gelmesi yeter). Q11'deki hedefler.json denetimiyle aynı düzen. */
+function hedefDondurmaDenetimiAb() {
+  const dosya = 'test/hedefler-ab.json', satir = [];
+  if (gitCalistir(['ls-files', '--error-unmatch', dosya]).status !== 0) return { gecti: false, neden: dosya + " git'te izlenmiyor", satir };
+  const kirli = gitCalistir(['status', '--porcelain', '--', dosya]).stdout.trim();
+  if (kirli) return { gecti: false, neden: dosya + " commit'lenmemiş değişiklik taşıyor (" + kirli + '): hedefler kanıt koşusundan önce dondurulmalı', satir };
+  let icerik;
+  try { icerik = JSON.parse(fs.readFileSync(path.join(KOK, dosya), 'utf8')); } catch (e) { return { gecti: false, neden: dosya + ' okunamadı: ' + e.message, satir }; }
+  const anahtarlar = Object.keys(HEDEF_AB);
+  const sapma = anahtarlar.filter(k => icerik[k] !== HEDEF_AB[k]).concat(Object.keys(icerik).filter(k => !anahtarlar.includes(k)));
+  if (sapma.length) return { gecti: false, neden: dosya + ' sözleşmedeki değerlerden sapıyor: ' + sapma.join(', '), satir };
+  const hedefCommit = gitCalistir(['log', '-1', '--format=%H', '--', dosya]).stdout.trim();
+  if (!hedefCommit) return { gecti: false, neden: dosya + ' için commit bulunamadı', satir };
+  satir.push('hedefler-ab.json son değişiklik commit: ' + hedefCommit.slice(0, 10));
+  const ilkler = gitCalistir(['log', '--diff-filter=A', '--format=%H', '--', ':(glob)reports/gates.ham/K*.txt']).stdout.trim().split(/\r?\n/).filter(Boolean);
+  if (!ilkler.length) { satir.push("commit'li K*/KB* ham kanıt henüz yok: şimdiki koşu ilk kanıttır; hedefler ondan önce commit'li ve temiz"); return { gecti: true, neden: "hedefler-ab.json temiz ve commit'li (" + hedefCommit.slice(0, 7) + "); commit'li kanıt yok", satir }; }
+  const ilkKanit = ilkler[ilkler.length - 1];
+  satir.push('ilk K*/KB* kanıt commit: ' + ilkKanit.slice(0, 10));
+  if (hedefCommit === ilkKanit) return { gecti: false, neden: "hedefler-ab.json son değişikliği ilk kanıtla aynı commit'te (" + ilkKanit.slice(0, 7) + "): hedefler kanıttan ÖNCE commit'lenmeli", satir };
+  const ata = gitCalistir(['merge-base', '--is-ancestor', hedefCommit, ilkKanit]).status === 0;
+  if (!ata) return { gecti: false, neden: "hedefler-ab.json son değişiklik commit'i (" + hedefCommit.slice(0, 7) + ") ilk kanıt commit'inden (" + ilkKanit.slice(0, 7) + ') ESKİ değil: hedefler kanıttan sonra değişmiş', satir };
+  return { gecti: true, neden: 'hedefler-ab.json (' + hedefCommit.slice(0, 7) + ') ilk kanıttan (' + ilkKanit.slice(0, 7) + ') önce, temiz', satir };
+}
+/* K0: eski 49 kapı kodu hâlâ tanımlı ve (H9, Q11 hariç) PASS + birim testler ≥29 (izinli güncellemelerle) + ui-smoke 40/40 + hedefler-ab dondurma denetimi. */
+function dogrulaK0(r, sonuclar) {
+  if (r[0].zamanAsimi || r[1].zamanAsimi) return { gecti: false, neden: 'zaman aşımı' };
+  const kayip = ESKI_49.filter(kod => !KAPILAR.some(k => k.kod === kod));
+  if (kayip.length || ESKI_49.length !== 49) return { gecti: false, neden: 'eski kapı koşucudan silinmiş: ' + (kayip.join(', ') || 'sayı ' + ESKI_49.length) };
+  const durumu = (kod) => { const x = sonuclar.find(y => y.kod === kod); return x ? x.durum : 'koşulmadı'; };
+  const eksik = K0_KONTROL.filter(kod => durumu(kod) !== 'PASS').map(kod => kod + ' ' + durumu(kod));
+  if (eksik.length) return { gecti: false, neden: 'PASS olmayan eski kapı (' + eksik.length + '): ' + eksik.join(', ') };
+  const t = tapOzet(r[0].cikti);
+  if (r[0].kod !== 0 || t.fail !== 0 || t.pass < 29) return { gecti: false, neden: `birim testler: çıkış ${r[0].kod}, pass=${t.pass} fail=${t.fail} (beklenen ≥29, 0)` };
+  const okSay = (r[1].cikti.match(/^ok\s/gm) || []).length;
+  const failSay = (r[1].cikti.match(/^(FAIL|İSTİSNA)/gm) || []).length;
+  const toplam = r[1].cikti.match(/^(\d+)\/(\d+) geçti/m);
+  if (r[1].kod !== 0 || failSay > 0 || okSay !== 40 || !toplam || +toplam[1] !== 40 || +toplam[2] !== 40) return { gecti: false, neden: `ui-smoke: çıkış ${r[1].kod}, ok ${okSay}, ${failSay} FAIL/İSTİSNA, özet ${toplam ? toplam[0] : 'yok'} (beklenen 40/40)` };
+  const h = hedefDondurmaDenetimiAb();
+  const ham = 'HEDEF DONDURMA DENETİMİ (hedefler-ab): ' + (h.gecti ? 'PASS' : 'FAIL') + ' — ' + h.neden + '\n' + h.satir.join('\n');
+  if (!h.gecti) return { gecti: false, neden: 'hedef dondurma: ' + h.neden, ham };
+  return { gecti: true, neden: `${K0_KONTROL.length} eski kapı PASS (H9, Q11 bilinen FAIL hariç) + ${t.pass} birim test + ui-smoke 40/40 + hedef dondurma (${h.neden})`, ham };
+}
+/* KB5: çevrimdışı. Yeni dosya eklenmediyse sw.js sürümü `node test/surum-guncelle.mjs` ile güncellenir; burada (a) sw.js bayat değil (--kontrol çıkış 0),
+   (b) mevcut bayatlık/çevrimdışı kapıları B3, HB4, QB6 PASS. Kendi dosyası yok: mevcutları koşar/türetir. */
+function dogrulaKB5(r, sonuclar) {
+  if (r[0].zamanAsimi) return { gecti: false, neden: 'zaman aşımı' };
+  if (r[0].kod !== 0) return { gecti: false, neden: 'sw.js sürümü bayat (node test/surum-guncelle.mjs çalıştırılmalı): ' + r[0].cikti.trim().split(/\r?\n/).pop() };
+  const durumu = (kod) => { const x = sonuclar.find(y => y.kod === kod); return x ? x.durum : 'koşulmadı'; };
+  const eksik = ['B3', 'HB4', 'QB6'].filter(kod => durumu(kod) !== 'PASS').map(kod => kod + ' ' + durumu(kod));
+  if (eksik.length) return { gecti: false, neden: 'PASS olmayan çevrimdışı kapı: ' + eksik.join(', ') };
+  return { gecti: true, neden: 'sw.js sürümü güncel + B3, HB4, QB6 PASS' };
+}
 const KAPILAR = [
   { kod: 'A1', ad: 'anlık kayıt', komutlar: [nodeTest('test/gate-a1-anlik-kayit.test.js')], dogrula: dogrulaTest },
   { kod: 'A2', ad: 'kuyruk', komutlar: [nodeTest('test/gate-a2-kuyruk.test.js')], dogrula: dogrulaTest },
@@ -156,7 +219,20 @@ const KAPILAR = [
   { kod: 'QB4', ad: 'soru: test PDF çıktısı (printToPDF → pdf.js)', komutlar: [[process.execPath, ['test/gate-qb4-pdf-cikti.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'QB5', ad: 'soru: görünüm (taşma, 48 px, hareketsiz, kontrast, 2.400 soruda ilk çizim)', komutlar: [[process.execPath, ['test/gate-qb5-gorunum.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 900000 },
   { kod: 'QB6', ad: 'soru: çevrimdışı + ağ izleme + vendor önbelleği', komutlar: [[process.execPath, ['test/gate-qb6-cevrimdisi.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 900000 },
-  { kod: 'QB7', ad: 'soru: iki profil, paket taşıma', komutlar: [[process.execPath, ['test/gate-qb7-paket-tasima.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
+  { kod: 'QB7', ad: 'soru: iki profil, paket taşıma', komutlar: [[process.execPath, ['test/gate-qb7-paket-tasima.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  // ---- Arayüz A+B ----
+  { kod: 'K1', ad: 'arayüz: ipucu gerçeği söyler (söz kapısı)', komutlar: [nodeTest('test/gate-k1-ipucu.test.js')], dogrula: dogrulaTest },
+  { kod: 'K2', ad: 'arayüz: göreli gecikme sırası', komutlar: [nodeTest('test/gate-k2-sira.test.js')], dogrula: dogrulaTest },
+  { kod: 'K3', ad: 'arayüz: esnek seri (seriDetay, Logic.seri uyumu, şema değişmez)', komutlar: [nodeTest('test/gate-k3-seri.test.js')], dogrula: dogrulaTest },
+  { kod: 'K4', ad: 'arayüz: seri rozetleri esnek seri, XP/seviye aynı', komutlar: [nodeTest('test/gate-k4-rozet-xp.test.js')], dogrula: dogrulaTest },
+  { kod: 'K5', ad: 'arayüz: kaçış yolu ve ceza yokluğu (kaynak taraması)', komutlar: [nodeTest('test/gate-k5-ceza-yok.test.js')], dogrula: dogrulaTest },
+  { kod: 'KB1', ad: 'arayüz: klavye akışı (gerçek tuş olayları)', komutlar: [[process.execPath, ['test/gate-kb1-klavye.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'KB2', ad: 'arayüz: Boşluk görünümü (ipucu, 48 px, taşma, kontrast)', komutlar: [[process.execPath, ['test/gate-kb2-gorunum.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'KB3', ad: 'arayüz: Bugün (yükseklik, <details>, tam kart + tek satır sınav)', komutlar: [[process.execPath, ['test/gate-kb3-bugun.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'KB4', ad: 'arayüz: seri vitrini (dinlenme günün, Toplam N gün)', komutlar: [[process.execPath, ['test/gate-kb4-seri.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'KB5', ad: 'arayüz: çevrimdışı (sw.js sürümü güncel + B3, HB4, QB6)', gerektiren: ['B3', 'HB4', 'QB6'], komutlar: [[process.execPath, ['test/surum-guncelle.mjs', '--kontrol']]], dogrula: dogrulaKB5 },
+  { kod: 'K0', ad: 'regresyon: eski 49 kapı (H9, Q11 hariç) PASS + birim testler + ui-smoke 40/40 + hedefler-ab dondurma', gerektiren: K0_KONTROL,
+    komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]], dogrula: dogrulaK0 }
 ];
 
 function agacOldur(pid) {
@@ -211,6 +287,7 @@ const h10 = KAPILAR.find(k => k.turetilen);
 const q11 = KAPILAR.find(k => k.regresyon);
 const gerekenler = new Set(secilen && h10 && secilen.includes(h10.kod) ? h10.turetilen : []); // H10 seçildiyse eski 16 kapı da koşar
 if (secilen && q11 && secilen.includes(q11.kod)) q11.regresyon.filter(kod => kod !== 'H10').forEach(kod => gerekenler.add(kod)); // Q11 seçildiyse eski 30 kapı da koşar
+KAPILAR.filter(k => k.gerektiren && secilen && secilen.includes(k.kod)).forEach(k => k.gerektiren.forEach(kod => gerekenler.add(kod))); // KB5/K0 seçildiyse dayandığı kapılar da koşar
 for (const k of KAPILAR) {
   if (k.turetilen) continue; // türetilen kapı (H10) döngü sonunda sonuçlardan hesaplanır
   if (secilen && !secilen.includes(k.kod) && !gerekenler.has(k.kod)) continue;

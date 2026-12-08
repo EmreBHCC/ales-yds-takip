@@ -943,3 +943,65 @@ Vitrinler (`node test/vitrin-soru.mjs`, 360×640 ve 390×844, ham çıktı `repo
 git checkout main && git merge soru-bankasi
 git push
 ```
+
+
+# IMPLEMENTATION: Arayüz A+B (dal `arayuz-ab`, `gece-2026-12-08` HEAD 4a72bd2'den)
+
+Sözleşme: vault `goal-prompt-ab.txt` (bölüm 9 = DENETİM — KAPILAR). Gerekçe: `UI-Arastirma-2026-12-08.md`. Bu bölümün **test yazarı kısmı** aşağıdadır (kapılar koddan ÖNCE yazıldı, hepsi başta FAIL). Mantık/arayüz ajanları kendi karar kayıtlarını ve "Denetim (Arayüz A+B)" bölümünü ayrıca ekler; bu bölümdeki metne dokunmazlar.
+
+## Kapılar (test yazarı)
+
+| Kod | Dosya | Neyi sınar |
+| --- | --- | --- |
+| K1 | `test/gate-k1-ipucu.test.js` | `Logic.kartIpucu(kart, bg)` → `{bilmedi, emin, bildi}`: "bildi" günü `kartCevapla` gerçek farkı (kutu 0-5, birkaç bugün); "emin" `bosluCevapla` gerçeği (kutu aynı, yarın); "bilmedi" bugün tekrar listesine (`bosluKuyruk.ekstra`) girer. **Söz kapısı:** `Logic.KUTU_GUN` değişince ipucu da değişmeli (ayrı tablo yok) |
+| K2 | `test/gate-k2-sira.test.js` | göreli gecikme sırası (oran = gecikme / max(1, KUTU_GUN[kutu]); büyükten küçüğe; eşitte `sonraki` artan, `id`); kartlar hatalardan önce; ertelenen kuralı aynen; bozuk kutu istisnasız; 300 rastgele durumda bağımsız tam-kesir referansı |
+| K3 | `test/gate-k3-seri.test.js` | `Logic.seriDetay(calisma, bg, bosluk, taban)` → `{seri, dinlenme, hakVar, toplamGun}`; `Logic.seri` aynı sayı; durumlar + 500 rastgele durumda bağımsız referans (`oracle`); girdi değişmez; şema/kayıt JSON'u aynı |
+| K4 | `test/gate-k4-rozet-xp.test.js` | "Bir hafta"/"Demirci" esnek seri ("7 günlük seri", "30 günlük seri"); `enUzunSeri` esnek; XP 1098 / seviye 5 (sabit örnek, önce/sonra) |
+| K5 | `test/gate-k5-ceza-yok.test.js` | Bugün + Boşluk kaynağında bildirim/konfeti/ses/titreşim/diyalog/`throw` yok; "Seri bitti" yok; "Toplam N gün çalıştın" ve "dinlenme günün" kodda var; `keydown` işleyicisi INPUT/TEXTAREA/SELECT'i ele alır |
+| KB1 | `test/gate-kb1-klavye.mjs` | gerçek tuş olayları (CDP `Input.dispatchKeyEvent`): Boşluk/Enter gösterir; cevap açıkken Boşluk/Enter kayıt üretmez; 1/2/3; şıklı kip 1-4 + Enter; hata 1/2; odak Göster'deyken Boşluk TEK kez gösterir; Çık bağlantısında Enter yerel; textarea/input/select'te rakamlar yazılır |
+| KB2 | `test/gate-kb2-gorunum.mjs` | 360×640 ve 390×844 × açık/koyu: ipucu görünür ve `Logic.kartIpucu` çıktısının aynısı, kendi düğmesinin altında; 3 düğme ≥ 48 px; taşma 0; ipucu kontrastı ≥ 4,5; kısa kartta ilk ekrana sığar; şıklı kipte ipucu yok |
+| KB3 | `test/gate-kb3-bugun.mjs` | sabit örnek (`test/bugun-fixture.js`, bugün 2026-12-08): 390×844 belge yüksekliği ≤ 2.000 px; taşma 0; rozet ve yedek `<details>` kapalı/görünmez, "Rozetler 6/12"; açılınca görünür; en yakın sınav tam kart, diğerleri tek satır |
+| KB4 | `test/gate-kb4-seri.mjs` | saat taklidi CDP ile: 28 gün haftada 1 boş → seri 24 ve "dinlenme günün: kullanıldı"; "var"; yeni haftada hak var; haftada 2 boş → seri 0, "Toplam 24 gün çalıştın", "Seri bitti" yok |
+| KB5 | (dosya yok) | `node test/surum-guncelle.mjs --kontrol` (sw.js sürümü güncel) + B3, HB4, QB6 PASS |
+| K0 | (dosya yok) | eski 49 kapı kodu tanımlı ve (H9, Q11 hariç, H10 türetilmiş) 46 kapı PASS + `node --test test/logic.test.js test/v2.test.js test/rpg.test.js` ≥29 + `node test/ui-smoke.mjs` 40/40 + `test/hedefler-ab.json` dondurma denetimi |
+
+Yardımcılar: `test/bugun-fixture.js` (sabit örnek: 14 günlük çalışma, 40 kart, 9 hata, 6 deneme, 3 sınav tarihi — YDS/1 110, ALES/1 131, ALES/2 215 gün —, açık rozet 6/12; `sabitGunKur` saat taklidi; `tus` gerçek tuş; `hedefAb`). `test/hedefler-ab.json` ilk commit'lenen dosyadır (dondurma): `{ BUGUN_YUKSEKLIK_UST_PX: 2000, DOKUNMA_PX: 48, KONTRAST_MIN: 4.5, DINLENME_HAKKI_HAFTALIK: 1, TASMA_PX: 0 }`. `test/gates.mjs`: K0-K5, KB1-KB5 eklendi, eski kodlar/sayılar aynı; `--sadece K1,K2,...` çalışır, `--sadece K0|KB5` dayandığı eski kapıları da koşar. K0'daki hedef dondurma Q11'deki düzenin aynısıdır (+ içerik beş değerle aynı olmalı).
+
+## Kapı yazarı kararları (sözleşmeye ek; mantık ve arayüz ajanları bunlara uyar)
+
+1. **Seri tanımı** (K3, birebir tarifi `oracle` fonksiyonu): seri bugünden geriye giden zincirin ÇALIŞILAN günleridir; zincirde takvim haftası (Pzt-Paz) başına çalışılmamış en çok bir gün olabilir. Bugün çalışılmadıysa bugün ne sayılır ne dinlenme sayılır, zincir dünden başlar. Zincirin en eski günü daima çalışılmış gündür (köprülenmeyen en eski uçtaki boş gün `dinlenme`ye girmez). `dinlenme` = zincirdeki çalışılmamış günler (bugün hariç). `hakVar` (seri > 0 iken) = bugünün haftasında dinlenme yok. `toplamGun` = bugüne kadar çalışılan farklı gün sayısı. Çalışılan gün tanımı değişmedi (calisma dk>0 ya da o gün Boşluk kaydı ≥ taban).
+2. **`Logic.enUzunSeri` de esnek olur** (sözleşmede adı yoktu): sonuç, çalışılan her gün için `Logic.seri(calisma, o gün, bosluk, taban)` değerlerinin en büyüğü. Neden: rozet geçmişteki en uzun seriye bağlıdır (açılan rozet seri bozulunca kapanmaz, `rpg.test.js`); rozet ile Bugün'deki seri aynı tanımı kullansın. K4 bunu sabitler.
+3. **İpucu biçimi** (K1): bildi: N ≥ 2 ise metindeki tek sayı N ve "gün" geçer ("7 gün sonra"); N = 1 ise "yarın" ya da "1 gün". emin: "yarın", sayı yok, "kutu" demez. bilmedi: "bugün" ve "tekrar" geçer (kart `Bugün bilemediklerimi tekrar et` listesine girer; gerçek `sonraki` yarındır, bu yüzden bilmedi için gün sayısı vaat edilmez).
+4. **Klavye** (KB1): cevap kapalıyken 1/2/3 kayıt üretmez; şıklı kipte şık seçilmeden Enter ve geri bildirim açıkken rakamlar kayıt üretmez; hata maddesinde 3 ve üstü bir şey yapmaz; odak düğme/bağlantıdaysa Boşluk/Enter yerel davranış (Çık bağlantısında Enter `#bugun`'e gider).
+5. **KB3 tek satır sınav**: "AD · N gün" biçimi, aynı satırda "ALES/1 · 131 gün" ve "ALES/2 · 215 gün" (en yakın olan da satırda tekrar edilebilir, tam kart ise `gün kaldı` metniyle bir kez geçer). Kapalı `<details>` içeriği için `getClientRects()` güvenilmez (Chrome kapalı details içeriğini boş döndürmez); kapı kapalı `<details>` atasını ve `checkVisibility()`'yi ayrıca denetler.
+6. **Yükseklik hedefi**: sabit örnekte bugünkü ekran 3.289 px (sözleşmedeki 3.150 başka veriyle ölçülmüştü). Kapı yalnız hedefi sınar, sınırı yükseltme (dondurulmuş). Olurluk ölçümü (kapı yazarı, atılan kopya): yalnız rozet + yedek `<details>`, sınavın tek satırı ve hafta/seri kartlarının iki sütunu ile 2.116 px; "Son denemeler" de `<details>` olursa 2.006 px. Yani hedef ulaşılabilir ama sıkıdır: ek sıkıştırma (planı, hedefe yol/haftanın özetini kısaltma, boşlukları daraltma) gerekir.
+
+## Güncellenen eski testler (K0 izni: davranış kasıtlı değişti)
+
+Hepsi yalnız beklenen değer; kapı silinmedi, kapı sayısı aynı. Doğrulama: aynı testler, yalnız `logic.js`'e esnek seri/ipucu/sıra referansı uygulanmış atılan kopyada geçer (71/71), mevcut `logic.js`'te FAIL (kasıtlı: kod yazılana kadar A3 ve A6 kırmızı).
+
+| Test | Eski beklenti | Yeni beklenti | Gerekçe |
+| --- | --- | --- | --- |
+| `gate-a3-sayac.test.js` "A3: seri — bugün taban altındaysa dünden sayılır; üst üste günler birikir" (b3: bugün 3, dün 2 (<taban), evvelsi gün 3) | `seri` = 1 ("dün taban altında: seri kırılır") | 2 | dün haftanın tek dinlenme günü olur, seriyi kırmaz; dinlenme günü sayıya girmez |
+| `gate-a3-sayac.test.js` "A3: eski çağrı seri(calisma, bg) eskisi gibi" — `[c(-1), c(-2), c(-4)]` | 2 | 3 | -3 haftanın tek boş günü; -4 (Cmt) zincire katılır |
+| aynı test — `[c(-2)]`, bugün boş | 0 | 1 | dün dinlenme günü olur (hak), -2 çalışıldı; bugün henüz bitmedi |
+| `gate-a3-sayac.test.js` "A3: enUzunSeri — Boşluk günleri çalışma günleriyle birleşir; eski çağrı eskisi gibi" — `[c(-3), c(-2), c(0)]` | 2 | 3 | -1 dinlenme günü; K4'teki `enUzunSeri` esnek kararı |
+| aynı test — aynı kayıtlar + `gun(-1)` için 2 Boşluk kaydı (taban 3) | 2 | 3 | taban-1 günü sayılmaz (dinlenme olur); 4 değil 3 olması hâlâ "taban-1 saymaz"ı ayırır (taban 3 olsa 4 çıkardı) |
+| `logic.test.js` "haftalık dakika ve seri" — `seri(s, '2026-11-15')` | 0 | 3; ek satır: `seri(s, '2026-11-16')` = 0 | bugün + dün boş: dün dinlenme günü, seri sürer; aynı haftada ikinci boş gün (Cmt + Paz) seriyi keser (kopma kapsamı korunur) |
+
+Güncellemesi **gerekmeyen** (karşılık incelendi): `gate-a2-kuyruk.test.js` "sıra: vadesi gelmiş kartlar…" (bütün kartların kutusu 1; oran sıralaması eski `sonraki` sıralamasıyla aynı sonucu verir), `gate-p1-emin.test.js`, `gate-q5`/`q9` (önce/sonra), `rpg.test.js` (en uzun seri 4; rozetler), `ui-smoke.mjs` ("1 gün" metni "N günlük" ya da "1 gün" olsa da geçer), `vitrinler.mjs` (kapı değil).
+
+## ÖNGÖRÜLEN ÇAKIŞMA (kapı yazarının yetkisi dışında, ŞEF KARARI GEREKİR)
+
+Referans uygulamayla (yalnız `logic.js` esnek seri + göreli sıra; atılan kopya, depoya girmedi) eski Chrome kapıları koşuldu. **B1 ve P4 kırılır**; K0 izinli listesinde yoklar, bu yüzden dokunulmadı:
+
+| Kapı | Neden kırılır | Önerilen en küçük düzeltme (onay gerekir) |
+| --- | --- | --- |
+| B1 (`gate-b1-cumle.mjs`) | tohum kartları kutu 0, `sonraki` 2020-01-0i; `k2` kutu 2. Yeni sırada `k2` (oran gecikme/3) `k3`-`k5`'in (gecikme/1) arkasına düşer: beklenen k1,k2,k3, gerçek k1,k3,k4 | tohumda `k2`'nin kutusunu 2 yerine 0 yapıp "kutu 2→0" iddiasını başka bir yoldan sınamak; ya da beklenen sırayı yeni kurala göre yazmak (k1,k3,k4,k5,k2). Not: oran tarih-bağımlıdır (sonraki 2020 sabit, bugün kayar), bu yüzden `k2`'ye sihirli tarih verilmemeli |
+| P4 (`gate-p4-ui.mjs`) | klasik akışta `k1` kutu 2, `k2..` kutu 0: ilk kart artık `k2`; "tek kayıt: k1, emin" kırılır | aynı yaklaşım: `k1` kutusunu 0 tut, "kutu değişmedi" iddiasını başka bir kartta kutu 2 ile sına |
+
+Diğer eski Chrome kapıları referansla PASS: B2, B3 (sürüm güncellendikten sonra), B4, HB1-HB4, QB1-QB7, A6'nın ui-smoke kısmı (40/40). Kırılma kümesi (referansla): A3 ve A6 (izinli güncellemeler), B1, P4 (onay bekliyor); H10 türetilmiş olarak A3/A6/B1/P4'ü izler, Q11 zaten H9'dan kırmızı.
+
+## Pozitif kontrol (kapılar geçilebilir mi?)
+
+Atılan kopyada (`scratchpad`, depoya girmedi) referans `logic.js` + referans `app.js` yaması (ipucu, klavye, `<details>`, tek satır sınav, seri kartı) uygulandı: K1 8/8, K2 13/13, K3 17/17, K4 11/11, K5 5/5 PASS; KB1 37/37, KB2 135/135, KB4 13/13 PASS; KB3 yalnız yükseklikte düştü (31/32; naif yamada 2.341 px, "Son denemeler" de `<details>` yapılınca 2.006 px: hedef ulaşılabilir ama sıkı). K1 söz kapısı bozup düştüğü gösterildi: (a) kutu 3 için "15 gün" yazan sahte `kartIpucu` → 2 test düştü; (b) doğru değerli ama `KUTU_GUN`'dan bağımsız ayrı tablo → söz kapısı testi düştü.

@@ -126,7 +126,7 @@ test('A3: seri — bugün taban altındaysa dünden sayılır; üst üste günle
   const b2 = [].concat(hepsi(BG, 3, 'a'), hepsi(gun(-1), 3, 'b'), hepsi(gun(-2), 3, 'c'));
   assert.equal(Logic.seri([], BG, b2, 3), 3);
   const b3 = [].concat(hepsi(BG, 3, 'a'), hepsi(gun(-1), 2, 'b'), hepsi(gun(-2), 3, 'c'));
-  assert.equal(Logic.seri([], BG, b3, 3), 1, 'dün taban altında: seri kırılır');
+  assert.equal(Logic.seri([], BG, b3, 3), 2, 'dün taban altında: o gün dinlenme günü olur (haftada 1 hak), seri sürer; dinlenme sayıya girmez [arayuz-ab: eskiden 1, seri kırılırdı]');
 });
 
 test('A3: seri — calisma dk>0 ile birleşir (VEYA); dk=0 sayılmaz; tarih t değil tarih alanıdır', () => {
@@ -148,9 +148,9 @@ test('A3: eski çağrı seri(calisma, bg) eskisi gibi', () => {
   const c = (t, dk) => ({ id: 'c' + t, tarih: t, dk: dk });
   assert.equal(Logic.seri([], BG), 0);
   assert.equal(Logic.seri([c(BG, 30)], BG), 1);
-  assert.equal(Logic.seri([c(gun(-1), 30), c(gun(-2), 15), c(gun(-4), 15)], BG), 2, 'bugün boşsa dünden');
+  assert.equal(Logic.seri([c(gun(-1), 30), c(gun(-2), 15), c(gun(-4), 15)], BG), 3, 'bugün boşsa dünden; gun(-3) haftanın tek dinlenme günü, sayıya girmez [arayuz-ab: eskiden 2, seri kırılırdı]');
   assert.equal(Logic.seri([c(BG, 0), c(gun(-1), 30)], BG), 1);
-  assert.equal(Logic.seri([c(gun(-2), 30)], BG), 0);
+  assert.equal(Logic.seri([c(gun(-2), 30)], BG), 1, 'dün dinlenme günü (hak tüketilir), bugün henüz çalışılmadı: seri sürer [arayuz-ab: eskiden 0]');
   const cal = [c(BG, 10), c(gun(-1), 10), c(gun(-2), 10)];
   assert.equal(Logic.seri(cal, BG, undefined, undefined), Logic.seri(cal, BG));
   assert.equal(Logic.seri(cal, BG, [], 3), Logic.seri(cal, BG));
@@ -165,10 +165,10 @@ test('A3: seri — taban verilmezse varsayılan taban 3', () => {
 test('A3: enUzunSeri — Boşluk günleri çalışma günleriyle birleşir; eski çağrı eskisi gibi', () => {
   const c = (t) => ({ id: 'c' + t, tarih: t, dk: 10 });
   assert.equal(Logic.enUzunSeri([]), 0);
-  assert.equal(Logic.enUzunSeri([c(gun(-3)), c(gun(-2)), c(gun(0))]), 2, 'eski: -3,-2 ardışık; 0 ayrı');
+  assert.equal(Logic.enUzunSeri([c(gun(-3)), c(gun(-2)), c(gun(0))]), 3, 'esnek: gun(-1) haftanın tek dinlenme günü, -3,-2,0 tek zincir [arayuz-ab: eskiden 2, 0 ayrıydı]');
   const b = hepsi(gun(-1), 3, 'x');
   assert.equal(Logic.enUzunSeri([c(gun(-3)), c(gun(-2)), c(gun(0))], b, 3), 4, 'gun(-1) Boşluk tabanı: 4 gün ardışık');
-  assert.equal(Logic.enUzunSeri([c(gun(-3)), c(gun(-2)), c(gun(0))], hepsi(gun(-1), 2, 'x'), 3), 2, 'taban-1 saymaz');
+  assert.equal(Logic.enUzunSeri([c(gun(-3)), c(gun(-2)), c(gun(0))], hepsi(gun(-1), 2, 'x'), 3), 3, 'taban-1 saymaz: gun(-1) dinlenme günü kalır, zincir 3 (taban sayısı olsaydı 4) [arayuz-ab: eskiden 2]');
   assert.equal(Logic.enUzunSeri([], [].concat(hepsi(gun(-1), 3, 'p'), hepsi(gun(0), 3, 'q')), 3), 2, 'yalnız Boşluk günleri');
   assert.equal(Logic.enUzunSeri([c(gun(0))], undefined, undefined), 1);
 });

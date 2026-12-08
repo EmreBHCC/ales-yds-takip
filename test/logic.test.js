@@ -33,7 +33,8 @@ test('haftalık dakika ve seri', () => {
   const s = [{ tarih: '2026-11-11', dk: 5 }, { tarih: '2026-11-12', dk: 5 }, { tarih: '2026-11-13', dk: 5 }];
   assert.equal(L.seri(s, '2026-11-13'), 3);
   assert.equal(L.seri(s, '2026-11-14'), 3); // bugün boş, dün sayılır
-  assert.equal(L.seri(s, '2026-11-15'), 0);
+  assert.equal(L.seri(s, '2026-11-15'), 3); // [arayuz-ab: eskiden 0] bugün ve dün boş: dün haftanın tek dinlenme günü, seri sürer
+  assert.equal(L.seri(s, '2026-11-16'), 0); // aynı haftada ikinci boş gün (Cmt + Paz) seriyi keser
 });
 
 test('Leitner kartı', () => {
