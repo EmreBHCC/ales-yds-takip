@@ -191,6 +191,7 @@
     document.body.classList.toggle('soru-rota', !!soruR);
     var k = aktifSekme();
     if (k !== 'deneme') sonDenemeId = null;
+    if (k !== 'hata') hataSonKonu = null;
     var nav = document.getElementById('nav'), eskiKayma = nav.scrollLeft; nav.textContent = '';
     SEKMELER.forEach(function (s) {
       nav.appendChild(h('a', { href: '#' + s[0], 'aria-current': s[0] === k ? 'page' : false }, s[1]));
@@ -393,7 +394,17 @@
     bildir('Fidanın', SELAMLAR[selamSira++ % SELAMLAR.length], '♥');
   });
   bocekleriKur();
-  function yenile() { var y = window.scrollY; ciz(); window.scrollTo(0, y); }
+  /* Yeniden çizimde kullanıcının açtığı katlı bölümler kapanmaz (B3). Varsayılan: Soru çöz bölümleri (id "sd-…", kâğıt akışı ve içe aktarma sonucu);
+     hepsi=true (senkron/gün değişimi gibi kullanıcıdan bağımsız yenilemeler): kimlikli bütün açık <details> (elle açılmış Deneme/Hata formu dahil). Kapattığı bölüm geri açılmaz. */
+  function yenile(hepsi) {
+    var y = window.scrollY, acik = [];
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('details[id]'), function (d) { if (d.open && (hepsi === true || /^sd-/.test(d.id))) acik.push(d.id); });
+    } catch (e) { }
+    ciz();
+    acik.forEach(function (k) { var d = document.getElementById(k); if (d) d.open = true; });
+    window.scrollTo(0, y);
+  }
 
   /* ---------- Bugün: teşvik katmanı ---------- */
   var PLAN_SEKME = { kelime: '#kelime', calisma: '#calis', hata: '#hata', deneme: '#deneme' };
@@ -649,12 +660,14 @@
 
   /* ---------- Soru çöz ---------- */
   var SORU_ANAHTAR = 'ales-yds-takip:soru-kronometre';
+  var suresizIleti = '';
   function soruOku() { try { var o = JSON.parse(localStorage.getItem(SORU_ANAHTAR) || 'null'); return o && +o.t > 0 ? o : null; } catch (e) { return null; } }
   function soruYaz(o) { try { if (o) localStorage.setItem(SORU_ANAHTAR, JSON.stringify(o)); else localStorage.removeItem(SORU_ANAHTAR); } catch (e) { } }
   function snMetin(sn) { return sn >= 3600 ? Math.floor(sn / 3600) + ':' + ('0' + Math.floor(sn % 3600 / 60)).slice(-2) + ':' + ('0' + sn % 60).slice(-2) : Math.floor(sn / 60) + ':' + ('0' + sn % 60).slice(-2); }
   function ekranSoru() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Soru çöz'));
     var E = window.SoruEkran, par = hashParam();
+    var ileti = suresizIleti; suresizIleti = ''; // Süresiz ekle sonrası onay: yenilemeden sonra bir kez görünür (B3c)
     var oneri = h('datalist', { id: 'soru-konu-oneri' });
     KONULAR.forEach(function (g) { g.konular.forEach(function (k) { oneri.appendChild(h('option', { value: k })); }); });
     kok.appendChild(oneri);
@@ -711,12 +724,14 @@
       if (!(n >= 1 && n <= 2000)) { hHata.textContent = 'Soru sayısını 1–2000 arasında gir.'; hSoru.focus(); return; }
       if (!hTarih.value) { hHata.textContent = 'Tarih seç.'; return; }
       durum.soruKayit.push({ id: id(), tarih: hTarih.value, sinav: hSinav.value, konu: hKonu.value.trim(), soru: n, guncel: Date.now() });
+      suresizIleti = n + ' soru eklendi.';
       kaydet(); yenile();
     } },
       h('h3', {}, 'Süresiz ekle'),
       h('p', { 'class': 'soluk', style: 'margin-top:0' }, 'Süre tutmadan, “şu konudan şu kadar soru çözdüm” diye gir. Çalışma süresine/XP’ye eklenmez.'),
       h('div', { 'class': 'form' }, alan('Tarih', hTarih), alan('Alan', hSinav), alan('Konu', hKonu), alan('Soru sayısı', hSoru),
-        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Soruları ekle'))), hHata);
+        h('div', {}, h('button', { 'class': 'ana', type: 'submit' }, 'Soruları ekle'))), hHata,
+      h('p', { 'class': 'soluk', role: 'status', style: 'margin:.5rem 0 0' }, ileti));
 
     // Konuya göre özet
     var konuSay = {};
@@ -765,7 +780,7 @@
     function ac(d) { d.open = true; try { d.scrollIntoView({ block: 'start' }); } catch (e) { } }
     var cozPanel = h('div', {}, E.panel('coz'), E.panel('cevap'));
     var dTest = bolum('sd-test', 'Test çöz: ayarlar', cozPanel, par.ac === 'test' || !!par.konu);
-    var dKagit = bolum('sd-kagit', 'Kâğıttan girdim', [kronometre, suresiz], par.ac === 'kagit');
+    var dKagit = bolum('sd-kagit', 'Kâğıttan girdim', [kronometre, suresiz], par.ac === 'kagit' || !!kayitli || !!ileti); // süren kronometre varsa bölüm açık gelir (B3b)
     var dEkle = bolum('sd-ekle', 'Soru ekle ve düzenle (PDF, resim, doğrulama)', [E.panel('özet'), E.panel('içe-aktar'), E.panel('doğrulama')], par.ac === 'ekle');
     var dPaket = bolum('sd-paket', 'Soru paketi (dışa/içe aktar)', E.panel('paket'), false);
     var dOzet = bolum('sd-ozet', 'Konuya göre çözülen sorular', ozetKart, false);
@@ -786,9 +801,17 @@
       }
       karar.appendChild(h('h3', {}, 'Ne yapmak istiyorsun?'));
       karar.appendChild(h('p', { id: 'sc-ozet', 'class': 'soluk' }, o.soru + ' soru bankada' + (o.taslak ? ' · ' + o.taslak + ' taslak' : '') + '.'));
+      /* "Bu konudan çöz" (#soru?konu=…) ve Deneme'deki "Test çöz" (#soru?ac=test) niyetiyle gelen kullanıcıda tek .ana test kartıdır: dokununca ayarlar açılır ve
+         "Testi başlat" ekrana kaydırılır (konu panelde seçili); Hızlı çöz konuyu taşıyamadığı için o durumda ana değildir (B4). */
+      var testNiyeti = !!par.konu || par.ac === 'test';
+      function testeGit() {
+        ac(dTest);
+        var b = document.getElementById('sb-test-baslat');
+        if (b && b.scrollIntoView) { try { b.scrollIntoView({ block: 'center' }); } catch (e) { } }
+      }
       karar.appendChild(h('div', { 'class': 'sc-kartlar' },
-        h('a', { id: 'sc-hizli', 'class': 'sc-kart ana', href: '#soru-modu' }, h('strong', {}, 'Hızlı çöz'), h('span', {}, 'Tek tek, süresiz; boşluk için')),
-        h('button', { id: 'sc-test', 'class': 'sc-kart', type: 'button', onclick: function () { ac(dTest); } }, h('strong', {}, 'Test çöz'), h('span', {}, 'Süreli test ya da kart kart')),
+        h('a', { id: 'sc-hizli', 'class': 'sc-kart' + (testNiyeti ? '' : ' ana'), href: '#soru-modu' }, h('strong', {}, 'Hızlı çöz'), h('span', {}, 'Tek tek, süresiz; boşluk için')),
+        h('button', { id: 'sc-test', 'class': 'sc-kart' + (testNiyeti ? ' ana' : ''), type: 'button', onclick: testNiyeti ? testeGit : function () { ac(dTest); } }, h('strong', {}, 'Test çöz'), h('span', {}, par.konu ? (par.konu === 'Soru bankası' ? 'Yanlış yaptıklarından' : 'Konu: ' + par.konu) : 'Süreli test ya da kart kart')),
         h('button', { id: 'sc-kagit', 'class': 'sc-kart', type: 'button', onclick: function () { ac(dKagit); } }, h('strong', {}, 'Kâğıttan girdim'), h('span', {}, 'Çözdüğün soru sayısını yaz'))));
     }
     E.dinle(function (o) { if (!document.body.contains(karar)) return false; kararCiz(o); return true; });
@@ -881,7 +904,9 @@
         h('h3', {}, 'Son kayıt · ' + SINAVLAR[sonD.sinav].kisa + ' · ' + tarihTR(sonD.tarih)),
         h('p', { 'class': 'dn-buyuk' }, sayiYaz(sonuc.deger) + ' ' + birim, yd ? ' (' + L.ydsHarf(sonuc.deger) + ')' : ''),
         h('ul', { 'class': 'dn-liste' }, satirlar),
-        yanlisVar ? h('a', { id: 'deneme-hataya', 'class': 'dugme', href: '#hata?ekle=1&alan=ales&tarih=' + encodeURIComponent(sonD.tarih) }, 'Yanlışlarını hata defterine ekle') : null));
+        // testten (sb-) gelen denemenin yanlışları test sonucundan zaten hata defterine eklenir: elle forma götürmek çift girişe yol açar (B9)
+        yanlisVar && /^sb-/.test(String(sonD.id)) ? h('a', { id: 'deneme-hata-gor', 'class': 'dugme', href: '#hata' }, 'Hata defterinde gör')
+          : yanlisVar ? h('a', { id: 'deneme-hataya', 'class': 'dugme', href: '#hata?ekle=1&alan=ales&tarih=' + encodeURIComponent(sonD.tarih) }, 'Yanlışlarını hata defterine ekle') : null));
     }
 
     // Deneme ekle formu (katlı)
@@ -951,8 +976,8 @@
   }
 
   /* ---------- Hata defteri ---------- */
-  var hataFiltre = { sinav: 'hepsi', sadeceAcik: true };
-  function konuAnahtar(k) { return String(k === undefined || k === null ? '' : k).trim().toLowerCase(); }
+  var hataFiltre = { sinav: 'hepsi', sadeceAcik: true }, hataSonKonu = null;
+  function konuAnahtar(k) { return String(k === undefined || k === null ? '' : k).trim().toLocaleLowerCase('tr'); }
   /* L.hataOzet nedenler: nesne, [{neden,sayi}] ya da [[neden,adet]] olabilir; "Bilgi eksiği 2, Dikkat hatası 1" metni üretir. */
   function nedenMetni(n) {
     var l = [];
@@ -964,6 +989,10 @@
   function ekranHata() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Hata defteri'));
     var par = hashParam(), konuSuz = typeof par.konu === 'string' ? par.konu : null;
+    /* Konu bağıyla (Konular rozeti, "Kayıtları göster") gelince bellekte kalmış alan/açık süzgeçleri sıfırlanır; yoksa rozetin söylediği kayıtlar
+       "Süzgece uyan kayıt yok" ile gizlenir (B6). Aynı ziyaret içinde kullanıcının sonradan değiştirdiği süzgeç yenilemede korunur. */
+    if (konuSuz === null) hataSonKonu = null;
+    else if (hataSonKonu !== konuSuz) { hataSonKonu = konuSuz; hataFiltre.sinav = 'hepsi'; hataFiltre.sadeceAcik = true; }
     var ozet = L.hataOzet(durum.hata) || [];
     var acikSatirlar = ozet.filter(function (o) { return o.acik > 0; });
     var toplamAcik = acikSatirlar.reduce(function (a, o) { return a + o.acik; }, 0);
@@ -1028,7 +1057,7 @@
       if (konuSuz !== null) { var kx = konuAnahtar(x.konu) || 'konu belirtilmemiş'; if (kx !== (konuAnahtar(konuSuz) || 'konu belirtilmemiş')) return false; }
       return (hataFiltre.sinav === 'hepsi' || x.sinav === hataFiltre.sinav) && (!hataFiltre.sadeceAcik || !x.cozuldu);
     }).sort(function (a, b) { return a.tarih < b.tarih ? 1 : (a.tarih > b.tarih ? -1 : 0); });
-    var acikSayi = durum.hata.filter(function (x) { return !x.cozuldu; }).length;
+    var acikSayi = liste.filter(function (x) { return !x.cozuldu; }).length; // başlık görünen listeyle tutarlı (B6)
 
     var kart = h('div', { id: 'hata-kayitlar', 'class': 'kart', 'data-kaydir': konuSuz !== null ? '1' : false },
       h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Kayıtlar (' + acikSayi + ' açık)'), h('span', { 'class': 'bosluk' }),
@@ -1589,7 +1618,7 @@
   function gunKontrol() {
     if (!havuzAlmaDene()) return;
     var a = document.activeElement;
-    if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !bosluRota() && !soruRota()) yenile();
+    if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !bosluRota() && !soruRota()) yenile(true);
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) gunKontrol(); });
   window.addEventListener('focus', gunKontrol);
@@ -1602,7 +1631,7 @@
     ata: function (d) {
       durum = tamamla(d); kartOturum.kuyruk = null; kaydet(true);
       var a = document.activeElement;
-      if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) yenile();
+      if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) yenile(true); // elle açılmış form açık kalır (B3d)
     },
     // Yalnız Ayarlar'daki durum kartını yerinde tazele (formlardaki yazıyı bozma).
     durumDegisti: function () {

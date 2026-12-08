@@ -411,3 +411,7 @@ details.sd > :nth-child(2) { margin-top: .75rem; }
 
 .hk-alt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #hata-konular { padding-top: .6rem; padding-bottom: .6rem; }
+/* Kâğıttan girdim (#sd-kagit) üç ana yoldan biri: bütün etkileşimli hedefler >= 48 px, kronometre metni >= 4,5 kontrast (B10) */
+#sd-kagit input, #sd-kagit select, #sd-kagit button, #sd-kagit summary { min-height: 48px; }
+#sd-kagit button { min-width: 48px; }
+#sd-kagit .zaman { color: color-mix(in srgb, var(--xp) 86%, var(--metin)); }
