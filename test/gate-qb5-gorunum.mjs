@@ -15,7 +15,7 @@
 //           "2400 soru" (ya da 2.400) içerirken; Soru modu için #sm-soru metin alırken. Her ekran × tema birleşiminde 3 ölçüm, ORTANCA ≤ ILK_CIZIM_MS aranır (en büyük değer bilgi için yazılır).
 //           Headless Chrome ve bu makinenin yükü ölçümü etkiler.
 // VARSAYIM: Bankanın küçük görsel testi önce (80 soru, yarısı taslak, 2 sınav); büyük banka (30 sınav × 80 = 2.400 soru, 600 sayfa görüntüsü × 30.000 bayt) ölçümden önce önceki banka silinip tohumlanır.
-import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, durumYukle, normMetin, hedefOku, soruHazirBekle, soruTaramaJs, ilkCizimKurGenel, bankaTohumla, bankaTemizle, depoOku, tikla, alanDoldur, sleep } from './chrome-yardimci.mjs';
+import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, durumYukle, normMetin, hedefOku, soruHazirBekle, soruTaramaJs, ilkCizimKurGenel, bankaTohumla, bankaTemizle, depoOku, tikla, alanDoldur, detayAc, sleep } from './chrome-yardimci.mjs';
 import { sentetikDeneme, bankaKayitlari, bankaBuyuk } from './soru-pdf-uret.mjs';
 
 const K = kontrolYarat('QB5 görünüm: taşma, ≥48 px, hareketsiz, kontrast, 2.400 soruda ilk çizim ≤ ILK_CIZIM_MS');
@@ -64,6 +64,7 @@ await K.calistir(async () => {
     await git('#soru', `q('#soru-banka') && q('#sb-liste') && q('.sb-sinav')`);
     await tara(s, ['#soru-banka'], E);
     await tikla(s, '.sb-sinav .sb-dogrula');
+    await detayAc(s, '#sb-dogrulama'); // Paket E: doğrulama bölümü <details> içinde; yalnız aç adımı
     await s.bekle(`gorunur(q('#sb-dogrulama')) && qa('.sd-soru').length>0`, { ms: 8000, ad: 'doğrulama ekranı' });
     await tara(s, ['#soru-banka'], E);
 

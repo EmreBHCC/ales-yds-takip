@@ -15,7 +15,7 @@
 // VARSAYIM: Cevap yükleme #sbc-test (en yeni üstte) + #sbc-metin + #sbc-uygula; sonuç #sbc-sonuc "N doğru ... N yanlış ... N boş ... puan". İkinci yükleme "güncellendi" der ve soruKayit
 //           'sb-'+testId kaydı TEK kalır (soru sayısı üzerine yazılır). YDS puanı sayfadaki Logic.ydsPuan ile hesaplanır (kapı kendi formülünü yazmaz).
 import fx from './havuz-fixture.js';
-import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, durumYukle, normMetin, soruHazirBekle, soruIceAktar, depoOku, tikla, alanDoldur, sleep } from './chrome-yardimci.mjs';
+import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, durumYukle, normMetin, soruHazirBekle, soruIceAktar, depoOku, tikla, alanDoldur, detayAc, sleep } from './chrome-yardimci.mjs';
 import { SAYFA_G, SAYFA_Y, sentetikDeneme, metinPdfUret, cevapHarfi } from './soru-pdf-uret.mjs';
 
 const K = kontrolYarat('QB3 cümle: PDF seç → sayfa seç → çıkar → onayla → Soru modu → Ayrıldım → test PDF → cevap yükle → sonuç');
@@ -51,6 +51,7 @@ await K.calistir(async () => {
   K.ok('dışarıda bırakılan son sayfanın soruları bankaya girmedi', bu.length === BULUNAN && pdf.sayfaSorulari[N - 1].every(n => !bu.some(x => x.no === n)), bu.length);
 
   // ---- "kontrol edip onayla" ----
+  await detayAc(s, '#sb-dogrulama'); // Paket E: doğrulama bölümü <details> içinde; yalnız aç adımı
   K.ok('doğrulama ekranı açık', await s.calistir(`return gorunur(q('#sb-dogrulama'))`));
   const anahtar = Array.from({ length: 80 }, (_, i) => (i + 1) + '-' + cevapHarfi(i + 1)).join(' ');
   await alanDoldur(s, '#sb-anahtar', anahtar);

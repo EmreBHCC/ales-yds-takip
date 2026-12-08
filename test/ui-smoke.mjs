@@ -72,7 +72,7 @@ async function ekran(ad, genislik, tema) {
 const Y = `
 const q=(s,k=document)=>k.querySelector(s);
 const qa=(s,k=document)=>[...k.querySelectorAll(s)];
-const alanBul=(et)=>{const l=qa('label').find(x=>x.textContent.trim()===et);return l&&l.nextElementSibling;};
+const alanBul=(et)=>{const l=qa('label').find(x=>x.textContent.trim()===et);const e=l&&l.nextElementSibling;for(let p=e&&e.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS'&&!p.open)p.open=true;}return e;};/* Paket E: katlı <details> içindeki alan önce açılır (yalnız aç adımı) */
 const yaz=(et,v)=>{const e=alanBul(et);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};
 const gonder=(dugme)=>{const b=qa('button').find(x=>x.textContent.trim()===dugme);b.closest('form').requestSubmit();};
 const tikla=(metin)=>qa('button').find(x=>x.textContent.trim()===metin).click();

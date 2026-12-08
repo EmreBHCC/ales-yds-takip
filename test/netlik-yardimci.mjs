@@ -37,7 +37,7 @@ export async function git(o, hash) {
   await sleep(350);
 }
 /* Görünür metin (kapalı details içeriği hariç), boşluklar sadeleşmiş. */
-export const gorunurMetin = (s, secici) => s.calistir(NF.ARAC + `const e=q(${JSON.stringify(secici)}); if(!e) return null; return qa('*',e).filter(x=>x.children.length===0&&gor(x)).map(x=>norm(x.textContent)).filter(Boolean).join(' | ');`);
+export const gorunurMetin = (s, secici) => s.calistir(NF.ARAC + `const e=q(${JSON.stringify(secici)}); if(!e) return null; return norm(e.innerText);`); // innerText: kapalı <details> içeriği ve gizli öğeler dışarıda kalır; satır içi <strong> sayıyı bölmez
 export const gorunurMu = (s, secici) => s.calistir(NF.ARAC + `return gor(q(${JSON.stringify(secici)}));`);
 /* Metne göre görünür düğme/bağlantı/özet: gerçek dokunuş için geçici işaret koyar. */
 export async function metinleDokun(s, kok, metin, o = {}) {

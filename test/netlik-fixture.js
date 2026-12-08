@@ -150,6 +150,8 @@ async function testCoz(s, Y, url, o) {
   await s.git(url + 'index.html#soru');
   await s.bekle(`window.__soru && window.__soru.ctx && q('#sbf-kip') && q('#sb-test-baslat')`, { ms: 10000, ad: 'Soru çöz formu (#sbf-kip, #sb-test-baslat) ve banka kancası' });
   await s.calistir(`await window.__soru.hazir; return true;`);
+  // yeni karar ekranında "Test çöz" kartı (#sc-test) formu açar; eski ekranda kart yok, form hep görünür
+  if (await s.calistir(`const k=q('#sc-test'); return !!k && !gorunur(q('#sb-test-baslat'));`)) { await Y.tikla(s, '#sc-test'); await new Promise((r) => setTimeout(r, 250)); }
   if (o.sinavId) {
     await s.bekle(`q('#sbf-sinav option[value=${JSON.stringify(o.sinavId)}]')`, { ms: 8000, ad: '#sbf-sinav seçenekleri' });
     await Y.alanDoldur(s, '#sbf-sinav', o.sinavId);

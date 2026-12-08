@@ -17,6 +17,9 @@
 //   QB kapıları ağır (OCR, 2.400 soruluk banka): zamanAsimiMs uzatıldı. Koşucuda bu kapı kodları eklendi; eski kapı kodları ve sayıları aynıdır.
 // Arayüz A+B (dal arayuz-ab): K1-K5 mantık (node --test), KB1-KB4 gerçek Chrome (CDP), KB5 çevrimdışı (B3/HB4/QB6 + sw.js sürümü), K0 eski 49 kapı + birim testler + ui-smoke + hedefler-ab dondurma.
 //   --sadece K0 ve --sadece KB5 dayandıkları eski kapıları da koşar. Yeni kapı kodları eklendi; eski kodlar ve sayıları aynıdır.
+// Netlik ve bağlar (dal netlik-baglar, Paket E): N1-N6 mantık (node --test; dosyalar test/gate-n*.test.js), NB1-NB7 gerçek Chrome (CDP, her kapı kendi sunucu ve tarayıcısını açıp kapatır), NB8 çevrimdışı (sw.js sürümü + B3, HB4, QB6),
+//   E0 eski 60 kapı (H9, Q11 hariç) PASS + birim testler + ui-smoke 40/40 + hedefler-e dondurma. Sözleşme: goal-prompt-e bölüm 9-10; IMPLEMENTATION.md "Netlik ve bağlar (Paket E)".
+//   --sadece E0 ve --sadece NB8 dayandıkları kapıları da koşar. Yeni kapı kodları eklendi; eski kodlar ve sayıları aynıdır, K0 DEĞİŞMEDİ.
 // Durumlar: PASS | FAIL | KESİLDİ. SKIP yoktur: koşamayan kapı FAIL'dir (zaman aşımı, dosya yok, çökme).
 // KESİLDİ yalnız reports/kesilenler.json içinde {"B3": "gerekçe"} biçiminde ilan edilmiş kod için; o kapı koşulmaz,
 //   raporda ayrı sütunda gerekçesiyle görünür ve FAIL sayılmaz. Varsayılan: boş. Tanınmayan kod ilan edilirse FAIL.
@@ -26,6 +29,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAPOR = path.join(KOK, 'reports');
@@ -155,6 +159,33 @@ function dogrulaKB5(r, sonuclar) {
   if (eksik.length) return { gecti: false, neden: 'PASS olmayan çevrimdışı kapı: ' + eksik.join(', ') };
   return { gecti: true, neden: 'sw.js sürümü güncel + B3, HB4, QB6 PASS' };
 }
+/* ---- Netlik ve bağlar (dal netlik-baglar, Paket E): N1-N6, NB1-NB8, E0. ESKI_60 sabittir (ESKI_49 + K0-K5 + KB1-KB5): kapı silinmez, sayı azalmaz. */
+const ESKI_60 = ESKI_49.concat(['K0', 'K1', 'K2', 'K3', 'K4', 'K5', 'KB1', 'KB2', 'KB3', 'KB4', 'KB5']);
+const E0_KONTROL = ESKI_60.filter(kod => !K0_BILINEN_FAIL.includes(kod) && kod !== 'H10'); // H9, Q11 bilinen FAIL; H10 türetilmiş (eski 16 kapıdan zaten kapsanır)
+const NF = createRequire(import.meta.url)('./netlik-fixture.js');
+/* test/hedefler-e.json denetimi netlik-fixture.js'te (NB6 ile ORTAK): git'te izlenir ve temiz, değerler sözleşmeyle aynı, son değişiklik commit'i bu daldaki İLK ürün-kodu commit'inden ve ilk N*/NB*/E0 kanıtından ESKİ. */
+function dogrulaE0(r, sonuclar) {
+  if (r[0].zamanAsimi || r[1].zamanAsimi) return { gecti: false, neden: 'zaman aşımı' };
+  const kayip = ESKI_60.filter(kod => !KAPILAR.some(k => k.kod === kod));
+  if (kayip.length || ESKI_60.length !== 60) return { gecti: false, neden: 'eski kapı koşucudan silinmiş: ' + (kayip.join(', ') || 'sayı ' + ESKI_60.length) };
+  const durumu = (kod) => { const x = sonuclar.find(y => y.kod === kod); return x ? x.durum : 'koşulmadı'; };
+  const eksik = E0_KONTROL.filter(kod => durumu(kod) !== 'PASS').map(kod => kod + ' ' + durumu(kod));
+  if (eksik.length) return { gecti: false, neden: 'PASS olmayan eski kapı (' + eksik.length + '): ' + eksik.join(', ') };
+  const t = tapOzet(r[0].cikti);
+  if (r[0].kod !== 0 || t.fail !== 0 || t.pass < 29) return { gecti: false, neden: `birim testler: çıkış ${r[0].kod}, pass=${t.pass} fail=${t.fail} (beklenen ≥29, 0)` };
+  const okSay = (r[1].cikti.match(/^ok\s/gm) || []).length;
+  const failSay = (r[1].cikti.match(/^(FAIL|İSTİSNA)/gm) || []).length;
+  const toplam = r[1].cikti.match(/^(\d+)\/(\d+) geçti/m);
+  if (r[1].kod !== 0 || failSay > 0 || okSay !== 40 || !toplam || +toplam[1] !== 40 || +toplam[2] !== 40) return { gecti: false, neden: `ui-smoke: çıkış ${r[1].kod}, ok ${okSay}, ${failSay} FAIL/İSTİSNA, özet ${toplam ? toplam[0] : 'yok'} (beklenen 40/40)` };
+  const h = NF.hedefDondurmaDenetimi();
+  const ham = 'HEDEF DONDURMA DENETİMİ (hedefler-e): ' + (h.gecti ? 'PASS' : 'FAIL') + ' — ' + h.neden + '\n' + h.satir.join('\n');
+  if (!h.gecti) return { gecti: false, neden: 'hedef dondurma: ' + h.neden, ham };
+  return { gecti: true, neden: `${E0_KONTROL.length} eski kapı PASS (H9, Q11 bilinen FAIL hariç) + ${t.pass} birim test + ui-smoke 40/40 + hedef dondurma (${h.neden})`, ham };
+}
+function dogrulaNB8(r, sonuclar) {
+  const v = dogrulaKB5(r, sonuclar);
+  return v.gecti ? { gecti: true, neden: 'netlik: sw.js sürümü güncel + B3, HB4, QB6 PASS' } : v;
+}
 const KAPILAR = [
   { kod: 'A1', ad: 'anlık kayıt', komutlar: [nodeTest('test/gate-a1-anlik-kayit.test.js')], dogrula: dogrulaTest },
   { kod: 'A2', ad: 'kuyruk', komutlar: [nodeTest('test/gate-a2-kuyruk.test.js')], dogrula: dogrulaTest },
@@ -232,7 +263,23 @@ const KAPILAR = [
   { kod: 'KB4', ad: 'arayüz: seri vitrini (dinlenme günün, Toplam N gün)', komutlar: [[process.execPath, ['test/gate-kb4-seri.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'KB5', ad: 'arayüz: çevrimdışı (sw.js sürümü güncel + B3, HB4, QB6)', gerektiren: ['B3', 'HB4', 'QB6'], komutlar: [[process.execPath, ['test/surum-guncelle.mjs', '--kontrol']]], dogrula: dogrulaKB5 },
   { kod: 'K0', ad: 'regresyon: eski 49 kapı (H9, Q11 hariç) PASS + birim testler + ui-smoke 40/40 + hedefler-ab dondurma', gerektiren: K0_KONTROL,
-    komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]], dogrula: dogrulaK0 }
+    komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]], dogrula: dogrulaK0 },
+  { kod: 'N1', ad: 'netlik: testten deneme (testtenDeneme, denemeyeEkle; aynı test iki kez eklenmez)', komutlar: [nodeTest('test/gate-n1-test-deneme.test.js')], dogrula: dogrulaTest },
+  { kod: 'N2', ad: 'netlik: hata özeti (hataOzet: konu×alan, açık sayısı, sıra, bozuk kayıt)', komutlar: [nodeTest('test/gate-n2-hata-ozet.test.js')], dogrula: dogrulaTest },
+  { kod: 'N3', ad: 'netlik: deneme sonucu (denemeSonuc: değer, önceki, fark, son 3, hedefe kalan)', komutlar: [nodeTest('test/gate-n3-deneme-sonuc.test.js')], dogrula: dogrulaTest },
+  { kod: 'N4', ad: 'netlik: deneme önerisi (denemeOnerisi, DENEME_ARALIK_GUN tek yerde)', komutlar: [nodeTest('test/gate-n4-oneri.test.js')], dogrula: dogrulaTest },
+  { kod: 'N5', ad: 'netlik: rota çözücü (hashCoz, app.js onu kullanır)', komutlar: [nodeTest('test/gate-n5-hash.test.js')], dogrula: dogrulaTest },
+  { kod: 'N6', ad: 'netlik: ceza yokluğu, saflık, kaçış yolları (kaynak taraması)', komutlar: [nodeTest('test/gate-n6-ceza-yok.test.js')], dogrula: dogrulaTest },
+  { kod: 'NB1', ad: 'netlik: testten sonuç akışı (tek deneme kaydı, tekrar yok, hata ekle, bağlar)', komutlar: [[process.execPath, ['test/gate-nb1-test-akis.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB2', ad: 'netlik: Deneme ekranı (sıradaki adım, sonuç kartı, hataya bağ, söz kapısı)', komutlar: [[process.execPath, ['test/gate-nb2-deneme-akis.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB3', ad: 'netlik: Hata defteri (Şimdi kartı, konu satırları, konudan çöz, tekrar çöz, süzgeç)', komutlar: [[process.execPath, ['test/gate-nb3-hata-akis.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB4', ad: 'netlik: Soru çöz karar ekranı (üç kart, katlı bölümler, 48 px, kontrast)', komutlar: [[process.execPath, ['test/gate-nb4-soru-ekran.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB5', ad: 'netlik: Deneme ve Hata ilk ekranı, bozuk kayıt, ui-smoke 40/40', komutlar: [[process.execPath, ['test/gate-nb5-deneme-hata-ekran.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB6', ad: 'netlik: belge yüksekliği tavanları (hedefler-e) + dondurma', komutlar: [[process.execPath, ['test/gate-nb6-yukseklik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB7', ad: 'netlik: rota ve bağlar (Konular rozeti, parametreli adresler, geri)', komutlar: [[process.execPath, ['test/gate-nb7-rota.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'NB8', ad: 'netlik: çevrimdışı (sw.js sürümü güncel + B3, HB4, QB6)', gerektiren: ['B3', 'HB4', 'QB6'], komutlar: [[process.execPath, ['test/surum-guncelle.mjs', '--kontrol']]], dogrula: dogrulaNB8 },
+  { kod: 'E0', ad: 'regresyon: eski 60 kapı (H9, Q11 hariç) PASS + birim testler + ui-smoke 40/40 + hedefler-e dondurma', gerektiren: E0_KONTROL,
+    komutlar: [[process.execPath, [...TAP, 'test/logic.test.js', 'test/v2.test.js', 'test/rpg.test.js']], [process.execPath, ['test/ui-smoke.mjs']]], dogrula: dogrulaE0 }
 ];
 
 function agacOldur(pid) {
@@ -287,7 +334,7 @@ const h10 = KAPILAR.find(k => k.turetilen);
 const q11 = KAPILAR.find(k => k.regresyon);
 const gerekenler = new Set(secilen && h10 && secilen.includes(h10.kod) ? h10.turetilen : []); // H10 seçildiyse eski 16 kapı da koşar
 if (secilen && q11 && secilen.includes(q11.kod)) q11.regresyon.filter(kod => kod !== 'H10').forEach(kod => gerekenler.add(kod)); // Q11 seçildiyse eski 30 kapı da koşar
-KAPILAR.filter(k => k.gerektiren && secilen && secilen.includes(k.kod)).forEach(k => k.gerektiren.forEach(kod => gerekenler.add(kod))); // KB5/K0 seçildiyse dayandığı kapılar da koşar
+KAPILAR.filter(k => k.gerektiren && secilen && secilen.includes(k.kod)).forEach(k => k.gerektiren.forEach(kod => gerekenler.add(kod))); // KB5/K0/NB8/E0 seçildiyse dayandığı kapılar da koşar
 for (const k of KAPILAR) {
   if (k.turetilen) continue; // türetilen kapı (H10) döngü sonunda sonuçlardan hesaplanır
   if (secilen && !secilen.includes(k.kod) && !gerekenler.has(k.kod)) continue;

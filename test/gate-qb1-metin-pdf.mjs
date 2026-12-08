@@ -13,7 +13,7 @@
 // VARSAYIM: Aynı dosya adı/boyut/sonDegisiklik = aynı imza (sözleşme); ikinci içe aktarma için dosya farklı adla kopyalanır ki yeni sınav sayılsın.
 // VARSAYIM: Şifreli PDF vitrini yalnız sistemde qpdf/pikepdf varsa sınanır; yoksa "sınanmadı" yazılır (FAIL değildir).
 import fx from './havuz-fixture.js';
-import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, durumYukle, normMetin, hedefOku, soruHazirBekle, soruIceAktar, depoOku, tikla, alanDoldur, sleep } from './chrome-yardimci.mjs';
+import { sunucuBaslat, tarayiciBaslat, kontrolYarat, tohumDurum, durumYukle, normMetin, hedefOku, soruHazirBekle, soruIceAktar, depoOku, tikla, alanDoldur, detayAc, sleep } from './chrome-yardimci.mjs';
 import { SAYFA_G, SAYFA_Y, sentetikDeneme, metinPdfUret, pdfHamOzet, dosyaKopyala, sifreliPdfUret, sikEslesmeOrani } from './soru-pdf-uret.mjs';
 
 const K = kontrolYarat('QB1 metin katmanlı PDF: 80/80, 3 paragraf, rapor, doğrulama, taslak, kapat-aç, sayfa seçici');
@@ -40,6 +40,7 @@ await K.calistir(async () => {
   catch (e) { K.dur('Soru çöz sekmesinde Soru bankası bölümü var', 'Soru bankası arayüzü henüz yok: ' + e.message); }
   try { await soruHazirBekle(s); } catch (e) { K.dur('window.__soru kancası hazır', e.message); }
   K.ok('#sb-ozet bankanın boş olduğunu söyler (0 soru)', /^0 soru/.test(normMetin(await s.calistir(`return q('#sb-ozet').textContent`))), await s.calistir(`return q('#sb-ozet').textContent`));
+  await detayAc(s, '#sb-dosya-sec'); // Paket E: İçe aktar bölümü <details> içinde (katlı); yalnız aç adımı
   const girdi = await s.calistir(`const i=q('#sb-dosya'); return {tur:i.type, accept:i.accept, coklu:i.multiple, gizli:i.hidden, sec:gorunur(q('#sb-dosya-sec'))};`);
   K.ok('#sb-dosya gizli dosya girdisi (pdf kabul eder), #sb-dosya-sec görünür düğme', girdi.tur === 'file' && /pdf/.test(girdi.accept) && girdi.sec, girdi);
 
@@ -51,6 +52,7 @@ await K.calistir(async () => {
   K.ok(`sayfa seçici: PDF'in ${pdf.sayfaSayisi} sayfası küçük resimle, hepsi varsayılan seçili`, kucuk.n === pdf.sayfaSayisi && kucuk.secili === pdf.sayfaSayisi, kucuk);
   K.ok('#sb-rapor "80/80 soru bulundu" der (eksik/çift/şık uyarısı yok)', /^80\/80 soru bulundu\.?$/.test(rapor), rapor);
   K.ok('#sb-rapor role=status', await s.calistir(`return q('#sb-rapor').getAttribute('role')==='status'`));
+  await detayAc(s, '#sb-dogrulama'); // Paket E: doğrulama bölümü <details> içinde; yalnız aç adımı
   K.ok('doğrulama ekranı (#sb-dogrulama) kendiliğinden açıldı', await s.calistir(`return gorunur(q('#sb-dogrulama'))`));
 
   // ---- 2) depodaki sonuç ----

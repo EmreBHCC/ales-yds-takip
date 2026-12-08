@@ -1057,3 +1057,48 @@ Komut: `node test/gates.mjs`. Tarih: 2026-12-08. Dal `arayuz-ab` (`gece-2026-12-
 - Paket C (karne, bozuk `denemeler` kaydı) ve D (soru bankası/hata defteri) yapılmadı; sıradaki iş C.
 
 Emre'nin çalıştıracağı iki komut (şef çalıştırmadı): `git checkout main && git merge arayuz-ab` ve `git push`.
+
+
+## Netlik ve bağlar (Paket E)
+
+Sözleşme: `goal-prompt-e.txt` (vault, `🏰 300-Projects/ales-yds-takip/`). Dal `netlik-baglar` (main `b236af1`'den). Kapıları kodu yazanlardan önce test yazarı yazdı; kod ajanları test dosyalarına dokunmaz.
+
+### Kapılar
+- Mantık (node --test): N1 testtenDeneme/denemeyeEkle, N2 hataOzet, N3 denemeSonuc, N4 denemeOnerisi + `DENEME_ARALIK_GUN` tek yerde, N5 hashCoz + app.js kullanımı, N6 ceza yokluğu/saflık/kaçış yolları (kaynak taraması).
+- Gerçek Chrome (CDP, her kapı kendi sunucu ve tarayıcısını açıp kapatır): NB1 testten akış, NB2 Deneme, NB3 Hata defteri, NB4 Soru çöz karar ekranı, NB5 Deneme/Hata ilk ekran + ui-smoke 40/40, NB6 yükseklik tavanları (`test/hedefler-e.json`), NB7 rota ve bağlar.
+- NB8: kendi dosyası yok; `gerektiren` kapı (KB5 gibi): `node test/surum-guncelle.mjs --kontrol` + B3, HB4, QB6 PASS. Yeni dosya eklenirse sw.js sürümü `node test/surum-guncelle.mjs` ile güncellenmelidir.
+- **E0 (regresyon kapısı)**: eski 60 kapı (ESKI_49 + K0-K5 + KB1-KB5; H9 ve Q11 bilinen FAIL hariç) PASS + `node --test test/logic.test.js test/v2.test.js test/rpg.test.js` (>= 29) + `node test/ui-smoke.mjs` 40/40 + hedefler-e dondurma denetimi. K0 değişmedi.
+- Ortak dosyalar: `test/netlik-fixture.js` (veri, yamalar, dondurma denetimi), `test/netlik-yardimci.mjs` (Chrome akış yardımcıları), `test/hedefler-e.json` (İLK commit; tavanlar sözleşmeden, `taban` bilgi için ölçüm: Soru çöz boş 3763, dolu 4331, Deneme 1899, Hata 2563 px).
+- Kod ajanları için ek şart: UI, `Logic.denemeSonuc/denemeOnerisi/hataOzet/testtenDeneme` işlevlerini çizim anında `L.<ad>()` ile çağırmalı (modül yüklenirken önbelleğe alınmaz); söz kapısı bu yüzden çalışır.
+
+### Güncellenen eski testler
+Yalnız "önce ilgili `<details>`'i aç" adımı eklendi; beklenti gevşetilmedi, kapı silinmedi. `chrome-yardimci.mjs`'e yalnız `detayAc(sayfa, secici)` eklendi.
+
+| Test | Eski beklenti | Yeni beklenti | Gerekçe |
+| --- | --- | --- | --- |
+| gate-qb1 "#sb-dosya gizli dosya girdisi, #sb-dosya-sec görünür düğme" | `#sb-dosya-sec` açılışta görünür | önce `detayAc(s, '#sb-dosya-sec')`, sonra aynı görünürlük beklentisi | İçe aktar bölümü Paket E'de `<details>` içinde, varsayılan kapalı |
+| gate-qb1 "doğrulama ekranı (#sb-dogrulama) kendiliğinden açıldı" | `#sb-dogrulama` içe aktarmadan sonra görünür | önce `detayAc(s, '#sb-dogrulama')`, sonra aynı beklenti | Doğrulama bölümü `<details>` içinde |
+| gate-qb3 "doğrulama ekranı açık" | aynı | aynı adım | aynı |
+| gate-qb5 doğrulama ekranı bekleme (`.sb-sinav .sb-dogrula` sonrası) | `gorunur(#sb-dogrulama)` beklenir | tıklamadan sonra `detayAc(s, '#sb-dogrulama')`, sonra aynı bekleme | aynı |
+| ui-smoke `alanBul` | etiketten alanı bulur | bulduğu alanın kapalı `<details>` atalarını açar (bugün etkisiz) | Deneme ve Hata formları katlanınca ui-smoke akışları (ekle, doğrulama hatası, XSS kaçışı) aynen çalışmalı; 40/40 beklentisi aynı |
+
+qb2, qb4, qb6, qb7 ve vitrin-soru değişmedi: `tikla` gerçek dokunuş olmazsa JS tıklamasına düşer ve alan doldurma JS ile olur; görünürlük sınayan yer yok. Katlı bölümlerin gerçek dokunuşla açılması NB4'te sınanır.
+
+### Söz kapısı sınaması
+"Ekrandaki her sayı fonksiyon çıktısından gelir" kuralı kaynak taramasıyla değil, çalışma anında sınanır: sayfa yüklendikten sonra `Logic.denemeSonuc` (+100), `Logic.denemeOnerisi` (gun/kalan +40), `Logic.hataOzet` (acik +100) ve `Logic.testtenDeneme` (not = KAPI-IZI-NB1) sarılır ve ekran yeniden çizilir; ekran kaymış sayıyı göstermiyorsa (ör. "103 açık", "43 gün önce", 150) kapı FAIL olur.
+Kırarak deneme (geçici betik, repoya girmedi): iki küçük sahte sayfa, biri `Logic.denemeOnerisi()` çıktısını çizer, öbürü "Son deneme 3 gün önce, sıradaki ~4 gün sonra" metnini sabit yazar. Yama sonrası dürüst sayfa "Son deneme 43 gün önce, sıradaki ~44 gün sonra" gösterdi ve kapı koşulu (`/43 gün önce/` ve `/~44 gün sonra/`) geçti; hileli sayfa sabit "3 gün" gösterdi ve koşul FAIL oldu. Gerçek ekranlarda bu sınama ürün kodu yazılana dek koşturulamadı.
+
+### Açık noktalar
+Sözleşmede belirsiz olup kapıda "en makul okuma" seçilen yerler; yanlışsa test yazarına bildirilir, kapı silinmez:
+1. `denemeSonuc.onceki` sayı ya da kayıt olabilir (kapı ikisini kabul eder); `son3Ort` d dahil, aynı sınavın en çok son 3 denemesi (sıra: tarih, eşitse id); d'den sonraki kayıtlar girmez; `hedefFark = hedef - deger` (aşılınca 0 ya da negatif kabul); ALES-sözel için `hedefFark` null.
+2. `denemeOnerisi`: deneme yokken `sonTarih/gun` boş (null ya da yok); zamanı geldiğinde `kalan <= 0`; sınırlar 6 gün = bekle, 7 gün = zamani-geldi.
+3. `hataOzet`: `alan` = kaydın `sinav` alanı; `son` = satırdaki en yeni tarih; `nedenler` nesne ya da dizi olabilir, toplamı `acik` ya da `toplam`; konu eşleşmesi tam metin, kırpılmış, büyük/küçük harf duyarsız; boş konu "Konu belirtilmemiş".
+4. `hashCoz`: boş/bilinmeyen hash için `rota` değeri serbest, yalnız `sekme === 'bugun'` aranır; bozuk %-kodlamada parametre atlanabilir.
+5. `testtenDeneme`: `not` en çok 200 karakter; test türü sınavın türünden (S1 ales-sayisal, S2 yds fixture'da).
+6. NB1: `#st-deneme-ekle` ilk dokunuştan sonra da DOM'da ve dokunulabilir kalır ("Zaten kayıtlı" yazar); `#st-deneme-gor` sonrası `#deneme-sonuc` görünür.
+7. NB3: "Bu konudan çöz" `#soru?konu=<konu>` açar ve `#sbf-konu` değeri konuyla (büyük/küçük harf duyarsız) aynıdır; banka konusu ile hata konusu eşleşmesi tam metin; `.hata-tekrar-coz` düğmesi sbh- kayıtlarının satırında (3 tane: `sbh-S1:6`, `sbh-S1:10`, bankada olmayan `sbh-S9:3`); kayıtlar listesi varsayılan görünür; süzgeci kaldıran düğmenin metni `×`.
+8. NB4: boş bankada "Soru ekle" görünür bir düğme/bağlantı metnidir; dokunma ve kontrast taraması yalnız yeni öğelerdir (`#sc-*` kartları, `#sd-*` özetleri). `#sd-ekle` içinde `#sb-dosya-sec`, `#sd-kagit` içinde Soru kronometresi ve "Süresiz ekle" ("Soruları ekle" düğmesi, "Soru sayısı" etiketi), `#sd-paket` içinde `#sb-paket-resim` bulunur.
+9. NB5: dokunma taraması `#deneme-adim`, `#hata-adim`, `#hata-konular` içindeki düğme/bağlantılar ve iki `*-ekle-detay` özetidir.
+10. NB7: Konular satırında `.konu-hata-rozet` metni "N açık hata"; `#soru-pdf` ekranı `#pdf-sayfa` taşır.
+11. Eski QB kapılarında `#sb-dogrulama` açılışı için `detayAc` eklendi: ürün doğrulamayı kendiliğinden açıyorsa adım etkisizdir; açmıyorsa kullanıcı da özetine dokunur (sözleşme: bölüm `<details>` içinde).
+12. Gerçek ürün kodu yokken NB kapıları yalnız mevcut sayfalara ve küçük sahte sayfaya karşı denendi; ürün yazıldıktan sonra zayıf noktaları (yukarıdaki varsayımlar) ilk koşuda ortaya çıkabilir.
