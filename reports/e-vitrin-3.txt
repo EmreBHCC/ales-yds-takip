@@ -1,0 +1,12 @@
+VİTRİN 3 · saat taklidi 2026-12-08 · gerçek headless Chrome (CDP) · sentetik veri · 2026-12-08T12:31:08.670Z
+boş durum #deneme-adim: İlk denemen baz çizgin Bu ilk nokta, sonraki denemelerin kıyas noktası olur. Test çöz Sonucu gir · form açık: true · ilk ekran: {"adim":1,"ana":1,"anaMetin":["Kaydet"],"adimMetin":["İlk denemen baz çizginBu ilk nokta, sonraki denemelerin kıya"],"tasma":[390,390,390]}
+YDS 80/46 sonrası #deneme-sonuc: Son kayıt · YDS · 5 Ara 2026 57,5 puan (E) Bu, YDS için ilk kayıt: sonrakiler bununla kıyaslanır. Son 3 deneme ortalaması: 57,5 puan Hedefe kalan: 22,5 puan · form kapalı: true
+   #deneme-adim: Son deneme 3 gün önce, sıradaki ~4 gün sonra İstersen şimdi bir test çöz, istersen kâğıt denemenin sonucunu gir. Test çöz Sonucu gir
+ALES 50 soru 30 D 8 Y sonrası #deneme-sonuc: Son kayıt · ALES-S · 7 Ara 2026 28 net Bu, ALES-S için ilk kayıt: sonrakiler bununla kıyaslanır. Son 3 deneme ortalaması: 28 net Hedefe kalan: 12 net Yanlışlarını hata defterine ekle
+   #deneme-hataya görünür: true
+"Yanlışlarını hata defterine ekle" -> #hata?ekle=1&alan=ales&tarih=2026-12-07 · #hata-ekle-detay açık: true · Alan = ales · Tarih = 2026-12-07
+son deneme yok -> #deneme-adim: İlk denemen baz çizgin Bu ilk nokta, sonraki denemelerin kıyas noktası olur. Test çöz Sonucu gir
+son deneme 3 gün önce -> #deneme-adim: Son deneme 3 gün önce, sıradaki ~4 gün sonra İstersen şimdi bir test çöz, istersen kâğıt denemenin sonucunu gir. Test çöz Sonucu gir
+son deneme 7 gün önce -> #deneme-adim: Son denemenin üstünden 7 gün oldu İstersen şimdi bir test çöz, istersen kâğıt denemenin sonucunu gir. Test çöz Sonucu gir
+son deneme 12 gün önce -> #deneme-adim: Son denemenin üstünden 12 gün oldu İstersen şimdi bir test çöz, istersen kâğıt denemenin sonucunu gir. Test çöz Sonucu gir
+konsol hataları: []

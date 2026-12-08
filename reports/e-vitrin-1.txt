@@ -1,0 +1,29 @@
+VİTRİN 1 · saat taklidi 2026-12-08 · gerçek headless Chrome (CDP) · sentetik veri · 2026-12-08T12:30:18.317Z
+
+== 390x844 BOŞ banka
+ilk ekran: {"adim":1,"ana":1,"anaMetin":["Soru ekle (PDF ya da resim)"],"adimMetin":["Önce soru bankanı kurBir deneme PDF’i ya da resmi ekle; soru"],"tasma":[390,390,390]}
+karar kartı metni: Önce soru bankanı kur Bir deneme PDF’i ya da resmi ekle; sorular cihazında okunur, dışarı çıkmaz. Soru ekle (PDF ya da resim)
+belge yüksekliği: 862 yatay taşma (scrollWidth/innerWidth): [ 390, 390 ]
+"Soru ekle" dokunuşu sonrası #sd-ekle açık: true · #sb-dosya-sec görünür: true
+
+== 390x844 DOLU banka (3 sınav x 80 soru, onaylı)
+ilk ekran: {"adim":1,"ana":1,"anaMetin":["Hızlı çözTek tek, süresiz; boşluk için"],"adimMetin":["Ne yapmak istiyorsun?240 soru bankada.Hızlı çözTek tek, süre"],"tasma":[390,390,390]}
+karar kartı metni: Ne yapmak istiyorsun? 240 soru bankada. Hızlı çöz Tek tek, süresiz; boşluk için Test çöz Süreli test ya da kart kart Kâğıttan girdim Çözdüğün soru sayısını yaz
+belge yüksekliği: 1076
+#sc-hizli dokunuşu -> hash #soru-modu · #sm-soru: Sentetik soru 21: sentetik govde cumlesi 21 icin p
+#sc-test dokunuşu -> #sd-test açık: true · #sbf-kip görünür: true · #sb-test-baslat görünür: true
+#sc-kagit dokunuşu -> #sd-kagit açık: true · metin: Kâğıttan girdim Soru kronometresi Alan ALES YDS / İngilizce Konu 00:00 Soruyu başlat Çözül
+
+== 360x640 BOŞ banka
+ilk ekran: {"adim":1,"ana":1,"anaMetin":["Soru ekle (PDF ya da resim)"],"adimMetin":["Önce soru bankanı kurBir deneme PDF’i ya da resmi ekle; soru"],"tasma":[360,360,360]}
+karar kartı metni: Önce soru bankanı kur Bir deneme PDF’i ya da resmi ekle; sorular cihazında okunur, dışarı çıkmaz. Soru ekle (PDF ya da resim)
+belge yüksekliği: 862 yatay taşma (scrollWidth/innerWidth): [ 360, 360 ]
+"Soru ekle" dokunuşu sonrası #sd-ekle açık: true · #sb-dosya-sec görünür: true
+
+== 360x640 DOLU banka (3 sınav x 80 soru, onaylı)
+ilk ekran: {"adim":1,"ana":1,"anaMetin":["Hızlı çözTek tek, süresiz; boşluk için"],"adimMetin":["Ne yapmak istiyorsun?240 soru bankada.Hızlı çözTek tek, süre"],"tasma":[360,360,360]}
+karar kartı metni: Ne yapmak istiyorsun? 240 soru bankada. Hızlı çöz Tek tek, süresiz; boşluk için Test çöz Süreli test ya da kart kart Kâğıttan girdim Çözdüğün soru sayısını yaz
+belge yüksekliği: 1076
+#sc-hizli dokunuşu -> hash #soru-modu · #sm-soru: Sentetik soru 51: sentetik govde cumlesi 51 icin p
+#sc-test dokunuşu -> #sd-test açık: true · #sbf-kip görünür: true · #sb-test-baslat görünür: true
+#sc-kagit dokunuşu -> #sd-kagit açık: true · metin: Kâğıttan girdim Soru kronometresi Alan ALES YDS / İngilizce Konu 00:00 Soruyu başlat Çözül

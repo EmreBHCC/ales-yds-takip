@@ -1,0 +1,13 @@
+VİTRİN 2 · saat taklidi 2026-12-08 · gerçek headless Chrome (CDP) · sentetik veri · 2026-12-08T12:30:46.793Z
+1) 20 soruluk sentetik test çözüldü: 12 doğru, 6 yanlış, 2 boş; test T-7343
+   sonuç ekranı: Sonuç 12 doğru · 6 yanlış · 2 boş YDS puanı 60
+2) "Deneme olarak kaydet": durum.deneme 0 -> 1 {"id":"sb-T-7343","sinav":"yds","soru":20,"dogru":12,"yanlis":0,"tarih":"2026-12-08","not":"Soru bankası testi, 2 boş","guncel":1796720403670}
+   ikinci dokunuş: durum.deneme 1 · mesaj: Zaten kayıtlı.
+3) "Yanlışları hata defterine ekle": durum.hata 0 -> 6 · ilk kayıt: {"id":"sbh-S1:13","tarih":"2026-12-08","sinav":"yds","konu":"Tenses","neden":"Bilgi eksiği","not":"Sentetik sinav 1 #13","cozuldu":false,"guncel":1796720404568}
+4) "Denemelerde gör" -> #deneme?son=sb-T-7343 · #deneme-sonuc: Son kayıt · YDS · 8 Ara 2026 60 puan (D) Bu, YDS için ilk kayıt: sonrakiler bununla kıyaslanır. Son 3 deneme ortalaması: 60 puan Hedefe kalan: 20 puan · grafik noktası: 1
+   #deneme-adim: Son deneme 0 gün önce, sıradaki ~7 gün sonra İstersen şimdi bir test çöz, istersen kâğıt denemenin sonucunu gir. Test çöz Sonucu gir
+5) #hata "Şimdi" kartı: 6 açık hata · en çok Prepositions (2) Bu konudan çöz
+   konu satırları: Prepositions YDS 2 açık · Bilgi eksiği 2 Bu konudan çöz Kayıtları göster Relative clauses YDS 2 açık · Bilgi eksiği 2 Bu konudan çöz Kayıtları göster Tenses YDS 2 açık · Bilgi eksiği 2 Bu konudan çöz Kayıtları göster
+6) "Bu konudan çöz" -> #soru?konu=Prepositions · #sbf-konu = Prepositions · #sb-konu-yok görünür: false (banka konusuz değil: konu "Prepositions" bankadaki konularla true eşleşir)
+7) "Soruyu tekrar çöz" -> #soru-modu?soru=S1:13 · #sm-soru: Sentetik soru 13: sentetik govde cumlesi 13 icin programla u
+konsol hataları: []
