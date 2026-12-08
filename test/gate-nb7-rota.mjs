@@ -22,7 +22,7 @@ await K.calistir(async () => {
   if (!rozetler.length) K.dur('Konular ekranında .konu-hata-rozet yok: özellik henüz yazılmadı');
   for (const [konu, n] of Object.entries(NF.NB7_ROZET)) {
     const r = rozetler.find((x) => x.konu === konu);
-    K.ok(`"${konu}" satırında rozet: "${n} açık hata"`, !!r && new RegExp('(^|[^\d])' + n + '\s*açık hata').test(r.metin), { r, rozetler });
+    K.ok(`"${konu}" satırında rozet: "${n} açık hata"`, !!r && new RegExp('(^|[^\\d])' + n + '\\s*açık hata').test(r.metin), { r, rozetler });
   }
   K.ok('açık hatası olmayan konularda rozet YOK (toplam rozet = ' + Object.keys(NF.NB7_ROZET).length + ')', rozetler.length === Object.keys(NF.NB7_ROZET).length, rozetler);
   K.ok('"Konu belirtilmemiş" kaydı Konular listesinde rozet doğurmaz (listede böyle konu yok)', !rozetler.some((x) => x.konu === 'Konu belirtilmemiş' || x.konu === null), rozetler);
