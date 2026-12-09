@@ -65,4 +65,4 @@ ok   konsol hatası/istisna yok
 61/61 geçti
 SONUÇ: PASS
 
-[çıkış 0, 18.6 sn]
+[çıkış 0, 18.4 sn]

@@ -1,0 +1,33 @@
+$ node.exe test/gate-nb13-anahtarsiz-ekran.mjs
+# NB13 anahtarsız sorular paydadan düşer (U9): kart ve Deneme kaydı aynı sayıyı söyler
+ok   (a) test çözüldü: 5 anahtarlı + 15 anahtarsız soru (hepsi cevaplandı)
+ok   (a) #st-soru-sayisi var ve 20 der (testin boyu)
+ok   (a) #st-anahtarsiz metninde 15 (anahtarsız) ve 5 (kalan soru) geçer
+ok   (a) #st-puan 100 (5 doğru / 5 anahtarlı soru; bugün 25)
+ok   (a) doğru sayısı 5
+ok   (a) #st-deneme-ekle görünür
+ok   (a) bir dokunuş TEK sb- kaydı ekler
+ok   (a) kayıt: soru 5 (20 değil), dogru 5, yanlis 0, yds
+ok   (a) kayıt Logic.dogrula geçer
+ok   (a) Deneme sekmesine geçildi (#deneme)
+ok   (a) Deneme ekranındaki değer 100 (kart 100 ile aynı): kart ve Deneme sekmesi aynı sayıyı söyler
+ok   (b) Logic.testDenemeSorusu var (yama uygulanabildi; yoksa özellik henüz yazılmadı)
+ok   (b) sonuç kartı Logic.testDenemeSorusu'nu ÇALIŞMA ANINDA çağırdı
+ok   (b) yama sonrası K 5 -> 12 (kart sayıyı fonksiyondan alır, kendi çıkarmasını yapmaz); 15 aynı kalır
+ok   (c) test çözüldü: 20 sorunun hepsi anahtarsız
+ok   (c) #st-deneme-ekle HİÇ çizilmez (DOM'da yok)
+ok   (c) #st-deneme-yok var ve görünür
+ok   (c) #st-puan sahte "0 puan" göstermez (yok ya da 0 içermez)
+ok   (c) #st-soru-sayisi yine 20 der
+ok   (c) depoda yeni sb- kaydı yok
+ok   (d) test çözüldü (anahtarlı 20 soru)
+ok   (d) #st-anahtarsiz yok (anahtarsız soru yok)
+ok   (d) #st-deneme-yok yok, #st-deneme-ekle görünür
+ok   (d) #st-puan 70
+ok   (d) kayıt bugünküyle aynı: soru 20, dogru 14, yanlis 0, yds, tarih 2026-12-08
+ok   konsol hatası/istisna yok
+
+26/26 geçti
+SONUÇ: PASS
+
+[çıkış 0, 17.4 sn]

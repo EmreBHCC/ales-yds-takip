@@ -3,57 +3,57 @@ TAP version 13
 # Subtest: Q7 gidiş-dönüş kayıpsız: A cihazının paketi boş B cihazına aktarılınca sınav/soru/paragraf/deneme/test birebir aynı; bankaOzet aynı
 ok 1 - Q7 gidiş-dönüş kayıpsız: A cihazının paketi boş B cihazına aktarılınca sınav/soru/paragraf/deneme/test birebir aynı; bankaOzet aynı
   ---
-  duration_ms: 17.9103
+  duration_ms: 20.3123
   ...
 # Subtest: Q7 nesne olarak da içe aktarılır (metin ile aynı sonuç); içe aktarma ana durumu değiştirmez ve A cihazına kendi paketini geri aktarmak hiçbir şeyi değiştirmez
 ok 2 - Q7 nesne olarak da içe aktarılır (metin ile aynı sonuç); içe aktarma ana durumu değiştirmez ve A cihazına kendi paketini geri aktarmak hiçbir şeyi değiştirmez
   ---
-  duration_ms: 9.1562
+  duration_ms: 10.0732
   ...
 # Subtest: Q7 aynı paketi iki (üç) kez içe aktarmak çift soru yapmaz: depo içeriği ilk aktarımdakiyle birebir aynı, kayıt sayıları sabit
 ok 3 - Q7 aynı paketi iki (üç) kez içe aktarmak çift soru yapmaz: depo içeriği ilk aktarımdakiyle birebir aynı, kayıt sayıları sabit
   ---
-  duration_ms: 8.5942
+  duration_ms: 9.7309
   ...
 # Subtest: Q7 onaylı soru taslakla ezilmez: B'de onaylı soru, paketteki aynı soru daha YENİ taslak → onaylı, cevap ve metin B'nin kalır
 ok 4 - Q7 onaylı soru taslakla ezilmez: B'de onaylı soru, paketteki aynı soru daha YENİ taslak → onaylı, cevap ve metin B'nin kalır
   ---
-  duration_ms: 7.445
+  duration_ms: 8.3828
   ...
 # Subtest: Q7 Soru.paketBirlestir: onaylı/taslak/guncel kuralı, kimlik tekilliği, girdiyi değiştirmemek, yeni kayıt ekleme
 ok 5 - Q7 Soru.paketBirlestir: onaylı/taslak/guncel kuralı, kimlik tekilliği, girdiyi değiştirmemek, yeni kayıt ekleme
   ---
-  duration_ms: 0.5434
+  duration_ms: 0.5498
   ...
 # Subtest: Q7 Soru.paketBirlestir: denemelerde cevaplar (soru, t) ile birleşir, deneme kimliği tek; sınav/paragraf/test kimlikleri çift olmaz
 ok 6 - Q7 Soru.paketBirlestir: denemelerde cevaplar (soru, t) ile birleşir, deneme kimliği tek; sınav/paragraf/test kimlikleri çift olmaz
   ---
-  duration_ms: 0.3734
+  duration_ms: 0.4917
   ...
 # Subtest: Q7 Soru.paketUret + paketBirlestir gidiş-dönüş: kayıpsız; paketUret tur/surum/tarih taşır; sayfalar varsayılan pakette yok, resim:true ile dataURL olarak var
 ok 7 - Q7 Soru.paketUret + paketBirlestir gidiş-dönüş: kayıpsız; paketUret tur/surum/tarih taşır; sayfalar varsayılan pakette yok, resim:true ile dataURL olarak var
   ---
-  duration_ms: 0.6088
+  duration_ms: 0.6499
   ...
 # Subtest: Q7 sayfa görüntüsü: varsayılan paketDisa sayfa görüntüsü içermez; resim:true ile her sayfa dataURL olarak girer ve aktarımdan sonra sayfalar deposunda durur
 ok 8 - Q7 sayfa görüntüsü: varsayılan paketDisa sayfa görüntüsü içermez; resim:true ile her sayfa dataURL olarak girer ve aktarımdan sonra sayfalar deposunda durur
   ---
-  duration_ms: 7.7315
+  duration_ms: 9.0187
   ...
 # Subtest: Q7 Soru.paketDogrula: geçerli paket ok:true; her bozuk biçim ok:false ve metin hata döner, istisna yok
 ok 9 - Q7 Soru.paketDogrula: geçerli paket ok:true; her bozuk biçim ok:false ve metin hata döner, istisna yok
   ---
-  duration_ms: 0.9403
+  duration_ms: 0.5875
   ...
 # Subtest: Q7 bozuk paket { hata } döner; depo içeriği, ana durum ve yazım çağrıları AYNI (hiçbir şey değişmez), istisna yok — bozuk JSON, yanlış tur, surum 2, dizisi olmayan alanlar
 ok 10 - Q7 bozuk paket { hata } döner; depo içeriği, ana durum ve yazım çağrıları AYNI (hiçbir şey değişmez), istisna yok — bozuk JSON, yanlış tur, surum 2, dizisi olmayan alanlar
   ---
-  duration_ms: 34.1641
+  duration_ms: 20.3939
   ...
 # Subtest: Q7 yarım bozuk paket (bir soru kaydı bozuk) uygulamayı kilitlemez: istisna yok; ya reddedilir ya da bozuk kayıt dışında uygulanır, depo tutarlı kalır
 ok 11 - Q7 yarım bozuk paket (bir soru kaydı bozuk) uygulamayı kilitlemez: istisna yok; ya reddedilir ya da bozuk kayıt dışında uygulanır, depo tutarlı kalır
   ---
-  duration_ms: 0.4265
+  duration_ms: 0.6741
   ...
 1..11
 # tests 11
@@ -63,6 +63,6 @@ ok 11 - Q7 yarım bozuk paket (bir soru kaydı bozuk) uygulamayı kilitlemez: is
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 164.8531
+# duration_ms 162.2205
 
 [çıkış 0, 0.2 sn]

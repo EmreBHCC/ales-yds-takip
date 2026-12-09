@@ -3,67 +3,67 @@ TAP version 13
 # Subtest: P2: Logic.kartKipi var
 ok 1 - P2: Logic.kartKipi var
   ---
-  duration_ms: 1.4085
+  duration_ms: 1.3615
   ...
 # Subtest: P2: anlam: 4 benzersiz şık, doğru index kartın tr'sini gösterir, yanlışlar başka kartların tr'si
 ok 2 - P2: anlam: 4 benzersiz şık, doğru index kartın tr'sini gösterir, yanlışlar başka kartların tr'si
   ---
-  duration_ms: 1.4287
+  duration_ms: 0.8956
   ...
 # Subtest: P2: tam 4 farklı tr olan destede de çalışır; hepsi şık olur
 ok 3 - P2: tam 4 farklı tr olan destede de çalışır; hepsi şık olur
   ---
-  duration_ms: 0.6107
+  duration_ms: 0.6176
   ...
 # Subtest: P2: 4'ten az FARKLI tr varsa null (3 kart; 5 kart ama 3 farklı tr)
 ok 4 - P2: 4'ten az FARKLI tr varsa null (3 kart; 5 kart ama 3 farklı tr)
   ---
-  duration_ms: 0.1807
+  duration_ms: 0.1763
   ...
 # Subtest: P2: tr tekrarı olsa da 4+ farklı tr varsa şıklar yine benzersiz
 ok 5 - P2: tr tekrarı olsa da 4+ farklı tr varsa şıklar yine benzersiz
   ---
-  duration_ms: 0.2882
+  duration_ms: 0.306
   ...
 # Subtest: P2: rnd belirleyici: aynı rnd aynı sonucu verir; farklı tohum doğru şıkkın konumunu değiştirir
 ok 6 - P2: rnd belirleyici: aynı rnd aynı sonucu verir; farklı tohum doğru şıkkın konumunu değiştirir
   ---
-  duration_ms: 0.8369
+  duration_ms: 0.2766
   ...
 # Subtest: P2: uç rnd değerleri (0 ve 0.9999999) geçerli sonuç verir, istisna yok
 ok 7 - P2: uç rnd değerleri (0 ve 0.9999999) geçerli sonuç verir, istisna yok
   ---
-  duration_ms: 0.2907
+  duration_ms: 0.9177
   ...
 # Subtest: P2: rnd verilmezse (Math.random) yine geçerli sonuç
 ok 8 - P2: rnd verilmezse (Math.random) yine geçerli sonuç
   ---
-  duration_ms: 0.0952
+  duration_ms: 0.11
   ...
 # Subtest: P2: klasik, bilinmeyen ve eksik kip → null
 ok 9 - P2: klasik, bilinmeyen ve eksik kip → null
   ---
-  duration_ms: 0.2895
+  duration_ms: 0.3043
   ...
 # Subtest: P2: kartKipi girdiyi değiştirmez ve eksik girdide istisna atmaz
 ok 10 - P2: kartKipi girdiyi değiştirmez ve eksik girdide istisna atmaz
   ---
-  duration_ms: 0.3555
+  duration_ms: 0.3553
   ...
 # Subtest: P2: bosluAyar kip: geçerli değerler olduğu gibi, uyarısız
 ok 11 - P2: bosluAyar kip: geçerli değerler olduğu gibi, uyarısız
   ---
-  duration_ms: 0.245
+  duration_ms: 0.2534
   ...
 # Subtest: P2: bosluAyar kip eksikse klasik, uyarı yok
 ok 12 - P2: bosluAyar kip eksikse klasik, uyarı yok
   ---
-  duration_ms: 0.0826
+  duration_ms: 0.0852
   ...
 # Subtest: P2: bosluAyar geçersiz kip → klasik + uyarı (taban/hedef korunur), istisna yok
 ok 13 - P2: bosluAyar geçersiz kip → klasik + uyarı (taban/hedef korunur), istisna yok
   ---
-  duration_ms: 0.1649
+  duration_ms: 0.1658
   ...
 1..13
 # tests 13
@@ -73,6 +73,6 @@ ok 13 - P2: bosluAyar geçersiz kip → klasik + uyarı (taban/hedef korunur), i
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 73.3454
+# duration_ms 72.9332
 
 [çıkış 0, 0.1 sn]

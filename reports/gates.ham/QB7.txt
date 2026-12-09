@@ -17,7 +17,7 @@ ok   B: onay durumları korundu (40 onaylı, 40 taslak)
 ok   B: paragraflar ve sınav kaydı aynı
 ok   B: denemeler aynı (kimlik, kip, her cevap: soru/seçim/doğru)
 ok   B: test aynı (kimlik, soru sırası, cevap, sonuç)
-ok   B: #sbc-test listesinde T-n71c-7207 var (cevap yükleme B'de de mümkün)
+ok   B: #sbc-test listesinde T-64mo-7207 var (cevap yükleme B'de de mümkün)
 ok   B: aynı paket ikinci kez içe aktarılınca çift kayıt yok (sayılar ve içerik aynı)
 ok   B: Soru modu açılır ve taşınan bir soruyu gösterir
 ok   B: gösterilen soru "Sentetik soru N" (taşınan içerik)

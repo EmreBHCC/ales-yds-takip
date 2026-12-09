@@ -3,57 +3,57 @@ TAP version 13
 # Subtest: Q6 testHazirla: kimlik T-NNNN, sıra kalıcı (depoda aynı), tohum/kip/anahtarDahil/sureDk kayıtlı; farklı tohum farklı kimlik ve genelde farklı sıra
 ok 1 - Q6 testHazirla: kimlik T-NNNN, sıra kalıcı (depoda aynı), tohum/kip/anahtarDahil/sureDk kayıtlı; farklı tohum farklı kimlik ve genelde farklı sıra
   ---
-  duration_ms: 10.6458
+  duration_ms: 11.7773
   ...
 # Subtest: Q6 test kalıcılığı: depo kapatılıp aynı adla açılınca kimlik, sıra, testler() listesi aynı (en yeni üstte)
 ok 2 - Q6 test kalıcılığı: depo kapatılıp aynı adla açılınca kimlik, sıra, testler() listesi aynı (en yeni üstte)
   ---
-  duration_ms: 2.4186
+  duration_ms: 2.6724
   ...
 # Subtest: Q6 boş havuz: testHazirla { hata } döner, istisna yok, depoya test yazmaz; süzgeçli test yalnız süzgeçten geçenleri alır
 ok 3 - Q6 boş havuz: testHazirla { hata } döner, istisna yok, depoya test yazmaz; süzgeçli test yalnız süzgeçten geçenleri alır
   ---
-  duration_ms: 3.2829
+  duration_ms: 3.5985
   ...
 # Subtest: Q6 aynı testin cevabını iki kez yüklemek soruKayit toplamını İKİ KEZ artırmaz: tek sb-<testId> kaydı, üzerine yazılır, guncellendi true
 ok 4 - Q6 aynı testin cevabını iki kez yüklemek soruKayit toplamını İKİ KEZ artırmaz: tek sb-<testId> kaydı, üzerine yazılır, guncellendi true
   ---
-  duration_ms: 5.4694
+  duration_ms: 5.6837
   ...
 # Subtest: Q6 yanlış girişi düzeltmek mümkün: ikinci yükleme eski cevapları ezer; sonuç, test kaydı, deneme kaydı ve soruKayit yeni değeri yansıtır (kayıt hâlâ tek)
 ok 5 - Q6 yanlış girişi düzeltmek mümkün: ikinci yükleme eski cevapları ezer; sonuç, test kaydı, deneme kaydı ve soruKayit yeni değeri yansıtır (kayıt hâlâ tek)
   ---
-  duration_ms: 3.525
+  duration_ms: 3.6539
   ...
 # Subtest: Q6 cevap girdisi nesne: anahtar soru kimliği ya da testteki sıra numarası (ikisi de metinle aynı sonuç, tek kayıt); uyuşmazlık uyarı döner, kilit yok
 ok 6 - Q6 cevap girdisi nesne: anahtar soru kimliği ya da testteki sıra numarası (ikisi de metinle aynı sonuç, tek kayıt); uyuşmazlık uyarı döner, kilit yok
   ---
-  duration_ms: 3.3813
+  duration_ms: 3.7213
   ...
 # Subtest: Q6 hataEkle varsayılan çağrılmadıkça durum.hata değişmez; çağrılınca YALNIZ yanlışlar eklenir; ikinci çağrı çift kayıt yapmaz
 ok 7 - Q6 hataEkle varsayılan çağrılmadıkça durum.hata değişmez; çağrılınca YALNIZ yanlışlar eklenir; ikinci çağrı çift kayıt yapmaz
   ---
-  duration_ms: 3.2902
+  duration_ms: 3.7935
   ...
 # Subtest: Q6 hataEkle: hiç yanlış yoksa (hepsi doğru/boş) eklenen 0; cevabı yüklenmemiş testte hata değil kilit değil
 ok 8 - Q6 hataEkle: hiç yanlış yoksa (hepsi doğru/boş) eklenen 0; cevabı yüklenmemiş testte hata değil kilit değil
   ---
-  duration_ms: 1.7095
+  duration_ms: 2.0192
   ...
 # Subtest: Q6 kart/ekran-sınav/ekran-öğrenme/pdf kipleri AYNI sonuç yolunu kullanır: aynı cevap aynı sonuç, kip başına tek sb- kaydı, ikinci yükleme guncellendi
 ok 9 - Q6 kart/ekran-sınav/ekran-öğrenme/pdf kipleri AYNI sonuç yolunu kullanır: aynı cevap aynı sonuç, kip başına tek sb- kaydı, ikinci yükleme guncellendi
   ---
-  duration_ms: 4.903
+  duration_ms: 5.1943
   ...
 # Subtest: Q6 Soru.testKimligi: T-NNNN (1000..9999), aynı tohum aynı kimlik, varOlanlar çakışmasında artırır, tüm kimlikler doluysa istisna fırlatmaz
 ok 10 - Q6 Soru.testKimligi: T-NNNN (1000..9999), aynı tohum aynı kimlik, varOlanlar çakışmasında artırır, tüm kimlikler doluysa istisna fırlatmaz
   ---
-  duration_ms: 5.5855
+  duration_ms: 5.9564
   ...
 # Subtest: Q6 Soru.hataKaydi: kimlik belirli (sbh-<soruId>), sözleşmedeki alanlar; konu yoksa "Soru bankası"; Soru.kayitUret test kaydı kurar/ezer, girdiyi değiştirmez
 ok 11 - Q6 Soru.hataKaydi: kimlik belirli (sbh-<soruId>), sözleşmedeki alanlar; konu yoksa "Soru bankası"; Soru.kayitUret test kaydı kurar/ezer, girdiyi değiştirmez
   ---
-  duration_ms: 0.2687
+  duration_ms: 0.2695
   ...
 1..11
 # tests 11
@@ -63,6 +63,6 @@ ok 11 - Q6 Soru.hataKaydi: kimlik belirli (sbh-<soruId>), sözleşmedeki alanlar
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 120.4715
+# duration_ms 128.6182
 
 [çıkış 0, 0.2 sn]

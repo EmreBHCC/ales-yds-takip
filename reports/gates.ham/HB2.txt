@@ -16,4 +16,4 @@ ok   konsol hatası/istisna yok
 12/12 geçti
 SONUÇ: PASS
 
-[çıkış 0, 3.4 sn]
+[çıkış 0, 3.3 sn]

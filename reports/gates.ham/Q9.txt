@@ -3,42 +3,42 @@ TAP version 13
 # Subtest: Q9 Kelime havuzu hedef durumu (v 1) tek başına ≤ 800.000 bayt ve durumDogrula'dan geçer — sınırın üzerine kurduğumuz zemin
 ok 1 - Q9 Kelime havuzu hedef durumu (v 1) tek başına ≤ 800.000 bayt ve durumDogrula'dan geçer — sınırın üzerine kurduğumuz zemin
   ---
-  duration_ms: 30.9032
+  duration_ms: 29.459
   ...
 # Subtest: Q9 30 × 80 = 2.400 sorulu bankayı soru-akis ile kurmak JSON.stringify(durum)'u DEĞİŞTİRMEZ; banka depoda, ana durumda soru/sınav izi yok
 ok 2 - Q9 30 × 80 = 2.400 sorulu bankayı soru-akis ile kurmak JSON.stringify(durum)'u DEĞİŞTİRMEZ; banka depoda, ana durumda soru/sınav izi yok
   ---
-  duration_ms: 141.6808
+  duration_ms: 137.392
   ...
 # Subtest: Q9 200 tekli cevap aynı gün aynı konuda EN ÇOK 1 yeni soruKayit kaydı ekler (gün+alan+konu+cihaz toplamı); soru 200, sn 1000; kimlik ve alanlar sözleşmedeki gibi
 ok 3 - Q9 200 tekli cevap aynı gün aynı konuda EN ÇOK 1 yeni soruKayit kaydı ekler (gün+alan+konu+cihaz toplamı); soru 200, sn 1000; kimlik ve alanlar sözleşmedeki gibi
   ---
-  duration_ms: 317.0143
+  duration_ms: 317.6396
   ...
 # Subtest: Q9 Logic.durumBoyutu ≤ 800.000: Kelime havuzu hedef durumu + tekli kayıtlar + test sonuç kaydı; durum v 1 ve durumDogrula'dan kayıpsız geçer (soruKayit korunur)
 ok 4 - Q9 Logic.durumBoyutu ≤ 800.000: Kelime havuzu hedef durumu + tekli kayıtlar + test sonuç kaydı; durum v 1 ve durumDogrula'dan kayıpsız geçer (soruKayit korunur)
   ---
-  duration_ms: 31.1866
+  duration_ms: 30.5663
   ...
 # Subtest: Q9 konu başına tek kayıt: iki konuda 80 cevap → tam 2 yeni kayıt (…-yds-tenses-ab12, …-yds-vocabulary-ab12); uzun konu adı 24 karaktere kısalır; ikinci cihaz ayrı kayıt, toplamlar birleşir
 ok 5 - Q9 konu başına tek kayıt: iki konuda 80 cevap → tam 2 yeni kayıt (…-yds-tenses-ab12, …-yds-vocabulary-ab12); uzun konu adı 24 karaktere kısalır; ikinci cihaz ayrı kayıt, toplamlar birleşir
   ---
-  duration_ms: 31.6492
+  duration_ms: 36.0561
   ...
 # Subtest: Q9 Soru.kayitUret (saf): 200 gün çağrısı tek kayıt; alan/konu/cihaz/tarih ayrı kayıt; test kaydı üzerine yazılır; girdi değişmez; v 1; Kelime havuzu hedef durumu 800.000'i aşmaz
 ok 6 - Q9 Soru.kayitUret (saf): 200 gün çağrısı tek kayıt; alan/konu/cihaz/tarih ayrı kayıt; test kaydı üzerine yazılır; girdi değişmez; v 1; Kelime havuzu hedef durumu 800.000'i aşmaz
   ---
-  duration_ms: 16.665
+  duration_ms: 18.7838
   ...
 # Subtest: Q9 eski durum ve yedek durumDogrula'dan geçer: soruKayit/havuz/bosluk alanı olmayan eski v1, hedef durumun yedeği (JSON gidiş-dönüş), v ≠ 1 reddedilir
 ok 7 - Q9 eski durum ve yedek durumDogrula'dan geçer: soruKayit/havuz/bosluk alanı olmayan eski v1, hedef durumun yedeği (JSON gidiş-dönüş), v ≠ 1 reddedilir
   ---
-  duration_ms: 7.0677
+  duration_ms: 7.7685
   ...
 # Subtest: Q9 "sb-" kayıtlı durum (tekli toplamı + test kaydı) durumDogrula'dan geçer ve kayıtlar aynen korunur; XP/seri kayıtlardan etkilenmez
 ok 8 - Q9 "sb-" kayıtlı durum (tekli toplamı + test kaydı) durumDogrula'dan geçer ve kayıtlar aynen korunur; XP/seri kayıtlardan etkilenmez
   ---
-  duration_ms: 17.4305
+  duration_ms: 15.2285
   ...
 1..8
 # tests 8
@@ -48,6 +48,6 @@ ok 8 - Q9 "sb-" kayıtlı durum (tekli toplamı + test kaydı) durumDogrula'dan 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 678.0264
+# duration_ms 672.5309
 
 [çıkış 0, 0.7 sn]

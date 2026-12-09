@@ -3,47 +3,47 @@ TAP version 13
 # Subtest: N4: DENEME_ARALIK_GUN = 7, Logic üzerinden dışa açık
 ok 1 - N4: DENEME_ARALIK_GUN = 7, Logic üzerinden dışa açık
   ---
-  duration_ms: 3.2141
+  duration_ms: 3.4063
   ...
 # Subtest: N4: deneme yok -> ilk
 ok 2 - N4: deneme yok -> ilk
   ---
-  duration_ms: 0.3674
+  duration_ms: 0.3713
   ...
 # Subtest: N4: son deneme < 7 gün -> bekle (kalan = 7 - gun); sınır 6 / 7
 ok 3 - N4: son deneme < 7 gün -> bekle (kalan = 7 - gun); sınır 6 / 7
   ---
-  duration_ms: 1.0696
+  duration_ms: 1.0939
   ...
 # Subtest: N4: son deneme >= 7 gün -> zamani-geldi
 ok 4 - N4: son deneme >= 7 gün -> zamani-geldi
   ---
-  duration_ms: 0.192
+  duration_ms: 0.201
   ...
 # Subtest: N4: son deneme herhangi bir sınavın en yenisi; dizi sırası önemsiz; çöp kayıt atlanır
 ok 5 - N4: son deneme herhangi bir sınavın en yenisi; dizi sırası önemsiz; çöp kayıt atlanır
   ---
-  duration_ms: 0.7062
+  duration_ms: 0.7181
   ...
 # Subtest: N4: ay/yıl/artık yıl sınırlarında takvim günü doğru
 ok 6 - N4: ay/yıl/artık yıl sınırlarında takvim günü doğru
   ---
-  duration_ms: 0.1576
+  duration_ms: 0.1746
   ...
 # Subtest: N4: gelecek tarihli kayıt istisna atmaz
 ok 7 - N4: gelecek tarihli kayıt istisna atmaz
   ---
-  duration_ms: 0.2259
+  duration_ms: 0.2201
   ...
 # Subtest: N4: saf: girdiyi değiştirmez, kayıt üretmez
 ok 8 - N4: saf: girdiyi değiştirmez, kayıt üretmez
   ---
-  duration_ms: 0.1875
+  duration_ms: 0.1887
   ...
 # Subtest: N4: DENEME_ARALIK_GUN logic.js'te TEK yerde tanımlı; denemeOnerisi gövdesi sabiti kullanır, çıplak 7 yok
 ok 9 - N4: DENEME_ARALIK_GUN logic.js'te TEK yerde tanımlı; denemeOnerisi gövdesi sabiti kullanır, çıplak 7 yok
   ---
-  duration_ms: 2.4451
+  duration_ms: 3.2754
   ...
 1..9
 # tests 9
@@ -53,6 +53,6 @@ ok 9 - N4: DENEME_ARALIK_GUN logic.js'te TEK yerde tanımlı; denemeOnerisi göv
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 74.1609
+# duration_ms 78.8333
 
 [çıkış 0, 0.1 sn]

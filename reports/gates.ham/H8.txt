@@ -3,87 +3,87 @@ TAP version 13
 # Subtest: H8: HAVUZ_SABIT.SENKRON_UST_BAYT sabit yazılı değerle aynı (800000)
 ok 1 - H8: HAVUZ_SABIT.SENKRON_UST_BAYT sabit yazılı değerle aynı (800000)
   ---
-  duration_ms: 3.8789
+  duration_ms: 3.5069
   ...
 # Subtest: H8 (a1): durumBoyutu = UTF-8 bayt sayısı (Türkçe karakterli içerik dahil)
 ok 2 - H8 (a1): durumBoyutu = UTF-8 bayt sayısı (Türkçe karakterli içerik dahil)
   ---
-  duration_ms: 0.5247
+  duration_ms: 0.5151
   ...
 # Subtest: H8 (a2): sentetik hedef durum (6.850 havuz + 800 kart + 1.500 Boşluk + 500 çalışma) ≤ 800.000 bayt
 ok 3 - H8 (a2): sentetik hedef durum (6.850 havuz + 800 kart + 1.500 Boşluk + 500 çalışma) ≤ 800.000 bayt
   ---
-  duration_ms: 17.102
+  duration_ms: 16.3205
   ...
 # Subtest: H8 (a3): ürünle kurulan hedef durum (havuzYukle 7.650 satır, 80 günlük havuzAl, +Boşluk +çalışma) ≤ 800.000 bayt
 ok 4 - H8 (a3): ürünle kurulan hedef durum (havuzYukle 7.650 satır, 80 günlük havuzAl, +Boşluk +çalışma) ≤ 800.000 bayt
   ---
-  duration_ms: 29.674
+  duration_ms: 27.2548
   ...
 # Subtest: H8 (b1): A bir kelimeyi karta aldı, B havuzda tutuyor → birleşikte yalnız kartta; çift yok; değişmeli (guncel hangi tarafta olursa olsun)
 ok 5 - H8 (b1): A bir kelimeyi karta aldı, B havuzda tutuyor → birleşikte yalnız kartta; çift yok; değişmeli (guncel hangi tarafta olursa olsun)
   ---
-  duration_ms: 2.022
+  duration_ms: 2.0093
   ...
 # Subtest: H8 (b2): A birkaç kelime aldı (öğeler baştan), B tam listeyi tutuyor → alınanlar kart, kalan sıra korunur
 ok 6 - H8 (b2): A birkaç kelime aldı (öğeler baştan), B tam listeyi tutuyor → alınanlar kart, kalan sıra korunur
   ---
-  duration_ms: 0.7387
+  duration_ms: 0.7354
   ...
 # Subtest: H8 (b3): A'da silinen kart (mezar taşı) B'nin havuzundan geri gelmez; sonradan yüklenen yeni grup bastırılmaz
 ok 7 - H8 (b3): A'da silinen kart (mezar taşı) B'nin havuzundan geri gelmez; sonradan yüklenen yeni grup bastırılmaz
   ---
-  duration_ms: 0.8091
+  duration_ms: 0.82
   ...
 # Subtest: H8 (b4): iptal edilen grup iskelet olarak kalır; öğeleri öbür cihazdan geri gelmez; öbür grup etkilenmez
 ok 8 - H8 (b4): iptal edilen grup iskelet olarak kalır; öğeleri öbür cihazdan geri gelmez; öbür grup etkilenmez
   ---
-  duration_ms: 0.601
+  duration_ms: 0.5671
   ...
 # Subtest: H8 (b5): iki cihaz aynı kelimeyi aldı → birleşince tek kart (belirli kimlik h-anahtar); kendi içinde çift yok
 ok 9 - H8 (b5): iki cihaz aynı kelimeyi aldı → birleşince tek kart (belirli kimlik h-anahtar); kendi içinde çift yok
   ---
-  duration_ms: 0.5878
+  duration_ms: 0.5395
   ...
 # Subtest: H8 (b6): eski (havuzsuz) durumla yeni birleşince yeninin havuzu aynen kalır; ikisinde de yoksa havuz boş dizi
 ok 10 - H8 (b6): eski (havuzsuz) durumla yeni birleşince yeninin havuzu aynen kalır; ikisinde de yoksa havuz boş dizi
   ---
-  duration_ms: 0.6623
+  duration_ms: 0.6499
   ...
 # Subtest: H8 (b7): havuzlu durumda Logic.durumBirlestir girdileri değiştirmez ve v 1 kalır
 ok 11 - H8 (b7): havuzlu durumda Logic.durumBirlestir girdileri değiştirmez ve v 1 kalır
   ---
-  duration_ms: 0.2678
+  duration_ms: 0.2598
   ...
 # Subtest: H8 (c1): havuzsuz eski durum ve eski yedek durumDogrula'dan geçer; v 1; havuzlu durum havuzunu korur
 ok 12 - H8 (c1): havuzsuz eski durum ve eski yedek durumDogrula'dan geçer; v 1; havuzlu durum havuzunu korur
   ---
-  duration_ms: 0.3436
+  duration_ms: 0.3299
   ...
 # Subtest: H8 (c2): havuz yükleme sonrası durumun v alanı 1 kalır, depolama biçimi bozulmaz
 ok 13 - H8 (c2): havuz yükleme sonrası durumun v alanı 1 kalır, depolama biçimi bozulmaz
   ---
-  duration_ms: 0.1725
+  duration_ms: 0.1719
   ...
 # Subtest: H8 (d0): pozitif kontrol: sahte ortamda küçük durum yazılır (düzenek çalışıyor)
 ok 14 - H8 (d0): pozitif kontrol: sahte ortamda küçük durum yazılır (düzenek çalışıyor)
   ---
-  duration_ms: 12.0099
+  duration_ms: 9.4774
   ...
 # Subtest: H8 (d1): 1.000.000 bayt yazılır (sınır dahil); 900.000 yazılır
 ok 15 - H8 (d1): 1.000.000 bayt yazılır (sınır dahil); 900.000 yazılır
   ---
-  duration_ms: 26.6227
+  duration_ms: 22.8331
   ...
 # Subtest: H8 (d2): 1.000.001 bayt ve üstü YAZILMAZ; durum "hata", ileti "1 MiB" içerir
 ok 16 - H8 (d2): 1.000.001 bayt ve üstü YAZILMAZ; durum "hata", ileti "1 MiB" içerir
   ---
-  duration_ms: 24.0347
+  duration_ms: 22.1599
   ...
 # Subtest: H8 (d3): sınır aşıldıktan sonra durum küçülünce yazım yeniden çalışır (senkron kalıcı durmaz)
 ok 17 - H8 (d3): sınır aşıldıktan sonra durum küçülünce yazım yeniden çalışır (senkron kalıcı durmaz)
   ---
-  duration_ms: 14.8697
+  duration_ms: 11.043
   ...
 1..17
 # tests 17
@@ -93,6 +93,6 @@ ok 17 - H8 (d3): sınır aşıldıktan sonra durum küçülünce yazım yeniden 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 203.0464
+# duration_ms 183.5671
 
-[çıkış 0, 0.3 sn]
+[çıkış 0, 0.2 sn]

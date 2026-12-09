@@ -1,13 +1,13 @@
 {
-  "tarih": "2026-12-09T09:25:09.017Z",
-  "commit": "3159f02",
+  "tarih": "2026-12-09T09:43:46.153Z",
+  "commit": "9f148de",
   "dal": "netlik-baglar",
   "kismi": false,
   "ozet": {
-    "pass": 78,
+    "pass": 80,
     "fail": 2,
     "kesildi": 0,
-    "toplam": 80
+    "toplam": 82
   },
   "kapilar": [
     {
@@ -50,7 +50,7 @@
       "kod": "A5",
       "ad": "ağ yok (kaynak taraması)",
       "durum": "PASS",
-      "sureSn": 0.4,
+      "sureSn": 0.3,
       "kanit": "reports/gates.ham/A5.txt",
       "neden": "5 test geçti",
       "sonSatirlar": []
@@ -59,7 +59,7 @@
       "kod": "A6",
       "ad": "mevcut testler (29 birim + 40 Chrome kontrolü)",
       "durum": "PASS",
-      "sureSn": 11.4,
+      "sureSn": 11,
       "kanit": "reports/gates.ham/A6.txt",
       "neden": "29 birim test + 40/40 Chrome kontrolü",
       "sonSatirlar": []
@@ -86,7 +86,7 @@
       "kod": "B1",
       "ad": "Emre'nin cümlesi (gerçek Chrome)",
       "durum": "PASS",
-      "sureSn": 2.5,
+      "sureSn": 2.6,
       "kanit": "reports/gates.ham/B1.txt",
       "neden": "34 kontrol ok",
       "sonSatirlar": []
@@ -95,7 +95,7 @@
       "kod": "B2",
       "ad": "görünüm (taşma, 48 px, hareketsiz, kontrast)",
       "durum": "PASS",
-      "sureSn": 26.6,
+      "sureSn": 26.9,
       "kanit": "reports/gates.ham/B2.txt",
       "neden": "135 kontrol ok",
       "sonSatirlar": []
@@ -113,7 +113,7 @@
       "kod": "B4",
       "ad": "yarı kesinti",
       "durum": "PASS",
-      "sureSn": 5.6,
+      "sureSn": 4,
       "kanit": "reports/gates.ham/B4.txt",
       "neden": "17 kontrol ok",
       "sonSatirlar": []
@@ -149,7 +149,7 @@
       "kod": "P4",
       "ad": "Parça 2: arayüz (gerçek Chrome)",
       "durum": "PASS",
-      "sureSn": 4.4,
+      "sureSn": 3.9,
       "kanit": "reports/gates.ham/P4.txt",
       "neden": "50 kontrol ok",
       "sonSatirlar": []
@@ -221,7 +221,7 @@
       "kod": "H8",
       "ad": "havuz: senkron (boyut, birleştirme, 1 MiB koruması)",
       "durum": "PASS",
-      "sureSn": 0.3,
+      "sureSn": 0.2,
       "kanit": "reports/gates.ham/H8.txt",
       "neden": "17 test geçti",
       "sonSatirlar": []
@@ -230,7 +230,7 @@
       "kod": "H9",
       "ad": "havuz: depo temiz (kelime listesi yok, ağ yok)",
       "durum": "FAIL",
-      "sureSn": 0.8,
+      "sureSn": 0.6,
       "kanit": "reports/gates.ham/H9.txt",
       "neden": "çıkış kodu 1, 1 başarısız test",
       "sonSatirlar": [
@@ -243,7 +243,7 @@
         "# cancelled 0",
         "# skipped 0",
         "# todo 0",
-        "# duration_ms 773.2299"
+        "# duration_ms 538.3819"
       ]
     },
     {
@@ -259,7 +259,7 @@
       "kod": "HB1",
       "ad": "havuz: Emre'nin cümlesi (gerçek Chrome)",
       "durum": "PASS",
-      "sureSn": 2.6,
+      "sureSn": 2.5,
       "kanit": "reports/gates.ham/HB1.txt",
       "neden": "24 kontrol ok",
       "sonSatirlar": []
@@ -268,7 +268,7 @@
       "kod": "HB2",
       "ad": "havuz: yapıştırma = çoklu dosya (ad sırası)",
       "durum": "PASS",
-      "sureSn": 3.4,
+      "sureSn": 3.3,
       "kanit": "reports/gates.ham/HB2.txt",
       "neden": "12 kontrol ok",
       "sonSatirlar": []
@@ -277,7 +277,7 @@
       "kod": "HB3",
       "ad": "havuz: görünüm (taşma, 48 px, hareketsiz, kontrast, ilk çizim ≤1000 ms, DOM temiz)",
       "durum": "PASS",
-      "sureSn": 13.1,
+      "sureSn": 10.5,
       "kanit": "reports/gates.ham/HB3.txt",
       "neden": "55 kontrol ok",
       "sonSatirlar": []
@@ -286,7 +286,7 @@
       "kod": "HB4",
       "ad": "havuz: çevrimdışı + sürüm anahtarı",
       "durum": "PASS",
-      "sureSn": 8.4,
+      "sureSn": 5,
       "kanit": "reports/gates.ham/HB4.txt",
       "neden": "16 kontrol ok",
       "sonSatirlar": []
@@ -295,7 +295,7 @@
       "kod": "Q1",
       "ad": "soru: ayrıştırıcı sürekliliği",
       "durum": "PASS",
-      "sureSn": 0.3,
+      "sureSn": 0.2,
       "kanit": "reports/gates.ham/Q1.txt",
       "neden": "29 test geçti",
       "sonSatirlar": []
@@ -313,7 +313,7 @@
       "kod": "Q3",
       "ad": "soru: cevap ayrıştırıcı ve puan",
       "durum": "PASS",
-      "sureSn": 0.2,
+      "sureSn": 0.1,
       "kanit": "reports/gates.ham/Q3.txt",
       "neden": "13 test geçti",
       "sonSatirlar": []
@@ -385,7 +385,7 @@
       "kod": "Q12",
       "ad": "soru: resmî sınav PDF düzeni (üst/alt bilgi, grup başlığı, tek başına numara, romen şık, cevap anahtarı)",
       "durum": "PASS",
-      "sureSn": 0.2,
+      "sureSn": 0.1,
       "kanit": "reports/gates.ham/Q12.txt",
       "neden": "8 test geçti",
       "sonSatirlar": []
@@ -394,7 +394,7 @@
       "kod": "Q11",
       "ad": "regresyon: eski 30 kapı PASS + birim testler + ui-smoke 40/40 + hedef dondurma denetimi",
       "durum": "FAIL",
-      "sureSn": 11.3,
+      "sureSn": 11,
       "kanit": "reports/gates.ham/Q11.txt",
       "neden": "PASS olmayan eski kapı: H9 FAIL",
       "sonSatirlar": [
@@ -411,7 +411,7 @@
       "kod": "QB1",
       "ad": "soru: metin katmanlı PDF içe aktarma (gerçek Chrome)",
       "durum": "PASS",
-      "sureSn": 5.9,
+      "sureSn": 6.1,
       "kanit": "reports/gates.ham/QB1.txt",
       "neden": "38 kontrol ok",
       "sonSatirlar": []
@@ -420,7 +420,7 @@
       "kod": "QB2",
       "ad": "soru: OCR (doğruluk, uzun görev, iptal, devam)",
       "durum": "PASS",
-      "sureSn": 31.3,
+      "sureSn": 33,
       "kanit": "reports/gates.ham/QB2.txt",
       "neden": "22 kontrol ok",
       "sonSatirlar": []
@@ -429,7 +429,7 @@
       "kod": "QB3",
       "ad": "soru: Emre'nin cümlesi (gerçek Chrome)",
       "durum": "PASS",
-      "sureSn": 4.3,
+      "sureSn": 4.4,
       "kanit": "reports/gates.ham/QB3.txt",
       "neden": "36 kontrol ok",
       "sonSatirlar": []
@@ -438,7 +438,7 @@
       "kod": "QB4",
       "ad": "soru: test PDF çıktısı (printToPDF → pdf.js)",
       "durum": "PASS",
-      "sureSn": 2.8,
+      "sureSn": 2.9,
       "kanit": "reports/gates.ham/QB4.txt",
       "neden": "39 kontrol ok",
       "sonSatirlar": []
@@ -447,7 +447,7 @@
       "kod": "QB5",
       "ad": "soru: görünüm (taşma, 48 px, hareketsiz, kontrast, 2.400 soruda ilk çizim)",
       "durum": "PASS",
-      "sureSn": 22.1,
+      "sureSn": 21.2,
       "kanit": "reports/gates.ham/QB5.txt",
       "neden": "27 kontrol ok",
       "sonSatirlar": []
@@ -456,7 +456,7 @@
       "kod": "QB6",
       "ad": "soru: çevrimdışı + ağ izleme + vendor önbelleği",
       "durum": "PASS",
-      "sureSn": 12.7,
+      "sureSn": 13.1,
       "kanit": "reports/gates.ham/QB6.txt",
       "neden": "23 kontrol ok",
       "sonSatirlar": []
@@ -519,7 +519,7 @@
       "kod": "KB1",
       "ad": "arayüz: klavye akışı (gerçek tuş olayları)",
       "durum": "PASS",
-      "sureSn": 15.8,
+      "sureSn": 15.7,
       "kanit": "reports/gates.ham/KB1.txt",
       "neden": "37 kontrol ok",
       "sonSatirlar": []
@@ -528,7 +528,7 @@
       "kod": "KB2",
       "ad": "arayüz: Boşluk görünümü (ipucu, 48 px, taşma, kontrast)",
       "durum": "PASS",
-      "sureSn": 10.3,
+      "sureSn": 10,
       "kanit": "reports/gates.ham/KB2.txt",
       "neden": "135 kontrol ok",
       "sonSatirlar": []
@@ -537,7 +537,7 @@
       "kod": "KB3",
       "ad": "arayüz: Bugün (yükseklik, <details>, tam kart + tek satır sınav)",
       "durum": "PASS",
-      "sureSn": 5.1,
+      "sureSn": 5,
       "kanit": "reports/gates.ham/KB3.txt",
       "neden": "32 kontrol ok",
       "sonSatirlar": []
@@ -546,7 +546,7 @@
       "kod": "KB4",
       "ad": "arayüz: seri vitrini (dinlenme günün, Toplam N gün)",
       "durum": "PASS",
-      "sureSn": 4.9,
+      "sureSn": 4.8,
       "kanit": "reports/gates.ham/KB4.txt",
       "neden": "13 kontrol ok",
       "sonSatirlar": []
@@ -627,7 +627,7 @@
       "kod": "NB1",
       "ad": "netlik: testten sonuç akışı (tek deneme kaydı, tekrar yok, hata ekle, bağlar)",
       "durum": "PASS",
-      "sureSn": 10.9,
+      "sureSn": 10.8,
       "kanit": "reports/gates.ham/NB1.txt",
       "neden": "19 kontrol ok",
       "sonSatirlar": []
@@ -636,7 +636,7 @@
       "kod": "NB2",
       "ad": "netlik: Deneme ekranı (sıradaki adım, sonuç kartı, hataya bağ, söz kapısı)",
       "durum": "PASS",
-      "sureSn": 16,
+      "sureSn": 15.9,
       "kanit": "reports/gates.ham/NB2.txt",
       "neden": "33 kontrol ok",
       "sonSatirlar": []
@@ -645,7 +645,7 @@
       "kod": "NB3",
       "ad": "netlik: Hata defteri (Şimdi kartı, konu satırları, konudan çöz, tekrar çöz, süzgeç)",
       "durum": "PASS",
-      "sureSn": 14,
+      "sureSn": 13.9,
       "kanit": "reports/gates.ham/NB3.txt",
       "neden": "33 kontrol ok",
       "sonSatirlar": []
@@ -654,7 +654,7 @@
       "kod": "NB4",
       "ad": "netlik: Soru çöz karar ekranı (üç kart, katlı bölümler, 48 px, kontrast)",
       "durum": "PASS",
-      "sureSn": 18.7,
+      "sureSn": 18.4,
       "kanit": "reports/gates.ham/NB4.txt",
       "neden": "61 kontrol ok",
       "sonSatirlar": []
@@ -681,7 +681,7 @@
       "kod": "NB7",
       "ad": "netlik: rota ve bağlar (Konular rozeti, parametreli adresler, geri)",
       "durum": "PASS",
-      "sureSn": 12.2,
+      "sureSn": 12.1,
       "kanit": "reports/gates.ham/NB7.txt",
       "neden": "25 kontrol ok",
       "sonSatirlar": []
@@ -726,7 +726,7 @@
       "kod": "NB10",
       "ad": "netlik 2. tur: açık <details> yeniden çizimde kapanmaz (B3), #sd-kagit hedef boyutu ve kontrast (B10)",
       "durum": "PASS",
-      "sureSn": 10.7,
+      "sureSn": 10.5,
       "kanit": "reports/gates.ham/NB10.txt",
       "neden": "21 kontrol ok",
       "sonSatirlar": []
@@ -735,7 +735,7 @@
       "kod": "NB11",
       "ad": "netlik 2. tur: tek .ana düğmesi konuyu/niyeti taşır (B4), konusuz bankada çıkmaz yok (B5)",
       "durum": "PASS",
-      "sureSn": 12.4,
+      "sureSn": 12.2,
       "kanit": "reports/gates.ham/NB11.txt",
       "neden": "12 kontrol ok",
       "sonSatirlar": []
@@ -744,9 +744,27 @@
       "kod": "NB12",
       "ad": "netlik 2. tur: rozet-süzgeç tutarlılığı (B6), Türkçe harf ekranda (B8), sb- denemede hataya bağ yok (B9)",
       "durum": "PASS",
-      "sureSn": 12.6,
+      "sureSn": 14,
       "kanit": "reports/gates.ham/NB12.txt",
       "neden": "13 kontrol ok",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "N8",
+      "ad": "U9: anahtarsız sorular Deneme soru değerinden ve YDS kart puanı paydasından düşer (testDenemeSorusu, testtenDeneme, puanla, tutarlılık)",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates.ham/N8.txt",
+      "neden": "14 test geçti",
+      "sonSatirlar": []
+    },
+    {
+      "kod": "NB13",
+      "ad": "U9: sonuç kartı ve Deneme kaydı anahtarsızı paydadan düşer, aynı sayıyı söyler (söz kapısı, hepsi anahtarsız, anahtarsızsız test)",
+      "durum": "PASS",
+      "sureSn": 17.4,
+      "kanit": "reports/gates.ham/NB13.txt",
+      "neden": "26 kontrol ok",
       "sonSatirlar": []
     }
   ]

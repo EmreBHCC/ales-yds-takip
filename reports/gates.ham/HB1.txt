@@ -28,4 +28,4 @@ ok   konsol hatası/istisna yok
 24/24 geçti
 SONUÇ: PASS
 
-[çıkış 0, 2.6 sn]
+[çıkış 0, 2.5 sn]
