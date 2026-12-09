@@ -1196,3 +1196,35 @@ Komut: `node test/gates.mjs` (tam, `--sadece` yok), dal `netlik-baglar`, commit 
 - **SINIR:** her ölçüm sentetik veri + headless Chrome; gerçek telefon, gerçek PDF, gerçek Firestore ve iki gerçek cihaz yok. U7/U8 (telefonda bir hafta, gerçek PDF akışı) makineyle geçilemez, açık. U9 gerçek PDF'li, gerçekten anahtarsız bir bankada sınanmadı (sentetik 15/20 anahtarsız testte sınandı).
 Karar (sözleşmenin bıraktığı yer): `sonuc` nesne değilse `testDenemeSorusu` `null` döner; `anahtarsiz` yalnız sonlu ve sıfırdan büyük sayıysa sayılır (Infinity, NaN, negatif = 0; sayı olarak çevrilebilen metin kabul).
 Önbellek sürümü `node test/surum-guncelle.mjs` ile güncellendi.
+
+## Paket F: Soru çöz sadeleştirme (as-built)
+Sözleşme: vault `Soru-Coz-Sadelestirme.md` (Emre 12-09: "sadeleştirme istemiştim o gerçekleşmemiş"). Dal `sade-soru-coz`; kapılar SD1-SD8 (`test/gate-sd*.mjs`) bitti ölçütüdür.
+
+### Ne değişti
+- `app.js` `ekranSoru()`: açılış (`#soru`, bölüm yok) yalnız `#soru-karar`: üç `.sc-kart` bağlantısı (`#sc-hizli` Hemen çöz `.ana` → `#soru-modu`, `#sc-test` Süreli test → `?ac=test`, `#sc-banka` Soru bankam → `?ac=ekle`) ve soluk satır `#sc-soluk` (`#sc-kagit` Kâğıttan çözdüm, `#sc-gecmis` Geçmiş). Hepsi gerçek `href`; hash değişir, tarayıcı geri tuşu açılışa döner. Boş/açılamayan banka: tek `a#sc-ekle.ana` "PDF ya da resim seç" (→ `?ac=ekle`) + aynı soluk satır. Açılışta `<details>` çubuğu yok.
+- Bölüm ekranı (`?ac=test|ekle|kagit|gecmis`): `#sd-ekran` = `#sd-geri` ("← Soru çöz", `href="#soru"`) + düz başlık + içerik; yalnız o bölümün kökleri DOM'da (`test`→`#sd-test`; `ekle`→`#sd-ekle`+`#sd-paket`; `kagit`→`#sd-kagit`; `gecmis`→`#sd-ozet`+`#sd-gecmis`). Bölüm kökleri artık `<details>` değil `<section>`; `#soru-banka` test ve ekle ekranlarında banka panellerinin kökü olarak kalır. Hiçbir özellik kalkmadı: kronometre, Süresiz ekle, konuya göre özet, geçmiş, Testi başlat, Test PDF'si, Cevap yükle, içe aktarma, doğrulama, paket dışa/içe aktarma.
+- Rota: `?konu=` → Süreli test (konu seçili, "Testi başlat" `scrollIntoView` ile ekranda). Kronometre sürerken `#soru` (ac yok) → kâğıt bölümü (B3b). Bilinmeyen `ac` → açılış. `aktifSekme()` dokunulmadı.
+- `soru-ekran.js` yalnız etiket: "Doğrula" → "Kontrol et ve onayla", "Cevap anahtarı" → "Cevapları gir", içe aktarma paneli başlığı "İçe aktar" → "Soru ekle". `soru-coz.js`: panelin "Soru çöz" başlığı ve "Soru modu (tek tek)" bağlantısı kalktı (Hemen çöz zaten var; ekranda aynı etiket iki kez geçmez).
+- `style.css`: kart/soluk satır/geri bağlantısı/bölüm düzeni; Süreli test formu sıkılaştırıldı (Testi başlat 390×844'te kaydırmadan görünür).
+
+### Sözleşmenin bıraktığı yerlerde kararlar
+- Bölüm içi düzen: Süreli test = ayar formu açık + tek katlı alt başlık `#sd-basili` "Basılı test: PDF ve cevaplar" (Test PDF'si hazırla ve Cevap yükle burada; `.sc-pdf` bloğu paneli kurduktan sonra taşınır). Soru bankam = Soru ekle (PDF/resim) → doğrulama paneli → banka özeti ve sınav listesi; `#sd-paket` kendi kartında, içinde tek katlı `#sd-paket-ac` "Yedekle ve taşı" (kapı `#sd-paket`'in görünür olmasını ister, kapalı `<details>` görünür sayılmaz). Kâğıttan çözdüm = kronometre + Süresiz ekle, katsız. Geçmiş = "Konuya göre" + "Son kayıtlar", katsız.
+- Boş bankada `?ac=test` ya da `?konu=`: banka sayısı gelince sessizce açılışa döner (hash kalır). `?ac=gecmis` ve `?ac=kagit` bankasız çalışır.
+- Kronometre sürerken kâğıt bölümünün "← Soru çöz" bağlantısı `#soru?ac=ana` (bilinmeyen ac = açılış); düz `#soru` süren kronometrede yine kâğıda dönerdi ve açılışa çıkış kapanırdı.
+- Doğrulama paneli başlığı "Doğrulama: …" kaldı (Dil tablosunda yok; Emre itiraz ederse "Kontrol:" yapılır). Paket paneli kendi "Soru paketi" başlığı katlama başlığıyla yinelendiği için DOM'dan çıkarıldı.
+
+### Kendi eleştirim (PNG okuması, 390×844)
+Açılış dolu banka: görünür giriş noktası 5 (3 kart + 2 soluk bağlantı), kapalı çubuk 0, aynı etiket yok. Boş banka: 3 (tek düğme + 2 soluk bağlantı). Bölüm ekranları tek amaçlı; Soru bankam hâlâ en kalabalığı: içe aktarma formu (sınav adı, tür, beklenen sayı, OCR dili, OCR zorla) PDF seçilmeden de görünür (panel içi işlev kapsam dışıydı), sınav listesi uzadıkça ekran uzar. Süreli test formu 11 alan; Testi başlat ilk ekranda ama tohum/kip/süre gibi gelişmiş alanlar açık duruyor. Bunlar sonraki turun adayı.
+
+### Eski kapılar (Chrome) sonrası kırılanlar
+Aşağıdaki tablo uygulama ajanının tespitidir; `test/` değiştirilmedi. A = yalnız erişim adımı (`#soru` yerine `?ac=`), B = etiket ya da bölümün artık `<details>` olmaması (sözleşmenin kendisi), C = gerçek regresyon (yok).
+| Kapı | Kırılan kontrol | Sınıf | Neden |
+| --- | --- | --- | --- |
+| NB1, NB9, NB12 | `netlik-fixture.js` `testCoz`: `#soru` açılınca `#sbf-kip`/`#sb-test-baslat` beklenir | A | form artık `#soru?ac=test`'te; `netlik-fixture.js:153` erişim adımı |
+| NB13 | `#soru` açıp test formu bekler | A | `?ac=test` |
+| QB1, QB2, QB6 | `#soru`'da `#sb-dosya`/`#soru-banka` beklenir | A | `?ac=ekle` |
+| QB3, QB4, QB5, QB7 | `#soru`'da hem banka hem test formu beklenir | A | iki ayrı ekran: ekleme adımı `?ac=ekle`, test formu/cevap yükle `?ac=test`; QB4 `#sb-dosya && #sb-pdf-hazirla` aynı anda bekliyor, ikisi artık ayrı ekranda |
+| NB4 | boş bankada "Soru ekle" metni; boş bankada `#sc-kagit` görünmez; `#sd-ekle/#sd-kagit/#sd-paket` kapalı `<details>` ve `> summary`; `#sc-kagit` `#sd-kagit` `<details>`'ini açar | B | çubuklar sözleşme gereği kalktı, soluk satır boşta da görünür (SD4), boş düğme "PDF ya da resim seç" |
+| NB10 | B3a/b/c: `#sd-kagit` `.open` | B | bölüm `<details>` değil; aynı davranışın karşılığı SD6(c)/(d) |
+Dokunma hedefi (NB4 `#sc-kagit` 48 px) gerçek bir bulguydu (soluk bağlantı 44 px'ti); düzeltildi, artık geçiyor.
+Not: A sınıfı kapılar `?ac=` yamasıyla geçici bir kopyada koşuldu ve geçti (NB1, NB9, NB12, NB13, QB1-QB7).
