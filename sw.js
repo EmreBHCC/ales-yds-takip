@@ -5,8 +5,8 @@
 // ICERIK, aşağıdaki CEKIRDEK dosyalarının özetidir (tarif: test/gate-b3-cevrimdisi.mjs başı).
 // Dosya değişip bu ikisi güncellenmezse B3 kapısı düşer: eski önbellekteki bayat uygulama gösterilmesin.
 // Güncelleme bir açılış gecikir: yeni sürüm arka planda kurulur, sonraki açılışta görünür.
-// ICERIK: 65cfcd2e37d975e649706412d4ebfe21e67e6f091f98a6deb782b4fdbe906198
-var SURUM = 'v-65cfcd2e37';
+// ICERIK: 7435ca2fc41d240fc5b5f894022d6e52283db1cbabfb194cee38c0ec50994471
+var SURUM = 'v-7435ca2fc4';
 var ONEK = 'ales-yds-takip-';
 var ADI = ONEK + SURUM;
 
