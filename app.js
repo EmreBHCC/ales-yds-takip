@@ -792,7 +792,9 @@
       var sonuc = paket && paket.querySelector('#sb-paket-sonuc');
       var dPaket = h('details', { id: 'sd-paket-ac', 'class': 'sd-alt' }, h('summary', {}, 'Yedekle ve taşı'), baslikKaldir(paket)); // bölümün tek katlı alt başlığı
       if (sonuc && sonuc.textContent) dPaket.open = true; // içe aktarma sonucu yenilemeden sonra da görünsün
-      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, ozetPanel, E.panel('doğrulama'), E.panel('içe-aktar')), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
+      var liste = ozetPanel && ozetPanel.querySelector('#sb-liste'); // sınav listesi PDF düğmesinin ALTINA taşınır (özet ve düğme ilk ekranda)
+      if (liste) liste.parentNode.removeChild(liste);
+      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, ozetPanel, E.panel('içe-aktar'), E.panel('doğrulama'), liste), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
     }
     var govde = null, bolumEkran = null;
     var sayfaBaslik = h('h2', {}, 'Soru çöz');
