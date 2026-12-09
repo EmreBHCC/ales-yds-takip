@@ -74,7 +74,7 @@
     var sayfa = h('div', { id: 'pdf-sayfa' }, h('p', { 'class': 'pdf-yukleniyor', role: 'status' }, 'Test hazırlanıyor…'));
     var yazdir = h('button', { type: 'button', id: 'pdf-yazdir', 'class': 'ana', disabled: true, onclick: function () { root.print(); } }, 'Yazdır / PDF’e kaydet');
     var kok = h('div', { id: 'soru-pdf' },
-      h('div', { 'class': 'pdf-arac' }, h('a', { href: '#soru', id: 'pdf-geri', 'class': 'dugme' }, '← Soru çöz'), yazdir),
+      h('div', { 'class': 'pdf-arac' }, h('a', { href: '#soru?ac=test', id: 'pdf-geri', 'class': 'dugme' }, '← Soru çöz'), yazdir),
       h('p', { 'class': 'pdf-not' }, 'A4, iki sütun. Yazdırma penceresinde hedef olarak "PDF olarak kaydet" seçersen dosya olur; soruları ve şıkları sayfa arasında bölünmez.'),
       sayfa);
     function bos(metin) {

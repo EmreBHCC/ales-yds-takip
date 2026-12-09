@@ -117,7 +117,7 @@
       } }, 'Yanlışları hata defterine ekle (' + sonuc.yanlis + ')'));
       islem.appendChild(hataGor);
     }
-    islem.appendChild(h('a', { id: 'st-yeni', 'class': 'dugme', href: '#soru' }, 'Yeni test'));
+    islem.appendChild(h('a', { id: 'st-yeni', 'class': 'dugme', href: '#soru?ac=test' }, 'Yeni test'));
     islem.appendChild(h('a', { id: 'st-cik', 'class': 'dugme', href: '#bugun' }, 'Çık'));
     kutu.appendChild(islem); kutu.appendChild(denemeMesaj); kutu.appendChild(hataSonuc);
     // inceleme: salt okunur, her sorunun secimi ve (varsa) dogru cevabi
@@ -586,7 +586,7 @@
     var sinavSec = h('select', { id: 'sbf-sinav' }, h('option', { value: '' }, 'Tüm sınavlar'));
     var konuSec = h('select', { id: 'sbf-konu' }, h('option', { value: '' }, 'Tüm konular'));
     var sayiG = h('input', { type: 'number', id: 'sbf-sayi', min: '1', step: '1', inputmode: 'numeric', value: '20' });
-    var tohumG = h('input', { type: 'text', id: 'sbf-tohum', inputmode: 'numeric', placeholder: 'boşsa rastgele', autocomplete: 'off' });
+    var tohumG = h('input', { type: 'text', id: 'sbf-tohum', inputmode: 'numeric', placeholder: 'boşsa her seferinde farklı', autocomplete: 'off' });
     var kipSec = h('select', { id: 'sbf-kip' },
       h('option', { value: 'ekran-sinav' }, 'Sınav gibi (cevaplar sonda)'),
       h('option', { value: 'ekran-ogrenme' }, 'Öğrenme (anında geri bildirim)'),
@@ -627,8 +627,10 @@
               return x && String(x.id).indexOf('sbh-') === 0 && String(x.konu || '').trim().toLocaleLowerCase('tr') === anahtar;
             });
             if (bul) konuSec.value = bul;
-            else if (hataVar) { var yc = document.getElementById('sbf-yanlis'); if (yc) yc.checked = true; yanlisNot.hidden = false; }
+            else if (hataVar) { var yc = document.getElementById('sbf-yanlis'); if (yc) yc.checked = true; daha.open = true; yanlisNot.hidden = false; }
             else konuYok.hidden = false;
+            var tb = document.getElementById('sb-test-baslat'); /* "Testi başlat" ekranda kalsın (kat açıldıysa form uzar) */
+            if (tb && tb.scrollIntoView) setTimeout(function () { try { tb.scrollIntoView({ block: 'center' }); } catch (e) { } }, 0);
           }
         });
         ctx.depo.al('meta', 'oturum').then(function (o) {
@@ -677,6 +679,13 @@
         });
       }).then(function () { calisiyor = false; }, function () { calisiyor = false; ileti.textContent = 'Test hazırlanamadı.'; });
     }
+    var kipNot = h('p', { 'class': 'soluk', style: 'margin:.25rem 0 0' }, 'Sınav gibi: cevaplar test bitince görünür. Öğrenme: her sorudan sonra doğrusu görünür. Kart kart: soruları kart gibi tek tek çevirirsin.');
+    var daha = h('details', { id: 'sd-daha', 'class': 'sd-alt' }, h('summary', {}, 'Daha fazla seçenek'),
+      onay('sbf-cozulmemis', 'Yalnız çözülmemişler', false),
+      onay('sbf-yanlis', 'Yalnız yanlış yaptıklarım', false),
+      onay('sbf-taslaksiz', 'Yalnız taslak olmayanlar', false),
+      h('div', { 'class': 'sc-alan' }, h('label', { 'for': 'sbf-kip' }, 'Kip'), kipSec, kipNot),
+      alan('Aynı soruları tekrar getirmek için kod', 'sbf-tohum', tohumG));
     function kipDegisti() { var sinav = kipSec.value === 'ekran-sinav'; sureG.disabled = !sinav; }
     kipSec.addEventListener('change', kipDegisti); kipDegisti();
 
@@ -685,11 +694,9 @@
       alan('Sınav / deneme', 'sbf-sinav', sinavSec),
       konuYok, yanlisNot,
       alan('Konu', 'sbf-konu', konuSec),
-      onay('sbf-cozulmemis', 'Yalnız çözülmemişler', false),
-      onay('sbf-yanlis', 'Yalnız yanlış yaptıklarım', false),
-      onay('sbf-taslaksiz', 'Yalnız taslak olmayanlar', false),
-      h('div', { 'class': 'sc-iki' }, alan('Soru sayısı', 'sbf-sayi', sayiG), alan('Tohum', 'sbf-tohum', tohumG)),
-      h('div', { 'class': 'sc-iki' }, alan('Kip', 'sbf-kip', kipSec), alan('Süre (dk, 0 = süresiz)', 'sbf-sure', sureG)),
+      h('div', { 'class': 'sc-iki' }, alan('Soru sayısı', 'sbf-sayi', sayiG), alan('Süre (dk, 0 = süresiz)', 'sbf-sure', sureG)),
+      /* Sık kullanılmayanlar tek katta (bölüm başına en çok bir kat): süzgeç kutuları, tekrar kodu, kip. Kimlikler aynı; ?konu=Soru bankası "yanlış"ı işaretlerse kat açık gelir. */
+      daha,
       ileti,
       h('div', { 'class': 'sc-islem' },
         h('button', { id: 'sb-test-baslat', 'class': 'ana', type: 'button', onclick: function () { baslat(false); } }, 'Testi başlat')),
