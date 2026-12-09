@@ -25,7 +25,7 @@ const N = 30;
 const sutsuz = (m) => normMetin(m).replace(/\s+/g, '');
 
 async function onizlemeHazirla(s, tohum, anahtar) {
-  await s.calistir(`location.hash='#soru'; return true`);
+  await s.calistir(`location.hash='#soru?ac=test'; return true`); // Paket F: test PDF'si Süreli test bölümünde
   await s.bekle(`q('#sb-pdf-hazirla')`, { ms: 6000, ad: '#sb-pdf-hazirla' });
   await alanDoldur(s, '#sbf-sayi', N); await alanDoldur(s, '#sbf-tohum', tohum);
   await alanDoldur(s, '#sbf-anahtar-dahil', anahtar);
@@ -48,9 +48,13 @@ await K.calistir(async () => {
   const okuma = await tarayici.sayfaAc({ genislik: 800, yukseklik: 600, mobil: false });
   await s.gonder('Page.bringToFront'); // ikinci sekme açılınca ilk sekme gizli kalır (rAF/zamanlayıcılar durur)
   await durumYukle(s, sunucu.url, tohumDurum({}));
-  await s.git(sunucu.url + 'index.html#soru');
-  try { await s.bekle(`q('#sb-dosya') && q('#sb-pdf-hazirla')`, { ms: 8000, ad: 'Soru bankası bölümü' }); }
+  // Paket F: #sb-dosya Soru bankam bölümünde (?ac=ekle), #sb-pdf-hazirla Süreli test bölümünde (?ac=test): iki ayrı ekran, ikisi de beklenir
+  await s.git(sunucu.url + 'index.html#soru?ac=ekle');
+  try { await s.bekle(`q('#sb-dosya')`, { ms: 8000, ad: 'Soru bankası bölümü (#sb-dosya)' }); }
   catch (e) { K.dur('Soru çöz sekmesinde Soru bankası bölümü var', 'Soru bankası arayüzü henüz yok: ' + e.message); }
+  await s.calistir(`location.hash='#soru?ac=test'; return true`);
+  try { await s.bekle(`q('#sb-pdf-hazirla')`, { ms: 8000, ad: 'Süreli test bölümü (#sb-pdf-hazirla)' }); }
+  catch (e) { K.dur('Soru çöz sekmesinde test PDF\'si hazırlama düğmesi var', e.message); }
   await soruHazirBekle(s);
   const deneme = sentetikDeneme();
   await bankaTohumla(s, bankaKayitlari(deneme, { sinavNo: 1, ad: 'Sentetik PDF denemesi', onayli: true }));

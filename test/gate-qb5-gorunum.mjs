@@ -40,7 +40,7 @@ await K.calistir(async () => {
   tarayici = await tarayiciBaslat();
   const s = await tarayici.sayfaAc({ genislik: 390, yukseklik: 844, mobil: true });
   await durumYukle(s, sunucu.url, tohumDurum({}));
-  await s.git(sunucu.url + 'index.html#soru');
+  await s.git(sunucu.url + 'index.html#soru?ac=ekle'); // Paket F: banka paneli Soru bankam bölümünde
   try { await s.bekle(`q('#soru-banka') && q('#sb-dosya')`, { ms: 8000, ad: '#soru-banka bölümü' }); }
   catch (e) { K.dur('Soru çöz sekmesinde #soru-banka bölümü var', 'Soru bankası arayüzü henüz yok: ' + e.message); }
   await soruHazirBekle(s);
@@ -57,11 +57,11 @@ await K.calistir(async () => {
     const E = { tasma: [], dokunma: [], dokunmaSayi: 0, kontrast: [], kontrastSayi: 0, hareket: [] };
     const hareket = async (ad) => { E.hareket.push({ ad, ...(await s.calistir(`const ana=q('#ana'); return {anim:document.getAnimations().filter(a=>a.effect&&a.effect.target&&ana&&ana.contains(a.effect.target)).length, konfeti:qa('.konfeti').length, bildirim:(q('#bildirim')||{textContent:''}).textContent.trim().length};`)) }); };
     const git = async (hash, bekle) => { await s.calistir(`location.hash=${JSON.stringify(hash)}; return true`); await s.bekle(bekle, { ms: 8000, ad: hash + ': ' + bekle }); await sleep(120); };
-    const sec = async (kip, sayi) => { await git('#soru', `q('#sbf-kip') && q('#sb-test-baslat')`); await alanDoldur(s, '#sbf-sayi', sayi); await alanDoldur(s, '#sbf-kip', kip); };
+    const sec = async (kip, sayi) => { await git('#soru?ac=test', `q('#sbf-kip') && q('#sb-test-baslat')`); await alanDoldur(s, '#sbf-sayi', sayi); await alanDoldur(s, '#sbf-kip', kip); };
 
     await git('#bugun', `q('#soru-modu-ac')`);
     await tara(s, ['#soru-modu-ac'], E);
-    await git('#soru', `q('#soru-banka') && q('#sb-liste') && q('.sb-sinav')`);
+    await git('#soru?ac=ekle', `q('#soru-banka') && q('#sb-liste') && q('.sb-sinav')`);
     await tara(s, ['#soru-banka'], E);
     await tikla(s, '.sb-sinav .sb-dogrula');
     await detayAc(s, '#sb-dogrulama'); // Paket E: doğrulama bölümü <details> içinde; yalnız aç adımı
@@ -95,7 +95,7 @@ await K.calistir(async () => {
     await s.bekle(`gorunur(q('#sk-cevap'))`, { ms: 5000, ad: '#sk-cevap' });
     await tara(s, ['#ana'], E); await hareket('kart: cevap');
 
-    await git('#soru', `q('#sb-pdf-hazirla')`); await alanDoldur(s, '#sbf-sayi', 8);
+    await git('#soru?ac=test', `q('#sb-pdf-hazirla')`); await alanDoldur(s, '#sbf-sayi', 8);
     await tikla(s, '#sb-pdf-hazirla');
     await s.bekle(`q('#pdf-sayfa') && q('#pdf-sayfa').querySelectorAll('.pdf-soru').length>0`, { ms: 8000, ad: '#pdf-sayfa' });
     await tara(s, ['#ana'], E); await hareket('test PDF önizleme');
@@ -134,7 +134,7 @@ await K.calistir(async () => {
     for (const a of AYARLAR) {
       const ek = `${g}×${y} ${a.ad}`;
       await s2.boyut(g, y, true); await s2.medya({ tema: a.tema, azalt: a.azalt });
-      for (const [ad, hash, degisken, bekle] of [['Soru bankası ekranı ilk çizimi', '#soru', '__ilkSb', `q('#sb-ozet')`], ['Soru modu açılışı', '#soru-modu', '__ilkSm', `q('#sm-soru')`]]) {
+      for (const [ad, hash, degisken, bekle] of [['Soru bankası ekranı ilk çizimi', '#soru?ac=ekle', '__ilkSb', `q('#sb-ozet')`], ['Soru modu açılışı', '#soru-modu', '__ilkSm', `q('#sm-soru')`]]) {
         const sureler = [];
         for (let i = 0; i < 3; i++) {
           await s2.git('about:blank');

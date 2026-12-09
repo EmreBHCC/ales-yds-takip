@@ -151,7 +151,7 @@ function sozEslesme(metin, beklenen) {
 async function testCoz(s, Y, url, o) {
   o = o || {};
   const sayi = o.sayi || 20, dogru = o.dogru === undefined ? 14 : o.dogru, yanlis = o.yanlis === undefined ? 4 : o.yanlis;
-  await s.git(url + 'index.html#soru');
+  await s.git(url + 'index.html#soru?ac=test'); // Paket F: test formu artık Süreli test bölümünde (#soru?ac=test)
   await s.bekle(`window.__soru && window.__soru.ctx && q('#sbf-kip') && q('#sb-test-baslat')`, { ms: 10000, ad: 'Soru çöz formu (#sbf-kip, #sb-test-baslat) ve banka kancası' });
   await s.calistir(`await window.__soru.hazir; return true;`);
   // yeni karar ekranında "Test çöz" kartı (#sc-test) formu açar; eski ekranda kart yok, form hep görünür

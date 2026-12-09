@@ -31,7 +31,7 @@ async function ac(yol) {
   const s = await tarayici.sayfaAc(EKRAN);
   await uzunGorevKur(s);
   await durumYukle(s, sunucu.url, tohumDurum({}));
-  await s.git(sunucu.url + 'index.html#soru');
+  await s.git(sunucu.url + 'index.html#soru?ac=ekle'); // Paket F: banka paneli Soru bankam bölümünde
   try { await s.bekle(`q('#sb-dosya') && q('#sb-basla')`, { ms: 8000, ad: 'Soru bankası bölümü' }); }
   catch (e) { K.dur('Soru çöz sekmesinde Soru bankası bölümü var', 'Soru bankası arayüzü henüz yok: ' + e.message); }
   await soruHazirBekle(s);

@@ -35,7 +35,7 @@ await K.calistir(async () => {
 
   let s = await tarayici.sayfaAc(EKRAN);
   await durumYukle(s, sunucu.url, tohumDurum({}));
-  await s.git(sunucu.url + 'index.html#soru');
+  await s.git(sunucu.url + 'index.html#soru?ac=ekle'); // Paket F: banka paneli Soru bankam bölümünde
   try { await s.bekle(`q('#sb-dosya') && q('#sb-basla')`, { ms: 8000, ad: 'Soru bankası bölümü' }); }
   catch (e) { K.dur('Soru çöz sekmesinde Soru bankası bölümü var', 'Soru bankası arayüzü henüz yok: ' + e.message); }
   await soruHazirBekle(s);
@@ -115,7 +115,7 @@ await K.calistir(async () => {
   K.ok('#sm-sonraki sıradaki soruya geçer (kuyruk başı artık ikinci soru)', normMetin(await s.calistir(`return q('#sm-soru').textContent`)) !== ekran1);
 
   // ---- "Bir test PDF'si hazırla" ----
-  await s.calistir(`location.hash='#soru'; return true`);
+  await s.calistir(`location.hash='#soru?ac=test'; return true`); // Paket F: test PDF'si Süreli test bölümünde
   await s.bekle(`q('#sb-pdf-hazirla')`, { ms: 6000, ad: '#sb-pdf-hazirla' });
   await alanDoldur(s, '#sbf-sayi', 10); await alanDoldur(s, '#sbf-tohum', 7); await alanDoldur(s, '#sbf-kip', 'ekran-sinav');
   await tikla(s, '#sb-pdf-hazirla');
@@ -131,7 +131,7 @@ await K.calistir(async () => {
   if (!test) K.dur('test kaydı yok');
 
   // ---- "cevaplarını yükle, sonucu gör" ----
-  await s.calistir(`location.hash='#soru'; return true`);
+  await s.calistir(`location.hash='#soru?ac=test'; return true`); // Paket F: cevap yükleme Süreli test bölümünde
   await s.bekle(`q('#sbc-test') && q('#sbc-metin') && q('#sbc-uygula')`, { ms: 6000, ad: 'Cevap yükle bölümü' });
   const secenekler = await s.calistir(`return [...q('#sbc-test').options].map(o=>({v:o.value,t:o.textContent}))`);
   K.ok('#sbc-test: yeni test en üstte', secenekler.length >= 1 && (secenekler[0].v === testId || secenekler[0].t.includes(testId)), secenekler);

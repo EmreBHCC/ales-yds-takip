@@ -43,7 +43,7 @@ await K.calistir(async () => {
   const s = await tarayici.sayfaAc(EKRAN);
   ag = await agDinleyici(tarayici, s);
   await durumYukle(s, sunucu.url, tohumDurum({}));
-  await s.git(sunucu.url + 'index.html#soru');
+  await s.git(sunucu.url + 'index.html#soru?ac=ekle'); // Paket F: banka paneli Soru bankam bölümünde
   try { await s.bekle(`q('#sb-dosya') && q('#sb-basla')`, { ms: 8000, ad: 'Soru bankası bölümü' }); }
   catch (e) { K.dur('Soru çöz sekmesinde Soru bankası bölümü var', 'Soru bankası arayüzü henüz yok: ' + e.message); }
   await soruHazirBekle(s);
@@ -84,7 +84,7 @@ await K.calistir(async () => {
   sunucu.istekSifirla(); ag.sifirla();
   await s.git('about:blank');
   let acildi = true, hata = null;
-  try { await s.git(sunucu.url + 'index.html#soru'); } catch (e) { acildi = false; hata = e.message; }
+  try { await s.git(sunucu.url + 'index.html#soru?ac=ekle'); } catch (e) { acildi = false; hata = e.message; }
   K.ok('çevrimdışı açılış: Soru çöz sekmesi yüklenir', acildi, hata);
   if (!acildi) K.dur('çevrimdışı açılamadı', hata);
   try { await s.bekle(`q('#sb-dosya') && q('#sb-basla')`, { ms: 8000, ad: 'çevrimdışı Soru bankası' }); await soruHazirBekle(s); }

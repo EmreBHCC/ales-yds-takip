@@ -26,7 +26,7 @@ function bankaU9(toplam, anahtarli) {
 
 /* #soru'dan S2'den `sayi` soruluk ekran-sinav testi başlatır; `strateji(soru, sira)` seçilecek harfi ya da null (boş) verir; `bitirmedenOnce` #st-bitir'den hemen önce çalışır. */
 async function testCozU9(s, sayi, strateji, bitirmedenOnce) {
-  await s.git(o.url + 'index.html#soru');
+  await s.git(o.url + 'index.html#soru?ac=test'); // Paket F: test formu Süreli test bölümünde
   await s.bekle(`window.__soru && window.__soru.ctx && q('#sbf-kip') && q('#sb-test-baslat')`, { ms: 10000, ad: 'Soru çöz formu' });
   await s.calistir(`await window.__soru.hazir; return true;`);
   if (await s.calistir(`const k=q('#sc-test'); return !!k && !gorunur(q('#sb-test-baslat'));`)) { await tikla(s, '#sc-test'); await sleep(250); }

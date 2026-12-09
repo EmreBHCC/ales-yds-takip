@@ -51,7 +51,7 @@ await K.calistir(async () => {
   pdf = await metinPdfUret(u, deneme);
 
   // ================= A: banka kur =================
-  const sa = await ac(A, '#soru');
+  const sa = await ac(A, '#soru?ac=ekle'); // Paket F: banka + paket Soru bankam bölümünde
   let rapor;
   try { rapor = await soruIceAktar(sa, [pdf.dosya], { ad: 'Taşıma denemesi', tur: 'yds', beklenen: 80, ms: 120000 }, fx.dosyaSec); }
   catch (e) { K.dur('A: PDF içe aktarılır', e.message); }
@@ -77,7 +77,7 @@ await K.calistir(async () => {
   }
   // test + cevap yükleme
   const testId = await sa.calistir(`const t=await window.__soru.akis.testHazirla(window.__soru.ctx,{sayi:10,filtre:{},tohum:5,kip:'ekran-sinav'}); if(!t||t.hata) throw new Error('testHazirla: '+(t&&t.hata)); const y=await window.__soru.akis.testCevapYukle(window.__soru.ctx,t.id,'ACEBDACEBD'); if(y&&y.hata) throw new Error('testCevapYukle: '+y.hata); return t.id;`);
-  await sa.calistir(`location.hash='#soru'; return true`);
+  await sa.calistir(`location.hash='#soru?ac=ekle'; return true`);
   await sa.bekle(`q('#sb-paket-disa')`, { ms: 6000, ad: '#sb-paket-disa' });
   const A_ozet = await durumOzeti(sa);
   K.ok('A: depoda 80 soru, ≥ 2 deneme (tekli + test), 1 test', A_ozet.say.soru === 80 && A_ozet.say.deneme >= 2 && A_ozet.say.test === 1, A_ozet.say);
@@ -105,7 +105,7 @@ await K.calistir(async () => {
   K.ok('paket boyutu makul (< 2 MB: görüntüsüz)', paketMetni.length < 2e6, paketMetni.length);
 
   // ================= B: içe aktar =================
-  const sb = await ac(B, '#soru');
+  const sb = await ac(B, '#soru?ac=ekle');
   K.ok('B: boş banka (#sb-ozet "0 soru")', /^0 soru/.test(normMetin(await sb.calistir(`return q('#sb-ozet').textContent`))));
   await fx.dosyaSec(sb, '#sb-paket-dosya', [dosya]);
   await tikla(sb, '#sb-paket-ice');
@@ -119,9 +119,14 @@ await K.calistir(async () => {
   K.ok('B: paragraflar ve sınav kaydı aynı', B_ozet.paragraflar === A_ozet.paragraflar && B_ozet.sinavlar === A_ozet.sinavlar);
   K.ok('B: denemeler aynı (kimlik, kip, her cevap: soru/seçim/doğru)', B_ozet.denemeler === A_ozet.denemeler);
   K.ok('B: test aynı (kimlik, soru sırası, cevap, sonuç)', B_ozet.testler === A_ozet.testler);
+  await sb.calistir(`location.hash='#soru?ac=test'; return true`); // Paket F: cevap yükleme Süreli test bölümünde
+  await sb.bekle(`q('#sbc-test')`, { ms: 6000, ad: 'B: #sbc-test (Süreli test)' });
   K.ok(`B: #sbc-test listesinde ${testId} var (cevap yükleme B'de de mümkün)`, await sb.calistir(`return [...q('#sbc-test').options].some(o=>o.value===${JSON.stringify(testId)}||o.textContent.includes(${JSON.stringify(testId)}))`));
 
-  // aynı paketi ikinci kez
+  // aynı paketi ikinci kez (içe aktarma Soru bankam bölümünde: ekrana dön, dosya yeniden seçilir)
+  await sb.calistir(`location.hash='#soru?ac=ekle'; return true`);
+  await sb.bekle(`q('#sb-paket-ice')`, { ms: 6000, ad: 'B: #sb-paket-ice (Soru bankam)' });
+  await fx.dosyaSec(sb, '#sb-paket-dosya', [dosya]);
   await tikla(sb, '#sb-paket-ice'); await sleep(2500);
   const B2 = await durumOzeti(sb);
   K.ok('B: aynı paket ikinci kez içe aktarılınca çift kayıt yok (sayılar ve içerik aynı)', JSON.stringify(B2.say) === JSON.stringify(A_ozet.say) && B2.sorular === A_ozet.sorular && B2.denemeler === A_ozet.denemeler);

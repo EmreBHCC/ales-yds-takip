@@ -35,7 +35,7 @@ await K.calistir(async () => {
 
   let s = await tarayici.sayfaAc(EKRAN);
   await durumYukle(s, sunucu.url, tohumDurum({}));
-  await s.git(sunucu.url + 'index.html#soru');
+  await s.git(sunucu.url + 'index.html#soru?ac=ekle'); // Paket F: banka paneli Soru bankam bölümünde
   try { await s.bekle(`q('#sb-dosya') && q('#sb-basla')`, { ms: 8000, ad: '#sb-dosya, #sb-basla (Soru bankası bölümü)' }); }
   catch (e) { K.dur('Soru çöz sekmesinde Soru bankası bölümü var', 'Soru bankası arayüzü henüz yok: ' + e.message); }
   try { await soruHazirBekle(s); } catch (e) { K.dur('window.__soru kancası hazır', e.message); }
@@ -105,7 +105,7 @@ await K.calistir(async () => {
 
   // ---- 5) sekmeyi kapat-aç: sorular duruyor ----
   s = await tarayici.yenidenAc(s, EKRAN);
-  await s.git(sunucu.url + 'index.html#soru');
+  await s.git(sunucu.url + 'index.html#soru?ac=ekle');
   try { await soruHazirBekle(s); await s.bekle(`/80 soru/.test(q('#sb-ozet').textContent)`, { ms: 8000, ad: '#sb-ozet yeniden açılışta' }); }
   catch (e) { K.dur('yeniden açılışta banka okunur', e.message); }
   K.ok('sekme kapatılıp açılınca #sb-ozet "80 soru · 80 onaylı"', /80 soru\s*·\s*80 onaylı/.test(normMetin(await s.calistir(`return q('#sb-ozet').textContent`))), await s.calistir(`return q('#sb-ozet').textContent`));
