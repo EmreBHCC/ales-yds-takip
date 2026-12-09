@@ -285,7 +285,10 @@ const KAPILAR = [
   { kod: 'NB9', ad: 'netlik 2. tur: hata ekle çift dokunuş (B1), deneme tarihi testin günü (B7)', komutlar: [[process.execPath, ['test/gate-nb9-hata-cift-tarih.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'NB10', ad: 'netlik 2. tur: açık <details> yeniden çizimde kapanmaz (B3), #sd-kagit hedef boyutu ve kontrast (B10)', komutlar: [[process.execPath, ['test/gate-nb10-detay-acik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'NB11', ad: 'netlik 2. tur: tek .ana düğmesi konuyu/niyeti taşır (B4), konusuz bankada çıkmaz yok (B5)', komutlar: [[process.execPath, ['test/gate-nb11-ana-dugme.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
-  { kod: 'NB12', ad: 'netlik 2. tur: rozet-süzgeç tutarlılığı (B6), Türkçe harf ekranda (B8), sb- denemede hataya bağ yok (B9)', komutlar: [[process.execPath, ['test/gate-nb12-tutarlilik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
+  { kod: 'NB12', ad: 'netlik 2. tur: rozet-süzgeç tutarlılığı (B6), Türkçe harf ekranda (B8), sb- denemede hataya bağ yok (B9)', komutlar: [[process.execPath, ['test/gate-nb12-tutarlilik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  /* U9 (Paket E ek işi, anahtarsız sorular paydadan düşer): önce kapı, sonra kod; E0'ın ESKI_60 listesine GİRMEZ. Güncellenen eski testler: N1 3. test, Q3 anahtarsız testi. */
+  { kod: 'N8', ad: 'U9: anahtarsız sorular Deneme soru değerinden ve YDS kart puanı paydasından düşer (testDenemeSorusu, testtenDeneme, puanla, tutarlılık)', komutlar: [nodeTest('test/gate-n8-anahtarsiz-payda.test.js')], dogrula: dogrulaTest },
+  { kod: 'NB13', ad: 'U9: sonuç kartı ve Deneme kaydı anahtarsızı paydadan düşer, aynı sayıyı söyler (söz kapısı, hepsi anahtarsız, anahtarsızsız test)', komutlar: [[process.execPath, ['test/gate-nb13-anahtarsiz-ekran.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
 ];
 
 function agacOldur(pid) {

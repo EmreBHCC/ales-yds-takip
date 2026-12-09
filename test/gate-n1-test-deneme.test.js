@@ -46,11 +46,12 @@ test('N1: ALES testleri -> ales-sayisal / ales-sozel, yanlış sonuçtaki yanlı
   assert.deepEqual(Object.keys(b).sort(), ANAHTARLAR);
 });
 
-test('N1: soru = testteki soru sayısı (boş ve anahtarsız dahil), sonuç toplamından türetilmez', () => {
+test('N1: soru = testteki soru sayısı (boş dahil; anahtarsız düşer, U9), sonuç toplamından türetilmez', () => {
   const f = NF.fn('testtenDeneme');
-  // 12 + 5 + 3 = 20 ama test 25 soruluk (5 soruda cevap anahtarı yok): soru 25 olmalı
+  // 12 + 5 + 3 = 20 ama test 25 soruluk (5 soruda cevap anahtarı yok): U9 kararı (Emre, 2026-12-09) anahtarsız soru kullanıcının hatası değil, paydadan düşer: soru 20
+  // (eski beklenti 25 idi; kasıtlı davranış değişikliği, gerekçe: IMPLEMENTATION.md "Güncellenen eski testler"). Boşlar yine dahildir (aşağıda 80 soruda 40 boş -> 80).
   const d = f({ dogru: 12, yanlis: 5, bos: 3, puan: null, net: 10.75, anahtarsiz: 5 }, 'ales-sayisal', '2026-12-08', 'T-2000', 25);
-  assert.equal(d.soru, 25);
+  assert.equal(d.soru, 20);
   const y = f({ dogru: 30, yanlis: 10, bos: 40, puan: 37.5, net: null, anahtarsiz: 0 }, 'yds', '2026-12-08', 'T-2001', 80);
   assert.equal(y.soru, 80, 'boşlar dahil 80');
   assert.equal(y.dogru, 30);

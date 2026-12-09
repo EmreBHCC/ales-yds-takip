@@ -124,7 +124,11 @@ const YAMA_JS = {
       const p=r.map(x=>x&&typeof x==='object'&&typeof x.acik==='number'?Object.assign({},x,{acik:x.acik+100}):x); y.orijinal=r; y.yamali=p; return p; }; return true; })()`,
   testtenDeneme: `(function(){ const L=window.Logic, o=L.testtenDeneme; window.__yama=window.__yama||{}; if(typeof o!=='function') return false;
     L.testtenDeneme=function(){ const r=o.apply(this,arguments); const y=window.__yama.testtenDeneme=window.__yama.testtenDeneme||{sayi:0}; y.sayi++; if(!r||typeof r!=='object') return r;
-      const p=Object.assign({},r,{not:'KAPI-IZI-NB1'}); y.orijinal=r; y.yamali=p; return p; }; return true; })()`
+      const p=Object.assign({},r,{not:'KAPI-IZI-NB1'}); y.orijinal=r; y.yamali=p; return p; }; return true; })()`,
+  /* U9 (NB13): Logic.testDenemeSorusu çıktısına +7 eklenir (null kalır). Ekran K'yı GERÇEKTEN bu fonksiyondan alıyorsa yamalı değeri gösterir. */
+  testDenemeSorusu: `(function(){ const L=window.Logic, o=L.testDenemeSorusu; window.__yama=window.__yama||{}; if(typeof o!=='function') return false;
+    L.testDenemeSorusu=function(){ const r=o.apply(this,arguments); const y=window.__yama.testDenemeSorusu=window.__yama.testDenemeSorusu||{sayi:0}; y.sayi++; if(typeof r!=='number') return r;
+      const p=r+7; y.orijinal=r; y.yamali=p; return p; }; return true; })()`
 };
 /* Metindeki sayısal belirteçler (ondalık virgül = nokta); dönüş: sayı dizisi. */
 function sayilar(metin) {

@@ -105,13 +105,13 @@ test('Q3 puanla ALES: net = Logic.alesNet = doğru − yanlış/4 (sayısal ve s
   });
 });
 
-test('Q3 puanla: anahtarsız soru (cevap var, anahtar null) doğru/yanlışa girmez, ayrı sayılır; puan paydası yine soru sayısı; boş = cevap null', () => {
+test('Q3 puanla: anahtarsız soru (cevap var, anahtar null) doğru/yanlışa girmez, ayrı sayılır; YDS puan paydası soru sayısı eksi anahtarsız (U9); boş = cevap null', () => {
   const g = puanGirdi('yds', 80, 40, 10);
   g.sorular.slice(60, 70).forEach(id => { g.anahtar[id] = null; g.cevap[id] = 'C'; });
   g.sorular.slice(70).forEach(id => { g.anahtar[id] = null; g.cevap[id] = null; });
   const r = Soru.puanla(g);
   assert.equal(r.anahtarsiz, 10); assert.equal(r.dogru, 40); assert.equal(r.yanlis, 10); assert.equal(r.bos, 20, '50..59 boş + 70..79 boş (anahtar yok ama cevap da yok)');
-  assert.equal(r.dogru + r.yanlis + r.bos + r.anahtarsiz, r.soru); assert.equal(r.puan, Logic.ydsPuan(40, 80));
+  assert.equal(r.dogru + r.yanlis + r.bos + r.anahtarsiz, r.soru); assert.equal(r.puan, Logic.ydsPuan(40, 80 - 10), 'U9: anahtarsız 10 soru paydadan düşer (eski beklenti ydsPuan(40, 80)); soru alanı yine 80');
   const a = puanGirdi('ales-sayisal', 20, 0, 0); a.sorular.forEach(id => { a.anahtar[id] = null; a.cevap[id] = 'B'; });
   const ra = Soru.puanla(a); assert.deepEqual([ra.dogru, ra.yanlis, ra.anahtarsiz, ra.net], [0, 0, 20, 0], 'anahtarsız ALES yanlış sayılıp net düşürmemeli');
 });
