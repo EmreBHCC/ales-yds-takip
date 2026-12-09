@@ -432,3 +432,4 @@ details.sd > :nth-child(2) { margin-top: .75rem; }
 #sd-test > .sc-coz { gap: .4rem; }
 #sd-test .sc-onay { min-height: 48px; }
 #sd-test .sc-islem { padding-bottom: 0; }
+#sd-kagit [hidden] { display: none !important; }

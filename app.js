@@ -802,8 +802,8 @@
         : [h('section', { id: 'sd-ozet', 'class': 'kart sd-bolum' }, h('h3', {}, 'Konuya göre'), ozetKart),
           h('section', { id: 'sd-gecmis', 'class': 'kart sd-bolum' }, h('h3', {}, 'Son kayıtlar'), gecmis)];
       if (bolum === 'test') icerik = [h('div', { id: 'soru-banka', 'class': 'sd-grup' }, icerik)]; // QB5: banka panellerinin kökü
-      /* Kronometre sürerken #soru kâğıt bölümünü gösterir; açılışa dönüş yolu kapanmasın diye geri bağlantısı bilinmeyen ac ile açılışa gider. */
-      bolumEkran = h('div', { id: 'sd-ekran' }, h('a', { id: 'sd-geri', 'class': 'sd-geri', href: bolum === 'kagit' && kayitli ? '#soru?ac=ana' : '#soru' }, '← Soru çöz'), h('h2', {}, BOLUM_AD[bolum]), icerik);
+      /* Kronometre sürerken #soru kâğıt bölümünü gösterir; açılışa dönüş yolu kapanmasın diye geri bağlantısı DOKUNMA ANINDA bakar (başlat sonrası çizim yenilenmez) ve bilinmeyen ac ile açılışa gider. */
+      bolumEkran = h('div', { id: 'sd-ekran' }, h('a', { id: 'sd-geri', 'class': 'sd-geri', href: '#soru', onclick: function (e) { if (soruOku()) { e.preventDefault(); location.hash = '#soru?ac=ana'; } } }, '← Soru çöz'), h('h2', {}, BOLUM_AD[bolum]), icerik);
       sayfaBaslik.hidden = true;
     }
 
