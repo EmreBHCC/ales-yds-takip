@@ -19,6 +19,16 @@ Dugum.prototype.setAttribute = function (k, v) { this.attrs[k] = String(v); if (
 Dugum.prototype.getAttribute = function (k) { return k in this.attrs ? this.attrs[k] : null; };
 Dugum.prototype.removeAttribute = function (k) { delete this.attrs[k]; };
 Dugum.prototype.addEventListener = function (t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); };
+/* Gerçek Element.closest anlamı: kendinden başlayıp ata zincirinde etiket seçicisine uyan ilk eleman, yoksa null.
+   Yalnız etiket seçicisi desteklenir (ürün kodu 'details' sorar). */
+Dugum.prototype.closest = function (sel) {
+  const et = String(sel).toUpperCase();
+  for (let n = this; n && n.nodeType === 1; n = n.parentNode) if (n.tagName === et) return n;
+  return null;
+};
+Object.defineProperty(Dugum.prototype, 'parentElement', {
+  get() { return this.parentNode && this.parentNode.nodeType === 1 ? this.parentNode : null; }
+});
 Dugum.prototype.focus = function () {};
 Dugum.prototype.scrollIntoView = function () {};
 Dugum.prototype.cloneNode = function (derin) {
