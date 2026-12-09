@@ -1228,3 +1228,49 @@ Aşağıdaki tablo uygulama ajanının tespitidir; `test/` değiştirilmedi. A =
 | NB10 | B3a/b/c: `#sd-kagit` `.open` | B | bölüm `<details>` değil; aynı davranışın karşılığı SD6(c)/(d) |
 Dokunma hedefi (NB4 `#sc-kagit` 48 px) gerçek bir bulguydu (soluk bağlantı 44 px'ti); düzeltildi, artık geçiyor.
 Not: A sınıfı kapılar `?ac=` yamasıyla geçici bir kopyada koşuldu ve geçti (NB1, NB9, NB12, NB13, QB1-QB7).
+
+### Güncellenen eski testler
+Test yazarı B (yalnız `test/` ve bu bölüm). Kural: kapının sınadığı NİYET korunur, kapı gevşetilmez; A'da assert satırı değişmez, B'de her eski kontrolün akıbeti aşağıda yazılıdır. Ürün koduna ve SD1-SD8 kapılarına dokunulmadı.
+
+**A sınıfı (yalnız erişim/bekleme adımı; assert satırı değişmedi)**
+| Kapı | Dosya | Değişen satır |
+| --- | --- | --- |
+| NB1, NB9, NB12 | `test/netlik-fixture.js` `testCoz` | `s.git(url+'index.html#soru')` → `#soru?ac=test` (form artık Süreli test bölümünde); tek yerden üç kapı |
+| NB13 | `test/gate-nb13-anahtarsiz-ekran.mjs` `testCozU9` | aynı: `#soru` → `#soru?ac=test` |
+| QB1, QB2, QB6 | `gate-qb1-*`, `gate-qb2-*`, `gate-qb6-*` | `#sb-dosya`/`#sb-basla` beklenen yer: `#soru` → `#soru?ac=ekle` (QB1 yeniden açılış, QB6 çevrimdışı açılış dahil) |
+| QB3 | `gate-qb3-cumle.mjs` | banka adımı `?ac=ekle`; "PDF test hazırla" ve "cevap yükle" adımları `location.hash='#soru?ac=test'` |
+| QB4 | `gate-qb4-pdf-cikti.mjs` | tek beklemede `#sb-dosya && #sb-pdf-hazirla` iki ayrı ekranda: `#sb-dosya` `?ac=ekle`'de, `#sb-pdf-hazirla` `?ac=test`'te beklenir; `onizlemeHazirla` `?ac=test`'e gider |
+| QB5 | `gate-qb5-gorunum.mjs` | banka/liste/doğrulama `?ac=ekle`, test formu ve test PDF'si `?ac=test`; 2.400 soruluk `#sb-ozet` ilk çizim ölçümü `#soru?ac=ekle` ekranında |
+| QB7 | `gate-qb7-paket-tasima.mjs` | A ve B profili `?ac=ekle` açar; B'de `#sbc-test` kontrolü için `?ac=test`'e geçilir, ikinci içe aktarma için `?ac=ekle`'ye dönülür ve paket dosyası yeniden seçilir (ekran değişince dosya girdisi sıfırlanır) |
+
+**B sınıfı: NB4** (Paket E "katlı çubuk" tasarımı kasıtlı kalktı)
+| Eski kontrol | Akıbet | Gerekçe / nerede sınanıyor |
+| --- | --- | --- |
+| boş bankada ilk ekranda tam bir `[data-adim]` ve tam bir `.ana` | korundu, aynen | yapısal değil |
+| boş bankada "Soru ekle" metni görünür | yerine yenisi | niyet: boşta soru ekleme yolu açık söylenir. Yeni: `#sc-ekle` görünür ve görünür bir yaprakta `/soru ekle/i` ("Önce soru ekle"); eski metin büyük/küçük harf ve düğme adı yüzünden artık eşleşmiyordu |
+| boş bankada `#sc-hizli/#sc-test/#sc-kagit` görünmez | kısmen korundu, kısmen yerine | `#sc-hizli/#sc-test` ve yeni `#sc-banka` boşta görünmez (çıkmaz sokak yok) korundu. `#sc-kagit` soluk satırda kasıtlı olarak boşta da görünür (SD4, sözleşme): "görünmez" yerine "görünür ve dokununca `#sd-kagit` bölümü açılır" (bankasız kâğıt akışı); SD4/SD5/SD6 de sınar |
+| boş bankada yatay taşma 0 | korundu, aynen | |
+| dolu bankada ilk ekranda tam bir `.ana`, "Ne yapmak istiyorsun?", `#sc-hizli/#sc-test/#sc-kagit` görünür | korundu; yeni üç kart/soluk bağlantı (`#sc-banka`, `#sc-gecmis`) görünürlüğü eklendi | kart kimlikleri sözleşmede sabit |
+| `#sd-ekle/#sd-kagit/#sd-paket` `<details>`, varsayılan KAPALI, içeriği görünmez | yerine yenisi | niyet: bakım/kâğıt içeriği açılışta ekranı doldurmaz. Yeni: aynı üç kök açılışta görünmez ve içlerinden hiçbiri görünmez. "Kapalı çubuk yok" yapısı SD1/SD4'e, tek bölüm modu SD5'e devredildi |
+| dolu bankada yatay taşma 0; yeni kart ve özetler ≥ 48 px; kontrast ≥ 4,5 (açık ve koyu) | korundu, hedef listesi güncellendi | özetler kalktığı için hedefler: `#sc-hizli/#sc-test/#sc-banka` + soluk `#sc-kagit/#sc-gecmis` (en az 5 öğe; eski 3 kart + 3 özet). Eşikler aynı. Soluk bağlantı 48 px düzeltmesi (84207bb) bu kontrolle korunur |
+| `#sc-hizli` → `#soru-modu`; `#sc-test` → `#sbf-kip`+`#sb-test-baslat` görünür | korundu, aynen | |
+| `#sc-kagit` `#sd-kagit` `<details>`'ini açar (`.open`) | yerine yenisi | niyet: kâğıt bağlantısı kâğıt bölümünü gösterir. Yeni: `#sd-kagit` görünür ve içeriği görünür (bölüm artık `<details>` değil) |
+| açık `#sd-kagit`'te kronometre ve "Süresiz ekle" görünür; Süresiz ekle `soruKayit` ekler (7 soru); açık `#sd-kagit` ile taşma 0 | korundu, aynen | |
+| `#sd-ekle`/`#sd-paket` özetine dokununca açılır (`#sb-dosya-sec`, `#sb-paket-resim` görünür), açıkken taşma 0, yeniden dokununca kapanır | yerine yenisi | niyet: bakım içeriğine gerçek dokunuşla girilir, görünür, taşmaz, geri dokunuşla çıkılır. Yeni: `#sc-banka` dokunuşu → `#sd-ekle`/`#sd-paket` ve `#sb-dosya-sec` görünür (`#sb-paket-resim` tek katlı "Yedekle ve taşı" altında: `detayAc` gerçek dokunuşla açar); taşma 0; `#sd-geri` dokunuşu → bölüm görünmez ve açılış (`#sc-hizli`) döner. SD5 yapıyı sınar, bu kontrol dokunuş ve taşmayı |
+
+**B sınıfı: NB10** (kâğıt bölümü `<details>` değil)
+| Eski kontrol | Akıbet | Gerekçe |
+| --- | --- | --- |
+| `#sc-kagit` `#sd-kagit`'i açar | yerine yenisi | `#sd-kagit` görünür ve karar ekranına (`#sc-hizli`) atılmadı |
+| B10: `#sd-kagit` açıkken tüm etkileşimli hedefler ≥ 48 px; `.zaman` kontrastı ≥ 4,5 | korundu, aynen | yapısal değil |
+| "Soruyu başlat" sonrası `#sd-kagit` açık | yerine yenisi | kâğıt ekranı görünür |
+| "Çözüldü, sonraki" görünür; soru kaydı yazar; düğme hâlâ görünür | korundu, aynen | |
+| B3a: "Çözüldü, sonraki" sonrası `#sd-kagit` AÇIK kalır | yerine yenisi | niyet: yeniden çizim kronometreyi kaybetmez. Yeni: kâğıt ekranı görünür kalır ve açılışa atılmaz |
+| B3b: kronometre sürerken yenilemede `#sd-kagit` kendiliğinden açık gelir | yerine yenisi (+2 kontrol) | yeni: yenilemeden sonra kâğıt ekranı gelir; eklendi: `.zaman` görünür ve dolu (zaman devam ediyor); düz `#soru` de süren kronometrede kâğıda gider (sözleşme B3b; SD6(c) ile aynı niyet, kronometre akışının içinde) |
+| B3b: yenilemeden sonra "Çözüldü, sonraki" görünür | korundu, aynen | |
+| B3c: Süresiz ekle `soruKayit` ekler; onay iletisi görünür | korundu, aynen | |
+| B3c: Süresiz ekle sonrası `#sd-kagit` AÇIK kalır | yerine yenisi | kâğıt ekranı aynı yerde görünür kalır |
+| B3d: elle açılan `#deneme-ekle-detay`/`#hata-ekle-detay` senkron `ata` sonrası açık kalır, alanlar görünür | korundu, aynen | Deneme/Hata hâlâ `<details>` |
+| (yeni, aynı niyet) B3d: senkron `ata` kullanıcıyı başka ekrana atmaz | eklendi | Deneme/Hata için `hash` değişmez; kâğıt ekranında kâğıt ekranı, `hash` ve "Çözüldü, sonraki" yerinde (görevin "ata yenilemesi başka ekrana atmaz" niyeti) |
+
+Doğrulama (yeni kodda, tek tek): NB1 19/19, NB4 67/67, NB9 12/12, NB10 27/27, NB12 13/13, NB13 26/26, QB1 38/38, QB2 22/22, QB3 36/36, QB4 39/39, QB5 27/27, QB6 23/23, QB7 22/22, ui-smoke 40/40; SD1-SD7 PASS (SD8 PNG üzerine yazacağı için koşulmadı). Önceki kodda (`paket-e-yayin`) yeşil kanıtı şefin işidir; A kapıları `?ac=` ile orada da çalışmalıdır, B kapılarının yeni kontrolleri Paket F kodunun yapısına (`<section>`, `#sc-banka`, `#sd-geri`) dayanır ve eski kodda KIRMIZI kalması beklenir.
