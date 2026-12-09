@@ -661,6 +661,7 @@
   /* ---------- Soru çöz ---------- */
   var SORU_ANAHTAR = 'ales-yds-takip:soru-kronometre';
   var suresizIleti = '';
+  var basiliAcik = false; // Kâğıttan çözdüm'deki "Basılı test…" bağlantısı Süreli test'te Basılı test katını açık getirir (bir kez)
   function soruOku() { try { var o = JSON.parse(localStorage.getItem(SORU_ANAHTAR) || 'null'); return o && +o.t > 0 ? o : null; } catch (e) { return null; } }
   function soruYaz(o) { try { if (o) localStorage.setItem(SORU_ANAHTAR, JSON.stringify(o)); else localStorage.removeItem(SORU_ANAHTAR); } catch (e) { } }
   function snMetin(sn) { return sn >= 3600 ? Math.floor(sn / 3600) + ':' + ('0' + Math.floor(sn % 3600 / 60)).slice(-2) + ':' + ('0' + sn % 60).slice(-2) : Math.floor(sn / 60) + ':' + ('0' + sn % 60).slice(-2); }
@@ -781,9 +782,9 @@
     function baslikKaldir(el) { var b = el && el.querySelector && el.querySelector('h4'); if (b) b.parentNode.removeChild(b); return el; }
 
     function testBolumu() {
-      var coz = E.panel('coz'), cevap = E.panel('cevap');
+      var coz = E.panel('coz'), cevap = E.panel('cevap'), acik = basiliAcik; basiliAcik = false;
       var pdf = coz && coz.querySelector('.sc-pdf'); // Test PDF'si hazırla: ayarlarla aynı panelde yaşar, basılı test grubuna taşınır
-      var basili = h('details', { id: 'sd-basili', 'class': 'sd-alt' }, h('summary', {}, 'Basılı test: PDF ve cevaplar'), pdf, cevap);
+      var basili = h('details', { id: 'sd-basili', 'class': 'sd-alt', open: acik }, h('summary', {}, 'Basılı test: PDF ve cevaplar'), pdf, cevap);
       return h('section', { id: 'sd-test', 'class': 'kart sd-bolum' }, coz, basili);
     }
     function ekleBolumu() {
@@ -798,7 +799,7 @@
     if (bolum) {
       var icerik = bolum === 'test' ? [testBolumu()]
         : bolum === 'ekle' ? [h('div', { id: 'soru-banka', 'class': 'sd-grup' }, ekleBolumu())]
-        : bolum === 'kagit' ? [h('section', { id: 'sd-kagit', 'class': 'kart sd-bolum' }, kronometre, suresiz)]
+        : bolum === 'kagit' ? [h('section', { id: 'sd-kagit', 'class': 'kart sd-bolum' }, kronometre, suresiz, h('p', { 'class': 'soluk', style: 'margin:.5rem 0 0' }, h('a', { id: 'sd-basili-bag', href: '#soru?ac=test', onclick: function () { basiliAcik = true; } }, 'Basılı test çözdüysen cevaplarını buradan gir')))]
         : [h('section', { id: 'sd-ozet', 'class': 'kart sd-bolum' }, h('h3', {}, 'Konuya göre'), ozetKart),
           h('section', { id: 'sd-gecmis', 'class': 'kart sd-bolum' }, h('h3', {}, 'Son kayıtlar'), gecmis)];
       if (bolum === 'test') icerik = [h('div', { id: 'soru-banka', 'class': 'sd-grup' }, icerik)]; // QB5: banka panellerinin kökü
@@ -818,7 +819,7 @@
       if (o.soru === 0) {
         if (bolum === 'test') acilisaDon(); // boş bankada Süreli test anlamsız: sessizce açılış
         govde.appendChild(h('div', { 'class': 'kart' },
-          h('h3', {}, 'Önce soru ekle'),
+          h('h3', {}, bolum === 'test' ? 'Test için önce soru ekle' : 'Önce soru ekle'),
           h('p', {}, o.hata ? 'Soru bankası açılamadı; kâğıttan çözdüklerini aşağıdan girebilirsin.' : 'Bir deneme PDF’i ya da resmi ekle; sorular cihazında okunur, dışarı çıkmaz.'),
           h('a', { id: 'sc-ekle', 'class': 'dugme ana sc-tek', href: '#soru?ac=ekle' }, 'PDF ya da resim seç')));
         return;
