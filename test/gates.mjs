@@ -297,7 +297,12 @@ const KAPILAR = [
   { kod: 'SD5', ad: 'sade: tek bölüm modu (kart → doğru bölüm, diğer kökler görünmez, ← Soru çöz, geri tuşu)', komutlar: [[process.execPath, ['test/gate-sd5-tek-bolum.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'SD6', ad: 'sade: derin bağlantılar (?konu=, ?ac=, kronometre sürerken #soru, Süresiz ekle onayı, bilinmeyen ac)', komutlar: [[process.execPath, ['test/gate-sd6-derin-baglar.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'SD7', ad: 'sade: açılış tek ekran (<= 844 px, kaydırma yok; dolu ve boş)', komutlar: [[process.execPath, ['test/gate-sd7-tek-ekran.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
-  { kod: 'SD8', ad: 'sade: görüntü kanıtı (açılış boş/dolu + dört bölüm reports/sd-*.png yazılır, boş değil)', komutlar: [[process.execPath, ['test/gate-sd8-goruntu.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
+  { kod: 'SD8', ad: 'sade: görüntü kanıtı (açılış boş/dolu + dört bölüm reports/sd-*.png yazılır, boş değil)', komutlar: [[process.execPath, ['test/gate-sd8-goruntu.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD9', ad: 'sade 2. tur: dil kalanı (bölüm ekranlarında jargon yok, Kontrol:, Doğru cevapları gir, Yedek al/Yedekten yükle, Kâğıttaki cevaplarımı gir, Basılı test bağlantısı)', komutlar: [[process.execPath, ['test/gate-sd9-dil-kalani.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD10', ad: 'sade 2. tur: Süreli test sade (en çok 4 görünür alan, gerisi tek kat, Tohum düz dil, Testi başlat ekranda, ?konu=Soru bankası kat açık)', komutlar: [[process.execPath, ['test/gate-sd10-sureli-test-sade.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD11', ad: 'sade 2. tur: Soru bankam sade (özet+liste üstte, alanlar dosya seçilince, OCR yok, sıfır parça yok)', komutlar: [[process.execPath, ['test/gate-sd11-soru-bankam-sade.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD12', ad: 'sade 2. tur: kronometre durmuş/süren düğmeler ayrı (gerçek render), #sd-geri ilk dokunuşta açılış', komutlar: [[process.execPath, ['test/gate-sd12-kronometre.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD13', ad: 'sade 2. tur: açılır başlık işareti, Yeni test ve PDF geri bağı ?ac=test, boş bankada "Test için önce soru ekle"', komutlar: [[process.execPath, ['test/gate-sd13-acilir-baslik-donus.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
 ];
 
 function agacOldur(pid) {

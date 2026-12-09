@@ -4,6 +4,7 @@
 // "Görünür" = netlik-fixture ARAC.gor (kapalı <details> içeriği, hidden ve görünmez öğeler dışarıda; kapalı details'in <summary>'si GÖRÜNÜR sayılır: "kapalı çubuk" budur).
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { KOK } from './chrome-yardimci.mjs';
 export * from './netlik2-yardimci.mjs';
 import { NF, sleep, ac, git } from './netlik2-yardimci.mjs';
@@ -73,4 +74,27 @@ export async function goruntuYaz(s, ad) {
   fs.writeFileSync(yol, Buffer.from(r.result.data, 'base64'));
   const boyut = fs.existsSync(yol) ? fs.statSync(yol).size : 0;
   return { var: fs.existsSync(yol), boyut, yol };
+}
+
+/* ---- 2. tur (SD9-SD13) ek yardımcılar ---- */
+/* Kök içinde GÖRÜNÜR form alanları (kapalı <details> içindekiler hariç; type=hidden hariç; checkbox/radio dahil). Dönüş: kimlik listesi. */
+export const ALANLAR_JS = (kok) => NF.ARAC + `const k=q(${JSON.stringify(kok)}); if(!k) return null; return qa('input:not([type=hidden]),select,textarea',k).filter(gor).map(e=>e.id||(e.type+':'+(e.name||'')));`;
+/* Gerçekten ÇİZİLEN (hidden özniteliği CSS ile ezilse de görünen) öğe: ekranda kutusu var, display/visibility gizli değil. gor() hidden özniteliğine bakar, bu bakmaz. */
+export const RENDERLI_JS = `const renderli=(e)=>{ if(!e||!e.getClientRects().length) return false; const c=getComputedStyle(e); return c.display!=='none'&&c.visibility!=='hidden'; };`;
+/* Kök içinde metni birebir ilgili olan düğmelerden herhangi biri çiziliyor mu (hidden öznitelikli olanlar dahil aranır). */
+export const DUGME_CIZILIYOR_JS = (kok, metin) => NF.ARAC + RENDERLI_JS + `const k=q(${JSON.stringify(kok)}); if(!k) return null; return qa('button',k).filter(b=>norm(b.textContent)===${JSON.stringify(metin)}).some(renderli);`;
+export const KRONOMETRE_KEY = 'ales-yds-takip:soru-kronometre';
+/* Önceki sayfadan kalan kronometre kaydını siler (aynı kaynak; sayfa yüklenmemişse sessizce geçer). */
+export async function kronometreSifirla(s) { try { await s.calistir(`localStorage.removeItem(${JSON.stringify(KRONOMETRE_KEY)}); return true;`); } catch { } }
+/* 1x1 PNG yazıp dosya yoludunu döndürür; DOM.setFileInputFiles ile gerçek dosya seçimi. */
+export async function dosyaSec(s, secici, yol) {
+  const d = await s.gonder('DOM.getDocument', { depth: 0 });
+  const n = await s.gonder('DOM.querySelector', { nodeId: d.result.root.nodeId, selector: secici });
+  if (!n.result || !n.result.nodeId) throw new Error('dosya girdisi yok: ' + secici);
+  await s.gonder('DOM.setFileInputFiles', { nodeId: n.result.nodeId, files: [yol] });
+}
+export function ornekPng() {
+  const yol = path.join(os.tmpdir(), 'sd-ornek-' + process.pid + '.png');
+  fs.writeFileSync(yol, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+  return yol;
 }
