@@ -1,0 +1,19 @@
+$ node.exe test/gate-nb9-hata-cift-tarih.mjs
+# NB9 Hata ekle çift dokunuş (B1) ve deneme tarihi testin günü (B7)
+ok   YDS testi çözüldü: 10 doğru, 6 yanlış, 4 boş
+ok   hızlı ÇİFT dokunuştan sonra durum.hata'da TAM 6 kayıt (şimdi 6)
+ok   6 kayıt da TEKİL `sbh-<soruId>` kimlikli (yinelenen kimlik yok; tekil 6)
+ok   ardından çift + tek dokunuş (toplam üç ek dokunuş) kayıt sayısını DEĞİŞTİRMEZ (6)
+ok   sayfa yenilendikten sonra çift dokunuş da 6 kayıtta kalır (tekil 6, toplam 6)
+ok   Hata defteri "6 açık hata" der
+ok   Hata defterinde 6 kayıt satırı görünür (şimdi 6)
+ok   bir kaydı silince TAM bir kayıt gider (6 → 5; şimdi 5)
+ok   saat taklidi D+2 (2026-12-10)
+ok   deneme kaydı oluştu
+ok   kayıt tarihi testin günü 2026-12-08 (D+2 = 2026-12-10 değil; şimdi 2026-12-08)
+ok   konsol hatası/istisna yok
+
+12/12 geçti
+SONUÇ: PASS
+
+[çıkış 0, 16.1 sn]

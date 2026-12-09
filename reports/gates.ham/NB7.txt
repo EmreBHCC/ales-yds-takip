@@ -1,9 +1,9 @@
 $ node.exe test/gate-nb7-rota.mjs
 # NB7 Rota ve bağlar: Konular rozeti, parametreli adresler, geri
-FAIL "Tenses" satırında rozet: "3 açık hata" {"r":{"konu":"Tenses","metin":"3 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
-FAIL "Relative clauses" satırında rozet: "2 açık hata" {"r":{"konu":"Relative clauses","metin":"2 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
-FAIL "Prepositions" satırında rozet: "1 açık hata" {"r":{"konu":"Prepositions","metin":"1 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
-FAIL "Yaş problemleri" satırında rozet: "1 açık hata" {"r":{"konu":"Yaş problemleri","metin":"1 açık hata"},"rozetler":[{"konu":"Yaş problemleri","metin":"1 açık hata"},{"konu":"Tenses","metin":"3 açık hata"},{"konu":"Relative clauses","metin":"2 açık hata"},{"konu":"Prepositions","metin":"1 açık hata"}]}
+ok   "Tenses" satırında rozet: "3 açık hata"
+ok   "Relative clauses" satırında rozet: "2 açık hata"
+ok   "Prepositions" satırında rozet: "1 açık hata"
+ok   "Yaş problemleri" satırında rozet: "1 açık hata"
 ok   açık hatası olmayan konularda rozet YOK (toplam rozet = 4)
 ok   "Konu belirtilmemiş" kaydı Konular listesinde rozet doğurmaz (listede böyle konu yok)
 ok   rozet #hata?konu=Tenses adresini açar
@@ -26,7 +26,7 @@ ok   parametreli Hata rotasından geri: #hata (Hata defteri)
 ok   bir geri daha: Bugün
 ok   konsol hatası/istisna yok
 
-21/25 geçti
-SONUÇ: FAIL
+25/25 geçti
+SONUÇ: PASS
 
-[çıkış 1, 12.3 sn]
+[çıkış 0, 12.2 sn]

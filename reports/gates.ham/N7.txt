@@ -1,0 +1,48 @@
+$ node.exe --test --test-reporter=tap test/gate-n7-tekillik-turkce.test.js
+TAP version 13
+# Subtest: N7/B2: iki cihaz aynı tohumla test başlatınca kimlikler çakışmaz (25 test, her ikisinde de)
+ok 1 - N7/B2: iki cihaz aynı tohumla test başlatınca kimlikler çakışmaz (25 test, her ikisinde de)
+  ---
+  duration_ms: 29.0005
+  ...
+# Subtest: N7/B2: tohum verilmeden (ctx.simdi) aynı anda başlatılan iki cihaz testi de farklı kimlik alır
+ok 2 - N7/B2: tohum verilmeden (ctx.simdi) aynı anda başlatılan iki cihaz testi de farklı kimlik alır
+  ---
+  duration_ms: 4.9659
+  ...
+# Subtest: N7/B2: iki cihazın testi Deneme olarak kaydedilip birleşince İKİ deneme kalır (biri kaybolmaz)
+ok 3 - N7/B2: iki cihazın testi Deneme olarak kaydedilip birleşince İKİ deneme kalır (biri kaybolmaz)
+  ---
+  duration_ms: 5.3462
+  ...
+# Subtest: N7/B2: geriye uyum: eski biçimli T-NNNN kayıtlı test hâlâ açılır, cevap yüklenir, hata eklenir, denemeye kaydedilir
+ok 4 - N7/B2: geriye uyum: eski biçimli T-NNNN kayıtlı test hâlâ açılır, cevap yüklenir, hata eklenir, denemeye kaydedilir
+  ---
+  duration_ms: 3.5922
+  ...
+# Subtest: N7/B2: yeni üretilen kimlikle de tam akış çalışır (cevap yükle, deneme kaydı geçerli)
+ok 5 - N7/B2: yeni üretilen kimlikle de tam akış çalışır (cevap yükle, deneme kaydı geçerli)
+  ---
+  duration_ms: 3.1461
+  ...
+# Subtest: N7/B8: hataOzet "İşlem yeteneği" / "işlem yeteneği" / "İŞLEM YETENEĞİ" aynı satır; "Sözel mantık" / "SÖZEL MANTIK" aynı satır
+ok 6 - N7/B8: hataOzet "İşlem yeteneği" / "işlem yeteneği" / "İŞLEM YETENEĞİ" aynı satır; "Sözel mantık" / "SÖZEL MANTIK" aynı satır
+  ---
+  duration_ms: 8.9906
+  ...
+# Subtest: N7/B8: Soru.konuAnahtar Türkçe harf varyantlarında aynı anahtarı verir
+ok 7 - N7/B8: Soru.konuAnahtar Türkçe harf varyantlarında aynı anahtarı verir
+  ---
+  duration_ms: 0.2108
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 124.9757
+
+[çıkış 0, 0.2 sn]

@@ -1,0 +1,58 @@
+$ node.exe --test --test-reporter=tap test/gate-n6-ceza-yok.test.js
+TAP version 13
+# Subtest: N6: yeni akışların metinlerinde ceza/suçlama dili yok
+ok 1 - N6: yeni akışların metinlerinde ceza/suçlama dili yok
+  ---
+  duration_ms: 1.5652
+  ...
+# Subtest: N6: yeni akışlarda bildirim/konfeti/ses/titreşim/Notification/alert/prompt/confirm/throw çağrısı yok
+ok 2 - N6: yeni akışlarda bildirim/konfeti/ses/titreşim/Notification/alert/prompt/confirm/throw çağrısı yok
+  ---
+  duration_ms: 1.1654
+  ...
+# Subtest: N6: Logic.denemeOnerisi saf: donmuş girdiyle istisna atmaz, aynı girdiye aynı çıktıyı verir
+ok 3 - N6: Logic.denemeOnerisi saf: donmuş girdiyle istisna atmaz, aynı girdiye aynı çıktıyı verir
+  ---
+  duration_ms: 2.8086
+  ...
+# Subtest: N6: yeni saf işlevler (denemeSonuc, hataOzet, testtenDeneme, denemeyeEkle, hashCoz) donmuş girdiyle istisna atmaz
+ok 4 - N6: yeni saf işlevler (denemeSonuc, hataOzet, testtenDeneme, denemeyeEkle, hashCoz) donmuş girdiyle istisna atmaz
+  ---
+  duration_ms: 0.8851
+  ...
+# Subtest: N6: denemeOnerisi zamanı kendisi okumaz (Date.now / new Date yok): bugünü çağıran verir
+ok 5 - N6: denemeOnerisi zamanı kendisi okumaz (Date.now / new Date yok): bugünü çağıran verir
+  ---
+  duration_ms: 0.565
+  ...
+# Subtest: N6: Deneme "sıradaki adım" kartı: Test çöz ve Sonucu gir her durumda; öneriye bağlı değil
+ok 6 - N6: Deneme "sıradaki adım" kartı: Test çöz ve Sonucu gir her durumda; öneriye bağlı değil
+  ---
+  duration_ms: 0.2433
+  ...
+# Subtest: N6: Hata defteri "Şimdi" kartı: açık hata yoksa "Açık hata yok" + Soru çöz çıkışı; süzgeç ×; konu çözümü
+ok 7 - N6: Hata defteri "Şimdi" kartı: açık hata yoksa "Açık hata yok" + Soru çöz çıkışı; süzgeç ×; konu çözümü
+  ---
+  duration_ms: 0.1735
+  ...
+# Subtest: N6: Soru çöz karar ekranı: üç seçim kartı, katlı bakım bölümleri, "Bu konuda soru yok" kaçış metni
+ok 8 - N6: Soru çöz karar ekranı: üç seçim kartı, katlı bakım bölümleri, "Bu konuda soru yok" kaçış metni
+  ---
+  duration_ms: 0.3806
+  ...
+# Subtest: N6: testten bağlar: Deneme olarak kaydet / Denemelerde gör / Hata defterinde gör; tekrar çöz; Konular rozeti
+ok 9 - N6: testten bağlar: Deneme olarak kaydet / Denemelerde gör / Hata defterinde gör; tekrar çöz; Konular rozeti
+  ---
+  duration_ms: 0.5248
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.078
+
+[çıkış 0, 0.1 sn]

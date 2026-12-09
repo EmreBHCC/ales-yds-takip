@@ -54,4 +54,4 @@ ok   konsol hatası/istisna yok
 50/50 geçti
 SONUÇ: PASS
 
-[çıkış 0, 3.9 sn]
+[çıkış 0, 4.4 sn]

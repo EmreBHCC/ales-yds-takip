@@ -1,0 +1,28 @@
+$ node.exe test/gate-nb10-detay-acik.mjs
+# NB10 Açık <details> yeniden çizimde kapanmaz (B3); #sd-kagit hedef boyutu ve kontrast (B10)
+ok   #sc-kagit #sd-kagit'i açar
+ok   B10: #sd-kagit açıkken 9 etkileşimli hedefin hepsi >= 48 px (en ve boy)
+ok   B10: .zaman metninin kontrastı >= 4.5 (en düşük 5.36, 1 metin)
+ok   "Soruyu başlat" sonrası #sd-kagit açık
+ok   kronometre başlayınca "Çözüldü, sonraki" görünür
+ok   "Çözüldü, sonraki" bir soru kaydı yazar
+ok   B3a: "Çözüldü, sonraki" sonrası #sd-kagit AÇIK kalır
+ok   B3a: "Çözüldü, sonraki" sonrası düğme hâlâ görünür (kronometre devam ediyor)
+ok   yenilemeden önce kronometre kayıtlı (sürüyor)
+ok   B3b: sayfa yenilenince (kronometre sürerken) #sd-kagit kendiliğinden AÇIK gelir
+ok   B3b: yenilemeden sonra "Çözüldü, sonraki" görünür
+ok   Süresiz ekle bir soruKayit ekler (7 soru)
+ok   B3c: Süresiz ekle sonrası #sd-kagit AÇIK kalır
+ok   B3c: Süresiz ekle sonrası görünür bir onay iletisi var (role=status ya da "eklendi/kaydedildi")
+ok   Deneme ekle: formu elle açtım (#deneme-ekle-detay açık)
+ok   B3d: ilgisiz senkron birleşimi (ata) sonrası #deneme-ekle-detay AÇIK kalır
+ok   B3d: senkron sonrası form alanları görünür
+ok   Hata ekle: formu elle açtım (#hata-ekle-detay açık)
+ok   B3d: ilgisiz senkron birleşimi (ata) sonrası #hata-ekle-detay AÇIK kalır
+ok   B3d: senkron sonrası form alanları görünür
+ok   konsol hatası/istisna yok
+
+21/21 geçti
+SONUÇ: PASS
+
+[çıkış 0, 10.7 sn]

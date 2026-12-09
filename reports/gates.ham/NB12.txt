@@ -1,0 +1,20 @@
+$ node.exe test/gate-nb12-tutarlilik.mjs
+# NB12 Rozet ve süzgeç tutarlılığı (B6), Türkçe harf (B8), sb- denemede hataya bağ yok (B9)
+ok   alan süzgeci ALES seçildi
+ok   Tenses rozeti 3 açık hata der
+ok   B6: rozete dokununca liste 3 açık kaydı gösterir (şimdi 3 satır)
+ok   B6: "Süzgece uyan kayıt yok." ÇIKMAZ
+ok   B6: "Kayıtlar (N açık)" başlığındaki N görünen satır sayısıyla aynı (başlık 3, satır 3)
+ok   B8: 5 kayıt (3 İşlem yeteneği + 2 Sözel mantık varyantı) Hata defterinde İKİ konu satırı olur (şimdi 2)
+ok   B8: satırlar "3 açık" ve "2 açık" der
+ok   B8: Konular rozeti "İşlem yeteneği" için 3 açık hata, "Sözel mantık" için 2 açık hata
+ok   ALES testi çözüldü: 12 doğru, 5 yanlış
+ok   sb- ALES denemesinin sonuç kartı görünür
+ok   B9: testten (sb-) gelen ALES denemesinde #deneme-hataya YOK
+ok   B9: elle girilen kâğıt ALES denemesinde (yanlış > 0) #deneme-hataya VAR kalır
+ok   konsol hatası/istisna yok
+
+13/13 geçti
+SONUÇ: PASS
+
+[çıkış 0, 12.6 sn]

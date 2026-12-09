@@ -2,7 +2,7 @@ $ node.exe test/gate-nb6-yukseklik.mjs
 # NB6 Yükseklik tavanları (hedefler-e.json)
 not  hedefler-e.json son değişiklik commit: aee772ac9c
 not  ilk ürün-kodu commit (b236af1..HEAD): 6a3ff2e8cf
-not  commit'li N*/E0 ham kanıt henüz yok: şimdiki koşu ilk kanıttır
+not  ilk N*/E0 kanıt commit: aa390802c7
 ok   hedefler-e.json dondurma denetimi: hedefler-e.json (aee772a) ürün kodundan ve kanıttan önce, temiz
 ok   Soru çöz boş banka: belge yüksekliği 862 px <= 1700 px
 ok   Soru çöz dolu banka: belge yüksekliği 1076 px <= 2000 px
@@ -13,4 +13,4 @@ ok   konsol hatası/istisna yok
 6/6 geçti
 SONUÇ: PASS
 
-[çıkış 0, 6.3 sn]
+[çıkış 0, 6.2 sn]
