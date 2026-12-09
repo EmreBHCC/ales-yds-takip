@@ -113,7 +113,7 @@
       await topluSilme(ctx, 'paragraflar', parSil);
       if (sonuc.anahtarSayisi > 0) {
         sonuc.rapor.anahtar = sonuc.anahtarSayisi; sonuc.rapor.anahtarUygulanan = anahtarlanan;
-        sonuc.rapor.ozet += '. PDF’te cevap anahtarı sayfası var: ' + sonuc.anahtarSayisi + ' cevap okundu, ' + anahtarlanan + ' soruya yazıldı (doğrulama ekranında karşılaştır)';
+        sonuc.rapor.ozet += '. PDF’te cevap anahtarı sayfası var: ' + sonuc.anahtarSayisi + ' cevap okundu, ' + anahtarlanan + ' soruya yazıldı (Kontrol ekranında karşılaştır)';
       }
       sinav.rapor = sonuc.rapor; sinav.guncel = ctx.simdi();
       await ctx.depo.koy('sinavlar', sinav);
@@ -454,7 +454,7 @@
   async function paketIce(ctx, girdi) {
     try {
       var paket = girdi;
-      if (typeof girdi === 'string') { try { paket = JSON.parse(girdi); } catch (e) { return { hata: 'Paket okunamadı (geçerli JSON değil)' }; } }
+      if (typeof girdi === 'string') { try { paket = JSON.parse(girdi); } catch (e) { return { hata: 'Yedek okunamadı (geçerli JSON değil)' }; } }
       var d = Soru.paketDogrula(paket);
       if (!d.ok) return { hata: d.hata };
       var uyari = [], temiz = Object.assign({}, paket);

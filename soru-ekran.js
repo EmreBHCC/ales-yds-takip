@@ -123,7 +123,7 @@
           var tas = sorular.length - onayli; // sıfır parçalar atılır: "240 soru · hepsi onaylı"
           ozet.textContent = sorular.length + ' soru' + (onayli && !tas ? ' · hepsi onaylı' : (onayli ? ' · ' + onayli + ' onaylı' : '') + (tas ? ' · ' + tas + ' taslak' : '')) + (deneme ? ' · ' + deneme + ' deneme' : '');
           liste.textContent = '';
-          if (!sinavlar.length) { liste.appendChild(h('p', { 'class': 'soluk' }, 'Henüz sınav yok. Aşağıdaki düğmeyle bir PDF ya da resim ekle.')); return; }
+          if (!sinavlar.length) { liste.appendChild(h('p', { 'class': 'soluk' }, 'Henüz sınav yok. Yukarıdaki düğmeyle bir PDF ya da resim ekle.')); return; }
           sinavlar.slice().sort(function (a, b) { return (b.eklendi || 0) - (a.eklendi || 0); }).forEach(function (s) {
             liste.appendChild(sinavSatiri(s, sayim[s.id] || { soru: 0, taslak: 0, sayfa: 0 }));
           });

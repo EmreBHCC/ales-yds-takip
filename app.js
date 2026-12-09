@@ -789,6 +789,7 @@
       var coz = E.panel('coz'), cevap = E.panel('cevap'), acik = basiliAcik; basiliAcik = false;
       var pdf = coz && coz.querySelector('.sc-pdf'); // Test PDF'si hazırla: ayarlarla aynı panelde yaşar, basılı test grubuna taşınır
       var basili = h('details', { id: 'sd-basili', 'class': 'sd-alt', open: acik }, h('summary', {}, 'Basılı test: PDF ve cevaplar'), pdf, cevap);
+      if (acik) setTimeout(function () { var c = document.getElementById('sb-cevap'); if (c && c.scrollIntoView) { try { c.scrollIntoView({ block: 'start' }); } catch (e) { } } }, 250); // bağlantıyla açıldıysa "Kâğıttaki cevaplarımı gir" görünür alanda
       return h('section', { id: 'sd-test', 'class': 'kart sd-bolum' }, coz, basili);
     }
     function ekleBolumu() {

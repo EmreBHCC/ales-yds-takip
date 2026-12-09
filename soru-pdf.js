@@ -284,37 +284,37 @@
     });
 
     disa.addEventListener('click', function () {
-      mesgul(true); yaz('Paket hazırlanıyor…');
+      mesgul(true); yaz('Yedek hazırlanıyor…');
       ui.hazir.then(function (ctx) {
         if (!ctx) throw new Error('Soru bankası açılamadı');
         return root.SoruAkis.paketDisa(ctx, { resim: resim.checked }).then(function (p) {
-          if (!p || p.hata) throw new Error(p && p.hata || 'paket üretilemedi');
+          if (!p || p.hata) throw new Error(p && p.hata || 'yedek üretilemedi');
           if (root.__soru) root.__soru.sonPaket = p;
           var dosyaAdi = 'soru-paketi-' + ui.bugun() + '.json';
           return paketBlob(p).then(function (blob) {
             dosyaIndir(ui, blob, dosyaAdi);
             var say = function (k) { return Array.isArray(p[k]) ? p[k].length : 0; };
-            yaz('Paket hazır: ' + say('sorular') + ' soru, ' + say('paragraflar') + ' paragraf, ' + say('sinavlar') + ' sınav, ' + say('testler') + ' test, ' + say('denemeler') + ' deneme · ' + mb(blob.size) + ' MB · ' + dosyaAdi + (p.sayfalar && p.sayfalar.length ? ' (sayfa görüntüleri dahil)' : ' (sayfa görüntüsü yok)'));
+            yaz('Yedek hazır: ' + say('sorular') + ' soru, ' + say('paragraflar') + ' paragraf, ' + say('sinavlar') + ' sınav, ' + say('testler') + ' test, ' + say('denemeler') + ' deneme · ' + mb(blob.size) + ' MB · dosya indirildi' + (p.sayfalar && p.sayfalar.length ? ' (sayfa görüntüleri dahil)' : ' (sayfa görüntüsü yok)'));
           });
         });
-      }).then(function () { mesgul(false); }, function (e) { mesgul(false); yaz('Dışa aktarılamadı: ' + (e && e.message || e) + '.', true); });
+      }).then(function () { mesgul(false); }, function (e) { mesgul(false); yaz('Yedek alınamadı: ' + (e && e.message || e) + '.', true); });
     });
 
     ice.addEventListener('click', function () {
       var f = (dosya.files && dosya.files[0]) || secilenDosya;
-      if (!f) { yaz('Önce bir paket dosyası seç.', true); return; }
-      mesgul(true); yaz('Paket okunuyor…');
+      if (!f) { yaz('Önce bir yedek dosyası seç.', true); return; }
+      mesgul(true); yaz('Yedek okunuyor…');
       var oku = typeof f.text === 'function' ? f.text() : new Promise(function (coz, red) { var r = new FileReader(); r.onload = function () { coz(r.result); }; r.onerror = function () { red(r.error); }; r.readAsText(f); });
       Promise.all([ui.hazir, oku]).then(function (a) {
         var ctx = a[0];
         if (!ctx) throw new Error('Soru bankası açılamadı');
-        yaz('İçe aktarılıyor…');
+        yaz('Yedek yükleniyor…');
         return root.SoruAkis.paketIce(ctx, a[1]);
       }).then(function (r) {
         mesgul(false);
-        if (!r || r.hata) { yaz('Paket içe aktarılamadı: ' + (r && r.hata || 'bilinmeyen hata') + '. Hiçbir şey değişmedi.', true); return; }
+        if (!r || r.hata) { yaz('Yedek yüklenemedi: ' + (r && r.hata || 'bilinmeyen hata') + '. Hiçbir şey değişmedi.', true); return; }
         var rp = r.rapor || {};
-        var m = 'İçe aktarıldı: ' + (rp.eklendi || 0) + ' yeni kayıt, ' + (rp.atlandi || 0) + ' zaten vardı';
+        var m = 'Yedek yüklendi: ' + (rp.eklendi || 0) + ' yeni kayıt, ' + (rp.atlandi || 0) + ' zaten vardı';
         if (rp.korunan) m += ', ' + rp.korunan + ' kayıtta mevcut sürüm korundu';
         m += '.';
         var u = r.uyarilar || [];
@@ -322,7 +322,7 @@
         yaz(m);
         // Özet ve liste panelleri yeni kayıtları görsün diye ekran yenilenir; sonuç metni yeni panelde korunur.
         if (rp.eklendi) { sonPaketSonuc = m; ui.yenile(); }
-      }, function (e) { mesgul(false); yaz('Paket içe aktarılamadı: ' + (e && e.message || e) + '. Hiçbir şey değişmedi.', true); });
+      }, function (e) { mesgul(false); yaz('Yedek yüklenemedi: ' + (e && e.message || e) + '. Hiçbir şey değişmedi.', true); });
     });
 
     return h('div', { id: 'sb-paket', 'class': 'sbp' },
