@@ -288,7 +288,16 @@ const KAPILAR = [
   { kod: 'NB12', ad: 'netlik 2. tur: rozet-süzgeç tutarlılığı (B6), Türkçe harf ekranda (B8), sb- denemede hataya bağ yok (B9)', komutlar: [[process.execPath, ['test/gate-nb12-tutarlilik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   /* U9 (Paket E ek işi, anahtarsız sorular paydadan düşer): önce kapı, sonra kod; E0'ın ESKI_60 listesine GİRMEZ. Güncellenen eski testler: N1 3. test, Q3 anahtarsız testi. */
   { kod: 'N8', ad: 'U9: anahtarsız sorular Deneme soru değerinden ve YDS kart puanı paydasından düşer (testDenemeSorusu, testtenDeneme, puanla, tutarlılık)', komutlar: [nodeTest('test/gate-n8-anahtarsiz-payda.test.js')], dogrula: dogrulaTest },
-  { kod: 'NB13', ad: 'U9: sonuç kartı ve Deneme kaydı anahtarsızı paydadan düşer, aynı sayıyı söyler (söz kapısı, hepsi anahtarsız, anahtarsızsız test)', komutlar: [[process.execPath, ['test/gate-nb13-anahtarsiz-ekran.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
+  { kod: 'NB13', ad: 'U9: sonuç kartı ve Deneme kaydı anahtarsızı paydadan düşer, aynı sayıyı söyler (söz kapısı, hepsi anahtarsız, anahtarsızsız test)', komutlar: [[process.execPath, ['test/gate-nb13-anahtarsiz-ekran.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  /* Paket F (dal sade-soru-coz, Soru çöz sadeleştirme): SD1-SD8 önce kapı, sonra kod; sayı ve görünürlük ölçer. E0'ın ESKI_60 listesine GİRMEZ. Sözleşme: vault 300-Projects/ales-yds-takip/Soru-Coz-Sadelestirme.md */
+  { kod: 'SD1', ad: 'sade: Soru çöz açılışı dolu bankada tam 3 kart, 1 ana, kapalı çubuk 0, kart dışı <= 2', komutlar: [[process.execPath, ['test/gate-sd1-acilis-kalabalik.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD2', ad: 'sade: açılışta ve bölüm ekranlarında görünür etiketler tekil (kart ile çubuk aynı işi iki kez söylemez)', komutlar: [[process.execPath, ['test/gate-sd2-yinelenen-etiket.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD3', ad: 'sade: açılışta bakım jargonu yok (doğrulama, dışa/içe, paket, OCR, taslak; boş ve dolu)', komutlar: [[process.execPath, ['test/gate-sd3-jargon.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD4', ad: 'sade: boş bankada tek birincil düğme, en çok 1 kart, kapalı çubuk 0, soluk satır', komutlar: [[process.execPath, ['test/gate-sd4-bos-banka.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD5', ad: 'sade: tek bölüm modu (kart → doğru bölüm, diğer kökler görünmez, ← Soru çöz, geri tuşu)', komutlar: [[process.execPath, ['test/gate-sd5-tek-bolum.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD6', ad: 'sade: derin bağlantılar (?konu=, ?ac=, kronometre sürerken #soru, Süresiz ekle onayı, bilinmeyen ac)', komutlar: [[process.execPath, ['test/gate-sd6-derin-baglar.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD7', ad: 'sade: açılış tek ekran (<= 844 px, kaydırma yok; dolu ve boş)', komutlar: [[process.execPath, ['test/gate-sd7-tek-ekran.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD8', ad: 'sade: görüntü kanıtı (açılış boş/dolu + dört bölüm reports/sd-*.png yazılır, boş değil)', komutlar: [[process.execPath, ['test/gate-sd8-goruntu.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
 ];
 
 function agacOldur(pid) {
