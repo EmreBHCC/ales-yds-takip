@@ -302,7 +302,10 @@ const KAPILAR = [
   { kod: 'SD10', ad: 'sade 2. tur: Süreli test sade (en çok 4 görünür alan, gerisi tek kat, Tohum düz dil, Testi başlat ekranda, ?konu=Soru bankası kat açık)', komutlar: [[process.execPath, ['test/gate-sd10-sureli-test-sade.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'SD11', ad: 'sade 2. tur: Soru bankam sade (özet+liste üstte, alanlar dosya seçilince, OCR yok, sıfır parça yok)', komutlar: [[process.execPath, ['test/gate-sd11-soru-bankam-sade.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
   { kod: 'SD12', ad: 'sade 2. tur: kronometre durmuş/süren düğmeler ayrı (gerçek render), #sd-geri ilk dokunuşta açılış', komutlar: [[process.execPath, ['test/gate-sd12-kronometre.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
-  { kod: 'SD13', ad: 'sade 2. tur: açılır başlık işareti, Yeni test ve PDF geri bağı ?ac=test, boş bankada "Test için önce soru ekle"', komutlar: [[process.execPath, ['test/gate-sd13-acilir-baslik-donus.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
+  { kod: 'SD13', ad: 'sade 2. tur: açılır başlık işareti, Yeni test ve PDF geri bağı ?ac=test, boş bankada "Test için önce soru ekle"', komutlar: [[process.execPath, ['test/gate-sd13-acilir-baslik-donus.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD14', ad: 'sade 4. tur: çift dokunuş fazladan kayıt düşürmez (Çözüldü sonraki/bitir, Süresiz ekle), süren kronometrede başlat süreyi sıfırlamaz', komutlar: [[process.execPath, ['test/gate-sd14-cift-dokunus.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 },
+  { kod: 'SD15', ad: 'sade 4. tur: OCR sürerken PDF ya da resim seç kilitli, panel yeniden açılınca Okuma sürüyor, tek sınavda tek dosya, Durdur kilidi kaldırır', komutlar: [[process.execPath, ['test/gate-sd15-okuma-kilidi.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 600000 },
+  { kod: 'SD16', ad: 'sade 4. tur: küçük doğruluklar (Yukarıdaki düğmeyle, Basılı test bağlantısı #sb-cevap, açılır işareti alt-metin, yedek iletileri, rapor metni, README)', komutlar: [[process.execPath, ['test/gate-sd16-kucuk-dogruluk.mjs']]], dogrula: dogrulaB, zamanAsimiMs: 300000 }
 ];
 
 function agacOldur(pid) {

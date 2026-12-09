@@ -98,3 +98,23 @@ export function ornekPng() {
   fs.writeFileSync(yol, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
   return yol;
 }
+
+/* ---- 4. tur (SD14-SD16) ek yardımcılar ---- */
+/* Hızlı gerçek dokunuş: öğenin merkezi BİR KEZ hesaplanır, sonra `adet` tam tıklama (fare basma+bırakma, CDP) `aralik` ms arayla gönderilir; dokun()'daki 500 ms uyku ve her dokunuştaki
+   yeniden merkezleme (≈150 ms) YOKTUR. Ekran ilk dokunuşta yeniden çizilse de ikinci dokunuş AYNI koordinata gider (kullanıcının parmağı gibi). Dönüş: merkez {x,y}. */
+export async function hizliDokun(s, secici, adet = 2, aralik = 100) {
+  const m = await s._merkez(secici);
+  for (let i = 0; i < adet; i++) {
+    await s.gonder('Input.dispatchMouseEvent', { type: 'mousePressed', x: m.x, y: m.y, button: 'left', clickCount: 1 });
+    await s.gonder('Input.dispatchMouseEvent', { type: 'mouseReleased', x: m.x, y: m.y, button: 'left', clickCount: 1 });
+    s.dokunus++;
+    if (i < adet - 1) await sleep(aralik);
+  }
+  return { x: m.x, y: m.y };
+}
+export const SORU_KAYIT_JS = `const d=durum(); const k=d.soruKayit||[]; return {n:k.length, soru:k.reduce((a,r)=>a+(+r.soru||0),0)};`;
+export const kronometreKaydi = (s) => s.calistir(`return localStorage.getItem(${JSON.stringify(KRONOMETRE_KEY)});`);
+/* Kök içinde görünür, metni birebir `metin` olan düğmeye geçici [data-kapi-dugme] işareti koyar; dönüş: bulundu mu. */
+export async function isaretle(s, kok, metin) {
+  return s.calistir(NF.ARAC + `qa('[data-kapi-dugme]').forEach(x=>x.removeAttribute('data-kapi-dugme')); const k=q(${JSON.stringify(kok)})||document; const e=tiklar(k).find(x=>norm(x.textContent)===${JSON.stringify(metin)}); if(!e) return false; e.setAttribute('data-kapi-dugme','1'); return true;`);
+}
