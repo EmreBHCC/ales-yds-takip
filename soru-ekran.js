@@ -153,6 +153,7 @@
 
     var dosya = h('input', { type: 'file', id: 'sb-dosya', accept: '.pdf,application/pdf,image/*', multiple: true, hidden: true });
     var sec = h('button', { type: 'button', id: 'sb-dosya-sec', 'class': 'ana' }, 'PDF ya da resim seç');
+    var okumaSatiri = h('p', { id: 'sb-okuma-suruyor', 'class': 'soluk', role: 'status', hidden: true }, 'Okuma sürüyor. Bitince ya da Durdur\'a basınca yeni dosya seçebilirsin.');
     var bilgi = h('p', { id: 'sb-dosya-bilgi', 'class': 'soluk' }, 'Dosya cihazından çıkmaz. Sayfalar cihazında okunur; taranmış sayfalar dakikalar sürebilir.');
     var ad = h('input', { type: 'text', id: 'sb-ad', autocomplete: 'off', placeholder: 'örn. YDS 2023 Sonbahar' });
     var tur = h('select', { id: 'sb-tur' }, h('option', { value: 'yds' }, 'YDS'), h('option', { value: 'ales-sayisal' }, 'ALES sayısal'), h('option', { value: 'ales-sozel' }, 'ALES sözel'));
@@ -184,7 +185,7 @@
         h('div', {}, h('label', { 'for': 'sb-dil' }, 'Taranmış sayfanın dili'), dil)),
       h('label', { 'class': 'sb-onay-satiri', 'for': 'sb-ocr-zorla' }, zorla, h('span', {}, 'Metni resimden yeniden oku (yazı bozuk çıkıyorsa)')));
     var kok = h('div', { 'class': 'sb-panel' },
-      h('h4', {}, 'Soru ekle'), dosya, h('div', { 'class': 'sb-satir' }, sec), bilgi,
+      h('h4', {}, 'Soru ekle'), dosya, h('div', { 'class': 'sb-satir' }, sec), okumaSatiri, bilgi,
       ayar, // dosya seçilene kadar gizli: sınav adı, tür, beklenen sayı, dil
       secici,
       baslaSatir, ilerleme, hata, rapor, not);
@@ -243,6 +244,7 @@
     dosya.addEventListener('change', function () {
       var dosyalar = Array.prototype.slice.call(dosya.files || []);
       if (!dosyalar.length) return;
+      if (SoruIce && SoruIce.okuyor && SoruIce.okuyor()) { dosya.value = ''; return; } // okuma sürerken yeni dosya kabul edilmez
       ayar.hidden = false; baslaSatir.hidden = false; // dosya seçildi: sınav adı, tür, beklenen sayı, dil açılır
       dosya.value = '';
       hataGoster(''); rapor.textContent = ''; not.textContent = ''; ilerleme.hidden = true;
@@ -306,6 +308,16 @@
         hataGoster('Beklenmeyen hata: ' + (e && e.message || e));
       });
     });
+    /* Okuma kilidi: sürerken dosya seçilemez (iki dosya tek sınavda karışmasın); panel yeniden çizilirse de modül düzeyi bayraktan kurulur. */
+    function okumaKilidi(k) {
+      sec.disabled = !!k; dosya.disabled = !!k; okumaSatiri.hidden = !k;
+      if (k) { baslaSatir.hidden = false; basla.hidden = true; iptal.hidden = false; }
+      else { basla.hidden = false; if (!D.calisiyor) iptal.hidden = true; }
+    }
+    if (SoruIce && SoruIce.okuyor) {
+      okumaKilidi(SoruIce.okuyor());
+      SoruIce.okumaDinle(function (k) { if (!document.body.contains(kok)) return false; okumaKilidi(k); return true; });
+    }
     iptal.addEventListener('click', function () {
       iptal.disabled = true; ilMetin.textContent = 'Durduruluyor…';
       if (SoruIce && SoruIce.iptal) SoruIce.iptal();

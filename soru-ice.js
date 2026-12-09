@@ -212,7 +212,14 @@
     if (k && k.pdf) { try { await k.pdf.destroy(); } catch (e) { } }
   };
 
+  /* Okuma kilidi (modül düzeyi: panel yeniden çizilse de bilinir). Okuma sürerken yeni dosya REDDEDİLİR: iki dosyanın sayfaları tek sınavda karışmasın. */
+  var okuyor = false, okumaDinleyen = [];
+  function okumaHaber() { okumaDinleyen = okumaDinleyen.filter(function (f) { try { return f(okuyor) !== false; } catch (e) { return false; } }); }
+  api.okuyor = function () { return okuyor; };
+  api.okumaDinle = function (fn) { okumaDinleyen.push(fn); };
+
   api.dosyaAc = async function (dosyalar) {
+    if (okuyor) return { hata: 'Okuma sürüyor; bitince ya da Durdur\'a basınca yeni dosya seç.' };
     try {
       var liste = dizi(dosyalar);
       if (!liste.length) return { hata: 'Dosya seçilmedi.' };
@@ -347,6 +354,7 @@
        durum: 'atla' | 'baslangic' | 'metin' | 'ocr' (oran 0..1: sayfa içi) */
   api.cikar = async function (ctx, girdi) {
     var akis = root.SoruAkis, sinavId = null, islenen = 0, atlanan = 0;
+    okuyor = true; okumaHaber();
     try {
       if (!kaynak) return { hata: 'Önce bir dosya seç.' };
       if (!akis) return { hata: 'Soru akışı yüklenmedi.' };
@@ -388,6 +396,6 @@
       return { sinavId: sinavId, rapor: rapor, islenen: islenen, atlanan: atlanan };
     } catch (e) {
       return { hata: String(e && e.message || e), sinavId: sinavId, islenen: islenen };
-    } finally { await isciKapat(); }
+    } finally { await isciKapat(); okuyor = false; okumaHaber(); }
   };
 })(typeof window !== 'undefined' ? window : this);
