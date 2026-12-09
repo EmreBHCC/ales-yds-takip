@@ -88,17 +88,19 @@ await K.calistir(async () => {
   K.ok('her .sd-soru: "taslak" etiketi', dz.etiket, dz);
   K.ok('her .sd-soru: img.sd-sayfa, textarea.sd-metin, 5 input.sd-sik, select.sd-cevap, select.sd-konu, .sd-onayla', dz.sayfaImg && dz.metin && dz.sik === 5 && dz.cevap && dz.konu && dz.onayla, dz);
   K.ok('doğrulama araçları: #sb-eksik, #sb-aralik(+konu,+uygula), #sb-anahtar(+uygula,+sonuç)', dz.eksik && dz.aralik && dz.anahtar, dz);
-  K.ok('#sb-ozet "80 soru · 0 onaylı · 80 taslak" (taslak sayısı görünür)', /80 soru\s*·\s*0 onaylı\s*·\s*80 taslak/.test(normMetin(await s.calistir(`return q('#sb-ozet').textContent`))), await s.calistir(`return q('#sb-ozet').textContent`));
+  K.ok('#sb-ozet "80 soru · 80 taslak" (sıfır parça atılır: onaylı yok; taslak sayısı görünür)', normMetin(await s.calistir(`return q('#sb-ozet').textContent`)) === '80 soru · 80 taslak', await s.calistir(`return q('#sb-ozet').textContent`));
 
   // ---- 4) tek soru onayla, tümünü onayla, kaydet ----
   const ilkId = await s.calistir(`return q('.sd-soru').dataset.id`);
   await tikla(s, '.sd-soru .sd-onayla');
   try { await s.bekle(`/onay/i.test(q('.sd-soru[data-id=${JSON.stringify(ilkId)}] .sd-etiket').textContent) && !/taslak/i.test(q('.sd-soru[data-id=${JSON.stringify(ilkId)}] .sd-etiket').textContent)`, { ms: 5000, ad: 'onaylanan sorunun etiketi' }); K.ok('.sd-onayla: soru "onaylı" etiketine geçer', true); }
   catch (e) { K.ok('.sd-onayla: soru "onaylı" etiketine geçer', false, e.message); }
+  // Paket F 2. tur: karma durumda özet "N soru · M onaylı · K taslak" biçimini korur (sıfır parça yoktur) ve sayılar doğrudur.
+  K.ok('#sb-ozet bir soru onaylanınca "80 soru · 1 onaylı · 79 taslak"', normMetin(await s.calistir(`return q('#sb-ozet').textContent`)) === '80 soru · 1 onaylı · 79 taslak', await s.calistir(`return q('#sb-ozet').textContent`));
   K.ok('onay depoya anında yazıldı (durum "onayli")', (await depoOku(s, 'sorular')).find(x => x.id === ilkId)?.durum === 'onayli');
   await tikla(s, '#sb-tumunu-onayla');
-  try { await s.bekle(`/80 soru\\s*·\\s*80 onaylı\\s*·\\s*0 taslak/.test(q('#sb-ozet').textContent.replace(/\\s+/g,' '))`, { ms: 8000, ad: '#sb-ozet 80 onaylı' }); K.ok('#sb-tumunu-onayla: #sb-ozet "80 soru · 80 onaylı · 0 taslak"', true); }
-  catch (e) { K.ok('#sb-tumunu-onayla: #sb-ozet "80 soru · 80 onaylı · 0 taslak"', false, await s.calistir(`return q('#sb-ozet').textContent`)); }
+  try { await s.bekle(`q('#sb-ozet').textContent.replace(/\\s+/g,' ').trim()==='80 soru · hepsi onaylı'`, { ms: 8000, ad: '#sb-ozet hepsi onaylı' }); K.ok('#sb-tumunu-onayla: #sb-ozet "80 soru · hepsi onaylı"', true); }
+  catch (e) { K.ok('#sb-tumunu-onayla: #sb-ozet "80 soru · hepsi onaylı"', false, await s.calistir(`return q('#sb-ozet').textContent`)); }
   await tikla(s, '#sb-dogrulama-kapat');
   K.ok('#sb-dogrulama-kapat doğrulama ekranını kapatır', !(await s.calistir(`return gorunur(q('#sb-dogrulama'))`)));
   K.ok('banka listesi: .sb-sinav[data-id] içinde sınav adı ve .sb-dogrula, .sb-anahtar-ac, .sb-sil', await s.calistir(`const e=q('.sb-sinav'); return !!e && !!e.dataset.id && /Sentetik deneme A/.test(e.textContent) && !!q('.sb-dogrula',e) && !!q('.sb-anahtar-ac',e) && !!q('.sb-sil',e)`));
@@ -108,7 +110,7 @@ await K.calistir(async () => {
   await s.git(sunucu.url + 'index.html#soru?ac=ekle');
   try { await soruHazirBekle(s); await s.bekle(`/80 soru/.test(q('#sb-ozet').textContent)`, { ms: 8000, ad: '#sb-ozet yeniden açılışta' }); }
   catch (e) { K.dur('yeniden açılışta banka okunur', e.message); }
-  K.ok('sekme kapatılıp açılınca #sb-ozet "80 soru · 80 onaylı"', /80 soru\s*·\s*80 onaylı/.test(normMetin(await s.calistir(`return q('#sb-ozet').textContent`))), await s.calistir(`return q('#sb-ozet').textContent`));
+  K.ok('sekme kapatılıp açılınca #sb-ozet "80 soru · hepsi onaylı"', normMetin(await s.calistir(`return q('#sb-ozet').textContent`)) === '80 soru · hepsi onaylı', await s.calistir(`return q('#sb-ozet').textContent`));
   K.ok('yeniden açılışta depoda 80 soru, 3 paragraf, sınav kaydı aynen', (await depoOku(s, 'sorular')).length === 80 && (await depoOku(s, 'paragraflar')).length === 3 && (await depoOku(s, 'sinavlar')).length === 1);
   K.ok('yeniden açılışta .sb-sinav listesinde sınav görünür', await s.calistir(`return qa('.sb-sinav').length===1 && /Sentetik deneme A/.test(q('.sb-sinav').textContent)`));
 

@@ -46,7 +46,11 @@ await K.calistir(async () => {
   await acilista(s, '(a) başlat → #sd-geri');
 
   // sürerken yenileme: düğmeler ve (b) geri
-  await acDolu(o, hashAc('kagit'));
+  // ac()/durumYukle() localStorage.clear() yapar ve çalışan kaydı SİLERDİ: kayda dokunmadan aynı sayfada hash değiştirip gerçekten yeniden yüklenir.
+  K.ok('(b) öncesi kronometre kaydı hâlâ duruyor (yeniden yükleme kaydı silmez)', await s.calistir(`return Object.keys(localStorage).some(k=>/soru-kronometre/.test(k)&&localStorage.getItem(k));`));
+  await s.calistir(`location.hash=${JSON.stringify(hashAc('kagit'))}; return true;`); await sleep(300);
+  await s.yenile(); await sleep(1200);
+  K.ok('(b) yeniden yükleme sonrası kronometre kaydı duruyor', await s.calistir(`return Object.keys(localStorage).some(k=>/soru-kronometre/.test(k)&&localStorage.getItem(k));`));
   await dugmeler(s, 'sürüyor (kayıtlı, sayfa yeniden açıldı)', SURERKEN);
   try { await dokun(s, '#sd-geri'); } catch (e) { K.ok('(b) #sd-geri dokunulabilir', false, String(e.message)); }
   await acilista(s, '(b) sürerken yeniden açıp #sd-geri');

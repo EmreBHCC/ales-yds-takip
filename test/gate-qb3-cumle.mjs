@@ -60,8 +60,8 @@ await K.calistir(async () => {
   bu = (await sorular()).filter(x => x.sinav === sinav.id);
   K.ok('cevap anahtarı uygulandı: bulunan her sorunun cevabı doğru harf', bu.every(x => x.cevap === cevapHarfi(x.no)), bu.filter(x => x.cevap !== cevapHarfi(x.no)).map(x => x.no));
   await tikla(s, '#sb-tumunu-onayla');
-  try { await s.bekle(`new RegExp('${BULUNAN} soru\\\\s*·\\\\s*${BULUNAN} onaylı').test(q('#sb-ozet').textContent.replace(/\\s+/g,' '))`, { ms: 8000, ad: 'hepsi onaylı' }); K.ok(`tümü onaylandı (#sb-ozet "${BULUNAN} soru · ${BULUNAN} onaylı")`, true); }
-  catch (e) { K.ok(`tümü onaylandı (#sb-ozet "${BULUNAN} soru · ${BULUNAN} onaylı")`, false, await s.calistir(`return q('#sb-ozet').textContent`)); }
+  try { await s.bekle(`q('#sb-ozet').textContent.replace(/\\s+/g,' ').trim()==='${BULUNAN} soru · hepsi onaylı'`, { ms: 8000, ad: 'hepsi onaylı' }); K.ok(`tümü onaylandı (#sb-ozet "${BULUNAN} soru · hepsi onaylı")`, true); }
+  catch (e) { K.ok(`tümü onaylandı (#sb-ozet "${BULUNAN} soru · hepsi onaylı")`, false, await s.calistir(`return q('#sb-ozet').textContent`)); }
   await tikla(s, '#sb-dogrulama-kapat');
 
   // ---- "Soru modunu aç": Bugün'deki bağlantı ----

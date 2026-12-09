@@ -1,7 +1,7 @@
 // KAPI NB4: Soru çöz karar ekranı, gerçek headless Chrome. goal-prompt-e bölüm 9 NB4, E1, E2.
 // Denetlenen (390×844 ve 360×640, saat 2026-12-08 taklit, GERÇEK dokunuşlar):
 //   BOŞ banka: ilk 844 px'te bir [data-adim] ve TAM BİR görünür .ana düğmesi, "Soru ekle" görünür, #sc-* kartları görünmez;
-//   DOLU banka: "Ne yapmak istiyorsun?" ve #sc-hizli / #sc-test / #sc-kagit görünür, ilk ekranda tam bir .ana; #sc-hizli → #soru-modu; #sc-test → #sbf-kip ve #sb-test-baslat görünür;
+//   DOLU banka: "Ne yapmak istiyorsun?" ve #sc-hizli / #sc-test / #sc-kagit görünür, ilk ekranda tam bir .ana; #sc-hizli → #soru-modu; #sc-test → #sb-test-baslat görünür, #sd-daha katı açılınca #sbf-kip görünür (Paket F 2. tur);
 //   #sc-kagit → #sd-kagit açılır, soru kronometresi ve "Süresiz ekle" görünür; Süresiz ekle gerçekten soruKayit ekler;
 //   #sd-ekle, #sd-kagit, #sd-paket açılışta görünmez (içerik ekranı doldurmaz), #sc-banka dokununca bölüm açılır (#sb-dosya-sec, #sb-paket-resim görünür), "← Soru çöz" (#sd-geri) dokununca kapanıp açılışa döner;
 //   yatay taşma 0 (kapalı ve açık), yeni kart ve soluk bağlantılar >= 48 px, yeni metinlerde kontrast >= 4.5 (açık ve koyu tema).
@@ -79,7 +79,10 @@ await K.calistir(async () => {
     K.ok(`${ek} #sc-hizli Soru moduna götürür (#soru-modu)`, (await s.calistir(`return location.hash`)).split('?')[0] === '#soru-modu', await s.calistir(`return location.hash`));
     await git(o, '#soru');
     await tikla(s, '#sc-test'); await sleep(400);
-    K.ok(`${ek} #sc-test #sbf-kip ve #sb-test-baslat'ı gösterir`, (await gorunurMu(s, '#sbf-kip')) && (await gorunurMu(s, '#sb-test-baslat')));
+    // Paket F 2. tur (SD10): Kip artık "Daha fazla seçenek" katında (#sd-daha). Niyet aynı: Süreli test ekranına varan kullanıcı testi başlatabilir ve kip seçimine ulaşır (kat gerçek dokunuşla açılır).
+    K.ok(`${ek} #sc-test #sb-test-baslat'ı gösterir ve #sd-daha katı görünür`, (await gorunurMu(s, '#sb-test-baslat')) && (await gorunurMu(s, '#sd-daha > summary')));
+    await tikla(s, '#sd-daha > summary'); await sleep(300);
+    K.ok(`${ek} #sd-daha açılınca #sbf-kip görünür (kip seçimine ulaşılır)`, await gorunurMu(s, '#sbf-kip'));
     await git(o, '#ayar'); await git(o, '#soru'); await sleep(300);
     await tikla(s, '#sc-kagit'); await sleep(400);
     const kg = await s.calistir(BOLUM_GORUNUR('sd-kagit'));

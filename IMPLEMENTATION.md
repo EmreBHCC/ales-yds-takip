@@ -1253,7 +1253,7 @@ Test yazarı B (yalnız `test/` ve bu bölüm). Kural: kapının sınadığı N�
 | dolu bankada ilk ekranda tam bir `.ana`, "Ne yapmak istiyorsun?", `#sc-hizli/#sc-test/#sc-kagit` görünür | korundu; yeni üç kart/soluk bağlantı (`#sc-banka`, `#sc-gecmis`) görünürlüğü eklendi | kart kimlikleri sözleşmede sabit |
 | `#sd-ekle/#sd-kagit/#sd-paket` `<details>`, varsayılan KAPALI, içeriği görünmez | yerine yenisi | niyet: bakım/kâğıt içeriği açılışta ekranı doldurmaz. Yeni: aynı üç kök açılışta görünmez ve içlerinden hiçbiri görünmez. "Kapalı çubuk yok" yapısı SD1/SD4'e, tek bölüm modu SD5'e devredildi |
 | dolu bankada yatay taşma 0; yeni kart ve özetler ≥ 48 px; kontrast ≥ 4,5 (açık ve koyu) | korundu, hedef listesi güncellendi | özetler kalktığı için hedefler: `#sc-hizli/#sc-test/#sc-banka` + soluk `#sc-kagit/#sc-gecmis` (en az 5 öğe; eski 3 kart + 3 özet). Eşikler aynı. Soluk bağlantı 48 px düzeltmesi (84207bb) bu kontrolle korunur |
-| `#sc-hizli` → `#soru-modu`; `#sc-test` → `#sbf-kip`+`#sb-test-baslat` görünür | korundu, aynen | |
+| `#sc-hizli` → `#soru-modu`; `#sc-test` → `#sbf-kip`+`#sb-test-baslat` görünür | `#sc-hizli` korundu; `#sc-test` kısmı 2. turda değişti (aşağıdaki "Paket F 2. tur" tablosu) | |
 | `#sc-kagit` `#sd-kagit` `<details>`'ini açar (`.open`) | yerine yenisi | niyet: kâğıt bağlantısı kâğıt bölümünü gösterir. Yeni: `#sd-kagit` görünür ve içeriği görünür (bölüm artık `<details>` değil) |
 | açık `#sd-kagit`'te kronometre ve "Süresiz ekle" görünür; Süresiz ekle `soruKayit` ekler (7 soru); açık `#sd-kagit` ile taşma 0 | korundu, aynen | |
 | `#sd-ekle`/`#sd-paket` özetine dokununca açılır (`#sb-dosya-sec`, `#sb-paket-resim` görünür), açıkken taşma 0, yeniden dokununca kapanır | yerine yenisi | niyet: bakım içeriğine gerçek dokunuşla girilir, görünür, taşmaz, geri dokunuşla çıkılır. Yeni: `#sc-banka` dokunuşu → `#sd-ekle`/`#sd-paket` ve `#sb-dosya-sec` görünür (`#sb-paket-resim` tek katlı "Yedekle ve taşı" altında: `detayAc` gerçek dokunuşla açar); taşma 0; `#sd-geri` dokunuşu → bölüm görünmez ve açılış (`#sc-hizli`) döner. SD5 yapıyı sınar, bu kontrol dokunuş ve taşmayı |
@@ -1272,6 +1272,17 @@ Test yazarı B (yalnız `test/` ve bu bölüm). Kural: kapının sınadığı N�
 | B3c: Süresiz ekle sonrası `#sd-kagit` AÇIK kalır | yerine yenisi | kâğıt ekranı aynı yerde görünür kalır |
 | B3d: elle açılan `#deneme-ekle-detay`/`#hata-ekle-detay` senkron `ata` sonrası açık kalır, alanlar görünür | korundu, aynen | Deneme/Hata hâlâ `<details>` |
 | (yeni, aynı niyet) B3d: senkron `ata` kullanıcıyı başka ekrana atmaz | eklendi | Deneme/Hata için `hash` değişmez; kâğıt ekranında kâğıt ekranı, `hash` ve "Çözüldü, sonraki" yerinde (görevin "ata yenilemesi başka ekrana atmaz" niyeti) |
+
+**Paket F 2. tur: B sınıfı (ürün tasarımı gereği beklenti değişti; ürün koduna dokunulmadı, beklenti gevşetilmedi)**
+| Kapı | Eski → yeni kontrol | Neden / nereye devredildi |
+| --- | --- | --- |
+| NB4 | "`#sc-test` `#sbf-kip` ve `#sb-test-baslat`'ı gösterir" (390×844 ve 360×640) → (1) `#sb-test-baslat` görünür ve `#sd-daha > summary` görünür; (2) gerçek dokunuşla `#sd-daha` açılınca `#sbf-kip` görünür | Kip artık Süreli test formunda "Daha fazla seçenek" katında. Niyet aynı: Süreli test ekranına varan kullanıcı testi başlatabilir ve kip seçimine ulaşır. Alan sayısı/kat yapısı SD10'a devredildi |
+| QB1 | `#sb-ozet` "80 soru · 0 onaylı · 80 taslak" (regex) → tam eşitlik `80 soru · 80 taslak` | Özet sıfır parçaları atar (SD11, sözleşme madde 4). Sayılar hâlâ sınanıyor |
+| QB1 | `#sb-tumunu-onayla` sonrası "80 soru · 80 onaylı · 0 taslak" → tam eşitlik `80 soru · hepsi onaylı` | aynı |
+| QB1 | sekme kapat-aç sonrası "80 soru · 80 onaylı" (regex) → tam eşitlik `80 soru · hepsi onaylı` | aynı |
+| QB1 | (yeni, tek ek kontrol) bir soru onaylanınca tam eşitlik `80 soru · 1 onaylı · 79 taslak` | karma durumda biçim ve sayıların doğru kaldığını sınar (eski kapıda yoktu) |
+| QB3 | `#sb-ozet` "N soru · N onaylı" (regex) → tam eşitlik `N soru · hepsi onaylı` (N = bulunan soru sayısı, 77) | aynı neden |
+Not: SD12 kapısındaki "sürerken yenileme" adımı kapı kusuruydu (`ac()` `localStorage.clear()` ile kronometre kaydını siliyordu); kayda dokunmadan `location.hash` + `s.yenile()` ile düzeltildi, eski kod (004aea7) üzerinde kırmızı kanıtı yeniden alındı.
 
 Doğrulama (yeni kodda, tek tek): NB1 19/19, NB4 67/67, NB9 12/12, NB10 27/27, NB12 13/13, NB13 26/26, QB1 38/38, QB2 22/22, QB3 36/36, QB4 39/39, QB5 27/27, QB6 23/23, QB7 22/22, ui-smoke 40/40; SD1-SD7 PASS (SD8 PNG üzerine yazacağı için koşulmadı). Önceki kodda (`paket-e-yayin`) yeşil kanıtı şefin işidir; A kapıları `?ac=` ile orada da çalışmalıdır, B kapılarının yeni kontrolleri Paket F kodunun yapısına (`<section>`, `#sc-banka`, `#sd-geri`) dayanır ve eski kodda KIRMIZI kalması beklenir.
 
