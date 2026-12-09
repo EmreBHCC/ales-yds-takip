@@ -421,7 +421,7 @@ details.sd > :nth-child(2) { margin-top: .75rem; }
 .sc-karar { margin-bottom: 0; }
 .sc-kart.ana { min-height: 84px; }
 .sc-soluk { margin: .75rem 0 0; text-align: center; }
-.sc-soluk a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 .5rem; }
+.sc-soluk a { display: inline-block; min-height: 48px; line-height: 48px; padding: 0 .75rem; }
 .sd-geri { display: inline-flex; align-items: center; min-height: 48px; margin: 0 0 .25rem -.25rem; padding: 0 .5rem; font-weight: 700; }
 #sd-ekran > h2 { margin-top: 0; }
 .sd-bolum { margin: 0 0 .75rem; }
