@@ -791,7 +791,7 @@
       var sonuc = paket && paket.querySelector('#sb-paket-sonuc');
       var dPaket = h('details', { id: 'sd-paket-ac', 'class': 'sd-alt' }, h('summary', {}, 'Yedekle ve taşı'), baslikKaldir(paket)); // bölümün tek katlı alt başlığı
       if (sonuc && sonuc.textContent) dPaket.open = true; // içe aktarma sonucu yenilemeden sonra da görünsün
-      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, E.panel('içe-aktar'), E.panel('doğrulama'), ozetPanel), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
+      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, ozetPanel, E.panel('doğrulama'), E.panel('içe-aktar')), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
     }
     var govde = null, bolumEkran = null;
     var sayfaBaslik = h('h2', {}, 'Soru çöz');

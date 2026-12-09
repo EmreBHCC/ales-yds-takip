@@ -102,10 +102,10 @@
       return h('div', { 'class': 'sb-sinav', 'data-id': s.id },
         h('div', { 'class': 'sb-sinav-bilgi' },
           h('strong', {}, s.ad), ' ', h('span', { 'class': 'rozet ' + (s.tur === 'yds' ? 'yds' : 'ales') }, turEtiketi(s.tur)),
-          h('div', { 'class': 'soluk' }, say.soru + ' soru · ' + say.taslak + ' taslak' + (yarim ? ' · yarım kaldı (' + say.sayfa + '/' + s.sayfaSayisi + ' sayfa okundu): aynı dosyayı yeniden seçersen sürer' : ''))),
+          h('div', { 'class': 'soluk' }, say.soru + ' soru' + (say.taslak ? ' · ' + say.taslak + ' taslak' : '') + (yarim ? ' · yarım kaldı (' + say.sayfa + '/' + s.sayfaSayisi + ' sayfa okundu): aynı dosyayı yeniden seçersen sürer' : ''))),
         h('div', { 'class': 'sb-islem' },
           h('button', { type: 'button', 'class': 'sb-dogrula', onclick: function () { bus.dogrulamaAc(s.id); } }, 'Kontrol et ve onayla'),
-          h('button', { type: 'button', 'class': 'sb-anahtar-ac', onclick: function () { bus.dogrulamaAc(s.id, { anahtar: true }); } }, 'Cevapları gir'),
+          h('button', { type: 'button', 'class': 'sb-anahtar-ac', onclick: function () { bus.dogrulamaAc(s.id, { anahtar: true }); } }, 'Doğru cevapları gir (anahtar)'),
           silDugme));
     }
 
@@ -120,9 +120,10 @@
           });
           sayfalar.forEach(function (p) { var c = sayim[p.sinav] || (sayim[p.sinav] = { soru: 0, taslak: 0, sayfa: 0 }); c.sayfa++; });
           dinleyicilereHaber({ soru: sorular.length, sinav: sinavlar.length, onayli: onayli, taslak: sorular.length - onayli, hata: false });
-          ozet.textContent = sorular.length + ' soru · ' + onayli + ' onaylı · ' + (sorular.length - onayli) + ' taslak · ' + deneme + ' deneme';
+          var tas = sorular.length - onayli; // sıfır parçalar atılır: "240 soru · hepsi onaylı"
+          ozet.textContent = sorular.length + ' soru' + (onayli && !tas ? ' · hepsi onaylı' : (onayli ? ' · ' + onayli + ' onaylı' : '') + (tas ? ' · ' + tas + ' taslak' : '')) + (deneme ? ' · ' + deneme + ' deneme' : '');
           liste.textContent = '';
-          if (!sinavlar.length) { liste.appendChild(h('p', { 'class': 'soluk' }, 'Henüz sınav yok. Aşağıdan bir PDF ya da resim içe aktar.')); return; }
+          if (!sinavlar.length) { liste.appendChild(h('p', { 'class': 'soluk' }, 'Henüz sınav yok. Aşağıdaki düğmeyle bir PDF ya da resim ekle.')); return; }
           sinavlar.slice().sort(function (a, b) { return (b.eklendi || 0) - (a.eklendi || 0); }).forEach(function (s) {
             liste.appendChild(sinavSatiri(s, sayim[s.id] || { soru: 0, taslak: 0, sayfa: 0 }));
           });
@@ -135,10 +136,10 @@
     ui.hazir.then(function (ctx) {
       if (!ctx) return;
       var goster = function (m) { kal.textContent = m; kal.hidden = false; };
-      if (ctx.depo.bellek) { goster('Bu tarayıcıda kalıcı depo açılamadı: sorular yalnız bu sekme açıkken durur. Soru paketi dışa aktarmayı unutma.'); return; }
+      if (ctx.depo.bellek) { goster('Bu tarayıcıda kalıcı depo açılamadı: sorular yalnız bu sekme açıkken durur. Yedek almayı unutma (Yedekle ve taşı).'); return; }
       if (root.SoruDepo && root.SoruDepo.kalicilik) {
         root.SoruDepo.kalicilik().then(function (ok) {
-          if (!ok) goster('Tarayıcı depoyu kalıcı yapmadı: yer daralırsa tarayıcı soruları silebilir. Önemli bankayı ara sıra "Soru paketi" olarak dışa aktar.');
+          if (!ok) goster('Tarayıcı depoyu kalıcı yapmadı: yer daralırsa tarayıcı soruları silebilir. Önemli bankanın ara sıra yedeğini al (Yedekle ve taşı).');
         });
       }
     });
@@ -152,7 +153,7 @@
 
     var dosya = h('input', { type: 'file', id: 'sb-dosya', accept: '.pdf,application/pdf,image/*', multiple: true, hidden: true });
     var sec = h('button', { type: 'button', id: 'sb-dosya-sec', 'class': 'ana' }, 'PDF ya da resim seç');
-    var bilgi = h('p', { id: 'sb-dosya-bilgi', 'class': 'soluk' }, 'Dosya cihazından çıkmaz. Metin katmanı olan sayfa doğrudan okunur, taramalar cihazda OCR ile okunur (dakikalar sürebilir).');
+    var bilgi = h('p', { id: 'sb-dosya-bilgi', 'class': 'soluk' }, 'Dosya cihazından çıkmaz. Sayfalar cihazında okunur; taranmış sayfalar dakikalar sürebilir.');
     var ad = h('input', { type: 'text', id: 'sb-ad', autocomplete: 'off', placeholder: 'örn. YDS 2023 Sonbahar' });
     var tur = h('select', { id: 'sb-tur' }, h('option', { value: 'yds' }, 'YDS'), h('option', { value: 'ales-sayisal' }, 'ALES sayısal'), h('option', { value: 'ales-sozel' }, 'ALES sözel'));
     var beklenen = h('input', { type: 'number', id: 'sb-beklenen', min: 1, max: 200, inputmode: 'numeric', value: '80' });
@@ -174,14 +175,16 @@
       h('h4', {}, 'Hangi sayfalar?'),
       h('div', { 'class': 'sb-form' }, h('div', {}, h('label', { 'for': 'sb-ilk' }, 'İlk sayfa'), ilk), h('div', {}, h('label', { 'for': 'sb-son' }, 'Son sayfa'), son)),
       sayfalar);
-    var kok = h('div', { 'class': 'sb-panel' },
-      h('h4', {}, 'Soru ekle'), dosya, h('div', { 'class': 'sb-satir' }, sec), bilgi,
+    var ayar = h('div', { id: 'sb-ayar', hidden: true },
       h('div', { 'class': 'sb-form' },
         h('div', { 'class': 'sb-genis' }, h('label', { 'for': 'sb-ad' }, 'Sınav adı'), ad),
         h('div', {}, h('label', { 'for': 'sb-tur' }, 'Tür'), tur),
         h('div', {}, h('label', { 'for': 'sb-beklenen' }, 'Beklenen soru sayısı'), beklenen),
-        h('div', {}, h('label', { 'for': 'sb-dil' }, 'OCR dili (taramalar için)'), dil)),
-      h('label', { 'class': 'sb-onay-satiri', 'for': 'sb-ocr-zorla' }, zorla, h('span', {}, 'Metin katmanı olsa da her sayfayı OCR ile oku (katman bozuksa)')),
+        h('div', {}, h('label', { 'for': 'sb-dil' }, 'Taranmış sayfanın dili'), dil)),
+      h('label', { 'class': 'sb-onay-satiri', 'for': 'sb-ocr-zorla' }, zorla, h('span', {}, 'Metni resimden yeniden oku (yazı bozuk çıkıyorsa)')));
+    var kok = h('div', { 'class': 'sb-panel' },
+      h('h4', {}, 'Soru ekle'), dosya, h('div', { 'class': 'sb-satir' }, sec), bilgi,
+      ayar, // dosya seçilene kadar gizli: sınav adı, tür, beklenen sayı, dil
       secici,
       h('div', { 'class': 'sb-satir' }, basla, iptal), ilerleme, hata, rapor, not);
 
@@ -239,6 +242,7 @@
     dosya.addEventListener('change', function () {
       var dosyalar = Array.prototype.slice.call(dosya.files || []);
       if (!dosyalar.length) return;
+      ayar.hidden = false; // dosya seçildi: sınav adı, tür, beklenen sayı, dil açılır
       dosya.value = '';
       hataGoster(''); rapor.textContent = ''; not.textContent = ''; ilerleme.hidden = true;
       bilgi.textContent = 'Dosya okunuyor…';
@@ -262,7 +266,7 @@
 
     var sonYuzde = -1, sonMetin = '';
     function ilerlemeYaz(n, N, durum, oran) {
-      var y = durum === 'ocr' ? 'OCR' : durum === 'metin' ? 'metin' : durum === 'atla' ? 'atlandı' : '…';
+      var y = durum === 'ocr' ? 'resimden okunuyor' : durum === 'metin' ? 'metin' : durum === 'atla' ? 'atlandı' : '…';
       var metin = 'Sayfa ' + n + '/' + N + ' · ' + y;
       var yuzde = Math.min(100, Math.round(((n - 1) + (oran || 0)) / N * 100));
       if (metin !== sonMetin) { ilMetin.textContent = metin; ilerleme.setAttribute('aria-valuetext', metin); sonMetin = metin; }
@@ -294,7 +298,7 @@
         }
         ilerleme.hidden = true;
         rapor.textContent = s.rapor.ozet;
-        not.textContent = (s.atlanan ? s.atlanan + ' sayfa daha önce okunmuştu, atlandı. ' : '') + 'Çıkan sorular taslaktır: doğrulama ekranında kaynak sayfayla karşılaştırıp onayla.';
+        not.textContent = (s.atlanan ? s.atlanan + ' sayfa daha önce okunmuştu, atlandı. ' : '') + 'Çıkan sorular taslaktır: Soru bankam\'da "Kontrol et ve onayla"ya bas, kaynak sayfayla karşılaştırıp onayla.';
         bus.dogrulamaAc(s.sinavId);
       }).catch(function (e) {
         D.calisiyor = false; iptal.hidden = true; ilerleme.hidden = true; bastaDurum();
@@ -313,7 +317,7 @@
     var h = ui.h, akis = root.SoruAkis, Soru = root.Soru;
     var V = { ctx: null, sinavId: null, sinav: null, sorular: [], sayfalar: {}, paragraflar: {}, urller: {}, suz: true, limit: 100, konuSablonu: null };
 
-    var baslik = h('h4', { id: 'sb-dogrulama-baslik' }, 'Doğrulama');
+    var baslik = h('h4', { id: 'sb-dogrulama-baslik' }, 'Kontrol');
     var kapat = h('button', { type: 'button', id: 'sb-dogrulama-kapat' }, 'Kapat');
     var ozet = h('p', { id: 'sb-dogrulama-ozet', 'class': 'soluk' });
     var eksik = h('p', { id: 'sb-eksik' });
@@ -403,7 +407,7 @@
       var kutu = h('div', { 'class': 'sd-kaynak-kutu' }, img);
       buyut.addEventListener('click', function () { var b = kutu.classList.toggle('sd-buyuk'); buyut.textContent = b ? 'Küçült' : 'Büyüt'; });
       var kaynak = h('details', { 'class': 'sd-kaynak' },
-        h('summary', {}, 'Kaynak sayfa ' + q.sayfa + (ocr ? ' · OCR (güven %' + Math.round((sayfa.guven || 0) * 100) + ')' : '')),
+        h('summary', {}, 'Kaynak sayfa ' + q.sayfa + (ocr ? ' · resimden okundu (güven %' + Math.round((sayfa.guven || 0) * 100) + ')' : '')),
         sayfa && sayfa.resim ? h('div', {}, buyut, kutu) : h('p', { 'class': 'soluk' }, 'Bu sayfanın görüntüsü kayıtlı değil.'));
       function resimYukle() { if (!img.getAttribute('src')) { var u = urlAl(q.sayfa); if (u) img.src = u; } }
       kaynak.addEventListener('toggle', function () { if (kaynak.open) resimYukle(); });
@@ -495,7 +499,7 @@
     }
     function ustYaz() {
       var r = V.sinav && V.sinav.rapor;
-      baslik.textContent = 'Doğrulama: ' + (V.sinav ? V.sinav.ad : '');
+      baslik.textContent = 'Kontrol: ' + (V.sinav ? V.sinav.ad : '');
       ozet.textContent = r && r.ozet ? r.ozet : '';
       var e = r && r.eksik || [];
       eksik.textContent = e.length ? 'Eksik numaralar: ' + e.slice(0, 40).join(', ') + (e.length > 40 ? ' … (+' + (e.length - 40) + ')' : '') : 'Eksik numara yok.';

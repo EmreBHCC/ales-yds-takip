@@ -107,7 +107,7 @@
   /* ---------------------------------------------------------------- Cevap yükle */
   E.panelEkle('cevap', 50, function (ui) {
     var h = ui.h;
-    var kok = h('div', { id: 'sb-cevap', 'class': 'sbp' }, h('h4', {}, 'Cevap yükle'));
+    var kok = h('div', { id: 'sb-cevap', 'class': 'sbp' }, h('h4', {}, 'Kâğıttaki cevaplarımı gir'));
     ui.hazir.then(function (ctx) {
       if (!ctx || !akisVar()) return;
       return root.SoruAkis.testler(ctx).then(function (tl) { return cevapKur(ui, ctx, kok, tl); });
@@ -268,11 +268,11 @@
   E.panelEkle('paket', 60, function (ui) {
     var h = ui.h;
     var resim = h('input', { type: 'checkbox', id: 'sb-paket-resim' });
-    var disa = h('button', { type: 'button', id: 'sb-paket-disa', 'class': 'ana' }, 'Paketi dışa aktar');
+    var disa = h('button', { type: 'button', id: 'sb-paket-disa', 'class': 'ana' }, 'Yedek al');
     var dosya = h('input', { type: 'file', id: 'sb-paket-dosya', accept: '.json,application/json', hidden: true });
     var sec = h('button', { type: 'button', id: 'sb-paket-sec' }, 'Dosya seç');
     var ad = h('span', { id: 'sb-paket-ad', 'class': 'sbp-ad' }, secilenDosya ? secilenDosya.name : 'Dosya seçilmedi');
-    var ice = h('button', { type: 'button', id: 'sb-paket-ice' }, 'İçe aktar');
+    var ice = h('button', { type: 'button', id: 'sb-paket-ice' }, 'Yedekten yükle');
     var sonuc = h('p', { id: 'sb-paket-sonuc', role: 'status', 'class': 'sbp-sonuc' }, sonPaketSonuc);
     sonPaketSonuc = '';
     function mesgul(m) { disa.disabled = ice.disabled = m; }
@@ -327,7 +327,7 @@
 
     return h('div', { id: 'sb-paket', 'class': 'sbp' },
       h('h4', {}, 'Soru paketi'),
-      h('p', { 'class': 'sbc-not' }, 'Soruları, onay durumlarını, cevapları ve testleri tek dosyaya al; başka cihazda içe aktar (iş yeri telefonu gibi). Dosya yalnız sende kalır.'),
+      h('p', { 'class': 'sbc-not' }, 'Soruları, onay durumlarını, cevapları ve testleri tek dosyaya al; başka cihazda yükle (iş yeri telefonu gibi). Dosya yalnız sende kalır.'),
       h('label', { 'class': 'sbp-onay', 'for': 'sb-paket-resim' }, resim, ' Sayfa görüntüleri de dahil (dosya büyür)'),
       h('div', { 'class': 'satir' }, disa),
       h('div', { 'class': 'satir sbp-ice' }, dosya, sec, ad, ice),
