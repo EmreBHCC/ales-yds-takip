@@ -104,8 +104,8 @@
           h('strong', {}, s.ad), ' ', h('span', { 'class': 'rozet ' + (s.tur === 'yds' ? 'yds' : 'ales') }, turEtiketi(s.tur)),
           h('div', { 'class': 'soluk' }, say.soru + ' soru · ' + say.taslak + ' taslak' + (yarim ? ' · yarım kaldı (' + say.sayfa + '/' + s.sayfaSayisi + ' sayfa okundu): aynı dosyayı yeniden seçersen sürer' : ''))),
         h('div', { 'class': 'sb-islem' },
-          h('button', { type: 'button', 'class': 'sb-dogrula', onclick: function () { bus.dogrulamaAc(s.id); } }, 'Doğrula'),
-          h('button', { type: 'button', 'class': 'sb-anahtar-ac', onclick: function () { bus.dogrulamaAc(s.id, { anahtar: true }); } }, 'Cevap anahtarı'),
+          h('button', { type: 'button', 'class': 'sb-dogrula', onclick: function () { bus.dogrulamaAc(s.id); } }, 'Kontrol et ve onayla'),
+          h('button', { type: 'button', 'class': 'sb-anahtar-ac', onclick: function () { bus.dogrulamaAc(s.id, { anahtar: true }); } }, 'Cevapları gir'),
           silDugme));
     }
 
@@ -175,7 +175,7 @@
       h('div', { 'class': 'sb-form' }, h('div', {}, h('label', { 'for': 'sb-ilk' }, 'İlk sayfa'), ilk), h('div', {}, h('label', { 'for': 'sb-son' }, 'Son sayfa'), son)),
       sayfalar);
     var kok = h('div', { 'class': 'sb-panel' },
-      h('h4', {}, 'İçe aktar'), dosya, h('div', { 'class': 'sb-satir' }, sec), bilgi,
+      h('h4', {}, 'Soru ekle'), dosya, h('div', { 'class': 'sb-satir' }, sec), bilgi,
       h('div', { 'class': 'sb-form' },
         h('div', { 'class': 'sb-genis' }, h('label', { 'for': 'sb-ad' }, 'Sınav adı'), ad),
         h('div', {}, h('label', { 'for': 'sb-tur' }, 'Tür'), tur),

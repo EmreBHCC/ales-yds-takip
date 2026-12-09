@@ -407,7 +407,7 @@ details.sd > :nth-child(2) { margin-top: .75rem; }
 .hk-not { overflow-wrap: anywhere; font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hk-alt { font-size: .85rem; }
 .konu-hata-rozet { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 .5rem; font-size: .85rem; font-weight: 600; color: var(--hata); }
-.sc-karar > .dugme.ana, #hata-adim .dugme.ana { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); box-shadow: 0 3px 0 var(--ana-koyu); }
+.sc-karar > .dugme.ana, #sc-ekle.ana, #hata-adim .dugme.ana { background: var(--ana); color: var(--ana-ust); border-color: var(--ana-koyu); box-shadow: 0 3px 0 var(--ana-koyu); }
 
 .hk-alt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #hata-konular { padding-top: .6rem; padding-bottom: .6rem; }
@@ -415,3 +415,20 @@ details.sd > :nth-child(2) { margin-top: .75rem; }
 #sd-kagit input, #sd-kagit select, #sd-kagit button, #sd-kagit summary { min-height: 48px; }
 #sd-kagit button { min-width: 48px; }
 #sd-kagit .zaman { color: color-mix(in srgb, var(--xp) 86%, var(--metin)); }
+
+/* Paket F: Soru çöz tek bölüm modu. Açılış üç kart + soluk satır; bölüm ekranı geri bağlantısı + düz başlık + içerik. */
+.sc-karar[hidden], #sd-ekran[hidden] { display: none !important; }
+.sc-karar { margin-bottom: 0; }
+.sc-kart.ana { min-height: 84px; }
+.sc-soluk { margin: .75rem 0 0; text-align: center; }
+.sc-soluk a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 .5rem; }
+.sd-geri { display: inline-flex; align-items: center; min-height: 48px; margin: 0 0 .25rem -.25rem; padding: 0 .5rem; font-weight: 700; }
+#sd-ekran > h2 { margin-top: 0; }
+.sd-bolum { margin: 0 0 .75rem; }
+.sd-alt { margin-top: 1rem; padding-top: .25rem; border-top: 2px solid var(--yuzey2); }
+.sd-alt > summary { display: flex; align-items: center; min-height: 48px; }
+#sd-test > .sc-coz { margin-top: 0; padding-top: 0; border-top: 0; }
+#sd-test { padding: .75rem 1rem; }
+#sd-test > .sc-coz { gap: .4rem; }
+#sd-test .sc-onay { min-height: 48px; }
+#sd-test .sc-islem { padding-bottom: 0; }

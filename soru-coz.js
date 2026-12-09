@@ -681,7 +681,6 @@
     kipSec.addEventListener('change', kipDegisti); kipDegisti();
 
     return h('div', { id: 'sb-coz', 'class': 'sc-coz' },
-      h('h4', {}, 'Soru çöz'),
       devam,
       alan('Sınav / deneme', 'sbf-sinav', sinavSec),
       konuYok, yanlisNot,
@@ -693,8 +692,7 @@
       h('div', { 'class': 'sc-iki' }, alan('Kip', 'sbf-kip', kipSec), alan('Süre (dk, 0 = süresiz)', 'sbf-sure', sureG)),
       ileti,
       h('div', { 'class': 'sc-islem' },
-        h('button', { id: 'sb-test-baslat', 'class': 'ana', type: 'button', onclick: function () { baslat(false); } }, 'Testi başlat'),
-        h('a', { id: 'sb-soru-modu', 'class': 'dugme', href: '#soru-modu' }, 'Soru modu (tek tek)')),
+        h('button', { id: 'sb-test-baslat', 'class': 'ana', type: 'button', onclick: function () { baslat(false); } }, 'Testi başlat')),
       h('div', { 'class': 'sc-pdf' },
         onay('sbf-anahtar-dahil', 'PDF’e cevap anahtarı sayfası ekle', false),
         h('button', { id: 'sb-pdf-hazirla', type: 'button', onclick: function () { baslat(true); } }, 'Test PDF’si hazırla')));

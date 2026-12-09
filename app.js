@@ -665,7 +665,7 @@
   function soruYaz(o) { try { if (o) localStorage.setItem(SORU_ANAHTAR, JSON.stringify(o)); else localStorage.removeItem(SORU_ANAHTAR); } catch (e) { } }
   function snMetin(sn) { return sn >= 3600 ? Math.floor(sn / 3600) + ':' + ('0' + Math.floor(sn % 3600 / 60)).slice(-2) + ':' + ('0' + sn % 60).slice(-2) : Math.floor(sn / 60) + ':' + ('0' + sn % 60).slice(-2); }
   function ekranSoru() {
-    var kok = h('div'); kok.appendChild(h('h2', {}, 'Soru çöz'));
+    var kok = h('div');
     var E = window.SoruEkran, par = hashParam();
     var ileti = suresizIleti; suresizIleti = ''; // Süresiz ekle sonrası onay: yenilemeden sonra bir kez görünür (B3c)
     var oneri = h('datalist', { id: 'soru-konu-oneri' });
@@ -771,53 +771,70 @@
         })))));
     }
 
-    // Katlı bölümler: hiçbir işlev kaybolmaz, yalnız katlanır (kimlikler aynı)
-    function bolum(kimlik, baslik, icerik, acik) {
-      var d = h('details', { id: kimlik, 'class': 'kart sd' }, h('summary', {}, baslik), icerik);
-      if (acik) d.open = true;
-      return d;
-    }
-    function ac(d) { d.open = true; try { d.scrollIntoView({ block: 'start' }); } catch (e) { } }
-    var cozPanel = h('div', {}, E.panel('coz'), E.panel('cevap'));
-    var dTest = bolum('sd-test', 'Test çöz: ayarlar', cozPanel, par.ac === 'test' || !!par.konu);
-    var dKagit = bolum('sd-kagit', 'Kâğıttan girdim', [kronometre, suresiz], par.ac === 'kagit' || !!kayitli || !!ileti); // süren kronometre varsa bölüm açık gelir (B3b)
-    var dEkle = bolum('sd-ekle', 'Soru ekle ve düzenle (PDF, resim, doğrulama)', [E.panel('özet'), E.panel('içe-aktar'), E.panel('doğrulama')], par.ac === 'ekle');
-    var dPaket = bolum('sd-paket', 'Soru paketi (dışa/içe aktar)', E.panel('paket'), false);
-    var dOzet = bolum('sd-ozet', 'Konuya göre çözülen sorular', ozetKart, false);
-    var dGecmis = bolum('sd-gecmis', 'Soru geçmişi', gecmis, false);
-    dTest.hidden = true; // banka boşken görünmez; bankada soru olduğu bilinince açılır
-    var banka = h('section', { id: 'soru-banka', 'class': 'sd-grup' }, dTest, dEkle, dPaket); // yalnız banka panelleri (QB5 dokunma/kontrast taraması bu kökte)
+    /* Tek bölüm modu (Paket F): açılışta yalnız üç kart + soluk satır; her kart/bağlantı kendi ekranını açar (?ac=), orada yalnız o bölüm görünür. Hiçbir işlev kalkmadı. */
+    var BOLUM_AD = { test: 'Süreli test', ekle: 'Soru bankam', kagit: 'Kâğıttan çözdüm', gecmis: 'Geçmiş' };
+    var bolum = Object.prototype.hasOwnProperty.call(BOLUM_AD, par.ac) ? par.ac
+      : par.konu ? 'test' // "Bu konudan çöz" (#soru?konu=…): doğrudan Süreli test, konu seçili (B4)
+      : (!('ac' in par) && kayitli) ? 'kagit' // süren soru kronometresi bölümü kaybettirmez (B3b)
+      : null; // yok ya da bilinmeyen ac: açılış
+    var ozetPanel = E.panel('özet'); // banka sayısını açılış kartına bildirir; yalnız Soru bankam ekranında görünür
+    function baslikKaldir(el) { var b = el && el.querySelector && el.querySelector('h4'); if (b) b.parentNode.removeChild(b); return el; }
 
-    // Karar kartı: tek soru, üç yol (banka boşsa tek yol)
-    var karar = h('section', { id: 'soru-karar', 'class': 'kart sc-karar', 'data-adim': 'soru' }, h('p', { 'class': 'soluk', style: 'margin:0' }, 'Soru bankasına bakılıyor…'));
+    function testBolumu() {
+      var coz = E.panel('coz'), cevap = E.panel('cevap');
+      var pdf = coz && coz.querySelector('.sc-pdf'); // Test PDF'si hazırla: ayarlarla aynı panelde yaşar, basılı test grubuna taşınır
+      var basili = h('details', { id: 'sd-basili', 'class': 'sd-alt' }, h('summary', {}, 'Basılı test: PDF ve cevaplar'), pdf, cevap);
+      return h('section', { id: 'sd-test', 'class': 'kart sd-bolum' }, coz, basili);
+    }
+    function ekleBolumu() {
+      var paket = E.panel('paket');
+      var sonuc = paket && paket.querySelector('#sb-paket-sonuc');
+      var dPaket = h('details', { id: 'sd-paket-ac', 'class': 'sd-alt' }, h('summary', {}, 'Yedekle ve taşı'), baslikKaldir(paket)); // bölümün tek katlı alt başlığı
+      if (sonuc && sonuc.textContent) dPaket.open = true; // içe aktarma sonucu yenilemeden sonra da görünsün
+      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, E.panel('içe-aktar'), E.panel('doğrulama'), ozetPanel), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
+    }
+    var govde = null, bolumEkran = null;
+    var sayfaBaslik = h('h2', {}, 'Soru çöz');
+    if (bolum) {
+      var icerik = bolum === 'test' ? [testBolumu()]
+        : bolum === 'ekle' ? [h('div', { id: 'soru-banka', 'class': 'sd-grup' }, ekleBolumu())]
+        : bolum === 'kagit' ? [h('section', { id: 'sd-kagit', 'class': 'kart sd-bolum' }, kronometre, suresiz)]
+        : [h('section', { id: 'sd-ozet', 'class': 'kart sd-bolum' }, h('h3', {}, 'Konuya göre'), ozetKart),
+          h('section', { id: 'sd-gecmis', 'class': 'kart sd-bolum' }, h('h3', {}, 'Son kayıtlar'), gecmis)];
+      if (bolum === 'test') icerik = [h('div', { id: 'soru-banka', 'class': 'sd-grup' }, icerik)]; // QB5: banka panellerinin kökü
+      /* Kronometre sürerken #soru kâğıt bölümünü gösterir; açılışa dönüş yolu kapanmasın diye geri bağlantısı bilinmeyen ac ile açılışa gider. */
+      bolumEkran = h('div', { id: 'sd-ekran' }, h('a', { id: 'sd-geri', 'class': 'sd-geri', href: bolum === 'kagit' && kayitli ? '#soru?ac=ana' : '#soru' }, '← Soru çöz'), h('h2', {}, BOLUM_AD[bolum]), icerik);
+      sayfaBaslik.hidden = true;
+    }
+
+    // Açılış: tek soru, üç yol (banka boşsa tek yol); soluk satır kâğıt ve geçmişe götürür
+    govde = h('div', { id: 'sc-govde' }, h('p', { 'class': 'soluk', style: 'margin:0' }, 'Soru bankasına bakılıyor…'));
+    var karar = h('section', { id: 'soru-karar', 'class': 'sc-karar', 'data-adim': 'soru' }, govde,
+      h('p', { id: 'sc-soluk', 'class': 'soluk sc-soluk' }, h('a', { id: 'sc-kagit', href: '#soru?ac=kagit' }, 'Kâğıttan çözdüm'), ' · ', h('a', { id: 'sc-gecmis', href: '#soru?ac=gecmis' }, 'Geçmiş')));
+    karar.hidden = !!bolum;
+    function acilisaDon() { if (bolumEkran) bolumEkran.hidden = true; sayfaBaslik.hidden = false; karar.hidden = false; }
     function kararCiz(o) {
-      karar.textContent = '';
-      dTest.hidden = o.soru === 0;
+      govde.textContent = '';
       if (o.soru === 0) {
-        karar.appendChild(h('h3', {}, 'Önce soru bankanı kur'));
-        karar.appendChild(h('p', {}, o.hata ? 'Soru bankası açılamadı; kâğıttan çözdüklerini aşağıdan girebilirsin.' : 'Bir deneme PDF’i ya da resmi ekle; sorular cihazında okunur, dışarı çıkmaz.'));
-        karar.appendChild(h('button', { id: 'sc-ekle', 'class': 'ana sc-tek', type: 'button', onclick: function () { ac(dEkle); } }, 'Soru ekle (PDF ya da resim)'));
+        if (bolum === 'test') acilisaDon(); // boş bankada Süreli test anlamsız: sessizce açılış
+        govde.appendChild(h('div', { 'class': 'kart' },
+          h('h3', {}, 'Önce soru ekle'),
+          h('p', {}, o.hata ? 'Soru bankası açılamadı; kâğıttan çözdüklerini aşağıdan girebilirsin.' : 'Bir deneme PDF’i ya da resmi ekle; sorular cihazında okunur, dışarı çıkmaz.'),
+          h('a', { id: 'sc-ekle', 'class': 'dugme ana sc-tek', href: '#soru?ac=ekle' }, 'PDF ya da resim seç')));
         return;
       }
-      karar.appendChild(h('h3', {}, 'Ne yapmak istiyorsun?'));
-      karar.appendChild(h('p', { id: 'sc-ozet', 'class': 'soluk' }, o.soru + ' soru bankada' + (o.taslak ? ' · ' + o.taslak + ' taslak' : '') + '.'));
-      /* "Bu konudan çöz" (#soru?konu=…) ve Deneme'deki "Test çöz" (#soru?ac=test) niyetiyle gelen kullanıcıda tek .ana test kartıdır: dokununca ayarlar açılır ve
-         "Testi başlat" ekrana kaydırılır (konu panelde seçili); Hızlı çöz konuyu taşıyamadığı için o durumda ana değildir (B4). */
-      var testNiyeti = !!par.konu || par.ac === 'test';
-      function testeGit() {
-        ac(dTest);
-        var b = document.getElementById('sb-test-baslat');
-        if (b && b.scrollIntoView) { try { b.scrollIntoView({ block: 'center' }); } catch (e) { } }
-      }
-      karar.appendChild(h('div', { 'class': 'sc-kartlar' },
-        h('a', { id: 'sc-hizli', 'class': 'sc-kart' + (testNiyeti ? '' : ' ana'), href: '#soru-modu' }, h('strong', {}, 'Hızlı çöz'), h('span', {}, 'Tek tek, süresiz; boşluk için')),
-        h('button', { id: 'sc-test', 'class': 'sc-kart' + (testNiyeti ? ' ana' : ''), type: 'button', onclick: testNiyeti ? testeGit : function () { ac(dTest); } }, h('strong', {}, 'Test çöz'), h('span', {}, par.konu ? (par.konu === 'Soru bankası' ? 'Yanlış yaptıklarından' : 'Konu: ' + par.konu) : 'Süreli test ya da kart kart')),
-        h('button', { id: 'sc-kagit', 'class': 'sc-kart', type: 'button', onclick: function () { ac(dKagit); } }, h('strong', {}, 'Kâğıttan girdim'), h('span', {}, 'Çözdüğün soru sayısını yaz'))));
+      govde.appendChild(h('p', { id: 'sc-ozet', 'class': 'soluk' }, o.soru + ' soru bankada. Ne yapmak istiyorsun?'));
+      govde.appendChild(h('div', { 'class': 'sc-kartlar' },
+        h('a', { id: 'sc-hizli', 'class': 'dugme sc-kart ana', href: '#soru-modu' }, h('strong', {}, 'Hemen çöz'), h('span', {}, 'Süresiz, tek tek. Boş vaktin için.')),
+        h('a', { id: 'sc-test', 'class': 'dugme sc-kart', href: '#soru?ac=test' }, h('strong', {}, 'Süreli test'), h('span', {}, 'Belli sayıda soru, sonunda sonuç.')),
+        h('a', { id: 'sc-banka', 'class': 'dugme sc-kart', href: '#soru?ac=ekle' }, h('strong', {}, 'Soru bankam'), h('span', {}, 'Soru ekle, kontrol et, yedekle.'))));
     }
-    E.dinle(function (o) { if (!document.body.contains(karar)) return false; kararCiz(o); return true; });
+    if (ozetPanel) E.dinle(function (o) { if (!document.body.contains(karar)) return false; kararCiz(o); return true; });
+    else kararCiz({ soru: 0, hata: true });
+    kok.appendChild(sayfaBaslik);
     kok.appendChild(karar);
-    kok.appendChild(banka);
-    kok.appendChild(dKagit); kok.appendChild(dOzet); kok.appendChild(dGecmis);
+    if (bolumEkran) kok.appendChild(bolumEkran);
+    if (par.konu && bolum === 'test') setTimeout(function () { var b = document.getElementById('sb-test-baslat'); if (b && b.scrollIntoView) { try { b.scrollIntoView({ block: 'center' }); } catch (e) { } } }, 0); // "Testi başlat" ekranda (ekstra dokunuş yok)
     return kok;
   }
 
