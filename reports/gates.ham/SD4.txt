@@ -1,0 +1,14 @@
+$ node.exe test/gate-sd4-bos-banka.mjs
+# SD4 Boş banka: tek birincil düğme, kapalı çubuk yok
+ok   tek birincil düğme: görünür .ana tam 1 (şimdi 1: #sc-ekle:PDF ya da resim seç)
+ok   #sc-ekle görünür ve o tek birincil düğme
+ok   .sc-kart en çok 1 (şimdi 0)
+ok   görünür kapalı <details> çubuğu 0 (şimdi 0: )
+ok   kart dışı görünür etkileşimli öğe <= 3 (şimdi 3: #sc-ekle:PDF ya da resim seç | #sc-kagit:Kâğıttan çözdüm | #sc-gecmis:Geçmiş)
+ok   #sc-soluk görünür, #sc-kagit ve #sc-gecmis bağlantıları görünür
+ok   konsol hatası/istisna yok
+
+7/7 geçti
+SONUÇ: PASS
+
+[çıkış 0, 2.1 sn]

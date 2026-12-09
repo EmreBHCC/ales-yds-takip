@@ -1,28 +1,34 @@
 $ node.exe test/gate-nb10-detay-acik.mjs
 # NB10 Açık <details> yeniden çizimde kapanmaz (B3); #sd-kagit hedef boyutu ve kontrast (B10)
-ok   #sc-kagit #sd-kagit'i açar
+ok   #sc-kagit kâğıt ekranını (#sd-kagit) açar
 ok   B10: #sd-kagit açıkken 9 etkileşimli hedefin hepsi >= 48 px (en ve boy)
 ok   B10: .zaman metninin kontrastı >= 4.5 (en düşük 5.36, 1 metin)
-ok   "Soruyu başlat" sonrası #sd-kagit açık
+ok   "Soruyu başlat" sonrası kâğıt ekranı görünür
 ok   kronometre başlayınca "Çözüldü, sonraki" görünür
 ok   "Çözüldü, sonraki" bir soru kaydı yazar
-ok   B3a: "Çözüldü, sonraki" sonrası #sd-kagit AÇIK kalır
+ok   B3a: "Çözüldü, sonraki" sonrası kâğıt ekranı görünür kalır (açılışa atılmaz)
 ok   B3a: "Çözüldü, sonraki" sonrası düğme hâlâ görünür (kronometre devam ediyor)
 ok   yenilemeden önce kronometre kayıtlı (sürüyor)
-ok   B3b: sayfa yenilenince (kronometre sürerken) #sd-kagit kendiliğinden AÇIK gelir
+ok   B3b: sayfa yenilenince (kronometre sürerken) kâğıt ekranı kendiliğinden gelir
 ok   B3b: yenilemeden sonra "Çözüldü, sonraki" görünür
+ok   B3b: yenilemeden sonra kronometre zamanı (.zaman) görünür ve dolu (zaman devam ediyor)
+ok   B3b: kronometre sürerken düz #soru kâğıt ekranını gösterir (açılışa değil)
 ok   Süresiz ekle bir soruKayit ekler (7 soru)
-ok   B3c: Süresiz ekle sonrası #sd-kagit AÇIK kalır
+ok   B3c: Süresiz ekle sonrası kâğıt ekranı aynı yerde görünür kalır
 ok   B3c: Süresiz ekle sonrası görünür bir onay iletisi var (role=status ya da "eklendi/kaydedildi")
+ok   B3d: kâğıt ekranında ilgisiz senkron birleşimi (ata) sonrası kâğıt ekranı görünür kalır, hash değişmez
+ok   B3d: kâğıt ekranında senkron sonrası "Çözüldü, sonraki" hâlâ görünür
 ok   Deneme ekle: formu elle açtım (#deneme-ekle-detay açık)
 ok   B3d: ilgisiz senkron birleşimi (ata) sonrası #deneme-ekle-detay AÇIK kalır
+ok   B3d: senkron sonrası kullanıcı başka ekrana atılmaz (hash #deneme kalır)
 ok   B3d: senkron sonrası form alanları görünür
 ok   Hata ekle: formu elle açtım (#hata-ekle-detay açık)
 ok   B3d: ilgisiz senkron birleşimi (ata) sonrası #hata-ekle-detay AÇIK kalır
+ok   B3d: senkron sonrası kullanıcı başka ekrana atılmaz (hash #hata kalır)
 ok   B3d: senkron sonrası form alanları görünür
 ok   konsol hatası/istisna yok
 
-21/21 geçti
+27/27 geçti
 SONUÇ: PASS
 
-[çıkış 0, 10.5 sn]
+[çıkış 0, 11.6 sn]

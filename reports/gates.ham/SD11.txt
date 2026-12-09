@@ -1,0 +1,22 @@
+$ node.exe test/gate-sd11-soru-bankam-sade.mjs
+# SD11 Soru bankam sade: özet+liste üstte, alanlar dosya seçilince
+ok   "PDF ya da resim seç" düğmesi görünür
+ok   sıra: banka özeti "PDF ya da resim seç" düğmesinin üstünde (özet 280px, düğme 496px)
+ok   sıra: sınav listesi düğmenin ALTINDA (düğme 496px, ilk "Kontrol et ve onayla" 700px)
+ok   "PDF ya da resim seç" ilk ekranda kaydırmadan görünür, 390×844 (alt kenar 544px <= 844px)
+ok   dosya seçilmeden görünür form alanı 0 (şimdi 0: )
+ok   sınav adı/tür/beklenen/dil alanları dosya seçilene kadar gizli (görünen: yok)
+ok   açılış görünür metninde OCR / "metin katmanı" / tohum yok (temiz)
+ok   özet satırı "N soru" ile başlar ve sıfır parça taşımaz (özet: 240 soru · hepsi onaylı)
+ok   sınav satırı düğmeleri aynı: 3 sınav için Kontrol et ve onayla 3, Cevapları gir 3, Sil 3 (her biri 3)
+ok   "PDF ya da resim seç" ilk ekranda kaydırmadan görünür, 360×640 (alt kenar 544px <= 640px)
+ok   dosya seçilince sınav adı, tür, beklenen sayı ve dil alanları görünür (görünen: sb-ad, sb-tur, sb-beklenen, sb-dil, sb-ocr-zorla)
+ok   dil alanı "Taranmış sayfanın dili" der (etiket: Taranmış sayfanın dili)
+ok   yeniden okuma onayı "Metni resimden yeniden oku" der (etiket: Metni resimden yeniden oku (yazı bozuk çıkıyorsa))
+ok   dosya seçilince de görünür metinde OCR / "metin katmanı" yok (temiz)
+ok   konsol hatası/istisna yok
+
+15/15 geçti
+SONUÇ: PASS
+
+[çıkış 0, 6.8 sn]

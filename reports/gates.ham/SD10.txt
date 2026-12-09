@@ -1,0 +1,25 @@
+$ node.exe test/gate-sd10-sureli-test-sade.mjs
+# SD10 Süreli test sade: en çok 4 alan, gerisi tek kat
+ok   "Testi başlat"tan önce görünür form alanı en çok 4 (şimdi 4: sbf-sinav, sbf-konu, sbf-sayi, sbf-sure)
+ok   görünür dört alan: Sınav, Konu, Soru sayısı, Süre
+ok   gerisi (#sbf-cozulmemis/-yanlis/-taslaksiz/-tohum/-kip) DOM'da korunur (kimlik)
+ok   gerisi TEK ve aynı katın (<details>) içinde, iç içe kat yok
+ok   kat kapalı gelir ve başlığı "daha fazla" der (başlık: Daha fazla seçenek)
+ok   "Testi başlat" (#sb-test-baslat) kaydırmadan ekranda (390×844)
+ok   kat açılınca gerisi görünür (şimdi 9 alan)
+ok   "Tohum" jargonu etikette yok, düz Türkçe kod der (etiket: Aynı soruları tekrar getirmek için kod)
+ok   Kip açıklamalı (kap metni 339 karakter, etiket 3)
+ok   ?konu=Tenses: görünür form alanı en çok 4 (şimdi 4)
+ok   ?konu=Tenses: "Testi başlat" ekranda
+ok   ?konu=Soru bankası: #sbf-yanlis işaretli
+ok   ?konu=Soru bankası: kat AÇIK gelir (#sbf-yanlis görünür)
+ok   ?konu=Soru bankası: kat açık, yine de tek kat
+ok   ?konu=Soru bankası: "Testi başlat" ekranda
+ok   360×640: görünür form alanı en çok 4 (şimdi 4)
+ok   360×640: "Testi başlat" kaydırmadan ekranda
+ok   konsol hatası/istisna yok
+
+18/18 geçti
+SONUÇ: PASS
+
+[çıkış 0, 7.8 sn]

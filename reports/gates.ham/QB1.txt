@@ -24,13 +24,14 @@ ok   #sb-supheli ("Yalnız şüphelileri göster") var ve varsayılan açık
 ok   her .sd-soru: "taslak" etiketi
 ok   her .sd-soru: img.sd-sayfa, textarea.sd-metin, 5 input.sd-sik, select.sd-cevap, select.sd-konu, .sd-onayla
 ok   doğrulama araçları: #sb-eksik, #sb-aralik(+konu,+uygula), #sb-anahtar(+uygula,+sonuç)
-ok   #sb-ozet "80 soru · 0 onaylı · 80 taslak" (taslak sayısı görünür)
+ok   #sb-ozet "80 soru · 80 taslak" (sıfır parça atılır: onaylı yok; taslak sayısı görünür)
 ok   .sd-onayla: soru "onaylı" etiketine geçer
+ok   #sb-ozet bir soru onaylanınca "80 soru · 1 onaylı · 79 taslak"
 ok   onay depoya anında yazıldı (durum "onayli")
-ok   #sb-tumunu-onayla: #sb-ozet "80 soru · 80 onaylı · 0 taslak"
+ok   #sb-tumunu-onayla: #sb-ozet "80 soru · hepsi onaylı"
 ok   #sb-dogrulama-kapat doğrulama ekranını kapatır
 ok   banka listesi: .sb-sinav[data-id] içinde sınav adı ve .sb-dogrula, .sb-anahtar-ac, .sb-sil
-ok   sekme kapatılıp açılınca #sb-ozet "80 soru · 80 onaylı"
+ok   sekme kapatılıp açılınca #sb-ozet "80 soru · hepsi onaylı"
 ok   yeniden açılışta depoda 80 soru, 3 paragraf, sınav kaydı aynen
 ok   yeniden açılışta .sb-sinav listesinde sınav görünür
 ok   sayfa seçici (#sb-ilk=2): rapor "70/80 soru bulundu"
@@ -40,7 +41,7 @@ ok   B sınavında yalnız seçili sayfalar işlendi (sayfalar kaydı = sayfa sa
 not  şifreli PDF vitrini SINANMADI: sistemde qpdf/pikepdf yok (kurulmaz); gerçek şifreli dosya U3 kapısına kalır
 ok   konsol hatası/istisna yok
 
-38/38 geçti
+39/39 geçti
 SONUÇ: PASS
 
-[çıkış 0, 6.1 sn]
+[çıkış 0, 5.4 sn]

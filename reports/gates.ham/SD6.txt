@@ -1,0 +1,41 @@
+$ node.exe test/gate-sd6-derin-baglar.mjs
+# SD6 Derin bağlantılar ve durum
+ok   (a) ?konu=Tenses: #sd-test görünür
+ok   (a) ?konu=Tenses: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (a) açılış kartları görünmez (#soru-karar yok)
+ok   (a) konu seçili (#sbf-konu = Tenses)
+ok   (a) "Testi başlat" (#sb-test-baslat) kaydırmadan ekranda
+ok   (b) ?ac=test: #sd-test görünür
+ok   (b) ?ac=test: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (b) ?ac=test: açılış kartları yok, "← Soru çöz" var
+ok   (b) ?ac=ekle: #sd-ekle + #sd-paket görünür
+ok   (b) ?ac=ekle: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (b) ?ac=ekle: açılış kartları yok, "← Soru çöz" var
+ok   (b) ?ac=kagit: #sd-kagit görünür
+ok   (b) ?ac=kagit: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (b) ?ac=kagit: açılış kartları yok, "← Soru çöz" var
+ok   (b) ?ac=gecmis: #sd-ozet + #sd-gecmis görünür
+ok   (b) ?ac=gecmis: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (b) ?ac=gecmis: açılış kartları yok, "← Soru çöz" var
+ok   (c) kronometre başladı (kayıt var)
+ok   (c) kronometre sürerken #soru (hash değişimi): #sd-kagit görünür
+ok   (c) kronometre sürerken #soru (hash değişimi): diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (c) "Çözüldü, sonraki" görünür
+ok   (c) kronometre sürerken #soru yenilemesi: #sd-kagit görünür
+ok   (c) kronometre sürerken #soru yenilemesi: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (c) yenileme sonrası "Çözüldü, sonraki" görünür
+ok   (d) Süresiz ekle bir soru kaydı yazar (7 soru)
+ok   (d) Süresiz ekle sonrası: #sd-kagit görünür
+ok   (d) Süresiz ekle sonrası: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (d) hash hâlâ ?ac=kagit (yenileme bölümü kaybetmez)
+ok   (d) aynı bölümde onay iletisi görünür (role=status dolu ya da "eklendi")
+ok   (d) yenilemeden sonra: #sd-kagit görünür
+ok   (d) yenilemeden sonra: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   (e) bilinmeyen ac: açılış kartları görünür, "← Soru çöz" yok
+ok   (e) bilinmeyen ac: hiçbir bölüm kökü görünmez, kapalı çubuk olarak bile (açılış gibi; fazlalık: yok)
+ok   konsol hatası/istisna yok
+
+34/34 geçti
+SONUÇ: PASS
+
+[çıkış 0, 17.7 sn]

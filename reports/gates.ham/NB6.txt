@@ -4,10 +4,10 @@ not  hedefler-e.json son değişiklik commit: aee772ac9c
 not  ilk ürün-kodu commit (b236af1..HEAD): 6a3ff2e8cf
 not  ilk N*/E0 kanıt commit: aa390802c7
 ok   hedefler-e.json dondurma denetimi: hedefler-e.json (aee772a) ürün kodundan ve kanıttan önce, temiz
-ok   Soru çöz boş banka: belge yüksekliği 862 px <= 1700 px
-ok   Soru çöz dolu banka: belge yüksekliği 1076 px <= 2000 px
-ok   Deneme (6 deneme): belge yüksekliği 1373 px <= 2200 px
-ok   Hata defteri (9 kayıt): belge yüksekliği 2170 px <= 2200 px
+ok   Soru çöz boş banka: belge yüksekliği 844 px <= 1700 px
+ok   Soru çöz dolu banka: belge yüksekliği 844 px <= 2000 px
+ok   Deneme (6 deneme): belge yüksekliği 1357 px <= 2200 px
+ok   Hata defteri (9 kayıt): belge yüksekliği 2154 px <= 2200 px
 ok   konsol hatası/istisna yok
 
 6/6 geçti

@@ -1,0 +1,21 @@
+$ node.exe test/gate-sd9-dil-kalani.mjs
+# SD9 Dil kalanı: jargon bölüm ekranlarında yok, yeni adlar
+ok   bölüm "test": görünür metinde OCR/tohum/dışa aktar/içe aktar/doğrulama yok
+ok   bölüm "ekle": görünür metinde OCR/tohum/dışa aktar/içe aktar/doğrulama yok
+ok   bölüm "kagit": görünür metinde OCR/tohum/dışa aktar/içe aktar/doğrulama yok
+ok   bölüm "gecmis": görünür metinde OCR/tohum/dışa aktar/içe aktar/doğrulama yok
+ok   satırlarda anahtar düğmesi "Doğru cevapları gir (anahtar)" der, yalın "Cevapları gir" yok (şimdi: Doğru cevapları gir (anahtar))
+ok   kontrol ekranı başlığı "Kontrol: <sınav>" der, "Doğrulama:" yok (başlıklar: Soru bankam | Soru ekle | Kontrol: Sentetik sinav 3)
+ok   "Yedekle ve taşı" katı var
+ok   Yedekle ve taşı düğmelerinde "Yedek al" ve "Yedekten yükle" var (düğmeler: Sayfa görüntüleri de dahil (dosya büyür) | Yedek al | Dosya seç | Yedekten yükle)
+ok   Yedekle ve taşı düğmelerinde "dışa aktar / içe aktar" yok
+ok   "Basılı test" katı var
+ok   Basılı test içinde "Cevap yükle" yok, "Kâğıttaki cevaplarımı gir" var
+ok   Kâğıttan çözdüm ekranında "Basılı test…" bağlantısı görünür ve #soru?ac=test adresine gider
+ok   dokununca Süreli test ekranı açılır ve Basılı test katı AÇIK gelir
+ok   konsol hatası/istisna yok
+
+14/14 geçti
+SONUÇ: PASS
+
+[çıkış 0, 17.5 sn]

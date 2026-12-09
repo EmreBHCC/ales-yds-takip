@@ -1,9 +1,9 @@
 $ node.exe test/gate-nb11-ana-dugme.mjs
 # NB11 Tek .ana düğmesi niyeti taşır (B4, B5)
-ok   B4a: `#soru?konu=Tenses` ilk ekranında TEK görünür .ana (şimdi 1: Test çözKonu: Tenses)
+ok   B4a: `#soru?konu=Tenses` ilk ekranında TEK görünür .ana (şimdi 1: Testi başlat)
 ok   B4a: .ana dokunuşu SONRASI konu taşınır (Tenses süzgecli test başladı YA DA #sbf-konu=Tenses + "Testi başlat" ekranda YA DA konu parametreli Soru modu)
 ok   B4a: konusuz Soru moduna (#soru-modu) DÜŞMEZ
-ok   B4b: `#soru?ac=test` ilk ekranında TEK görünür .ana (şimdi 1: Test çözSüreli test ya da kart kart)
+ok   B4b: `#soru?ac=test` ilk ekranında TEK görünür .ana (şimdi 1: Testi başlat)
 ok   B4b: .ana dokunuşu sonrası test başlatma formu görünür (ya da test başlamıştır)
 ok   B4b: #soru-modu açılmaz
 ok   B5: #hata-adim 4 açık hata der

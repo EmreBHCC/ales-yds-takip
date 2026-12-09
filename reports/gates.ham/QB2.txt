@@ -29,4 +29,4 @@ ok   konsol hatası/istisna yok
 22/22 geçti
 SONUÇ: PASS
 
-[çıkış 0, 33.0 sn]
+[çıkış 0, 33.2 sn]

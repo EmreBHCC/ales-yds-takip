@@ -1,0 +1,26 @@
+$ node.exe test/gate-sd12-kronometre.mjs
+# SD12 Kronometre: durmuş/süren düğmeler ayrı, #sd-geri ilk dokunuşta açılış
+ok   durmuş: "Soruyu başlat" çizilir (şimdi çiziliyor)
+ok   durmuş: "Çözüldü, sonraki" ÇİZİLMEZ (şimdi çizilmiyor)
+ok   durmuş: "Çözüldü, bitir" ÇİZİLMEZ (şimdi çizilmiyor)
+ok   durmuş: "İptal" ÇİZİLMEZ (şimdi çizilmiyor)
+ok   başlat sonrası kronometre kaydı var
+ok   sürüyor (başlat sonrası, yenilemesiz): "Soruyu başlat" ÇİZİLMEZ (şimdi çizilmiyor)
+ok   sürüyor (başlat sonrası, yenilemesiz): "Çözüldü, sonraki" çizilir (şimdi çiziliyor)
+ok   sürüyor (başlat sonrası, yenilemesiz): "Çözüldü, bitir" çizilir (şimdi çiziliyor)
+ok   sürüyor (başlat sonrası, yenilemesiz): "İptal" çizilir (şimdi çiziliyor)
+ok   (a) başlat → #sd-geri: ilk dokunuşta açılışa gitti (#soru-karar görünür, #sd-geri yok, bölüm kökü yok)
+ok   (b) öncesi kronometre kaydı hâlâ duruyor (yeniden yükleme kaydı silmez)
+ok   (b) yeniden yükleme sonrası kronometre kaydı duruyor
+ok   sürüyor (kayıtlı, sayfa yeniden açıldı): "Soruyu başlat" ÇİZİLMEZ (şimdi çizilmiyor)
+ok   sürüyor (kayıtlı, sayfa yeniden açıldı): "Çözüldü, sonraki" çizilir (şimdi çiziliyor)
+ok   sürüyor (kayıtlı, sayfa yeniden açıldı): "Çözüldü, bitir" çizilir (şimdi çiziliyor)
+ok   sürüyor (kayıtlı, sayfa yeniden açıldı): "İptal" çizilir (şimdi çiziliyor)
+ok   (b) sürerken yeniden açıp #sd-geri: ilk dokunuşta açılışa gitti (#soru-karar görünür, #sd-geri yok, bölüm kökü yok)
+ok   (c) durmuşken #sd-geri: ilk dokunuşta açılışa gitti (#soru-karar görünür, #sd-geri yok, bölüm kökü yok)
+ok   konsol hatası/istisna yok
+
+19/19 geçti
+SONUÇ: PASS
+
+[çıkış 0, 9.0 sn]

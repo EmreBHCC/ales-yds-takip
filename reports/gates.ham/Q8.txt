@@ -3,62 +3,62 @@ TAP version 13
 # Subtest: Q8 tarayıcının kendi kendini sınaması: sentetik 12 blok = 12, 9 blok = 9, düz numaralı liste/şıksız metin = 0 (üç şık biçimi de sayılır)
 ok 1 - Q8 tarayıcının kendi kendini sınaması: sentetik 12 blok = 12, 9 blok = 9, düz numaralı liste/şıksız metin = 0 (üç şık biçimi de sayılır)
   ---
-  duration_ms: 2.2384
+  duration_ms: 2.0222
   ...
 # Subtest: Q8 vendor/ HARİÇ hiçbir izlenen dosyada ≥ 10 soru bloğuna benzeyen gerçek içerik yok; ≥ 10 blok ancak SENTETIK damgalı ve ≤ 30
 ok 2 - Q8 vendor/ HARİÇ hiçbir izlenen dosyada ≥ 10 soru bloğuna benzeyen gerçek içerik yok; ≥ 10 blok ancak SENTETIK damgalı ve ≤ 30
   ---
-  duration_ms: 129.8105
+  duration_ms: 89.9657
   ...
 # Subtest: Q8 fixture: test/soru-fixture.js SENTETIK damgalı ve 0 gömülü soru bloğu; 80 soruyu üretir ama saklamaz; iç tutarlılık denetimi geçer
 ok 3 - Q8 fixture: test/soru-fixture.js SENTETIK damgalı ve 0 gömülü soru bloğu; 80 soruyu üretir ama saklamaz; iç tutarlılık denetimi geçer
   ---
-  duration_ms: 4.7259
+  duration_ms: 4.6821
   ...
 # Subtest: Q8 Logic.SORU_SABIT dondurulmuş ve hedefler.json'daki her sayısal hedefle aynı adla aynı değerde; vendor tavanı 20.000.000
 ok 4 - Q8 Logic.SORU_SABIT dondurulmuş ve hedefler.json'daki her sayısal hedefle aynı adla aynı değerde; vendor tavanı 20.000.000
   ---
-  duration_ms: 0.5275
+  duration_ms: 0.1648
   ...
 # Subtest: Q8 vendor/ var; SHA256SUMS her dosya için "<sha256>  <yol>" satırı taşır; liste = diskteki dosyalar (SHA256SUMS hariç), tekrar yok, özetler tutar
 ok 5 - Q8 vendor/ var; SHA256SUMS her dosya için "<sha256>  <yol>" satırı taşır; liste = diskteki dosyalar (SHA256SUMS hariç), tekrar yok, özetler tutar
   ---
-  duration_ms: 24.9179
+  duration_ms: 18.016
   ...
 # Subtest: Q8 vendor kök düzeni: yalnız vendor.js, SHA256SUMS, README.md, lisans dosyaları ve vendor/<ad>-<sürüm>/ dizinleri; her kütüphane dizininde lisans dosyası var
 ok 6 - Q8 vendor kök düzeni: yalnız vendor.js, SHA256SUMS, README.md, lisans dosyaları ve vendor/<ad>-<sürüm>/ dizinleri; her kütüphane dizininde lisans dosyası var
   ---
-  duration_ms: 1.8332
+  duration_ms: 1.712
   ...
 # Subtest: Q8 vendor/README.md her kütüphane dizininin adını, sürümünü ve kaynağını (adres) anar
 ok 7 - Q8 vendor/README.md her kütüphane dizininin adını, sürümünü ve kaynağını (adres) anar
   ---
-  duration_ms: 0.9172
+  duration_ms: 0.5432
   ...
 # Subtest: Q8 vendor/ toplamı ≤ hedefler.json VENDOR_UST_BAYT (20.000.000)
 ok 8 - Q8 vendor/ toplamı ≤ hedefler.json VENDOR_UST_BAYT (20.000.000)
   ---
-  duration_ms: 0.9294
+  duration_ms: 0.8485
   ...
 # Subtest: Q8 vendor/vendor.js require edilebilir, sözleşme anahtarlarını taşır ve içindeki her yol gerçekten vardır (site köküne göre, SHA256SUMS'ta listeli)
 ok 9 - Q8 vendor/vendor.js require edilebilir, sözleşme anahtarlarını taşır ve içindeki her yol gerçekten vardır (site köküne göre, SHA256SUMS'ta listeli)
   ---
-  duration_ms: 2.4857
+  duration_ms: 1.7695
   ...
 # Subtest: Q8 yeni uygulama dosyaları var ve ağ kodu / CDN alan adı içermez (fetch(, XMLHttpRequest, WebSocket, sendBeacon, http(s)://, jsdelivr/unpkg/cdnjs/googleapis/gstatic/cloudflare); import() ve new Worker serbest
 ok 10 - Q8 yeni uygulama dosyaları var ve ağ kodu / CDN alan adı içermez (fetch(, XMLHttpRequest, WebSocket, sendBeacon, http(s)://, jsdelivr/unpkg/cdnjs/googleapis/gstatic/cloudflare); import() ve new Worker serbest
   ---
-  duration_ms: 4.1725
+  duration_ms: 4.239
   ...
 # Subtest: Q8 yasak desen taraması kendini sınar: bilinen ihlal satırları yakalanır, svg ad alanı ve import()/new Worker yakalanmaz
 ok 11 - Q8 yasak desen taraması kendini sınar: bilinen ihlal satırları yakalanır, svg ad alanı ve import()/new Worker yakalanmaz
   ---
-  duration_ms: 0.2226
+  duration_ms: 0.2374
   ...
 # Subtest: Q8 index.html yeni betikleri logic.js'ten sonra, app.js'ten önce yükler; sw.js hepsini CEKIRDEK'e alır, vendor/ yolunu çalışma-zamanı önbelleği için anar ama kurulum listesine koymaz
 ok 12 - Q8 index.html yeni betikleri logic.js'ten sonra, app.js'ten önce yükler; sw.js hepsini CEKIRDEK'e alır, vendor/ yolunu çalışma-zamanı önbelleği için anar ama kurulum listesine koymaz
   ---
-  duration_ms: 1.1911
+  duration_ms: 1.1209
   ...
 1..12
 # tests 12
@@ -68,6 +68,6 @@ ok 12 - Q8 index.html yeni betikleri logic.js'ten sonra, app.js'ten önce yükle
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 250.7891
+# duration_ms 193.2049
 
-[çıkış 0, 0.3 sn]
+[çıkış 0, 0.2 sn]

@@ -3,57 +3,57 @@ TAP version 13
 # Subtest: H7: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
 ok 1 - H7: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
   ---
-  duration_ms: 3.4559
+  duration_ms: 3.7384
   ...
 # Subtest: H7: kurulum: 3 grup, 10 kart alınmış (eski grup 20 bekler), çalışılmış kart var
 ok 2 - H7: kurulum: 3 grup, 10 kart alınmış (eski grup 20 bekler), çalışılmış kart var
   ---
-  duration_ms: 1.7699
+  duration_ms: 2.1223
   ...
 # Subtest: H7: son yüklemeyi geri al: yalnız o grubun bekleyenleri silinir; kartlar ve başka gruplar aynen
 ok 3 - H7: son yüklemeyi geri al: yalnız o grubun bekleyenleri silinir; kartlar ve başka gruplar aynen
   ---
-  duration_ms: 0.7423
+  duration_ms: 0.805
   ...
 # Subtest: H7: art arda geri alma: 15, 20, 20 sonra 0; kartlar hiç değişmez
 ok 4 - H7: art arda geri alma: 15, 20, 20 sonra 0; kartlar hiç değişmez
   ---
-  duration_ms: 1.0569
+  duration_ms: 1.2176
   ...
 # Subtest: H7: geri alınan grubun öğeleri sonraki alma ile kart olmaz
 ok 5 - H7: geri alınan grubun öğeleri sonraki alma ile kart olmaz
   ---
-  duration_ms: 1.5417
+  duration_ms: 1.7533
   ...
 # Subtest: H7: iptal grubun kelimesi sonradan yeniden yüklenebilir (kartta değilse yinelenen değildir)
 ok 6 - H7: iptal grubun kelimesi sonradan yeniden yüklenebilir (kartta değilse yinelenen değildir)
   ---
-  duration_ms: 0.3657
+  duration_ms: 0.3599
   ...
 # Subtest: H7: havuzu boşalt: tüm gruplar iptal iskeleti, kartlara dokunulmaz; silinen = bekleyen toplamı
 ok 7 - H7: havuzu boşalt: tüm gruplar iptal iskeleti, kartlara dokunulmaz; silinen = bekleyen toplamı
   ---
-  duration_ms: 0.5227
+  duration_ms: 0.5885
   ...
 # Subtest: H7: aynı ms'de iki yükleme benzersiz kimlik alır; geri al yalnız sonuncuyu siler
 ok 8 - H7: aynı ms'de iki yükleme benzersiz kimlik alır; geri al yalnız sonuncuyu siler
   ---
-  duration_ms: 0.2516
+  duration_ms: 0.26
   ...
 # Subtest: H7: son grup tükenmişse (o boş, iptal değil) geri al onu iptal eder, eski gruba geçmez
 ok 9 - H7: son grup tükenmişse (o boş, iptal değil) geri al onu iptal eder, eski gruba geçmez
   ---
-  duration_ms: 0.3257
+  duration_ms: 0.3574
   ...
 # Subtest: H7: havuz yokken / boşken geri al ve boşalt zararsız
 ok 10 - H7: havuz yokken / boşken geri al ve boşalt zararsız
   ---
-  duration_ms: 0.3487
+  duration_ms: 0.3559
   ...
 # Subtest: H7: yükleme çalışılmış kartın kelimesini havuza almaz ve karta dokunmaz (hiçbir yoldan silme/değişme yok)
 ok 11 - H7: yükleme çalışılmış kartın kelimesini havuza almaz ve karta dokunmaz (hiçbir yoldan silme/değişme yok)
   ---
-  duration_ms: 0.6753
+  duration_ms: 0.7427
   ...
 1..11
 # tests 11
@@ -63,6 +63,6 @@ ok 11 - H7: yükleme çalışılmış kartın kelimesini havuza almaz ve karta d
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 76.7499
+# duration_ms 80.1563
 
 [çıkış 0, 0.1 sn]

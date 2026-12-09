@@ -4,7 +4,7 @@ ok   sorular çıktı: rapor "77/80 soru bulundu" (son sayfa seçici dışı)
 ok   dışarıda bırakılan son sayfanın soruları bankaya girmedi
 ok   doğrulama ekranı açık
 ok   cevap anahtarı uygulandı: bulunan her sorunun cevabı doğru harf
-ok   tümü onaylandı (#sb-ozet "77 soru · 77 onaylı")
+ok   tümü onaylandı (#sb-ozet "77 soru · hepsi onaylı")
 ok   Bugün: <a id="soru-modu-ac" href="#soru-modu">Soru modu</a>, ≥48 px, Boşluk düğmesinin yanında
 ok   Soru modunda sekme çubuğu/oyun katmanı kapalı (tam ekran rota)
 ok   kuyruk kuruldu: 77 soru

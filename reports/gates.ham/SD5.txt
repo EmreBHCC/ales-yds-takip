@@ -1,0 +1,48 @@
+$ node.exe test/gate-sd5-tek-bolum.mjs
+# SD5 Tek bölüm modu (kart → bölüm, ← Soru çöz, geri tuşu)
+ok   #sc-test → test: hash #soru?ac=test
+ok   #sc-test → test: #sd-test görünür
+ok   #sc-test → test: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   #sc-test → test: açılış kartları gitmiş (#soru-karar görünmez)
+ok   #sc-test → test: "← Soru çöz" (#sd-geri) görünür ve href="#soru"
+ok   #sc-test: "← Soru çöz" sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-test: tarayıcı geri tuşu sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-banka → ekle: hash #soru?ac=ekle
+ok   #sc-banka → ekle: #sd-ekle + #sd-paket görünür
+ok   #sc-banka → ekle: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   #sc-banka → ekle: açılış kartları gitmiş (#soru-karar görünmez)
+ok   #sc-banka → ekle: "← Soru çöz" (#sd-geri) görünür ve href="#soru"
+ok   #sc-banka: "← Soru çöz" sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-banka: tarayıcı geri tuşu sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-kagit → kagit: hash #soru?ac=kagit
+ok   #sc-kagit → kagit: #sd-kagit görünür
+ok   #sc-kagit → kagit: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   #sc-kagit → kagit: açılış kartları gitmiş (#soru-karar görünmez)
+ok   #sc-kagit → kagit: "← Soru çöz" (#sd-geri) görünür ve href="#soru"
+ok   #sc-kagit: "← Soru çöz" sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-kagit: tarayıcı geri tuşu sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-gecmis → gecmis: hash #soru?ac=gecmis
+ok   #sc-gecmis → gecmis: #sd-ozet + #sd-gecmis görünür
+ok   #sc-gecmis → gecmis: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   #sc-gecmis → gecmis: açılış kartları gitmiş (#soru-karar görünmez)
+ok   #sc-gecmis → gecmis: "← Soru çöz" (#sd-geri) görünür ve href="#soru"
+ok   #sc-gecmis: "← Soru çöz" sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-gecmis: tarayıcı geri tuşu sonrası: açılışa döndü (hash #soru, #soru-karar görünür, #sd-geri yok, hiçbir bölüm kökü görünmez)
+ok   #sc-hizli href="#soru-modu"
+ok   #sc-hizli dokunuşu #soru-modu rotasına gider
+ok   boş banka #sc-ekle → ekle: hash #soru?ac=ekle
+ok   boş banka #sc-ekle → ekle: #sd-ekle + #sd-paket görünür
+ok   boş banka #sc-ekle → ekle: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   boş banka #sc-ekle → ekle: açılış kartları gitmiş (#soru-karar görünmez)
+ok   boş banka #sc-ekle → ekle: "← Soru çöz" (#sd-geri) görünür ve href="#soru"
+ok   boş banka soluk satır #sc-kagit → kagit: hash #soru?ac=kagit
+ok   boş banka soluk satır #sc-kagit → kagit: #sd-kagit görünür
+ok   boş banka soluk satır #sc-kagit → kagit: diğer bölüm kökleri görünmez, kapalı çubuk olarak bile (fazlalık: yok)
+ok   boş banka soluk satır #sc-kagit → kagit: açılış kartları gitmiş (#soru-karar görünmez)
+ok   boş banka soluk satır #sc-kagit → kagit: "← Soru çöz" (#sd-geri) görünür ve href="#soru"
+ok   konsol hatası/istisna yok
+
+41/41 geçti
+SONUÇ: PASS
+
+[çıkış 0, 27.4 sn]

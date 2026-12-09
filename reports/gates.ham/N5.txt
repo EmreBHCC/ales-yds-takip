@@ -3,52 +3,52 @@ TAP version 13
 # Subtest: N5: \#hata?konu=Passive%20voice -> sekme hata, parametre { konu: "Passive voice" }
 ok 1 - N5: \#hata?konu=Passive%20voice -> sekme hata, parametre { konu: "Passive voice" }
   ---
-  duration_ms: 3.7975
+  duration_ms: 4.5635
   ...
 # Subtest: N5: \#soru-modu?soru=S1:4 -> rota soru-modu (sekme değil: bugun), parametre { soru: "S1:4" }; %3A kodlu da aynı
 ok 2 - N5: \#soru-modu?soru=S1:4 -> rota soru-modu (sekme değil: bugun), parametre { soru: "S1:4" }; %3A kodlu da aynı
   ---
-  duration_ms: 0.213
+  duration_ms: 0.2494
   ...
 # Subtest: N5: sekmelerin hepsi: parametresiz ve parametreli
 ok 3 - N5: sekmelerin hepsi: parametresiz ve parametreli
   ---
-  duration_ms: 0.3738
+  duration_ms: 0.3785
   ...
 # Subtest: N5: Boşluk ve Soru bankası rotaları bugünkü davranış: rota korunur, sekme bugun
 ok 4 - N5: Boşluk ve Soru bankası rotaları bugünkü davranış: rota korunur, sekme bugun
   ---
-  duration_ms: 0.1575
+  duration_ms: 0.1542
   ...
 # Subtest: N5: boş hash, yalnız \#, undefined/null, bilinmeyen ad, büyük harf -> sekme bugun
 ok 5 - N5: boş hash, yalnız \#, undefined/null, bilinmeyen ad, büyük harf -> sekme bugun
   ---
-  duration_ms: 0.3399
+  duration_ms: 0.3572
   ...
 # Subtest: N5: çözülmüş değerler (Türkçe karakter, &, =, boş değer, çoklu parametre, boş parametre listesi)
 ok 6 - N5: çözülmüş değerler (Türkçe karakter, &, =, boş değer, çoklu parametre, boş parametre listesi)
   ---
-  duration_ms: 0.2549
+  duration_ms: 0.269
   ...
 # Subtest: N5: bozuk kodlama istisna atmaz
 ok 7 - N5: bozuk kodlama istisna atmaz
   ---
-  duration_ms: 0.1866
+  duration_ms: 0.7812
   ...
 # Subtest: N5: __proto__ / constructor parametre adları prototipi bozmaz; her çağrı yeni nesne
 ok 8 - N5: __proto__ / constructor parametre adları prototipi bozmaz; her çağrı yeni nesne
   ---
-  duration_ms: 0.6338
+  duration_ms: 0.1855
   ...
 # Subtest: N5: manifest start_url (./\#bosluk) hâlâ Boşluk rotası
 ok 9 - N5: manifest start_url (./\#bosluk) hâlâ Boşluk rotası
   ---
-  duration_ms: 0.7551
+  duration_ms: 0.4959
   ...
 # Subtest: N5: aktifSekme, bosluRota, soruRota Logic.hashCoz kullanır (location.hash'i kendisi ayrıştırmaz)
 ok 10 - N5: aktifSekme, bosluRota, soruRota Logic.hashCoz kullanır (location.hash'i kendisi ayrıştırmaz)
   ---
-  duration_ms: 0.5834
+  duration_ms: 0.6821
   ...
 1..10
 # tests 10
@@ -58,6 +58,6 @@ ok 10 - N5: aktifSekme, bosluRota, soruRota Logic.hashCoz kullanır (location.ha
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 75.6893
+# duration_ms 77.1955
 
 [çıkış 0, 0.1 sn]

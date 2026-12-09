@@ -1,0 +1,10 @@
+$ node.exe test/gate-sd3-jargon.mjs
+# SD3 Jargon açılışta yok
+ok   dolu banka: açılışın görünür metninde bakım terimi yok
+ok   boş banka: açılışın görünür metninde bakım terimi yok
+ok   konsol hatası/istisna yok
+
+3/3 geçti
+SONUÇ: PASS
+
+[çıkış 0, 3.5 sn]

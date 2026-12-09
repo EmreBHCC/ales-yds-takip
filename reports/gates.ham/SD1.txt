@@ -1,0 +1,18 @@
+$ node.exe test/gate-sd1-acilis-kalabalik.mjs
+# SD1 Açılış kalabalığı: 3 kart, kapalı çubuk yok
+ok   dolu banka açılışı: görünür .sc-kart tam 3 (şimdi 3: sc-hizli, sc-test, sc-banka)
+ok   açılışta .ana olan kart tam 1 (şimdi 1)
+ok   açılışta görünür .ana düğme/bağlantı tam 1 (şimdi 1: #sc-hizli:Hemen çözSüresiz, tek te)
+ok   görünür KAPALI <details> çubuğu 0 (şimdi 0: )
+ok   kart dışı görünür etkileşimli öğe <= 2 (şimdi 2: #sc-kagit:Kâğıttan çözdüm | #sc-gecmis:Geçmiş)
+ok   #sc-hizli kart olarak görünür
+ok   #sc-test kart olarak görünür
+ok   #sc-banka kart olarak görünür
+ok   birincil (.ana) kart #sc-hizli
+ok   #sc-soluk görünür ve içinde #sc-kagit ile #sc-gecmis bağlantıları görünür
+ok   konsol hatası/istisna yok
+
+11/11 geçti
+SONUÇ: PASS
+
+[çıkış 0, 2.3 sn]

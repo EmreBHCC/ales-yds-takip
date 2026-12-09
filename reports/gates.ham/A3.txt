@@ -3,87 +3,87 @@ TAP version 13
 # Subtest: A3: bosluSayac: yalnız bugünün kayıtları; eksik alan 0
 ok 1 - A3: bosluSayac: yalnız bugünün kayıtları; eksik alan 0
   ---
-  duration_ms: 1.791
+  duration_ms: 2.1107
   ...
 # Subtest: A3: sayaç yalnız kayıtlardan türer: sahte sayaç alanları yok sayılır, kayıt silinince 1 düşer
 ok 2 - A3: sayaç yalnız kayıtlardan türer: sahte sayaç alanları yok sayılır, kayıt silinince 1 düşer
   ---
-  duration_ms: 0.1835
+  duration_ms: 0.213
   ...
 # Subtest: A3: bosluCevapla sonrası yazılan durumda sayaç = kayıt sayısı; ayrıca saklanan sayı yok
 ok 3 - A3: bosluCevapla sonrası yazılan durumda sayaç = kayıt sayısı; ayrıca saklanan sayı yok
   ---
-  duration_ms: 0.5875
+  duration_ms: 0.7068
   ...
 # Subtest: A3: bosluDurumu: {sayi, taban, hedef, tabanTamam, hedefTamam}
 ok 4 - A3: bosluDurumu: {sayi, taban, hedef, tabanTamam, hedefTamam}
   ---
-  duration_ms: 1.0603
+  duration_ms: 1.0434
   ...
 # Subtest: A3: XP — bildi: kutu+1 → +3 XP; hata çözüldü → +8 XP; bilemedi (kutu 0) → 0
 ok 5 - A3: XP — bildi: kutu+1 → +3 XP; hata çözüldü → +8 XP; bilemedi (kutu 0) → 0
   ---
-  duration_ms: 0.3905
+  duration_ms: 0.3825
   ...
 # Subtest: A3: XP — aynı cevabın ikinci (çift dokunuş) çağrısı XP'yi ikinci kez artırmaz
 ok 6 - A3: XP — aynı cevabın ikinci (çift dokunuş) çağrısı XP'yi ikinci kez artırmaz
   ---
-  duration_ms: 0.2106
+  duration_ms: 0.2176
   ...
 # Subtest: A3: bosluk kaydını tek başına eklemek XP'yi değiştirmez (çift sayım yok)
 ok 7 - A3: bosluk kaydını tek başına eklemek XP'yi değiştirmez (çift sayım yok)
   ---
-  duration_ms: 0.1762
+  duration_ms: 0.1785
   ...
 # Subtest: A3: seri — taban sayısı kadar Boşluk cevabı o günü seriye sayar, taban-1 saymaz
 ok 8 - A3: seri — taban sayısı kadar Boşluk cevabı o günü seriye sayar, taban-1 saymaz
   ---
-  duration_ms: 0.9375
+  duration_ms: 0.4148
   ...
 # Subtest: A3: seri — bugün taban altındaysa dünden sayılır; üst üste günler birikir
 ok 9 - A3: seri — bugün taban altındaysa dünden sayılır; üst üste günler birikir
   ---
-  duration_ms: 0.4945
+  duration_ms: 1.0097
   ...
 # Subtest: A3: seri — calisma dk>0 ile birleşir (VEYA); dk=0 sayılmaz; tarih t değil tarih alanıdır
 ok 10 - A3: seri — calisma dk>0 ile birleşir (VEYA); dk=0 sayılmaz; tarih t değil tarih alanıdır
   ---
-  duration_ms: 0.3671
+  duration_ms: 0.3711
   ...
 # Subtest: A3: seri — dün çalışma, evvelsi gün Boşluk tabanı: birleşik 2 gün
 ok 11 - A3: seri — dün çalışma, evvelsi gün Boşluk tabanı: birleşik 2 gün
   ---
-  duration_ms: 0.1782
+  duration_ms: 0.1829
   ...
 # Subtest: A3: eski çağrı seri(calisma, bg) eskisi gibi
 ok 12 - A3: eski çağrı seri(calisma, bg) eskisi gibi
   ---
-  duration_ms: 0.2018
+  duration_ms: 0.207
   ...
 # Subtest: A3: seri — taban verilmezse varsayılan taban 3
 ok 13 - A3: seri — taban verilmezse varsayılan taban 3
   ---
-  duration_ms: 0.0904
+  duration_ms: 0.0737
   ...
 # Subtest: A3: enUzunSeri — Boşluk günleri çalışma günleriyle birleşir; eski çağrı eskisi gibi
 ok 14 - A3: enUzunSeri — Boşluk günleri çalışma günleriyle birleşir; eski çağrı eskisi gibi
   ---
-  duration_ms: 0.2659
+  duration_ms: 0.2268
   ...
 # Subtest: A3: durumBirlestir bosluk dizisini id ile birleştirir (iki cihazın kayıtları, çakışmada yeni guncel)
 ok 15 - A3: durumBirlestir bosluk dizisini id ile birleştirir (iki cihazın kayıtları, çakışmada yeni guncel)
   ---
-  duration_ms: 0.5586
+  duration_ms: 0.5392
   ...
 # Subtest: A3: durumBirlestir silinen bosluk kaydını geri getirmez (ve sayaç düşük kalır)
 ok 16 - A3: durumBirlestir silinen bosluk kaydını geri getirmez (ve sayaç düşük kalır)
   ---
-  duration_ms: 0.1895
+  duration_ms: 0.1885
   ...
 # Subtest: A3: durumBirlestir bosluk alanı olmayan eski cihazla istisnasız çalışır
 ok 17 - A3: durumBirlestir bosluk alanı olmayan eski cihazla istisnasız çalışır
   ---
-  duration_ms: 0.2718
+  duration_ms: 0.2592
   ...
 1..17
 # tests 17
@@ -93,6 +93,6 @@ ok 17 - A3: durumBirlestir bosluk alanı olmayan eski cihazla istisnasız çalı
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 82.53
+# duration_ms 76.8047
 
 [çıkış 0, 0.1 sn]

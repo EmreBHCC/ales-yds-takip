@@ -1,0 +1,14 @@
+$ node.exe test/gate-sd2-yinelenen-etiket.mjs
+# SD2 Yinelenen etiket yok (açılış ve bölüm ekranları)
+ok   açılış (dolu banka): görünür etiketler tekil (6 etiket)
+ok   açılış (boş banka): görünür etiketler tekil (5 etiket)
+ok   bölüm "test" (dolu banka): görünür etiketler tekil (5 etiket)
+ok   bölüm "ekle" (dolu banka): görünür etiketler tekil (14 etiket)
+ok   bölüm "kagit" (dolu banka): görünür etiketler tekil (7 etiket)
+ok   bölüm "gecmis" (dolu banka): görünür etiketler tekil (4 etiket)
+ok   konsol hatası/istisna yok
+
+7/7 geçti
+SONUÇ: PASS
+
+[çıkış 0, 8.4 sn]

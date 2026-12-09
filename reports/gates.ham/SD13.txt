@@ -1,0 +1,20 @@
+$ node.exe test/gate-sd13-acilir-baslik-donus.mjs
+# SD13 Açılır başlık işareti ve dönüş bağları
+ok   test ekranı: en az 2 açılır başlık (.sd-alt > summary) var (şimdi 2: Daha fazla seçenek | Basılı test: PDF ve cevaplar)
+ok   test ekranı: "Daha fazla seçenek" açılır işareti taşır (::before "▸")
+ok   test ekranı: "Basılı test: PDF ve cevaplar" açılır işareti taşır (::before "▸")
+ok   ekle ekranı: en az 1 açılır başlık (.sd-alt > summary) var (şimdi 1: Yedekle ve taşı)
+ok   ekle ekranı: "Yedekle ve taşı" açılır işareti taşır (::before "▸")
+ok   test sonucundaki "Yeni test" #soru?ac=test'e gider (şimdi #soru?ac=test)
+ok   "Yeni test"e dokununca Süreli test formu (Testi başlat) görünür
+ok   PDF ekranındaki "← Soru çöz" #soru?ac=test'e gider (şimdi #soru?ac=test)
+ok   boş banka #soru?ac=test: açılışta "Test için önce soru ekle" görünür
+ok   boş banka #soru?ac=test: tek kısa satır (80 karakterden kısa, etkileşimsiz), bölüm ekranı değil, #sc-ekle de var
+ok   boş banka #soru?konu=Tenses: açılışta "Test için önce soru ekle" görünür
+ok   boş banka #soru?konu=Tenses: tek kısa satır (80 karakterden kısa, etkileşimsiz), bölüm ekranı değil, #sc-ekle de var
+ok   konsol hatası/istisna yok
+
+13/13 geçti
+SONUÇ: PASS
+
+[çıkış 0, 11.8 sn]

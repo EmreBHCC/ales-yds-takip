@@ -1,8 +1,8 @@
 $ node.exe test/gate-hb3-gorunum.mjs
 # HB3 görünüm: taşma, ≥48 px, hareketsiz, kontrast, ilk çizim ≤1000 ms, DOM'a içerik basılmaz
 not  tohum durum: 6.850 havuz + 600 kart, 390807 bayt
-not  [360×640 açık] ilk çizim ms: 69, 64, 64 (ortanca 64)
-ok   [360×640 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 64 ms; en büyük 69)
+not  [360×640 açık] ilk çizim ms: 62, 59, 58 (ortanca 59)
+ok   [360×640 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 59 ms; en büyük 62)
 ok   [360×640 açık] görüntü alanı 360 px (taşma ölçümü anlamlı)
 ok   [360×640 açık] Kelime ekranında yatay taşma 0
 ok   [360×640 açık] #havuz zorunlu öğeleri görünür
@@ -14,8 +14,8 @@ ok   [360×640 açık] #havuz içinde yalnız ilk 5 İngilizce kısım; Türkçe
 ok   [360×640 açık] #havuz-ornek "Sıradaki: a, b, c, d, e" kalıbında ve tam 5 kelime
 ok   [360×640 açık] Ayarlar: #havuz-kota ve #havuz-esik görünür, ≥48×48 px
 ok   [360×640 açık] Ayarlar'da yatay taşma 0
-not  [360×640 koyu+azalt] ilk çizim ms: 64, 63, 73 (ortanca 64)
-ok   [360×640 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 64 ms; en büyük 73)
+not  [360×640 koyu+azalt] ilk çizim ms: 60, 61, 65 (ortanca 61)
+ok   [360×640 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 61 ms; en büyük 65)
 ok   [360×640 koyu+azalt] görüntü alanı 360 px (taşma ölçümü anlamlı)
 ok   [360×640 koyu+azalt] Kelime ekranında yatay taşma 0
 ok   [360×640 koyu+azalt] #havuz zorunlu öğeleri görünür
@@ -30,8 +30,8 @@ ok   [360×640 koyu+azalt] yüklemeden 700 ms sonra #havuz'da animasyon 0, genel
 ok   [360×640 koyu+azalt] yükleme sonrası da yatay taşma 0
 ok   [360×640 koyu+azalt] yükleme sonrası #havuz dokunma hedefleri hâlâ ≥48 px
 ok   [360×640 koyu+azalt] yükleme sonrası kontrast ≥4.5
-not  [390×844 açık] ilk çizim ms: 68, 61, 63 (ortanca 63)
-ok   [390×844 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 63 ms; en büyük 68)
+not  [390×844 açık] ilk çizim ms: 60, 63, 59 (ortanca 60)
+ok   [390×844 açık] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 60 ms; en büyük 63)
 ok   [390×844 açık] görüntü alanı 390 px (taşma ölçümü anlamlı)
 ok   [390×844 açık] Kelime ekranında yatay taşma 0
 ok   [390×844 açık] #havuz zorunlu öğeleri görünür
@@ -43,8 +43,8 @@ ok   [390×844 açık] #havuz içinde yalnız ilk 5 İngilizce kısım; Türkçe
 ok   [390×844 açık] #havuz-ornek "Sıradaki: a, b, c, d, e" kalıbında ve tam 5 kelime
 ok   [390×844 açık] Ayarlar: #havuz-kota ve #havuz-esik görünür, ≥48×48 px
 ok   [390×844 açık] Ayarlar'da yatay taşma 0
-not  [390×844 koyu+azalt] ilk çizim ms: 67, 63, 63 (ortanca 63)
-ok   [390×844 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 63 ms; en büyük 67)
+not  [390×844 koyu+azalt] ilk çizim ms: 59, 60, 61 (ortanca 60)
+ok   [390×844 koyu+azalt] Kelime ekranı ilk çizimi ≤1000 ms (ortanca 60 ms; en büyük 61)
 ok   [390×844 koyu+azalt] görüntü alanı 390 px (taşma ölçümü anlamlı)
 ok   [390×844 koyu+azalt] Kelime ekranında yatay taşma 0
 ok   [390×844 koyu+azalt] #havuz zorunlu öğeleri görünür
@@ -64,4 +64,4 @@ ok   konsol hatası/istisna yok
 55/55 geçti
 SONUÇ: PASS
 
-[çıkış 0, 10.5 sn]
+[çıkış 0, 10.2 sn]
