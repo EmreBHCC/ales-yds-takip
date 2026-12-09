@@ -175,6 +175,7 @@
       h('h4', {}, 'Hangi sayfalar?'),
       h('div', { 'class': 'sb-form' }, h('div', {}, h('label', { 'for': 'sb-ilk' }, 'İlk sayfa'), ilk), h('div', {}, h('label', { 'for': 'sb-son' }, 'Son sayfa'), son)),
       sayfalar);
+    var baslaSatir = h('div', { 'class': 'sb-satir', hidden: true }, basla, iptal); // dosya seçilene kadar gizli (ayarla birlikte açılır)
     var ayar = h('div', { id: 'sb-ayar', hidden: true },
       h('div', { 'class': 'sb-form' },
         h('div', { 'class': 'sb-genis' }, h('label', { 'for': 'sb-ad' }, 'Sınav adı'), ad),
@@ -186,7 +187,7 @@
       h('h4', {}, 'Soru ekle'), dosya, h('div', { 'class': 'sb-satir' }, sec), bilgi,
       ayar, // dosya seçilene kadar gizli: sınav adı, tür, beklenen sayı, dil
       secici,
-      h('div', { 'class': 'sb-satir' }, basla, iptal), ilerleme, hata, rapor, not);
+      baslaSatir, ilerleme, hata, rapor, not);
 
     var beklenenOtomatik = true;
     beklenen.addEventListener('input', function () { beklenenOtomatik = false; });
@@ -242,7 +243,7 @@
     dosya.addEventListener('change', function () {
       var dosyalar = Array.prototype.slice.call(dosya.files || []);
       if (!dosyalar.length) return;
-      ayar.hidden = false; // dosya seçildi: sınav adı, tür, beklenen sayı, dil açılır
+      ayar.hidden = false; baslaSatir.hidden = false; // dosya seçildi: sınav adı, tür, beklenen sayı, dil açılır
       dosya.value = '';
       hataGoster(''); rapor.textContent = ''; not.textContent = ''; ilerleme.hidden = true;
       bilgi.textContent = 'Dosya okunuyor…';
@@ -266,7 +267,7 @@
 
     var sonYuzde = -1, sonMetin = '';
     function ilerlemeYaz(n, N, durum, oran) {
-      var y = durum === 'ocr' ? 'resimden okunuyor' : durum === 'metin' ? 'metin' : durum === 'atla' ? 'atlandı' : '…';
+      var y = durum === 'ocr' ? 'OCR' : durum === 'metin' ? 'metin' : durum === 'atla' ? 'atlandı' : '…';
       var metin = 'Sayfa ' + n + '/' + N + ' · ' + y;
       var yuzde = Math.min(100, Math.round(((n - 1) + (oran || 0)) / N * 100));
       if (metin !== sonMetin) { ilMetin.textContent = metin; ilerleme.setAttribute('aria-valuetext', metin); sonMetin = metin; }

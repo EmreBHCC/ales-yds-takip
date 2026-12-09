@@ -442,3 +442,4 @@ details.sd > :nth-child(2) { margin-top: .75rem; }
 #sd-ekran > .sd-ust > h2 { margin: 0; font-size: 1.15rem; text-align: right; }
 #sd-test .sd-alt { margin-top: .25rem; }
 #sd-test > .sc-coz { gap: .3rem; }
+#sd-basili-bag { display: inline-flex; align-items: center; min-height: 48px; }
