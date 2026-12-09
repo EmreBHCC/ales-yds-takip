@@ -794,7 +794,7 @@
       if (sonuc && sonuc.textContent) dPaket.open = true; // içe aktarma sonucu yenilemeden sonra da görünsün
       var liste = ozetPanel && ozetPanel.querySelector('#sb-liste'); // sınav listesi PDF düğmesinin ALTINA taşınır (özet ve düğme ilk ekranda)
       if (liste) liste.parentNode.removeChild(liste);
-      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, ozetPanel, E.panel('içe-aktar'), E.panel('doğrulama'), liste), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
+      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, ozetPanel, E.panel('içe-aktar'), E.panel('doğrulama'), liste ? h('div', { 'class': 'sb-panel' }, liste) : null), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
     }
     var govde = null, bolumEkran = null;
     var sayfaBaslik = h('h2', {}, 'Soru çöz');
