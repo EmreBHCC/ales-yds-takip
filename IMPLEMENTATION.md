@@ -1129,7 +1129,8 @@ Dosyalar: `app.js` (rota çözücü, `ekranSoru`, `ekranDeneme`, `ekranHata`, `e
 ### Kestiklerim
 Hiçbir şey kesilmedi: Konular rozeti, "Soruyu tekrar çöz", son-3 ortalaması/hedef farkı ve hata kayıtlarının kart düzeni dahil.
 
-### Denetim (Arayüz ajanı, Paket E)
+### Denetim (Arayüz ajanı, Paket E, tur 1: tarihsel, 2. tur ÖNCESİ)
+Bu bölüm tur 1 koşusunu anlatır. Nihai ve güncel denetim: aşağıda "Denetim (Paket E, nihai tam koşu)".
 
 Komut: `node test/gates.mjs --sadece E0,NB1,NB2,NB3,NB4,NB5,NB6,NB7,NB8`, commit `0fb1f49`, 2026-12-08. Sonuç: 65 PASS, 1 FAIL (NB7, yalnız "satırında rozet" 4 kontrolü: kapı yanlış, yukarı bak), 0 KESİLDİ. E0 PASS (57 eski kapı + 29 birim + ui-smoke 40/40; H9/Q11 bu koşuda FAIL çıkmadı). N5/N6 `node --test` PASS. NB1-NB6 ve NB8 PASS. Yükseklikler (390 px): Soru çöz boş 862 (tavan 1700), dolu 1076 (2000), Deneme 1373 (2200), Hata 2170 (2200; 1 sıkıştırma turu, `reports/denemeler.md`). Vitrinler: `reports/e-vitrin-1.txt` (Soru çöz boş/dolu, 390x844 ve 360x640), `-2` (test → deneme → hata → konu → tekrar çöz), `-3` (kâğıt deneme, #deneme-adim durumları).
 Söz kapısı: NB1/NB2/NB3 yamalı Logic çıktısını (testtenDeneme, denemeSonuc, denemeOnerisi, hataOzet) ekranda görüyor; ekran kendi hesabını yapmıyor.
@@ -1175,7 +1176,7 @@ Açık noktalar (2. tur): NB10 B3c onay iletisi `[role=status]` ya da "eklendi/k
 B2 ile eski kapılar ÇELİŞİYOR (kapıları ben değiştiremem): `gate-q6-test-cevap.test.js` satır 38 (`testHazirla` kimliği `/^T-\d{4}$/`), `gate-qb3-cumle.mjs` satır 125-126 ve `gate-qb4-pdf-cikti.mjs` satır 37/71-72 (`/T-\d{4}/` ile başlıktan kimlik çıkarıp depoda arar). N7 ise iki cihazın aynı tohumla farklı kimlik almasını ister; 9000 değerlik `T-NNNN` uzayında bu gerçek bir çözüm olamaz (iki cihaz arası çakışma ≈ %51/80 test). Kimliği `T-<cihaz>-NNNN` yaptım; Q6 satır 38, QB3 ve QB4 buna göre güncellenmeli (`/T-[a-z0-9]*-?\d{4}/` benzeri). `Soru.testKimligi(tohum, varOlanlar)` (cihazsız) hâlâ `T-NNNN` döner: Q6'nın ikinci testi (satır 141-146) geçer. Ayrıca `gate-h9-depo-temiz` `araclar/deneme-kelime.mjs:102` (`import(`) yüzünden kırmızı: bu dosya benim değişikliğim değil.
 
 ### 2. tur: açık kararlar
-- Kart kipi/küçük testin tam denemeyle aynı seride kıyaslanması (5 soruluk test "önceki 30 net" ile kıyaslanıyor, anahtarsız sorular paydada, her kayıt +40 XP): Emre kararı, dokunulmadı.
+- Kart kipi/küçük testin tam denemeyle aynı seride kıyaslanması (5 soruluk test "önceki 30 net" ile kıyaslanıyor, anahtarsız sorular paydada, her kayıt +40 XP): Emre kararı. **12-09: anahtarsız payda kısmı U9 ile çözüldü** (aşağıda); kalan (küçük testin tam deneme serisine girmesi, seri kıyası, +40 XP, "5 deneme" rozeti) açık, dokunulmadı.
 - Aynı gün sıralamasının `id`e göre olması: sözleşme N3, dokunulmadı.
 - Saati geride kalan cihazda tombstone: olasılık düşük, dokunulmadı.
 - Banka açılamazsa metin/düğme çelişkisi: şüphe, dokunulmadı.
@@ -1183,5 +1184,15 @@ B2 ile eski kapılar ÇELİŞİYOR (kapıları ben değiştiremem): `gate-q6-tes
 
 ### U9: anahtarsız sorular paydadan düşer (as-built)
 Sözleşme `U9-sozlesme.md` (Emre kararı 12-09). Payda mantığı tek yerde: `Logic.testDenemeSorusu(sonuc, soruSayisi)` = `round(soruSayisi) − round(sonuc.anahtarsiz)`; sonuç <= 0 ya da girdi geçersizse `null`. Deneme kaydının `soru`su (`Logic.testtenDeneme`; `null` dönerse kayıt uydurulmaz) ve YDS kart puanı (`Soru.puanla`: `ydsPuan(dogru, testDenemeSorusu)`, anahtarlı soru 0 ise `puan: null`) ondan türer; ALES `net` ve `soru` (test boyu, `dogru+yanlis+bos+anahtarsiz === soru`) değişmedi. Boş sorular `soru`da kalır. Sonuç kartı (`soru-coz.js` `sonucCiz`): `#st-soru-sayisi` ("N soruluk test"), `#st-anahtarsiz` ("... K soru üzerinden hesaplanır"), K her çizimde `root.Logic.testDenemeSorusu(...)` çağrısıdır (önbelleğe alınmaz); K `null` ise `#st-puan` ve `#st-deneme-ekle` çizilmez, yerine `#st-deneme-yok`. Kayıtlı eski `sb-` denemelerine dokunulmadı; yeni saklanan alan yok.
+
+### Denetim (Paket E, nihai tam koşu)
+Komut: `node test/gates.mjs` (tam, `--sadece` yok), dal `netlik-baglar`, commit `9f148de`, 2026-12-09 (`reports/gates.json` `tarih` 09:43Z, `kismi: false`). **Sonuç: 82 kapı, 80 PASS, 2 FAIL = tam {H9, Q11}, 0 KESİLDİ/SKIP.** Tablo `reports/gates.md`, ham çıktı `reports/gates.ham/`.
+- Yeni ve ilgili kapılar PASS: N1-N8, NB1-NB13, Q3, E0, K0, KB5/NB8 (sw.js sürümü güncel), H10 (16 eski kapının hepsi PASS).
+- Taban (U9 öncesi, aynı komut, `3159f02`): 80 kapı, 78 PASS, FAIL tam {H9, Q11} (`f622801`). U9 ile iki kapı eklendi (N8, NB13), FAIL kümesi değişmedi.
+- FAIL'ler: **H9** (`araclar/deneme-kelime.mjs:102` `import(` taraması, Paket E'nin değişikliği değil, karar Emre'de) ve **Q11** (Paket E öncesinden beri bilinen, bu işte değişmedi). Kapı silinmedi, gevşetilmedi. Güncellenen eski testler yalnız "Güncellenen eski testler" tablosundakiler (Q6/QB3/QB4 kimlik biçimi, N1 3. test ve Q3 anahtarsız testi: U9).
+- Denetçi (Opus, salt okuma) 16 bulgu verdi: durumları "2. tur düzeltmeleri" tablosunda. Açık: 8 (payda kısmı U9 ile kapandı, seri kıyası açık), 9, 13, 14, 16.
+- **Vitrin ham çıktıları** (`reports/e-vitrin-1/2/3.txt`) 2. tur ÖNCESİ koşulmuştur; vitrin betikleri repoda yok. Aynı akışlar NB1-NB3 ve NB9-NB13 olarak kodla koşuyor ve nihai koşuda PASS; NB6 yükseklik tavanları (Soru çöz boş 1700, dolu 2000, Deneme 2200, Hata 2200) nihai koşuda PASS. Mantık kararları: `reports/e-karar-mantik.md`.
+- **Ek bulgu (nihai doğrulamada):** `test/gece-t4-dogrulama-paragraf.test.js` `gates.mjs`'e kayıtlı değildi. Paket E turunda `soru-ekran.js:522`'ye eklenen `kok.closest('details')` çağrısını testin sahte DOM'u bilmiyordu (`kok.closest is not a function`); `main`'de yeşildi, bu dalda kırmızıydı ve hiçbir kapı koşusu yakalamadı (ürün gerçek tarayıcıda sağlam). Sahte DOM'a `closest`/`parentElement` eklendi (`9f148de`, yalnız `test/`); kapı gevşetilmedi. `node --test test/*.test.js`: 503 test, 502 PASS, tek FAIL H9. Katlı `<details>`'in açılması bu birim testle değil NB10 ile sınanır. Öneri (yapılmadı): kayıtsız birim testlerini tek bir `test/*.test.js` taramasıyla kapıya bağlamak.
+- **SINIR:** her ölçüm sentetik veri + headless Chrome; gerçek telefon, gerçek PDF, gerçek Firestore ve iki gerçek cihaz yok. U7/U8 (telefonda bir hafta, gerçek PDF akışı) makineyle geçilemez, açık. U9 gerçek PDF'li, gerçekten anahtarsız bir bankada sınanmadı (sentetik 15/20 anahtarsız testte sınandı).
 Karar (sözleşmenin bıraktığı yer): `sonuc` nesne değilse `testDenemeSorusu` `null` döner; `anahtarsiz` yalnız sonlu ve sıfırdan büyük sayıysa sayılır (Infinity, NaN, negatif = 0; sayı olarak çevrilebilen metin kabul).
 Önbellek sürümü `node test/surum-guncelle.mjs` ile güncellendi.
