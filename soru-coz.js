@@ -65,14 +65,17 @@
     var h = ui.h, t = V.t, sonuc = t.sonuc || {}, cevap = t.cevap || {}, soruMap = {};
     V.sorular.forEach(function (s) { soruMap[s.id] = s; });
     var kutu = h('div', { 'class': 'sc-sonuc-kok' });
+    var K = root.Logic.testDenemeSorusu(sonuc, sonuc.soru); // puan ve deneme kaydı paydası: tek kaynak, ekran kendi çıkarmasını yapmaz (U9)
     kutu.appendChild(h('div', { id: 'st-sonuc', 'class': 'sc-sonuc', role: 'status' },
       h('h2', {}, 'Sonuç'),
       h('p', { 'class': 'sc-sayilar' },
         h('span', { id: 'st-dogru' }, (sonuc.dogru || 0) + ' doğru'), ' · ',
         h('span', { id: 'st-yanlis' }, (sonuc.yanlis || 0) + ' yanlış'), ' · ',
         h('span', { id: 'st-bos' }, (sonuc.bos || 0) + ' boş')),
-      h('p', { id: 'st-puan', 'class': 'sc-puan' }, puanSatiri(sonuc)),
-      sonuc.anahtarsiz ? h('p', { id: 'st-anahtarsiz', 'class': 'sc-soluk' }, sonuc.anahtarsiz + ' soruda cevap anahtarı yok, doğru/yanlışa sayılmadı.') : null,
+      h('p', { id: 'st-soru-sayisi', 'class': 'sc-soluk' }, (sonuc.soru || 0) + ' soruluk test'),
+      K === null ? null : h('p', { id: 'st-puan', 'class': 'sc-puan' }, puanSatiri(sonuc)),
+      sonuc.anahtarsiz ? h('p', { id: 'st-anahtarsiz', 'class': 'sc-soluk' }, sonuc.anahtarsiz + ' soruda cevap anahtarı yok, doğru/yanlışa sayılmadı;' +
+        (K === null ? ' testte anahtarlı soru kalmadı.' : ' puan ve deneme kaydı ' + K + ' soru üzerinden hesaplanır.')) : null,
       kartMi ? h('p', { 'class': 'sc-soluk' }, 'Kart kipinde “Bildim” doğru, “Bilemedim” boş sayıldı.') : null));
     var hataSonuc = h('p', { id: 'st-hata-sonuc', 'class': 'sc-soluk', role: 'status' }, '');
     var islem = h('div', { 'class': 'sc-islem sc-islem-yan' });
@@ -85,7 +88,8 @@
     // test türü sınavın türünden (S1 ales-sayisal, S2 yds ...); sonuçtan bağımsız hesaplanır, kayıt Logic.testtenDeneme çıktısıdır
     var turSozu = (V.sorular[0] ? ctx.depo.al('sinavlar', V.sorular[0].sinav) : Promise.resolve(null)).then(function (sv) { return sv && sv.tur ? sv.tur : 'yds'; }, function () { return 'yds'; });
     var isleniyor = false;
-    islem.appendChild(h('button', { id: 'st-deneme-ekle', 'class': 'ana', type: 'button', onclick: function () {
+    if (K === null) islem.appendChild(h('p', { id: 'st-deneme-yok', 'class': 'sc-soluk' }, 'Bu testte cevap anahtarı olan soru yok; deneme olarak kaydedilemez.'));
+    else islem.appendChild(h('button', { id: 'st-deneme-ekle', 'class': 'ana', type: 'button', onclick: function () {
       if (kayitliMi()) { denemeMesaj.textContent = 'Zaten kayıtlı.'; denemeGor.hidden = false; return; }
       if (isleniyor) return;
       isleniyor = true;
