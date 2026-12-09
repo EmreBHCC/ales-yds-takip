@@ -661,6 +661,7 @@
   /* ---------- Soru çöz ---------- */
   var SORU_ANAHTAR = 'ales-yds-takip:soru-kronometre';
   var suresizIleti = '';
+  var sonKayitMs = 0, sonEkleMs = 0; // çift dokunuş korumaları: ekran yenilendikten sonra da geçerli olsun diye modül düzeyinde (kayıt sonrası ~450 ms / Süresiz ekle sonrası ~700 ms içindeki ikinci dokunuş yok sayılır)
   var basiliAcik = false; // Kâğıttan çözdüm'deki "Basılı test…" bağlantısı Süreli test'te Basılı test katını açık getirir (bir kez)
   function soruOku() { try { var o = JSON.parse(localStorage.getItem(SORU_ANAHTAR) || 'null'); return o && +o.t > 0 ? o : null; } catch (e) { return null; } }
   function soruYaz(o) { try { if (o) localStorage.setItem(SORU_ANAHTAR, JSON.stringify(o)); else localStorage.removeItem(SORU_ANAHTAR); } catch (e) { } }
@@ -694,11 +695,13 @@
     function pad2(n) { return (n < 10 ? '0' : '') + n; }
     function kaydetSoru() {
       var o = soruOku(); if (!o) return false;
+      if (Date.now() - sonKayitMs < 450) return false; // iki hızlı dokunuş: ikinci kayıt yazılmaz
       var sn = Math.max(1, Math.round((Date.now() - o.t) / 1000));
       durum.soruKayit.push({ id: id(), tarih: bugun(), sinav: sinavSec.value, konu: konuGirdi.value.trim(), soru: 1, sn: sn, guncel: Date.now() });
+      sonKayitMs = Date.now();
       return true;
     }
-    baslat.addEventListener('click', function () { soruYaz({ t: Date.now(), sinav: sinavSec.value, konu: konuGirdi.value.trim() }); guncelle(); });
+    baslat.addEventListener('click', function () { if (soruOku()) return; /* süren kayıtta başlangıç zamanı sıfırlanmaz */ soruYaz({ t: Date.now(), sinav: sinavSec.value, konu: konuGirdi.value.trim() }); guncelle(); });
     sonraki.addEventListener('click', function () {
       if (!kaydetSoru()) return;
       soruYaz({ t: Date.now(), sinav: sinavSec.value, konu: konuGirdi.value.trim() }); kaydet(); yenile();
@@ -721,11 +724,12 @@
     var hHata = h('p', { 'class': 'hata-metni', role: 'alert' });
     var suresiz = h('form', { 'class': 'sd-blok', novalidate: true, onsubmit: function (e) {
       e.preventDefault();
+      if (Date.now() - sonEkleMs < 700) return; // iki hızlı dokunuş tek kayıt
       var n = Math.round(sayi(hSoru.value));
       if (!(n >= 1 && n <= 2000)) { hHata.textContent = 'Soru sayısını 1–2000 arasında gir.'; hSoru.focus(); return; }
       if (!hTarih.value) { hHata.textContent = 'Tarih seç.'; return; }
       durum.soruKayit.push({ id: id(), tarih: hTarih.value, sinav: hSinav.value, konu: hKonu.value.trim(), soru: n, guncel: Date.now() });
-      suresizIleti = n + ' soru eklendi.';
+      suresizIleti = n + ' soru eklendi.'; sonEkleMs = Date.now();
       kaydet(); yenile();
     } },
       h('h3', {}, 'Süresiz ekle'),
