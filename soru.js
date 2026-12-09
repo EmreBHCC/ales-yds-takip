@@ -394,7 +394,7 @@
     var yds = girdi.tur === 'yds';
     return {
       dogru: dogru, yanlis: yanlis, bos: bos, anahtarsiz: anahtarsiz, soru: sorular.length,
-      puan: yds ? Logic.ydsPuan(dogru, sorular.length) : null, net: yds ? null : Logic.alesNet(dogru, yanlis)
+      puan: yds ? (sorular.length - anahtarsiz > 0 ? Logic.ydsPuan(dogru, Logic.testDenemeSorusu({ anahtarsiz: anahtarsiz }, sorular.length)) : null) : null, net: yds ? null : Logic.alesNet(dogru, yanlis)
     };
   }
 

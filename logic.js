@@ -912,16 +912,30 @@
     return x < y ? -1 : x > y ? 1 : 0;
   }
 
+  /* Testin Deneme/puan paydası: test boyu eksi cevap anahtarı olmayan soru sayısı (boş sorular kalır: cevapsız ≠ anahtarsız).
+     `anahtarsiz` yalnız sonlu ve sıfırdan büyük sayıysa sayılır (sayı olarak çevrilebilen metin kabul; NaN, Infinity, negatif = 0).
+     Sonuç tamsayı; <= 0 ya da girdi geçersizse null. Saf, istisna atmaz. Kart puanı ve Deneme kaydı payda için yalnız bunu kullanır. */
+  function testDenemeSorusu(sonuc, soruSayisi) {
+    if (!nesneMi(sonuc)) return null;
+    var n = +soruSayisi;
+    if (typeof soruSayisi === 'boolean' || soruSayisi === null || !isFinite(n)) return null;
+    var a = +sonuc.anahtarsiz;
+    a = isFinite(a) && a > 0 ? Math.round(a) : 0;
+    var k = Math.round(n) - a;
+    return k > 0 ? k : null;
+  }
+
   /* Soru bankası test sonucundan Deneme kaydı. `sonuc` = Soru.puanla çıktısı; `tur`: yds | ales-sayisal | ales-sozel;
-     `soruSayisi` testteki soru sayısı (boş ve anahtarsız dahil). Geçersiz girdide null (sahte kayıt uydurulmaz). */
+     `soruSayisi` testteki soru sayısı (boş ve anahtarsız dahil); kayıttaki `soru` = testDenemeSorusu (anahtarsızlar düşer, boş kalır).
+     Geçersiz girdide ya da anahtarlı soru yoksa null (sahte kayıt uydurulmaz). */
   function testtenDeneme(sonuc, tur, tarih, testId, soruSayisi) {
     if (!nesneMi(sonuc) || DENEME_SINAVLAR.indexOf(tur) < 0 || !tarihMi(tarih)) return null;
     if ((typeof testId !== 'string' && typeof testId !== 'number') || String(testId) === '') return null;
-    var soru = +soruSayisi, dogru = +sonuc.dogru, yanlis = tur === 'yds' ? 0 : +sonuc.yanlis;
-    if (!(soru > 0) || !isFinite(soru) || !(dogru >= 0) || !(yanlis >= 0)) return null;
+    var soru = testDenemeSorusu(sonuc, soruSayisi), dogru = +sonuc.dogru, yanlis = tur === 'yds' ? 0 : +sonuc.yanlis;
+    if (soru === null || !(dogru >= 0) || !(yanlis >= 0)) return null;
     var bos = +sonuc.bos > 0 ? Math.round(+sonuc.bos) : 0, anahtarsiz = +sonuc.anahtarsiz > 0 ? Math.round(+sonuc.anahtarsiz) : 0;
     var not = 'Soru bankası testi' + (bos ? ', ' + bos + ' boş' : '') + (anahtarsiz ? ', ' + anahtarsiz + ' soruda anahtar yok' : '');
-    var kayit = { id: 'sb-' + testId, sinav: tur, soru: Math.round(soru), dogru: Math.round(dogru), yanlis: Math.round(yanlis), tarih: tarih, not: not.slice(0, 200) };
+    var kayit = { id: 'sb-' + testId, sinav: tur, soru: soru, dogru: Math.round(dogru), yanlis: Math.round(yanlis), tarih: tarih, not: not.slice(0, 200) };
     return dogrula(kayit).length ? null : kayit;
   }
 
@@ -1022,7 +1036,7 @@
   }
 
   var api = {
-    DENEME_ARALIK_GUN: DENEME_ARALIK_GUN, testtenDeneme: testtenDeneme, denemeyeEkle: denemeyeEkle, hataOzet: hataOzet,
+    DENEME_ARALIK_GUN: DENEME_ARALIK_GUN, testDenemeSorusu: testDenemeSorusu, testtenDeneme: testtenDeneme, denemeyeEkle: denemeyeEkle, hataOzet: hataOzet,
     denemeSonuc: denemeSonuc, denemeOnerisi: denemeOnerisi, hashCoz: hashCoz,
     SORU_SABIT: SORU_SABIT,
     HAVUZ_SABIT: HAVUZ_SABIT, havuzAnahtar: havuzAnahtar, havuzAyar: havuzAyar, havuzDogrula: havuzDogrula, havuzSayisi: havuzSayisi,
