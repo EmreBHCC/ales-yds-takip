@@ -31,7 +31,7 @@
         bosluk: { taban: L.BOSLUK_SABIT.TABAN, hedef: L.BOSLUK_SABIT.HEDEF, kip: 'klasik' },
         havuz: { kota: L.HAVUZ_SABIT.KOTA, esik: L.HAVUZ_SABIT.ESIK }
       },
-      calisma: [], deneme: [], hata: [], kelime: [], havuz: [], konu: {}, alesSonuc: [], soruKayit: [], bosluk: [], silinen: {}, guncel: 0
+      calisma: [], deneme: [], hata: [], kelime: [], havuz: [], konu: {}, alesSonuc: [], soruKayit: [], bosluk: [], okuma: [], okumaMetin: [], silinen: {}, guncel: 0
     };
   }
   /* Eski/eksik alanları varsayılanla doldurur; sınav takvimini eksik satırlarla tamamlar. */
@@ -45,6 +45,10 @@
     o.ayar.havuz = { kota: ha.kota, esik: ha.esik };
     if (!Array.isArray(o.havuz)) o.havuz = [];
     if (!Array.isArray(o.bosluk)) o.bosluk = [];
+    if (!Array.isArray(o.okuma)) o.okuma = [];
+    if (!Array.isArray(o.okumaMetin)) o.okumaMetin = [];
+    o.ayar.pomodoro = window.Pomodoro.ayar(o.ayar.pomodoro);
+    o.ayar.okuma = { en: window.OkumaMantik.hizAyar(o.ayar.okuma && o.ayar.okuma.en), tr: window.OkumaMantik.hizAyar(o.ayar.okuma && o.ayar.okuma.tr) };
     if (!Array.isArray(o.alesSonuc)) o.alesSonuc = [];
     if (!Array.isArray(o.soruKayit)) o.soruKayit = [];
     if (!o.silinen || typeof o.silinen !== 'object') o.silinen = {};
@@ -166,7 +170,7 @@
 
   /* ---------- yönlendirme ---------- */
   var SEKMELER = [
-    ['bugun', 'Bugün'], ['calis', 'Çalışma'], ['soru', 'Soru çöz'], ['deneme', 'Deneme'], ['hata', 'Hata defteri'],
+    ['bugun', 'Bugün'], ['calis', 'Çalışma'], ['soru', 'Soru çöz'], ['okuma', 'Okuma'], ['deneme', 'Deneme'], ['hata', 'Hata defteri'],
     ['kelime', 'Kelime'], ['konu', 'Konular'], ['ayar', 'Ayarlar']
   ];
   var zamanlayiciTik = null;
@@ -586,6 +590,13 @@
   /* ---------- Çalışma ---------- */
   function zamanBaslangic() { try { return +localStorage.getItem(ZAMAN_ANAHTAR) || 0; } catch (e) { return 0; } }
   function zamanYaz(v) { try { if (v) localStorage.setItem(ZAMAN_ANAHTAR, String(v)); else localStorage.removeItem(ZAMAN_ANAHTAR); } catch (e) { } }
+  var pomSonTik = 0; // son Pomodoro ana düğme dokunuşu (ms); ekran yenilense de korunur
+  var POM_ANAHTAR = 'ales-yds-takip:pomodoro', POM_SES = 'ales-yds-takip:pomodoro-ses', ZAMAN_MOD = 'ales-yds-takip:zaman-mod';
+  function pomKayit() { try { return window.Pomodoro.kayitDogrula(JSON.parse(localStorage.getItem(POM_ANAHTAR))); } catch (e) { return null; } }
+  function pomYaz(k) { try { if (k) localStorage.setItem(POM_ANAHTAR, JSON.stringify(k)); else localStorage.removeItem(POM_ANAHTAR); } catch (e) { } }
+  function pomSesAcik() { try { return localStorage.getItem(POM_SES) === '1'; } catch (e) { return false; } }
+  function zamanModOku() { try { var m = localStorage.getItem(ZAMAN_MOD); if (m === 'serbest' || m === 'pomodoro') return m; } catch (e) { } return pomKayit() ? 'pomodoro' : 'serbest'; }
+  function zamanModYaz(m) { try { localStorage.setItem(ZAMAN_MOD, m); } catch (e) { } }
   function ekranCalis() {
     var kok = h('div'); kok.appendChild(h('h2', {}, 'Çalışma günlüğü'));
     var onDk = null;
@@ -599,10 +610,12 @@
     var oneri = h('datalist', { id: 'konu-oneri' });
     KONULAR.forEach(function (g) { g.konular.forEach(function (k) { oneri.appendChild(h('option', { value: k })); }); });
 
-    // Kronometre
+    // Zamanlayıcı: Serbest (kronometre) ya da Pomodoro. İkisi de başlangıç zamanını saklar, yenilemeye dayanıklıdır.
+    var P = window.Pomodoro;
     var zamanGoster = h('div', { 'class': 'zaman', 'aria-live': 'off' }, '00:00');
     var baslat = h('button', { 'class': 'ana', type: 'button' });
     var bitir = h('button', { type: 'button' }, 'Bitir ve forma aktar');
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
     function guncelleZaman() {
       var b = zamanBaslangic();
       var sn = b ? Math.floor((Date.now() - b) / 1000) : 0;
@@ -610,7 +623,6 @@
       baslat.textContent = b ? 'Sıfırla' : 'Başlat';
       bitir.disabled = !b;
     }
-    function pad2(n) { return (n < 10 ? '0' : '') + n; }
     baslat.addEventListener('click', function () {
       if (zamanBaslangic()) zamanYaz(0); else zamanYaz(Date.now());
       guncelleZaman();
@@ -620,12 +632,107 @@
       var dk = Math.max(1, Math.round((Date.now() - b) / 60000));
       zamanYaz(0); guncelleZaman(); dkGirdi.value = dk; dkGirdi.focus();
     });
-    guncelleZaman();
-    zamanlayiciTik = setInterval(guncelleZaman, 1000);
-
-    kok.appendChild(h('div', { 'class': 'kart' }, h('h3', {}, 'Kronometre'), zamanGoster,
+    var serbestKutu = h('div', { id: 'zm-serbest-kutu' }, zamanGoster,
       h('div', { 'class': 'satir', style: 'justify-content:center' }, baslat, bitir),
-      h('p', { 'class': 'soluk', style: 'text-align:center;margin-top:.5rem' }, 'Sayfayı yenilesen de devam eder.')));
+      h('p', { 'class': 'soluk', style: 'text-align:center;margin-top:.5rem' }, 'Sayfayı yenilesen de devam eder.'));
+
+    var pFaz = h('div', { id: 'pom-faz', 'class': 'pom-faz' });
+    var pSaat = h('div', { id: 'pom-saat', 'class': 'zaman', 'aria-live': 'off' }, '25:00');
+    var pCubuk = h('div', { 'class': 'cubuk pom-cubuk' }, h('i', { id: 'pom-dolgu', style: 'width:0%' }));
+    var pAna = h('button', { id: 'pom-ana', 'class': 'ana', type: 'button' });
+    var pIkinci = h('button', { id: 'pom-ikinci', type: 'button' });
+    var pSifirla = h('button', { id: 'pom-sifirla', type: 'button', 'class': 'kucuk' }, 'Sıfırla');
+    var pNot = h('p', { id: 'pom-not', 'class': 'soluk', style: 'text-align:center;margin:.5rem 0 0' });
+    var sesKutu = h('input', { id: 'pom-ses', type: 'checkbox', checked: pomSesAcik() });
+    sesKutu.addEventListener('change', function () { try { localStorage.setItem(POM_SES, sesKutu.checked ? '1' : '0'); } catch (e) { } });
+    var pa = durum.ayar.pomodoro;
+    var sureGirdi = { calis: null, mola: null, uzun: null, tur: null };
+    var sureAlan = [['calis', 'Çalışma (dk)'], ['mola', 'Mola (dk)'], ['uzun', 'Uzun mola (dk)'], ['tur', 'Uzun molaya tur']].map(function (x) {
+      sureGirdi[x[0]] = h('input', { id: 'pom-ayar-' + x[0], type: 'number', min: String(P.SINIR[x[0]][0]), max: String(P.SINIR[x[0]][1]), step: '1', inputmode: 'numeric', value: String(pa[x[0]]) });
+      return alan(x[1], sureGirdi[x[0]]);
+    });
+    var sureKaydet = h('button', { id: 'pom-ayar-kaydet', type: 'button', 'class': 'kucuk' }, 'Süreleri kaydet');
+    sureKaydet.addEventListener('click', function () {
+      durum.ayar.pomodoro = P.ayar({ calis: sureGirdi.calis.value, mola: sureGirdi.mola.value, uzun: sureGirdi.uzun.value, tur: sureGirdi.tur.value });
+      kaydet(); yenile();
+    });
+    var pomKutu = h('div', { id: 'zm-pomodoro-kutu' }, pFaz, pSaat, pCubuk,
+      h('div', { 'class': 'satir', style: 'justify-content:center;margin-top:.5rem' }, pAna, pIkinci, pSifirla), pNot,
+      h('details', { 'class': 'pom-ayar' }, h('summary', {}, 'Süreler ve ses'),
+        h('div', { 'class': 'form' }, sureAlan), h('div', { 'class': 'satir' }, sureKaydet),
+        h('label', { 'class': 'pom-ses-etiket' }, sesKutu, ' Tur bitince kısa ses çal (varsayılan kapalı)')));
+
+    function pomBeep() {
+      if (!pomSesAcik()) return;
+      try {
+        var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+        var c = new C(), o = c.createOscillator(), g = c.createGain();
+        o.frequency.value = 660; g.gain.value = 0.08; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.25);
+      } catch (e) { }
+    }
+    var pomBitisBildirildi = false;
+    function pomGuncelle() {
+      var k = pomKayit(), a = durum.ayar.pomodoro;
+      pAna.hidden = pIkinci.hidden = false;
+      if (!k) {
+        pFaz.textContent = 'Hazır · ' + a.calis + ' dk çalışma, ' + a.mola + ' dk mola';
+        pSaat.textContent = P.saatMetni(a.calis * 60); pCubuk.firstChild.style.width = '0%';
+        pAna.textContent = 'Başlat'; pIkinci.hidden = true; pSifirla.hidden = true; pNot.textContent = '';
+        pomKutu.removeAttribute('data-faz'); pomKutu.removeAttribute('data-bitti'); return;
+      }
+      var d = P.durumu(k, Date.now()), ad = k.faz === 'calis' ? 'Çalışma' : k.faz === 'uzun' ? 'Uzun mola' : 'Mola';
+      pSifirla.hidden = false;
+      pomKutu.setAttribute('data-faz', k.faz); pomKutu.setAttribute('data-bitti', d.bitti ? '1' : '0');
+      pFaz.textContent = ad + (k.faz === 'calis' ? ' · tur ' + P.turSirasi(a, k.tur) + '/' + a.tur : '') + (d.bitti ? ' · bitti' : '');
+      pSaat.textContent = P.saatMetni(d.kalanSn); pCubuk.firstChild.style.width = Math.round(d.oran * 100) + '%';
+      if (k.faz === 'calis') {
+        pAna.textContent = d.bitti ? 'Kaydet ve molaya geç' : 'Erken bitir ve kaydet'; pIkinci.hidden = true;
+        pNot.textContent = d.bitti ? 'Tur bitti. Dokununca ' + k.sureDk + ' dk günlüğe yazılır.' : 'Konu ve alan, aşağıdaki formdan alınır.';
+      } else {
+        pAna.textContent = d.bitti ? 'Sonraki tura başla' : 'Molayı atla'; pIkinci.hidden = true;
+        pNot.textContent = d.bitti ? 'Mola bitti.' : '';
+      }
+      if (d.bitti && !pomBitisBildirildi) { pomBitisBildirildi = true; document.title = '● ' + ad + ' bitti · ALES · YDS Takip'; pomBeep(); }
+      if (!d.bitti) { pomBitisBildirildi = false; if (document.title.charAt(0) === '●') document.title = 'ALES · YDS Takip'; }
+    }
+    function pomSonraki(k) {
+      var s = P.sonrakiFaz(durum.ayar.pomodoro, k);
+      pomYaz(P.baslat(durum.ayar.pomodoro, s.faz, s.tur, Date.now()));
+    }
+    pAna.addEventListener('click', function () {
+      if (Date.now() - pomSonTik < 700) return; pomSonTik = Date.now(); // çift dokunuş ikinci kez ilerletmesin
+      var k = pomKayit(), a = durum.ayar.pomodoro;
+      if (!k) { pomYaz(P.baslat(a, 'calis', 1, Date.now())); pomBitisBildirildi = false; pomGuncelle(); return; }
+      if (k.faz === 'calis') {
+        var dk = P.calismaDk(k, Date.now());
+        if (dk > 0) {
+          durum.calisma.push({ id: id(), tarih: bugun(), sinav: sinavSec.value, konu: konuGirdi.value.trim(), dk: dk, not: 'Pomodoro' });
+          kaydet();
+        }
+        pomSonraki(k); pomBitisBildirildi = false;
+        document.title = 'ALES · YDS Takip';
+        yenile(); return;
+      }
+      pomSonraki(k); // mola bitti ya da atlandı: sıradaki tur çalışması
+      pomBitisBildirildi = false; document.title = 'ALES · YDS Takip'; pomGuncelle();
+    });
+    pSifirla.addEventListener('click', function () { pomYaz(null); pomBitisBildirildi = false; document.title = 'ALES · YDS Takip'; pomGuncelle(); });
+
+    var modSerbest = h('button', { id: 'zm-serbest', type: 'button', 'class': 'zm-sekme' }, 'Serbest');
+    var modPom = h('button', { id: 'zm-pomodoro', type: 'button', 'class': 'zm-sekme' }, 'Pomodoro');
+    function modUygula(m) {
+      zamanModYaz(m);
+      modSerbest.setAttribute('aria-pressed', m === 'serbest' ? 'true' : 'false'); modPom.setAttribute('aria-pressed', m === 'pomodoro' ? 'true' : 'false');
+      serbestKutu.hidden = m !== 'serbest'; pomKutu.hidden = m !== 'pomodoro';
+      if (m === 'pomodoro') pomGuncelle(); else guncelleZaman();
+    }
+    modSerbest.addEventListener('click', function () { modUygula('serbest'); });
+    modPom.addEventListener('click', function () { modUygula('pomodoro'); });
+    modUygula(zamanModOku());
+    zamanlayiciTik = setInterval(function () { if (zamanModOku() === 'pomodoro') pomGuncelle(); else guncelleZaman(); }, 1000);
+
+    kok.appendChild(h('div', { 'class': 'kart', id: 'zamanlayici' }, h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Zamanlayıcı'), h('span', { 'class': 'bosluk' }),
+      h('div', { 'class': 'zm-grup', role: 'group', 'aria-label': 'Zamanlayıcı türü' }, modSerbest, modPom)), serbestKutu, pomKutu));
 
     var form = h('form', { 'class': 'kart', novalidate: true, onsubmit: function (e) {
       e.preventDefault();
@@ -657,6 +764,14 @@
     return kok;
   }
 
+
+  /* ---------- Okuma (hızlı okuma) ---------- */
+  function ekranOkuma() {
+    return window.OkumaEkran.ekran({
+      h: h, durum: function () { return durum; }, kaydet: function () { kaydet(); }, yenile: function () { yenile(); },
+      sil: sil, id: id, bugun: bugun, onayla: onayla
+    });
+  }
 
   /* ---------- Soru çöz ---------- */
   var SORU_ANAHTAR = 'ales-yds-takip:soru-kronometre';
@@ -1749,7 +1864,7 @@
     return kok;
   }
 
-  var EKRANLAR = { bugun: ekranBugun, calis: ekranCalis, soru: ekranSoru, deneme: ekranDeneme, hata: ekranHata, kelime: ekranKelime, konu: ekranKonu, ayar: ekranAyar };
+  var EKRANLAR = { bugun: ekranBugun, calis: ekranCalis, soru: ekranSoru, okuma: ekranOkuma, deneme: ekranDeneme, hata: ekranHata, kelime: ekranKelime, konu: ekranKonu, ayar: ekranAyar };
   window.addEventListener('hashchange', function () {
     havuzSonuc = ''; ciz(); window.scrollTo(0, 0); document.getElementById('ana').focus({ preventScroll: true });
     var kz = document.querySelector('[data-kaydir]'); if (kz && kz.scrollIntoView) { try { kz.scrollIntoView({ block: 'start' }); } catch (e) { } }

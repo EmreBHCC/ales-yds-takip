@@ -13,4 +13,4 @@ ok   konsol hatası/istisna yok
 5/6 geçti
 SONUÇ: FAIL
 
-[çıkış 1, 6.7 sn]
+[çıkış 1, 6.3 sn]

@@ -15,4 +15,4 @@ ok   konsol hatası/istisna yok
 11/11 geçti
 SONUÇ: PASS
 
-[çıkış 0, 2.5 sn]
+[çıkış 0, 2.3 sn]

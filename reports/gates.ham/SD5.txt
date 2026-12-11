@@ -45,4 +45,4 @@ ok   konsol hatası/istisna yok
 41/41 geçti
 SONUÇ: PASS
 
-[çıkış 0, 27.9 sn]
+[çıkış 0, 27.6 sn]

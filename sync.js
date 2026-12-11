@@ -26,7 +26,7 @@
 
   /* Anahtar sırası ve dizi sırasından bağımsız karşılaştırma için kanonik metin. */
   function kanon(o) {
-    var diziler = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit', 'bosluk'];
+    var diziler = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit', 'bosluk', 'okuma', 'okumaMetin'];
     function sirala(x, anahtar) {
       if (Array.isArray(x)) {
         var kopya = x.map(function (y) { return sirala(y); });

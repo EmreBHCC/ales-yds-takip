@@ -73,4 +73,4 @@ ok   konsol hatası/istisna yok
 65/69 geçti
 SONUÇ: FAIL
 
-[çıkış 1, 22.7 sn]
+[çıkış 1, 22.5 sn]

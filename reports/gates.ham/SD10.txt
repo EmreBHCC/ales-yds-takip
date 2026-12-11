@@ -22,4 +22,4 @@ ok   konsol hatası/istisna yok
 17/18 geçti
 SONUÇ: FAIL
 
-[çıkış 1, 8.0 sn]
+[çıkış 1, 8.2 sn]

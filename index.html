@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="soru.css">
 <link rel="stylesheet" href="soru-coz.css">
 <link rel="stylesheet" href="soru-pdf.css">
+<link rel="stylesheet" href="okuma.css">
 </head>
 <body>
 <div class="bocekler" id="bocekler" aria-hidden="true"></div>
@@ -35,6 +36,8 @@
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 </script>
 <script src="logic.js"></script>
+<script src="pomodoro.js"></script>
+<script src="okuma-mantik.js"></script>
 <script src="soru.js"></script>
 <script src="soru-depo.js"></script>
 <script src="soru-akis.js"></script>
@@ -44,6 +47,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
 <script src="soru-pdf.js"></script>
 <script src="firebase-config.js"></script>
 <script src="sync.js"></script>
+<script src="okuma.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

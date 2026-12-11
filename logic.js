@@ -381,7 +381,7 @@
   }
 
   /* ---------- Senkron birleştirme ---------- */
-  var DIZILER = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit', 'bosluk'];
+  var DIZILER = ['calisma', 'deneme', 'hata', 'kelime', 'alesSonuc', 'soruKayit', 'bosluk', 'okuma', 'okumaMetin'];
   function kayitZamani(x) { return x && x.guncel ? x.guncel : 0; }
   /* İki cihaz durumunu birleştirir. Diziler id ile birleşir, çakışmada daha yeni `guncel` kazanır;
      silinenler `silinen` ({id: zaman}) ile anılır ki geri gelmesinler. Ayar/konu: `guncel`i yeni olan kazanır. */
@@ -929,7 +929,7 @@
   /* ---------- Netlik ve bağlar (Paket E): hepsi saf, girdiyi değiştirmez, kayıttan türer (saklanan yeni alan yok) ---------- */
   var DENEME_ARALIK_GUN = 7; // iki deneme arası önerilen gün; ekran ve mantık yalnız bu sabiti okur
   var DENEME_SINAVLAR = ['yds', 'ales-sayisal', 'ales-sozel'];
-  var SEKME_ID = ['bugun', 'calis', 'soru', 'deneme', 'hata', 'kelime', 'konu', 'ayar'];
+  var SEKME_ID = ['bugun', 'calis', 'soru', 'okuma', 'deneme', 'hata', 'kelime', 'konu', 'ayar'];
   var KONU_YOK = 'Konu belirtilmemiş';
   var NEDEN_YOK = 'Neden belirtilmemiş';
 
