@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   var O = root.OkumaMantik;
-  var DIL_ANAHTAR = 'ales-yds-takip:okuma-dil', MOD_ANAHTAR = 'ales-yds-takip:okuma-mod', KILAVUZ_ANAHTAR = 'ales-yds-takip:okuma-kilavuz';
+  var DIL_ANAHTAR = 'ales-yds-takip:okuma-dil', MOD_ANAHTAR = 'ales-yds-takip:okuma-mod', KILAVUZ_ANAHTAR = 'ales-yds-takip:okuma-kilavuz', LISTE_ANAHTAR = 'ales-yds-takip:okuma-kelime-liste';
   var DIL_AD = { en: 'İngilizce', tr: 'Türkçe' };
   var MOD_AD = { kelime: 'Kelime', cerceve: 'Çerçeve', paragraf: 'Paragraf' };
   var MOD_ACIKLAMA = {
@@ -12,7 +12,7 @@
     cerceve: 'Cümlenin başı ve sonu aynı anda görünür, ortası “…”. Sonra tamamı açılır; anladın mı, işaretle.',
     paragraf: 'Paragrafı oku. Hız kılavuzu açıksa kelimeler seçtiğin hızda işaretlenir; kapalıysa süreni ölçeriz.'
   };
-  var CERCEVE_CUMLE = 6, PARAGRAF_KELIME = 250, KELIME_ORNEK = 5;
+  var CERCEVE_CUMLE = 6, PARAGRAF_KELIME = 250, KELIME_ORNEK = 5, LISTE_KELIME = 40;
 
   var zamanci = null;      // tek aktif zamanlayıcı (setTimeout kimliği)
   var sonSonuc = '';       // son kayıt iletisi; ekran yenilense de görünür
@@ -31,6 +31,11 @@
 
   /* Havuzdan okunacak metni kurar: { kaynakId, kelimeler, cumleler, ad }. Kelime kartı örnekleri tek örnek cümledir: birkaçı art arda birleştirilir. */
   function metinSec(durum, dil, mod) {
+    if (mod === 'kelime' && dil === 'en' && oku(LISTE_ANAHTAR, '0') === '1') {
+      var liste = O.kelimeListesi(durum).slice(), secilen = [];
+      while (secilen.length < LISTE_KELIME && liste.length) secilen.push(liste.splice(Math.floor(Math.random() * liste.length), 1)[0]);
+      if (secilen.length) return { kaynakId: 'kelime-listesi', ad: 'kelime listesi', metin: secilen.join(' ') };
+    }
     var havuz = O.havuz(durum, dil);
     if (!havuz.length) return null;
     var anahtar = dil + mod, hariç = sonKaynak[anahtar];
@@ -64,6 +69,11 @@
       return h('button', { id: 'ok-mod-' + m, type: 'button', 'class': 'ok-sec', 'aria-pressed': m === mod ? 'true' : 'false', onclick: function () { sec(MOD_ANAHTAR, m); } }, MOD_AD[m]);
     }));
 
+    var listeVar = mod === 'kelime' && dil === 'en' && O.kelimeListesi(durum).length > 0;
+    var listeKutu = listeVar ? h('label', { 'class': 'ok-kil' },
+      h('input', { id: 'ok-liste', type: 'checkbox', checked: oku(LISTE_ANAHTAR, '0') === '1', onchange: function (e) { yaz(LISTE_ANAHTAR, e.target.checked ? '1' : '0'); ctx.yenile(); } }),
+      ' Kelime listemden oku (kartlar + yüklenen liste, ' + LISTE_KELIME + ' rastgele kelime)') : null;
+
     var hiz = O.hizAyar(durum.ayar.okuma && durum.ayar.okuma[dil]);
     var oz = O.ozet(durum.okuma, dil), oner = O.hizOner(durum.okuma, dil, mod, hiz);
     function hizYaz(n) {
@@ -83,7 +93,7 @@
       oz.oturum ? DIL_AD[dil] + ': ' + oz.oturum + ' oturum · son 5 ort. ' + oz.sonOrtalama + ' · anlayarak en iyi ' + (oz.enIyi || '—') : DIL_AD[dil] + ': henüz oturum yok.');
 
     kok.appendChild(h('div', { 'class': 'kart' }, dilSecici, h('div', { style: 'height:.5rem' }), modSecici,
-      h('p', { 'class': 'soluk', style: 'margin:.5rem 0 0' }, MOD_ACIKLAMA[mod]), hizSatir, ozetSatir));
+      h('p', { 'class': 'soluk', style: 'margin:.5rem 0 0' }, MOD_ACIKLAMA[mod]), listeKutu, hizSatir, ozetSatir));
 
     var havuz = O.havuz(durum, dil);
     var alan = h('div', { id: 'ok-alan', 'class': 'kart ok-alan' });
@@ -229,7 +239,7 @@
       alan.appendChild(kontrol);
     }
 
-    if (!havuz.length) bosAlan();
+    if (!havuz.length && !(listeVar && oku(LISTE_ANAHTAR, '0') === '1')) bosAlan();
     else if (mod === 'kelime') kelimeModu();
     else if (mod === 'cerceve') cerceveModu();
     else paragrafModu();

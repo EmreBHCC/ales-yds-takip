@@ -121,3 +121,10 @@ test('okuma özeti', () => {
   assert.deepStrictEqual(O.ozet(r, 'en'), { oturum: 2, sonOrtalama: 250, enIyi: 200 });
   assert.deepStrictEqual(O.ozet([], 'tr'), { oturum: 0, sonOrtalama: 0, enIyi: 0 });
 });
+
+test('kelimeListesi: kartlar + havuz, tekilleştirilmiş, bozuk atlanır', () => {
+  const O = require('../okuma-mantik.js');
+  const l = O.kelimeListesi({ kelime: [{ en: 'Hinder' }, { en: 'hinder' }, null, { en: ' warrant ' }], havuz: [{ id: 'g', t: 1, o: ['exclude\tdışlamak', 'warrant\tgerektirmek', 5] }, { id: 'i', t: 2, iptal: true, o: ['x\ty'] }] });
+  assert.deepStrictEqual(l, ['Hinder', 'warrant', 'exclude']);
+  assert.deepStrictEqual(O.kelimeListesi({}), []);
+});

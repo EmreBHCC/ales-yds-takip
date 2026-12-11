@@ -95,6 +95,17 @@
     return cikti;
   }
 
+  /* Kelime kipinde "kelime listesinden oku": kelime kartlarının İngilizce sözcükleri + yüklenen havuz (tekilleştirilmiş). */
+  function kelimeListesi(durum) {
+    var gor = {}, c = [];
+    function ekle(w) { w = typeof w === 'string' ? w.trim() : ''; var a = w.toLowerCase(); if (w && !gor[a]) { gor[a] = true; c.push(w); } }
+    ((durum && durum.kelime) || []).forEach(function (k) { if (k) ekle(k.en); });
+    ((durum && durum.havuz) || []).forEach(function (g) {
+      if (g && !g.iptal && Array.isArray(g.o)) g.o.forEach(function (o) { if (typeof o === 'string') ekle(o.slice(0, o.indexOf('\t') < 0 ? o.length : o.indexOf('\t'))); });
+    });
+    return c;
+  }
+
   /* Özet: o dilin oturum sayısı, son 5 oturumun ortalama hızı, anlamayla bitenlerin en yüksek hızı. */
   function ozet(kayitlar, dil) {
     var r = (Array.isArray(kayitlar) ? kayitlar : []).filter(function (x) { return x && x.dil === dil; }).sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
@@ -107,7 +118,7 @@
 
   var api = {
     DILLER: DILLER, MODLAR: MODLAR, HIZ: HIZ, METIN_SINIR: METIN_SINIR, kelimeAyir: kelimeAyir, cumleAyir: cumleAyir, gecikme: gecikme, hizAyar: hizAyar,
-    cerceve: cerceve, cerceveSuresi: cerceveSuresi, wpm: wpm, hizOner: hizOner, oturumKaydi: oturumKaydi, metinKaydi: metinKaydi, havuz: havuz, ozet: ozet
+    cerceve: cerceve, cerceveSuresi: cerceveSuresi, wpm: wpm, hizOner: hizOner, oturumKaydi: oturumKaydi, metinKaydi: metinKaydi, havuz: havuz, kelimeListesi: kelimeListesi, ozet: ozet
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.OkumaMantik = api;
