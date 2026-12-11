@@ -61,3 +61,6 @@
 .ok-hizblok { display: inline-flex; gap: .25rem; }
 .ok-hizblok input { width: 4.5rem; max-width: 100%; text-align: center; padding: .25rem; }
 .ok-hizblok button { padding: .25rem; }
+
+/* style.css `button { display: inline-flex }` [hidden] özniteliğini eziyordu: gizli düğme (Duraklat vb.) görünüyordu. */
+#okuma [hidden] { display: none !important; }
