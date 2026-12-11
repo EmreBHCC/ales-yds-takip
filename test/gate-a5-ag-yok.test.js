@@ -18,7 +18,7 @@ const KOK = path.resolve(__dirname, '..');
 const TEMEL = 'ca3e8dd';
 const HARIC_DOSYA = ['sync.js', 'firebase-config.js'];
 // vendor/: üçüncü taraf hazır kütüphane dosyaları (Soru bankası, 12-03 Emre onayı); bütünlüğü Q8 (SHA256SUMS, lisans), uygulama kodunun ağ yasağı Q8'de ayrıca taranır.
-const HARIC_ON_EK = ['test/', 'reports/', '.git/', 'vendor/'];
+const HARIC_ON_EK = ['test/', 'reports/', '.git/', 'vendor/', 'api/']; // api/: Aşama 2 sunucu kodu (PHP, tarayıcı dışı); istemci ağ yasağı sync.js dışında sürer
 const SVG_SERBEST = 'http://www.w3.org/2000/svg';
 const DESENLER = [
   { ad: 'fetch(', re: /\bfetch\s*\(/ },

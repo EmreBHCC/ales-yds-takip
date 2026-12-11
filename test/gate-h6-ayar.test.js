@@ -16,7 +16,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fx = require('./havuz-fixture.js');
 
-const SABIT = { KOTA: 10, KOTA_MIN: 0, KOTA_MAX: 50, ESIK: 40, ESIK_MIN: 1, ESIK_MAX: 500, SENKRON_UST_BAYT: 800000, DOKUNMA_PX: 48, ILK_CIZIM_MS: 1000 };
+const SABIT = { KOTA: 10, KOTA_MIN: 0, KOTA_MAX: 50, ESIK: 40, ESIK_MIN: 1, ESIK_MAX: 500, SENKRON_UST_BAYT: 3145728, DOKUNMA_PX: 48, ILK_CIZIM_MS: 1000 };
 const BG = '2026-12-10';
 const SIMDI = Date.UTC(2026, 11, 10, 9, 0, 0);
 

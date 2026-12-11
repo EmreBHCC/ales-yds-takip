@@ -35,7 +35,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const fx = require('./havuz-fixture.js');
 
-const SABIT = { SENKRON_UST_BAYT: 800000, BULUT_UST: 1000000, KOTA: 10 };
+const SABIT = { SENKRON_UST_BAYT: 3145728, BULUT_UST: 3145728, KOTA: 10 };
 const BG = '2026-12-10';
 const SIMDI = Date.UTC(2026, 11, 10, 9, 0, 0);
 const KOK = path.resolve(__dirname, '..');
@@ -53,7 +53,7 @@ function kayitlarEkle(d) {
   d.bosluk = bos; d.calisma = fx.calismaKayitlari(500);
   return d;
 }
-test('H8: HAVUZ_SABIT.SENKRON_UST_BAYT sabit yazılı değerle aynı (800000)', () => {
+test('H8: HAVUZ_SABIT.SENKRON_UST_BAYT sabit yazılı değerle aynı (3145728)', () => {
   const S = fx.mantik().HAVUZ_SABIT;
   assert.ok(S && typeof S === 'object', 'Logic.HAVUZ_SABIT is not an object: henüz yazılmadı');
   assert.equal(S.SENKRON_UST_BAYT, SABIT.SENKRON_UST_BAYT);
@@ -228,39 +228,37 @@ test('H8 (c2): havuz yükleme sonrası durumun v alanı 1 kalır, depolama biçi
   assert.ok(fx.mantik().durumDogrula(fx.kopya(s.durum)), 'yükleme sonrası durum durumDogrula\'dan geçmeli');
 });
 
-/* ---------- (d) sync.js it() boyut koruması (node:vm, sahte Firestore) ---------- */
+/* ---------- (d) sync.js boyut koruması (node:vm, sahte fetch; Aşama 2: Firestore yok, sunucu 3 MiB) ---------- */
 const SYNC_KAYNAK = () => fs.readFileSync(path.join(KOK, 'sync.js'), 'utf8');
-const tikla = () => new Promise(r => setImmediate(r));
-async function bekleKadar(kosul, tur) { for (let i = 0; i < (tur || 40) && !kosul(); i++) await tikla(); }
+const UST = 3145728;
 
-/* sync.js'i sahte ortamda başlatır; dönen nesne ile bulut anlık görüntüsü yollanır. */
+/* sync.js'i sahte ortamda başlatır; GET boş belge döner, PUT gövdeleri `yazilan`a düşer. */
 async function syncKur(baslangicDurum) {
   const L = fx.mantik();
   const yazilan = [];
-  let snapCb = null, authCb = null, simdiki = baslangicDurum;
-  const belge = { onSnapshot(cb) { snapCb = cb; return function () { }; }, set(o) { yazilan.push(o); return Promise.resolve(); }, get() { return Promise.resolve({ exists: false }); } };
-  const firebase = {
-    initializeApp() { },
-    auth() { return { onAuthStateChanged(cb) { authCb = cb; } }; },
-    firestore() { return { collection() { return { doc() { return belge; } }; } }; }
+  let authCb = null, simdiki = baslangicDurum;
+  const sahteFetch = async (url, init) => {
+    const yontem = (init && init.method) || 'GET';
+    if (yontem === 'PUT') { yazilan.push(JSON.parse(init.body)); return new Response(JSON.stringify({ surum: 1 }), { status: 200 }); }
+    return new Response(JSON.stringify({ surum: 0, govde: null }), { status: 200 });
   };
-  const docu = { head: { appendChild(s) { Promise.resolve().then(() => { if (s.onload) s.onload(); }); } }, createElement() { return {}; } };
+  const kullanici = { uid: 'u1', email: 'sahte@example.test', getIdToken: () => Promise.resolve('sahte.belirtec.imza') };
+  const firebase = { initializeApp() { }, auth() { return { currentUser: kullanici, onAuthStateChanged(cb) { authCb = cb; } }; } };
   const depo = { getItem(k) { return k === 'ales-yds-takip:sync' ? '1' : null; }, setItem() { }, removeItem() { } };
-  const win = { Logic: L, FIREBASE_CONFIG: { apiKey: 'sahte', projectId: 'sahte' }, firebase };
-  const baglam = vm.createContext({ window: win, document: docu, localStorage: depo, setTimeout, clearTimeout, console, Promise, Date, JSON, Object, Array, String, Math, Error });
+  const win = { Logic: L, FIREBASE_CONFIG: { apiKey: 'sahte', projectId: 'sahte' }, firebase, fetch: sahteFetch, ALES_API_TABAN: 'http://sahte.test/api/', setTimeout: () => 0, clearTimeout() { } };
+  const baglam = vm.createContext({ window: win, document: { head: { appendChild() { } }, createElement() { return {}; } }, localStorage: depo, setTimeout, clearTimeout, console, Promise, Date, JSON, Object, Array, String, Math, Error, Response });
   vm.runInContext(SYNC_KAYNAK(), baglam, { filename: 'sync.js' });
   const S = win.Sync;
   assert.ok(S && S.kullanilabilir === true, 'sahte FIREBASE_CONFIG ile Sync.kullanilabilir true olmalı');
   S.baslat({ al: () => simdiki, tamamla: (x) => x, ata() { }, durumDegisti() { } });
-  await bekleKadar(() => authCb);
-  assert.ok(authCb, 'sahte SDK yüklenip onAuthStateChanged kaydedilmeliydi (sync.js yükleme akışı değişmiş olabilir)');
-  authCb({ uid: 'u1', email: 'sahte@example.test' });
-  assert.ok(snapCb, 'belge.onSnapshot kaydedilmeliydi');
+  for (let i = 0; i < 40 && !authCb; i++) await new Promise(r => setImmediate(r));
+  assert.ok(authCb, 'sahte SDK ile onAuthStateChanged kaydedilmeliydi');
+  authCb(kullanici);
+  await S.simdi(); yazilan.length = 0; // oturum açılışındaki otomatik tur sayılmaz
   return {
     S, yazilan,
     durumAta(d) { simdiki = d; },
-    /* bulutta belge yokmuş gibi anlık görüntü → yerel durum itilir (it) */
-    async it() { snapCb({ exists: false }); await bekleKadar(() => false, 5); }
+    async it() { await S.simdi(); }
   };
 }
 /* tam hedef bayta kadar şişirilmiş durum (JSON.stringify UTF-8 bayt = hedef) */
@@ -276,12 +274,12 @@ function sisir(hedefBayt) {
 test('H8 (d0): pozitif kontrol: sahte ortamda küçük durum yazılır (düzenek çalışıyor)', async () => {
   const o = await syncKur(sisir(5000));
   await o.it();
-  assert.equal(o.yazilan.length, 1, 'küçük durumda belge.set bir kez çağrılmalı');
-  assert.equal(typeof o.yazilan[0].veri, 'string');
+  assert.equal(o.yazilan.length, 1, 'küçük durumda PUT bir kez atılmalı');
+  assert.equal(typeof o.yazilan[0].govde, 'string');
 });
 
-test('H8 (d1): 1.000.000 bayt yazılır (sınır dahil); 900.000 yazılır', async () => {
-  for (const hedef of [900000, 1000000]) {
+test('H8 (d1): 3.145.728 bayt yazılır (sınır dahil); 3.000.000 yazılır', async () => {
+  for (const hedef of [3000000, UST]) {
     const o = await syncKur(sisir(hedef));
     await o.it();
     assert.equal(o.yazilan.length, 1, hedef + ' bayt yazılmalı');
@@ -289,19 +287,19 @@ test('H8 (d1): 1.000.000 bayt yazılır (sınır dahil); 900.000 yazılır', asy
   }
 });
 
-test('H8 (d2): 1.000.001 bayt ve üstü YAZILMAZ; durum "hata", ileti "1 MiB" içerir', async () => {
-  for (const hedef of [1000001, 1200000]) {
+test('H8 (d2): 3.145.729 bayt ve üstü YAZILMAZ; durum "hata", ileti "3 MiB" içerir', async () => {
+  for (const hedef of [UST + 1, UST + 200000]) {
     const o = await syncKur(sisir(hedef));
     fx.fn('durumBoyutu');                              // sözleşme: it() Logic.durumBoyutu'nu kullanır
     await o.it();
-    assert.equal(o.yazilan.length, 0, hedef + ' bayt: belge.set çağrılmamalı (Firestore 1 MiB reddeder)');
+    assert.equal(o.yazilan.length, 0, hedef + ' bayt: PUT atılmamalı (sunucu 3 MiB reddeder)');
     assert.equal(o.S.durum().kod, 'hata', hedef + ' bayt: Sync.durum().kod hata olmalı');
-    assert.match(o.S.durum().ileti, /1 MiB/, 'hata iletisi kullanıcıya sınırı söylemeli');
+    assert.match(o.S.durum().ileti, /3 MiB/, 'hata iletisi kullanıcıya sınırı söylemeli');
   }
 });
 
 test('H8 (d3): sınır aşıldıktan sonra durum küçülünce yazım yeniden çalışır (senkron kalıcı durmaz)', async () => {
-  const o = await syncKur(sisir(1100000));
+  const o = await syncKur(sisir(UST + 100000));
   await o.it();
   assert.equal(o.yazilan.length, 0);
   o.durumAta(sisir(8000));
