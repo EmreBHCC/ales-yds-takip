@@ -1494,6 +1494,30 @@
     return kart;
   }
 
+  /* Üstteki hesap şeridi: Google girişi ön planda. Ayarlar'daki kart ayrıntı (çıkış, durum) için kalır. */
+  function hesapSerit() {
+    var kap = document.getElementById('hesap'), S = window.Sync;
+    if (!kap) return;
+    if (!S || !S.kullanilabilir) { kap.hidden = true; kap.textContent = ''; return; }
+    var d = S.durum(), onceki = false;
+    try { onceki = localStorage.getItem('ales-yds-takip:sync') === '1'; } catch (e) { }
+    var ic = h('div', { 'class': 'hesap-ic' });
+    if (d.eposta) {
+      ic.appendChild(h('p', { role: 'status', 'class': 'soluk' },
+        (d.kod === 'esitleniyor' ? 'Eşitleniyor…' : d.kod === 'hata' ? 'Eşitleme hatası' : 'Eşitlendi' + (d.zaman ? ' ' + d.zaman.toTimeString().slice(0, 5) : '')) + ' · ' + d.eposta));
+      ic.appendChild(h('button', { type: 'button', onclick: function () { S.simdi(); } }, 'Şimdi eşitle'));
+    } else if (d.kod === 'hata') {
+      ic.appendChild(h('p', { role: 'status', 'class': 'hata-metni' }, d.ileti));
+      ic.appendChild(h('button', { 'class': 'ana', type: 'button', onclick: function () { S.giris(); } }, 'Tekrar dene'));
+    } else if (d.kod === 'esitleniyor' || (onceki && d.kod === 'giris-yok' && !d.denendi)) {
+      ic.appendChild(h('p', { role: 'status', 'class': 'soluk' }, 'Oturum açılıyor…'));
+    } else {
+      ic.appendChild(h('button', { 'class': 'ana', type: 'button', onclick: function () { S.giris(); } }, 'Google ile giriş yap'));
+      ic.appendChild(h('p', { 'class': 'soluk' }, 'Telefon ve bilgisayar aynı veriyi görsün. Giriş yapmadan da çalışır; veri bu cihazda durur.'));
+    }
+    kap.textContent = ''; kap.appendChild(ic); kap.hidden = false;
+  }
+
   /* ---------- Ayarlar ---------- */
   var bosluUyari = []; // kayıt sonrası bir kez gösterilir
   /* Seçili kart biçimine uygun olmayan kartlar için tek satırlık neden (klasikte boş). */
@@ -1662,6 +1686,8 @@
     durumDegisti: function () {
       var k = document.getElementById('sync-kart');
       if (k) k.replaceWith(syncKart());
+      hesapSerit();
     }
   });
+  hesapSerit();
 })();

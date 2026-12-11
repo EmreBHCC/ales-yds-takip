@@ -50,7 +50,7 @@
 
   function oturum(kullanici) {
     if (iptal) { iptal(); iptal = null; }
-    belge = null;
+    belge = null; durum.denendi = true;
     if (!kullanici) { durum.eposta = null; ayarla('giris-yok'); return; }
     durum.eposta = kullanici.email || null;
     belge = db.collection('kullanicilar').doc(kullanici.uid);
