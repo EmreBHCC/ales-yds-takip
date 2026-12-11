@@ -3,67 +3,67 @@ TAP version 13
 # Subtest: A2: Logic.bosluKuyruk var
 ok 1 - A2: Logic.bosluKuyruk var
   ---
-  duration_ms: 1.3724
+  duration_ms: 0.8091
   ...
 # Subtest: A2: sıra: vadesi gelmiş kartlar (sonraki artan, eşitte id) önce, sonra çözülmemiş hatalar (tarih artan, eşitte id)
 ok 2 - A2: sıra: vadesi gelmiş kartlar (sonraki artan, eşitte id) önce, sonra çözülmemiş hatalar (tarih artan, eşitte id)
   ---
-  duration_ms: 0.8918
+  duration_ms: 0.918
   ...
 # Subtest: A2: öğe biçimi: {tur,id,kart} / {tur,id,hata}, kayıt nesnesi aynen
 ok 3 - A2: öğe biçimi: {tur,id,kart} / {tur,id,hata}, kayıt nesnesi aynen
   ---
-  duration_ms: 0.197
+  duration_ms: 0.2153
   ...
 # Subtest: A2: kartlar hatalardan önce gelir (hata daha eski olsa bile); kart yoksa durum hata
 ok 4 - A2: kartlar hatalardan önce gelir (hata daha eski olsa bile); kart yoksa durum hata
   ---
-  duration_ms: 0.1514
+  duration_ms: 0.7272
   ...
 # Subtest: A2: ertelenen kendi grubunun sonuna, verilen sırayla; gruplar karışmaz
 ok 5 - A2: ertelenen kendi grubunun sonuna, verilen sırayla; gruplar karışmaz
   ---
-  duration_ms: 0.3827
+  duration_ms: 0.4193
   ...
 # Subtest: A2: tüm kartlar ertelenmişse sıra ertelenen sırasıdır; tek öğe ertelenince yine kendisi gelir
 ok 6 - A2: tüm kartlar ertelenmişse sıra ertelenen sırasıdır; tek öğe ertelenince yine kendisi gelir
   ---
-  duration_ms: 0.1525
+  duration_ms: 0.1519
   ...
 # Subtest: A2: tanınmayan ertelenen kimlikleri, undefined/null/boş ertelenen: sırayı bozmaz, istisna yok
 ok 7 - A2: tanınmayan ertelenen kimlikleri, undefined/null/boş ertelenen: sırayı bozmaz, istisna yok
   ---
-  duration_ms: 0.2292
+  duration_ms: 0.2168
   ...
 # Subtest: A2: ikisi de yoksa durum bitti, oge null, kalan 0, istisna yok
 ok 8 - A2: ikisi de yoksa durum bitti, oge null, kalan 0, istisna yok
   ---
-  duration_ms: 0.1703
+  duration_ms: 0.1784
   ...
 # Subtest: A2: boş/eksik alanlarla istisna yok, bitti döner
 ok 9 - A2: boş/eksik alanlarla istisna yok, bitti döner
   ---
-  duration_ms: 0.4283
+  duration_ms: 0.4344
   ...
 # Subtest: A2: ekstra: bitti iken bugün cevaplanıp bilinmeyenler (son===bg ve kutu===0); diğerleri değil
 ok 10 - A2: ekstra: bitti iken bugün cevaplanıp bilinmeyenler (son===bg ve kutu===0); diğerleri değil
   ---
-  duration_ms: 0.4303
+  duration_ms: 0.4384
   ...
 # Subtest: A2: ekstra yokken boş dizi; ekstra bekleyen iş varken istisna çıkarmaz
 ok 11 - A2: ekstra yokken boş dizi; ekstra bekleyen iş varken istisna çıkarmaz
   ---
-  duration_ms: 0.7757
+  duration_ms: 0.1687
   ...
 # Subtest: A2: girdi değişmez, aynı girdi aynı çıktı (sabit sıra)
 ok 12 - A2: girdi değişmez, aynı girdi aynı çıktı (sabit sıra)
   ---
-  duration_ms: 0.2462
+  duration_ms: 0.234
   ...
 # Subtest: A2: cevaplanan kart vadeden çıkar ve kuyruktan düşer (K4: kuyruk durumsuz)
 ok 13 - A2: cevaplanan kart vadeden çıkar ve kuyruktan düşer (K4: kuyruk durumsuz)
   ---
-  duration_ms: 0.845
+  duration_ms: 1.0411
   ...
 1..13
 # tests 13
@@ -73,6 +73,6 @@ ok 13 - A2: cevaplanan kart vadeden çıkar ve kuyruktan düşer (K4: kuyruk dur
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 71.7141
+# duration_ms 82.415
 
 [çıkış 0, 0.1 sn]

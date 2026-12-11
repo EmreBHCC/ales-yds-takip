@@ -31,4 +31,4 @@ ok   konsol hatası/istisna yok
 27/27 geçti
 SONUÇ: PASS
 
-[çıkış 0, 11.6 sn]
+[çıkış 0, 12.1 sn]

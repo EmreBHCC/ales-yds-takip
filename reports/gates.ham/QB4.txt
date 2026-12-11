@@ -11,7 +11,7 @@ ok   [anahtarsız] printToPDF bir PDF üretti (%PDF)
 ok   [anahtarsız] PDF 5 sayfa (≥ 3: sorular + optik form)
 ok   [anahtarsız] her sayfa A4 (595×842 pt, ±2)
 ok   [anahtarsız] sayfa görüntüsü yok (hiçbir sayfada resim operatörü yok)
-ok   [anahtarsız] başlık ilk sayfada: T-8zz4-6643 ve "30 soru"
+ok   [anahtarsız] başlık ilk sayfada: T-052g-6643 ve "30 soru"
 ok   [anahtarsız] "Optik cevap formu" var ve SON sayfa
 ok   [anahtarsız] anahtar seçilmedi: hiçbir sayfada "Cevap anahtarı" yok
 ok   [anahtarsız] optik formda 1..30 soru numaraları ve A B C D E daireleri
@@ -29,7 +29,7 @@ ok   [anahtarlı] printToPDF bir PDF üretti (%PDF)
 ok   [anahtarlı] PDF 6 sayfa (≥ 3: sorular + optik form + anahtar)
 ok   [anahtarlı] her sayfa A4 (595×842 pt, ±2)
 ok   [anahtarlı] sayfa görüntüsü yok (hiçbir sayfada resim operatörü yok)
-ok   [anahtarlı] başlık ilk sayfada: T-8zz4-6644 ve "30 soru"
+ok   [anahtarlı] başlık ilk sayfada: T-052g-6644 ve "30 soru"
 ok   [anahtarlı] "Optik cevap formu" var ve sondan bir önceki sayfa
 ok   [anahtarlı] "Cevap anahtarı" yalnız SON sayfada (ayrı sayfa; optik sayfada ve test sayfalarında yok)
 ok   [anahtarlı] optik formda 1..30 soru numaraları ve A B C D E daireleri
@@ -43,4 +43,4 @@ ok   konsol hatası/istisna yok
 39/39 geçti
 SONUÇ: PASS
 
-[çıkış 0, 2.8 sn]
+[çıkış 0, 3.1 sn]

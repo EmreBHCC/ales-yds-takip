@@ -1314,3 +1314,35 @@ Komut: `node test/gates.mjs` (tam, `--sadece` yok), dal `sade-soru-coz`, commit 
 - **Çift dokunuş (SD14):** `app.js` modül düzeyi `sonKayitMs`/`sonEkleMs` (ekran yenilenince kapanmaz). `kaydetSoru` son kayıttan beri 450 ms geçmediyse kayıt yazmaz ("Çözüldü, sonraki/bitir" ikinci hızlı dokunuş); Süresiz ekle son eklemeden 700 ms içinde ikinci gönderimi yok sayar. Eşik KAYIT ZAMANINA göre (soru başlangıcına göre değil): kapı bitir çiftini önceki kayıttan ~700 ms sonra yapıyor, başlangıca göre 700 ms eşiği o durumda ilk dokunuşu da düşürürdü. `baslat` süren kayıtta (`soruOku()`) zamanı sıfırlamaz. Kayıt biçimi aynı.
 - **Okuma kilidi (SD15):** `soru-ice.js` modül düzeyi `okuyor` bayrağı + `okuyor()`/`okumaDinle(fn)`; `cikar` başında true, `finally`de false ve aboneye haber. `dosyaAc` okuma sürerken yeni dosyayı REDDEDİLİR. `soru-ekran.js` panel: sürerken `#sb-dosya-sec` ve `#sb-dosya` `disabled`, "Okuma sürüyor…" satırı (`#sb-okuma-suruyor`), "Durdur" görünür; panel yeniden çizilirse bayraktan kurulur, bitişte abone (yeni panel) kilidi açar. Dosya girdisinin `change` işleyicisi sürerken erken döner (CDP ile verilen ikinci dosya sayfa seçiciyi sıfırlamasın).
 - **Küçük doğruluklar (SD16):** boş banka "Yukarıdaki düğmeyle"; "Basılı test çözdüysen…" bağlantısı Basılı test katını açıp `#sb-cevap`'ı 250 ms sonra (çizim oturunca) görünüme kaydırır; `.sd-alt > summary::before` `content: "▸" / ""` (Chrome computed değeri `"▸" / ""` döndürüyor, kapı geçti); yedek iletileri "Yedek hazırlanıyor/hazır/okunuyor/yükleniyor/yüklendi/alınamadı/yüklenemedi", "Önce bir yedek dosyası seç"; "Yedek hazır" iletisi dosya adını (`soru-paketi-*.json` içerir) göstermez, "dosya indirildi" der (dosya adı AYNEN kaldı); `Yedek okunamadı (geçerli JSON değil)`; rapor "(Kontrol ekranında karşılaştır)"; README Soru çöz akışı güncel.
+
+## Aşama 2 (kendi sunucu) — 2026-12-11
+
+Spec: `docs/superpowers/specs/2026-12-11-asama2-sunucu-design.md`; test edilebilir ayrıntı: `docs/asama2-sozlesme.md`. Dal `asama2`. Yürütme: test ajanı (kapılar, gizli sınav) ≠ kod ajanları (sunucu, istemci); şef sözleşme ve kapı çıktısını yönetti.
+
+**Araç:** PHP 7.0.33 ZTS x64 (VC14) `C:/Users/emre_/Documents/Tools/php-7.0/` (ikili araç repoda yok). `php -v`: `PHP 7.0.33 (cli) (built: Dec  5 2018 21:22:29) ( ZTS )`. `php -m` (ilgili): `json, mbstring, openssl, PDO, pdo_sqlite`.
+
+**Yapılanlar:** `api/` (cekirdek, baglanti, dogrula, durum, liste, sema.sql, .htaccess), `sync.js` yeniden yazıldı (Firestore yok, `fetch` + Firebase yalnız giriş), `logic.js` (`listeGovdesi`, `listeyiHavuzaEkle`, `SENKRON_UST_BAYT` 3 MiB), `soru.js` (`paylasimPaketiUret`), `app.js` (şerit `beklemede`, "Havuzu paylaş / Paylaşılanlar" ve "Paylaşım paketi" katlı bölümler, açılışta yeni kalıcı öğe yok).
+
+**Kararlar ve sapmalar**
+- Deneme günlüğü `reports/denemeler-as2.md` (mevcut `denemeler.md` başka işe ait).
+- Sunucu: ham istek gövdesi tavanı 2×3 MiB+8 KiB (sözleşme 3 MiB+8 KiB demişti); `govde` JSON metni içinde kaçışla ~2 katına çıkabildiğinden meşru ~2,5 MiB durum yanlış 413 almasın diye. `govde` alanının kendi bayt sınırı (3 145 728) aynen zorlanır (A3).
+- `sema.sql` kuyruğunda `COLLATE utf8mb4_bin` (uid büyük/küçük harf ayrımı); `sub` >128 karakter ya da baş/son boşluklu ise 401. Test çevirisi `ENGINE...` kuyruğunu attığı için etkilenmez.
+- `liste.php` sırası: kimlik, davetli (403), 405, hız sayımı; davetsiz hesap sayaç yemez. `kutu/sonraki/son` taraması yalnız `govde` alanında, şema denetiminden önce.
+- `api/.htaccess`: LiteSpeed'de `Authorization` başlığı PHP'ye ulaşmayabilir; canlıda duman testinde doğrulanacak.
+- İstemci: 409 üç denemede çözülmezse `hata` + "Başka cihazla çakışma çözülemedi; biraz sonra yeniden dene."; tabloda olmayan diğer kodlar "Eşitleme başarısız (kod)". 401/403/413 kalıcı (kullanıcı eylemi), `beklemede` ve 429 yeniden dener.
+- Eski testler (gerekçeli güncelleme, gevşetme değil): H6 ve H8 sabit `SENKRON_UST_BAYT` 800000→3145728 (spec bölüm 5); H8 (d0-d3) Firestore sahtesinden `fetch` sahtesine taşındı, eşik 1.000.000→3.145.728 (aynı dört davranış: sınır dahil yazılır, +1 bayt yazılmaz ve hata, küçülünce yeniden yazılır); A5 (ağ yok) taraması `api/`yi hariç tutar (PHP sunucu kodu tarayıcı dışı; `sync.js` zaten muaftı).
+- QB5: paylaşım onay kutuları ve indir düğmesi 48 px (`soru-pdf.css`).
+
+**Sınır (iddianın zayıf yeri):** gerçek MariaDB ve gerçek Google anahtarı yerelde yok; kapılar SQLite ve `node:crypto` ile üretilmiş sahte RSA anahtarıyla koşar. Google x509 çekimi ve önbelleği, LiteSpeed `Authorization` iletimi, MariaDB'ye özgü davranış yalnız `reports/yayin-adimlari.md` 5. adımdaki duman testinde sınanır. U1 (Emre iki cihazda girdi) ve U2 (bir davetli listeyi aldı) makineyle geçilmez, açık.
+
+### Aşama 2 Denetim
+Komut: `node test/gates-as2.mjs`, dal `asama2`, commit `2bdeb7f`, 2026-12-11 (`reports/gates-as2.json`). **16 kapı, 16 PASS, 0 FAIL, 0 SKIP.** Kanıt: `reports/gates-as2.md`, ham `reports/gates-as2.ham/`, C1 `reports/as2-yetki-kaniti.json` (17 girişim, 22 istek sunucu günlüğüyle eşleşti), C2 gizli sınav 31/31 (repo dışı `E:/Github/ales-yds-takip-gizli/`, kod ajanı görmedi).
+
+| Kod | Ölçülen | Durum |
+| --- | --- | --- |
+| A1-A9 | belirteç, uid, sınırlar, davet, liste gizliliği, paket, PHP 7.0, sır, kaçış | PASS |
+| B1-B4 | iki cihaz eşitleme (V1), şerit metinleri, kullanıcı cümlesi, listeyi havuza alma | PASS |
+| C1, C2 | yetki kanıtı (V3, ham günlükten yeniden hesap), gizli sınav 31/31 | PASS |
+| D1 | `hedefler-as2.json` donuk, kanıttan önce commit'li (`e824672`) | PASS |
+
+**Mevcut kapılar:** `node test/gates.mjs` (tam) aynı commit: **98 kapı, 90 PASS, 8 FAIL = {H9, Q11, NB4, NB5, NB6, NB11, SD10, SD11}**. Taban (`a56664c`, Aşama 2'den önceki temiz ağaç, aynı makinede arşivden koşuldu): 84 PASS, 14 FAIL (arşivde `.git` olmadığından A5, A8, Q8, H10, K0, E0 de kırmızı çıktı); NB4, NB5, NB6, NB11, SD10, SD11 tabanda da FAIL. Bunlar `d76687e` (Google girişi üst şeritte, `.ana` düğmesi sayımı ve yükseklik) kaynaklıdır, Aşama 2'den değil; **Aşama 2 hiçbir kapıyı yeni kırmadı, FAIL kümesi tabanın alt kümesidir.** H9 ve Q11 önceden bilinen kırmızıdır (dokunulmadı). NB4/NB5/NB6/NB11/SD10/SD11 Emre'nin kararına ya da üst şerit düzeltmesine bağlı yeni bulgu: ayrı iş.

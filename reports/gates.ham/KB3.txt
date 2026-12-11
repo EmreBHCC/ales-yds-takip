@@ -1,8 +1,8 @@
 $ node.exe test/gate-kb3-bugun.mjs
 # KB3 Bugün: yükseklik ≤ hedef, <details> katlama, tam kart + tek satır sınav
 ok   [390×844] saat taklidi: bugün 2026-12-08
-not  [390×844] belge yüksekliği (details kapalı): 1728 px
-ok   [390×844] belge yüksekliği 1728 ≤ 2000 px (eskiden 3.150)
+not  [390×844] belge yüksekliği (details kapalı): 1853 px
+ok   [390×844] belge yüksekliği 1853 ≤ 2000 px (eskiden 3.150)
 ok   [390×844] yatay taşma ≤ 0 (kapalı)
 ok   [390×844] Boşluk girişi, Soru modu, günün planı, hedefe yol, haftanın özeti yerinde
 ok   [390×844] en yakın sınav (YDS/1, 110 gün) tam kart: "110 gün kaldı"
@@ -15,11 +15,11 @@ ok   [390×844] rozet <details> varsayılan KAPALI; rozet adları DOM'da var ama
 ok   [390×844] yedek hatırlatması (Henüz yedek almadın) <details> içinde, varsayılan kapalı ve görünmez
 ok   [390×844] özete dokununca rozet rafı açılır ve 12 rozetin hepsi görünür
 ok   [390×844] açıkken yatay taşma ≤ 0
-not  [390×844] belge yüksekliği (rozet rafı açık): 2352 px
+not  [390×844] belge yüksekliği (rozet rafı açık): 2477 px
 ok   [390×844] yeniden dokununca kapanır
 ok   [390×844] yedek <details> açılınca hatırlatma ve "Yedek al" bağlantısı görünür
 ok   [360×640] saat taklidi: bugün 2026-12-08
-not  [360×640] belge yüksekliği (details kapalı): 1787 px
+not  [360×640] belge yüksekliği (details kapalı): 1911 px
 ok   [360×640] yatay taşma ≤ 0 (kapalı)
 ok   [360×640] Boşluk girişi, Soru modu, günün planı, hedefe yol, haftanın özeti yerinde
 ok   [360×640] en yakın sınav (YDS/1, 110 gün) tam kart: "110 gün kaldı"
@@ -32,7 +32,7 @@ ok   [360×640] rozet <details> varsayılan KAPALI; rozet adları DOM'da var ama
 ok   [360×640] yedek hatırlatması (Henüz yedek almadın) <details> içinde, varsayılan kapalı ve görünmez
 ok   [360×640] özete dokununca rozet rafı açılır ve 12 rozetin hepsi görünür
 ok   [360×640] açıkken yatay taşma ≤ 0
-not  [360×640] belge yüksekliği (rozet rafı açık): 2727 px
+not  [360×640] belge yüksekliği (rozet rafı açık): 2851 px
 ok   [360×640] yeniden dokununca kapanır
 ok   [360×640] yedek <details> açılınca hatırlatma ve "Yedek al" bağlantısı görünür
 ok   konsol hatası/istisna yok
@@ -40,4 +40,4 @@ ok   konsol hatası/istisna yok
 32/32 geçti
 SONUÇ: PASS
 
-[çıkış 0, 5.1 sn]
+[çıkış 0, 5.3 sn]

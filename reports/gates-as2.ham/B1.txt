@@ -1,0 +1,30 @@
+$ node.exe --test --test-reporter=tap test/as2/b1-esitleme.test.js
+TAP version 13
+# Subtest: B1 esitleme
+    # Subtest: iki cihaz, farklı kayıtlar, sürüm çakışması: 409 sonrası ikisi de birleşik durumu görür
+    ok 1 - iki cihaz, farklı kayıtlar, sürüm çakışması: 409 sonrası ikisi de birleşik durumu görür
+      ---
+      duration_ms: 859.8822
+      ...
+    # Subtest: başka hesabın cihazı bu belgeyi görmez: iki hesap birbirine karışmaz
+    ok 2 - başka hesabın cihazı bu belgeyi görmez: iki hesap birbirine karışmaz
+      ---
+      duration_ms: 189.2259
+      ...
+    1..2
+ok 1 - B1 esitleme
+  ---
+  duration_ms: 1050.0856
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1290.4531
+
+[çıkış 0, 1.4 sn]

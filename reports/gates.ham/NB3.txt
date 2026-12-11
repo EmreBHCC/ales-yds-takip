@@ -37,4 +37,4 @@ ok   konsol hatası/istisna yok (tüm koşu, bilinçli bankada-olmayan-soru hari
 33/33 geçti
 SONUÇ: PASS
 
-[çıkış 0, 13.8 sn]
+[çıkış 0, 14.1 sn]

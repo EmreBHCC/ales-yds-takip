@@ -40,4 +40,4 @@ ok   konsol hatası/istisna yok
 36/36 geçti
 SONUÇ: PASS
 
-[çıkış 0, 4.4 sn]
+[çıkış 0, 4.6 sn]

@@ -1,0 +1,40 @@
+$ node.exe --test --test-reporter=tap test/as2/a9-kacis.test.js
+TAP version 13
+# Subtest: A9 kacis
+    # Subtest: 413 (yerel durum 3 MiB üstü): PUT hiç gitmez, veri yerinde; küçülünce toparlanır
+    ok 1 - 413 (yerel durum 3 MiB üstü): PUT hiç gitmez, veri yerinde; küçülünce toparlanır
+      ---
+      duration_ms: 572.4768
+      ...
+    # Subtest: 429 (dakikalık kota dolu): hata metni, api.ata yok, veri aynı; pencere geçince toparlanır
+    ok 2 - 429 (dakikalık kota dolu): hata metni, api.ata yok, veri aynı; pencere geçince toparlanır
+      ---
+      duration_ms: 429.4916
+      ...
+    # Subtest: 403 (davetsiz liste): ok:false/durum 403 döner, eşitleme şeridi bozulmaz, davet açılınca çalışır
+    ok 3 - 403 (davetsiz liste): ok:false/durum 403 döner, eşitleme şeridi bozulmaz, davet açılınca çalışır
+      ---
+      duration_ms: 216.6786
+      ...
+    # Subtest: sunucu reddi sonrası aynı kullanıcı başka istekle kilitlenmez: 403/413/429 günlüğü sonrası geçerli GET 200
+    ok 4 - sunucu reddi sonrası aynı kullanıcı başka istekle kilitlenmez: 403/413/429 günlüğü sonrası geçerli GET 200
+      ---
+      duration_ms: 13.5396
+      ...
+    1..4
+ok 1 - A9 kacis
+  ---
+  duration_ms: 1233.1668
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1469.8532
+
+[çıkış 0, 1.5 sn]

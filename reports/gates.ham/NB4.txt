@@ -1,14 +1,14 @@
 $ node.exe test/gate-nb4-soru-ekran.mjs
 # NB4 Soru çöz: karar ekranı, üç kart, katlı bakım bölümleri
 ok   [390×844] boş banka: ilk ekranda tam BİR görünür [data-adim]
-ok   [390×844] boş banka: ilk ekranda tam BİR görünür .ana (şimdi 1)
+FAIL [390×844] boş banka: ilk ekranda tam BİR görünür .ana (şimdi 2) {"adim":1,"ana":2,"anaMetin":["Google ile giriş yap","PDF ya da resim seç"],"adimMetin":["Önce soru ekleBir deneme PDF’i ya da resmi ekle; sorular cih"],"tasma":[390,390,390]}
 ok   [390×844] boş banka: soru ekleme yolu görünür ("soru ekle" metni ve #sc-ekle düğmesi)
 ok   [390×844] boş banka: #sc-hizli görünmez
 ok   [390×844] boş banka: #sc-test görünmez
 ok   [390×844] boş banka: #sc-banka görünmez
 ok   [390×844] boş banka: #sc-kagit (soluk, bankasız çalışan) görünür ve dokununca #sd-kagit bölümü açılır
 ok   [390×844] boş banka: yatay taşma 0
-ok   [390×844] dolu banka: ilk ekranda tam BİR görünür .ana
+FAIL [390×844] dolu banka: ilk ekranda tam BİR görünür .ana {"adim":1,"ana":2,"anaMetin":["Google ile giriş yap","Hemen çözSüresiz, tek tek. Boş vaktin iç"],"adimMetin":["240 soru bankada. Ne yapmak istiyorsun?Hemen çözSüresiz, tek"],"tasma":[390,390,390]}
 ok   [390×844] dolu banka: "Ne yapmak istiyorsun?" görünür
 ok   [390×844] dolu banka: #sc-hizli görünür
 ok   [390×844] dolu banka: #sc-test görünür
@@ -36,14 +36,14 @@ ok   [390×844] #sc-banka dokununca #sd-paket açılır ve #sb-paket-resim gör�
 ok   [390×844] #sd-paket açıkken yatay taşma 0
 ok   [390×844] #sd-geri dokununca #sd-paket kapanır (açılışa dönülür)
 ok   [360×640] boş banka: ilk ekranda tam BİR görünür [data-adim]
-ok   [360×640] boş banka: ilk ekranda tam BİR görünür .ana (şimdi 1)
+FAIL [360×640] boş banka: ilk ekranda tam BİR görünür .ana (şimdi 2) {"adim":1,"ana":2,"anaMetin":["Google ile giriş yap","PDF ya da resim seç"],"adimMetin":["Önce soru ekleBir deneme PDF’i ya da resmi ekle; sorular cih"],"tasma":[360,360,360]}
 ok   [360×640] boş banka: soru ekleme yolu görünür ("soru ekle" metni ve #sc-ekle düğmesi)
 ok   [360×640] boş banka: #sc-hizli görünmez
 ok   [360×640] boş banka: #sc-test görünmez
 ok   [360×640] boş banka: #sc-banka görünmez
 ok   [360×640] boş banka: #sc-kagit (soluk, bankasız çalışan) görünür ve dokununca #sd-kagit bölümü açılır
 ok   [360×640] boş banka: yatay taşma 0
-ok   [360×640] dolu banka: ilk ekranda tam BİR görünür .ana
+FAIL [360×640] dolu banka: ilk ekranda tam BİR görünür .ana {"adim":1,"ana":2,"anaMetin":["Google ile giriş yap","Hemen çözSüresiz, tek tek. Boş vaktin iç"],"adimMetin":["240 soru bankada. Ne yapmak istiyorsun?Hemen çözSüresiz, tek"],"tasma":[360,360,360]}
 ok   [360×640] dolu banka: "Ne yapmak istiyorsun?" görünür
 ok   [360×640] dolu banka: #sc-hizli görünür
 ok   [360×640] dolu banka: #sc-test görünür
@@ -70,7 +70,7 @@ ok   [360×640] #sd-paket açıkken yatay taşma 0
 ok   [360×640] #sd-geri dokununca #sd-paket kapanır (açılışa dönülür)
 ok   konsol hatası/istisna yok
 
-69/69 geçti
-SONUÇ: PASS
+65/69 geçti
+SONUÇ: FAIL
 
-[çıkış 0, 22.3 sn]
+[çıkış 1, 22.7 sn]

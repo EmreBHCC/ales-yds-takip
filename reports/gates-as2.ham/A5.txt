@@ -1,0 +1,45 @@
+$ node.exe --test --test-reporter=tap test/as2/a5-liste-gizlilik.test.js
+TAP version 13
+# Subtest: A5 liste-gizlilik
+    # Subtest: Logic.listeGovdesi: yalnız {id,t,o}; kutu/sonraki/son ve fazla anahtar atılır; iptal grup yok; geçersiz öğe yok
+    ok 1 - Logic.listeGovdesi: yalnız {id,t,o}; kutu/sonraki/son ve fazla anahtar atılır; iptal grup yok; geçersiz öğe yok
+      ---
+      duration_ms: 25.511
+      ...
+    # Subtest: Logic.listeGovdesi çıktısı sunucuda kabul edilir (istemci-sunucu şeması aynı)
+    ok 2 - Logic.listeGovdesi çıktısı sunucuda kabul edilir (istemci-sunucu şeması aynı)
+      ---
+      duration_ms: 508.1276
+      ...
+    # Subtest: sunucu: kutu/sonraki/son anahtarı her derinlikte 422 kisisel_alan
+    ok 3 - sunucu: kutu/sonraki/son anahtarı her derinlikte 422 kisisel_alan
+      ---
+      duration_ms: 117.9929
+      ...
+    # Subtest: sunucu: başka fazla anahtar 422 govde; DEĞER olarak kutu/son geçen metin reddedilmez ve saklanır
+    ok 4 - sunucu: başka fazla anahtar 422 govde; DEĞER olarak kutu/son geçen metin reddedilmez ve saklanır
+      ---
+      duration_ms: 31.0433
+      ...
+    # Subtest: saklanan ve dönen listede kişisel alan anahtarı yok
+    ok 5 - saklanan ve dönen listede kişisel alan anahtarı yok
+      ---
+      duration_ms: 52.6542
+      ...
+    1..5
+ok 1 - A5 liste-gizlilik
+  ---
+  duration_ms: 736.6294
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 975.7314
+
+[çıkış 0, 1.0 sn]

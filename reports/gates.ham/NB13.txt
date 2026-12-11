@@ -30,4 +30,4 @@ ok   konsol hatası/istisna yok
 26/26 geçti
 SONUÇ: PASS
 
-[çıkış 0, 16.2 sn]
+[çıkış 0, 16.8 sn]

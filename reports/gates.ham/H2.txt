@@ -3,27 +3,27 @@ TAP version 13
 # Subtest: H2: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
 ok 1 - H2: HAVUZ_SABIT.KOTA sabit yazılı değerle aynı (10)
   ---
-  duration_ms: 3.5015
+  duration_ms: 3.5642
   ...
 # Subtest: H2: 6.850 satır yüklenir; kelime, Boşluk kuyruğu, Bugün planı, XP, rozet ölçümleri aynı
 ok 2 - H2: 6.850 satır yüklenir; kelime, Boşluk kuyruğu, Bugün planı, XP, rozet ölçümleri aynı
   ---
-  duration_ms: 19.0621
+  duration_ms: 20.7375
   ...
 # Subtest: H2: havuz kelimesi hiçbir kuyruk/plan çıktısında geçmez
 ok 3 - H2: havuz kelimesi hiçbir kuyruk/plan çıktısında geçmez
   ---
-  duration_ms: 7.2273
+  duration_ms: 7.9071
   ...
 # Subtest: H2: alma yalnız KOTA kart ekler; Boşluk sırası en çok KOTA artar; kart olmayan öğe kartlaşmaz
 ok 4 - H2: alma yalnız KOTA kart ekler; Boşluk sırası en çok KOTA artar; kart olmayan öğe kartlaşmaz
   ---
-  duration_ms: 7.2949
+  duration_ms: 8.5454
   ...
 # Subtest: H2: üç ardışık büyük yükleme (3 x 6.850 kelimelik üretim) Boşluk sırasını ve kelime sayısını etkilemez
 ok 5 - H2: üç ardışık büyük yükleme (3 x 6.850 kelimelik üretim) Boşluk sırasını ve kelime sayısını etkilemez
   ---
-  duration_ms: 24.6887
+  duration_ms: 31.6157
   ...
 1..5
 # tests 5
@@ -33,6 +33,6 @@ ok 5 - H2: üç ardışık büyük yükleme (3 x 6.850 kelimelik üretim) Boşlu
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 127.4206
+# duration_ms 153.3398
 
 [çıkış 0, 0.2 sn]

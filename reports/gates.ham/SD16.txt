@@ -1,0 +1,21 @@
+$ node.exe test/gate-sd16-kucuk-dogruluk.mjs
+# SD16 Küçük doğruluklar
+ok   (1) boş bankada liste metni "Yukarıdaki düğmeyle" der
+ok   (1) boş bankada liste metni "Aşağıdaki" demez
+ok   (2) Kâğıttan çözdüm ekranında "Basılı test…" bağlantısı var
+ok   (2) Süreli test ekranı açıldı ve Basılı test katı AÇIK
+ok   (2) #sb-cevap ("Kâğıttaki cevaplarımı gir" bloğu) görünür ve görünüm alanında (kaydırılmış)
+ok   (3) .sd-alt > summary::before content alt-metin biçiminde (ölçülen: "▸" / "")
+ok   (4) dosya seçmeden yükle iletisinde paket/dışa aktar/içe aktar yok (ileti: Önce bir yedek dosyası seç.)
+ok   (4) "Yedek al" sonrası iletide paket/dışa aktar/içe aktar yok (ileti: Yedek hazır: 240 soru, 0 paragraf, 3 sınav, 0 test, 0 deneme · 0,09 MB · dosya indirildi (sayfa görüntüsü yok))
+ok   (4) "Yedekten yükle" sonrası iletide paket/dışa aktar/içe aktar yok (ileti: Yedek yüklendi: 0 yeni kayıt, 243 zaten vardı.)
+ok   (4) geçersiz dosya hata iletisinde paket/dışa aktar/içe aktar yok (ileti: Yedek yüklenemedi: Yedek okunamadı (geçerli JSON değil). Hiçbir şey değişmedi.)
+ok   (5) soru-akis.js rapor metninde "doğrulama ekranında" yok (kaynak taraması)
+ok   (6) README Soru çöz anlatımı "Hemen çöz", "Süreli test" ve "Soru bankam" adlarını içerir
+ok   (6) README eski akışı anlatmaz (bulunan: yok)
+ok   konsol hatası/istisna yok
+
+14/14 geçti
+SONUÇ: PASS
+
+[çıkış 0, 11.8 sn]

@@ -3,47 +3,47 @@ TAP version 13
 # Subtest: Q2: "Questions 11-15 are based on..." altındaki 5 soru tek paragrafa bağlanır; paragraf metni/aralığı/başlığı doğru
 ok 1 - Q2: "Questions 11-15 are based on..." altındaki 5 soru tek paragrafa bağlanır; paragraf metni/aralığı/başlığı doğru
   ---
-  duration_ms: 7.0813
+  duration_ms: 7.3027
   ...
 # Subtest: Q2: aralık dışı sorular paragrafsız (16, 30, 36); paragraf başlığı/cümleleri önceki sorunun E şıkkına ve sonraki gövdeye sızmaz
 ok 2 - Q2: aralık dışı sorular paragrafsız (16, 30, 36); paragraf başlığı/cümleleri önceki sorunun E şıkkına ve sonraki gövdeye sızmaz
   ---
-  duration_ms: 2.177
+  duration_ms: 2.1391
   ...
 # Subtest: Q2: Türkçe başlık varyantları (parça / paragraf), "Question 6-7 is based", en dash → bağ kurulur
 ok 3 - Q2: Türkçe başlık varyantları (parça / paragraf), "Question 6-7 is based", en dash → bağ kurulur
   ---
-  duration_ms: 0.9509
+  duration_ms: 1.492
   ...
 # Subtest: Q2: grubun bir sorusu eksikse kalanlar yine bağlı (rapor eksik 13); paragraf sayfa sınırında bölünse de bağ korunur
 ok 4 - Q2: grubun bir sorusu eksikse kalanlar yine bağlı (rapor eksik 13); paragraf sayfa sınırında bölünse de bağ korunur
   ---
-  duration_ms: 2.1068
+  duration_ms: 1.8993
   ...
 # Subtest: Q2 cekilis: paragraf grupları her tohumda bitişik ve numara sırasıyla; hiçbir grup bölünmez, karışmaz
 ok 5 - Q2 cekilis: paragraf grupları her tohumda bitişik ve numara sırasıyla; hiçbir grup bölünmez, karışmaz
   ---
-  duration_ms: 2.2986
+  duration_ms: 2.7032
   ...
 # Subtest: Q2 cekilis: süzgeç grubu kısmen eler (yalnız onaylılar) → kalan üyeler yine bitişik; sayi sınırı grubu bölmez (ilk birim hep girer)
 ok 6 - Q2 cekilis: süzgeç grubu kısmen eler (yalnız onaylılar) → kalan üyeler yine bitişik; sayi sınırı grubu bölmez (ilk birim hep girer)
   ---
-  duration_ms: 0.8012
+  duration_ms: 1.2424
   ...
 # Subtest: Q2 akış: sorulariCikar depoya paragrafları ve bağları yazar; paragraflar deposu 3 kayıt
 ok 7 - Q2 akış: sorulariCikar depoya paragrafları ve bağları yazar; paragraflar deposu 3 kayıt
   ---
-  duration_ms: 6.9168
+  duration_ms: 7.4624
   ...
 # Subtest: Q2 testHazirla: paragraflı sorular her tohumda bitişik, numara sırasıyla; sayi sınırı grubu bölmez; kalıcı sıra aynı
 ok 8 - Q2 testHazirla: paragraflı sorular her tohumda bitişik, numara sırasıyla; sayi sınırı grubu bölmez; kalıcı sıra aynı
   ---
-  duration_ms: 15.8497
+  duration_ms: 18.5985
   ...
 # Subtest: Q2 tekliSimdiki: paragraflı soruda paragraf döner, paragrafsızda null; kuyrukta paragraf grubu bitişik
 ok 9 - Q2 tekliSimdiki: paragraflı soruda paragraf döner, paragrafsızda null; kuyrukta paragraf grubu bitişik
   ---
-  duration_ms: 22.4965
+  duration_ms: 25.2542
   ...
 1..9
 # tests 9
@@ -53,6 +53,6 @@ ok 9 - Q2 tekliSimdiki: paragraflı soruda paragraf döner, paragrafsızda null;
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 130.6634
+# duration_ms 156.4333
 
 [çıkış 0, 0.2 sn]

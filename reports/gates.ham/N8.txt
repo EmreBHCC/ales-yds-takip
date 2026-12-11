@@ -3,72 +3,72 @@ TAP version 13
 # Subtest: N8 testDenemeSorusu: anahtarsız sorular düşer, boş sorular kalır
 ok 1 - N8 testDenemeSorusu: anahtarsız sorular düşer, boş sorular kalır
   ---
-  duration_ms: 0.88
+  duration_ms: 1.275
   ...
 # Subtest: N8 testDenemeSorusu: hepsi anahtarsız (ya da kalan <= 0) -> null; sahte 0 değeri dönmez
 ok 2 - N8 testDenemeSorusu: hepsi anahtarsız (ya da kalan <= 0) -> null; sahte 0 değeri dönmez
   ---
-  duration_ms: 0.5702
+  duration_ms: 0.1724
   ...
 # Subtest: N8 testDenemeSorusu: anahtarsiz alanı yok/negatif/sayı değil -> 0 sayılır; yuvarlama round(soru) - round(anahtarsiz)
 ok 3 - N8 testDenemeSorusu: anahtarsiz alanı yok/negatif/sayı değil -> 0 sayılır; yuvarlama round(soru) - round(anahtarsiz)
   ---
-  duration_ms: 0.1816
+  duration_ms: 0.2485
   ...
 # Subtest: N8 testDenemeSorusu: geçersiz soru sayısı -> null; tamsayı döner; girdiyi değiştirmez; istisna atmaz
 ok 4 - N8 testDenemeSorusu: geçersiz soru sayısı -> null; tamsayı döner; girdiyi değiştirmez; istisna atmaz
   ---
-  duration_ms: 0.3247
+  duration_ms: 0.4418
   ...
 # Subtest: N8 testtenDeneme: soru değeri anahtarsızları düşer (YDS ve ALES), boş kalır, başka alan ve id aynı
 ok 5 - N8 testtenDeneme: soru değeri anahtarsızları düşer (YDS ve ALES), boş kalır, başka alan ve id aynı
   ---
-  duration_ms: 0.7446
+  duration_ms: 1.0941
   ...
 # Subtest: N8 testtenDeneme: not metni anahtarsız bilgisini taşımaya devam eder (aynı kalır)
 ok 6 - N8 testtenDeneme: not metni anahtarsız bilgisini taşımaya devam eder (aynı kalır)
   ---
-  duration_ms: 0.1835
+  duration_ms: 0.2449
   ...
 # Subtest: N8 testtenDeneme: hepsi anahtarsız -> null (sahte kayıt uydurulmaz); girdi değişmez; istisna atmaz
 ok 7 - N8 testtenDeneme: hepsi anahtarsız -> null (sahte kayıt uydurulmaz); girdi değişmez; istisna atmaz
   ---
-  duration_ms: 0.1586
+  duration_ms: 0.2617
   ...
 # Subtest: N8 puanla YDS: soru test boyu kalır, toplam kuralı korunur, puan paydası anahtarlı sorular
 ok 8 - N8 puanla YDS: soru test boyu kalır, toplam kuralı korunur, puan paydası anahtarlı sorular
   ---
-  duration_ms: 0.4411
+  duration_ms: 1.3827
   ...
 # Subtest: N8 puanla YDS: 20 soruluk test, 15 anahtarsız + 5 doğru -> puan 100; hepsi anahtarsız -> puan null
 ok 9 - N8 puanla YDS: 20 soruluk test, 15 anahtarsız + 5 doğru -> puan 100; hepsi anahtarsız -> puan null
   ---
-  duration_ms: 0.4247
+  duration_ms: 0.6526
   ...
 # Subtest: N8 puanla ALES: net değişmez (doğru - yanlış/4), puan null, soru test boyu
 ok 10 - N8 puanla ALES: net değişmez (doğru - yanlış/4), puan null, soru test boyu
   ---
-  duration_ms: 0.3977
+  duration_ms: 0.5796
   ...
 # Subtest: N8 (d) anahtarsızsız test: kayıt ve puan bugünküyle aynı (soru = test boyu, boşlar dahil)
 ok 11 - N8 (d) anahtarsızsız test: kayıt ve puan bugünküyle aynı (soru = test boyu, boşlar dahil)
   ---
-  duration_ms: 0.2549
+  duration_ms: 0.3729
   ...
 # Subtest: N8 tutarlılık özelliği YDS: 250 tohumlu rastgele karışımda Deneme değeri = kart puanı = ydsPuan(doğru, soru - anahtarsız)
 ok 12 - N8 tutarlılık özelliği YDS: 250 tohumlu rastgele karışımda Deneme değeri = kart puanı = ydsPuan(doğru, soru - anahtarsız)
   ---
-  duration_ms: 7.8111
+  duration_ms: 12.183
   ...
 # Subtest: N8 tutarlılık özelliği ALES: 250 tohumlu karışımda Deneme değeri = kart neti, kayıt soru = soru - anahtarsız (sayısal ve sözel)
 ok 13 - N8 tutarlılık özelliği ALES: 250 tohumlu karışımda Deneme değeri = kart neti, kayıt soru = soru - anahtarsız (sayısal ve sözel)
   ---
-  duration_ms: 4.9462
+  duration_ms: 5.2733
   ...
 # Subtest: N8 tutarlılık: tohum seçimi her üç türü (yds, ales-sayisal, ales-sozel) 200+ karışımda dener
 ok 14 - N8 tutarlılık: tohum seçimi her üç türü (yds, ales-sayisal, ales-sozel) 200+ karışımda dener
   ---
-  duration_ms: 4.2977
+  duration_ms: 4.5573
   ...
 1..14
 # tests 14
@@ -78,6 +78,6 @@ ok 14 - N8 tutarlılık: tohum seçimi her üç türü (yds, ales-sayisal, ales-
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 95.1581
+# duration_ms 116.1226
 
 [çıkış 0, 0.2 sn]

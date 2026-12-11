@@ -1,0 +1,4 @@
+$ node.exe <gizli sınav koşucusu>
+GIZLI: 31/31
+
+[çıkış 0, 3.5 sn]

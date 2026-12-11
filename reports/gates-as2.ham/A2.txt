@@ -1,0 +1,50 @@
+$ node.exe --test --test-reporter=tap test/as2/a2-uid.test.js
+TAP version 13
+# Subtest: A2 uid
+    # Subtest: B yazar; A, B yokmuş gibi kendi (boş) belgesini görür, B'nin belgesini okuyamaz
+    ok 1 - B yazar; A, B yokmuş gibi kendi (boş) belgesini görür, B'nin belgesini okuyamaz
+      ---
+      duration_ms: 400.32
+      ...
+    # Subtest: sorguda/gövdede/başlıkta uid yok sayılır (okuma)
+    ok 2 - sorguda/gövdede/başlıkta uid yok sayılır (okuma)
+      ---
+      duration_ms: 16.0756
+      ...
+    # Subtest: PUT: gövdedeki/sorgudaki uid yok sayılır; yazma A'nın satırına gider, B'ninki değişmez
+    ok 3 - PUT: gövdedeki/sorgudaki uid yok sayılır; yazma A'nın satırına gider, B'ninki değişmez
+      ---
+      duration_ms: 257.35
+      ...
+    # Subtest: B'nin sürümüyle A olarak PUT edince B'nin sürümü değil A'nınki geçerlidir (409 A'nın belgesini verir)
+    ok 4 - B'nin sürümüyle A olarak PUT edince B'nin sürümü değil A'nınki geçerlidir (409 A'nın belgesini verir)
+      ---
+      duration_ms: 10.9169
+      ...
+    # Subtest: sub içindeki SQL kaçışı yalnız kendi kullanıcısını doğurur (hazırlanmış ifade); başkasına erişmez
+    ok 5 - sub içindeki SQL kaçışı yalnız kendi kullanıcısını doğurur (hazırlanmış ifade); başkasına erişmez
+      ---
+      duration_ms: 131.2766
+      ...
+    # Subtest: liste: A'nın listesini B silemez (404, yayında kalır); sahibi siler; gövdedeki sahip_uid yok sayılır
+    ok 6 - liste: A'nın listesini B silemez (404, yayında kalır); sahibi siler; gövdedeki sahip_uid yok sayılır
+      ---
+      duration_ms: 332.7059
+      ...
+    1..6
+ok 1 - A2 uid
+  ---
+  duration_ms: 1149.8958
+  type: 'suite'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1387.1743
+
+[çıkış 0, 1.5 sn]

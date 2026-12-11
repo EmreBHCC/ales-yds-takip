@@ -3,37 +3,37 @@ TAP version 13
 # Subtest: N3: YDS sonucu: deger, birim puan, onceki (tarihçe), fark, son3Ort (aynı sınavın son 3'ü), hedefFark
 ok 1 - N3: YDS sonucu: deger, birim puan, onceki (tarihçe), fark, son3Ort (aynı sınavın son 3'ü), hedefFark
   ---
-  duration_ms: 3.5806
+  duration_ms: 4.5258
   ...
 # Subtest: N3: onceki aynı sınavın ÖNCEKİ kaydıdır (başka sınav girmez), dizi sırası önemsiz
 ok 2 - N3: onceki aynı sınavın ÖNCEKİ kaydıdır (başka sınav girmez), dizi sırası önemsiz
   ---
-  duration_ms: 0.8309
+  duration_ms: 0.8027
   ...
 # Subtest: N3: tek deneme -> onceki null, fark null; son3Ort kendisi; hedefFark hedef - deger
 ok 3 - N3: tek deneme -> onceki null, fark null; son3Ort kendisi; hedefFark hedef - deger
   ---
-  duration_ms: 0.263
+  duration_ms: 0.2486
   ...
 # Subtest: N3: ALES sayısal fark/ortalama/hedef; ALES sözel hedefsiz (hedefFark null)
 ok 4 - N3: ALES sayısal fark/ortalama/hedef; ALES sözel hedefsiz (hedefFark null)
   ---
-  duration_ms: 0.2334
+  duration_ms: 0.2381
   ...
 # Subtest: N3: aynı gün iki deneme: önceki id sırasıyla belirlenir; sonradan gelen kayıt öncekiye girmez
 ok 5 - N3: aynı gün iki deneme: önceki id sırasıyla belirlenir; sonradan gelen kayıt öncekiye girmez
   ---
-  duration_ms: 0.2224
+  duration_ms: 0.2446
   ...
 # Subtest: N3: geçersiz sinav anahtarı istisna atmaz, null döner; bozuk kayıtlar atlanır
 ok 6 - N3: geçersiz sinav anahtarı istisna atmaz, null döner; bozuk kayıtlar atlanır
   ---
-  duration_ms: 0.3929
+  duration_ms: 0.4081
   ...
 # Subtest: N3: girdileri değiştirmez
 ok 7 - N3: girdileri değiştirmez
   ---
-  duration_ms: 0.1958
+  duration_ms: 0.2145
   ...
 1..7
 # tests 7
@@ -43,6 +43,6 @@ ok 7 - N3: girdileri değiştirmez
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 73.3841
+# duration_ms 80.4625
 
 [çıkış 0, 0.1 sn]

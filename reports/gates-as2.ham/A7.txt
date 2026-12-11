@@ -1,0 +1,50 @@
+$ node.exe --test --test-reporter=tap test/as2/a7-php70.test.js
+TAP version 13
+# Subtest: A7 php70
+    # Subtest: tarayıcı kendini sınar: her yasaklı söz dizimi yakalanır
+    ok 1 - tarayıcı kendini sınar: her yasaklı söz dizimi yakalanır
+      ---
+      duration_ms: 36.8272
+      ...
+    # Subtest: tarayıcı kendini sınar: yorum/metin/yöntem adı yanlış alarm vermez
+    ok 2 - tarayıcı kendini sınar: yorum/metin/yöntem adı yanlış alarm vermez
+      ---
+      duration_ms: 2.5359
+      ...
+    # Subtest: php -l kendini sınar: sözdizimi hatası ve 7.0 dışı sözdizimi FAIL, temiz dosya OK
+    ok 3 - php -l kendini sınar: sözdizimi hatası ve 7.0 dışı sözdizimi FAIL, temiz dosya OK
+      ---
+      duration_ms: 197.5117
+      ...
+    # Subtest: api/ var ve sözleşmedeki dosyalar mevcut (taranacak dosya yok = FAIL)
+    ok 4 - api/ var ve sözleşmedeki dosyalar mevcut (taranacak dosya yok = FAIL)
+      ---
+      duration_ms: 0.6479
+      ...
+    # Subtest: api/ içinde PHP 7.0 dışı söz dizimi yok
+    ok 5 - api/ içinde PHP 7.0 dışı söz dizimi yok
+      ---
+      duration_ms: 5.2744
+      ...
+    # Subtest: api/ içindeki her .php dosyası php -l temiz
+    ok 6 - api/ içindeki her .php dosyası php -l temiz
+      ---
+      duration_ms: 226.945
+      ...
+    1..6
+ok 1 - A7 php70
+  ---
+  duration_ms: 470.9338
+  type: 'suite'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 544.9803
+
+[çıkış 0, 0.6 sn]

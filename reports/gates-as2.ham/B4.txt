@@ -1,0 +1,45 @@
+$ node.exe --test --test-reporter=tap test/as2/b4-liste-al.test.js
+TAP version 13
+# Subtest: B4 liste-al
+    # Subtest: kartta ya da havuzda olan atlanır, kalanlar tek yeni grupta; sayılar doğru
+    ok 1 - kartta ya da havuzda olan atlanır, kalanlar tek yeni grupta; sayılar doğru
+      ---
+      duration_ms: 25.2233
+      ...
+    # Subtest: ikinci ekleme: eklenen=0; yeni grup açılmaz
+    ok 2 - ikinci ekleme: eklenen=0; yeni grup açılmaz
+      ---
+      duration_ms: 0.467
+      ...
+    # Subtest: grup kimliği/zaman kuralı: mevcut grubun t'si >= simdi ise max+1; aynı t iki kez çakışmaz
+    ok 3 - grup kimliği/zaman kuralı: mevcut grubun t'si >= simdi ise max+1; aynı t iki kez çakışmaz
+      ---
+      duration_ms: 0.2153
+      ...
+    # Subtest: tamamı zaten var: eklenen=0, hiçbir şey değişmez; boş liste hatasız
+    ok 4 - tamamı zaten var: eklenen=0, hiçbir şey değişmez; boş liste hatasız
+      ---
+      duration_ms: 0.2173
+      ...
+    # Subtest: uçtan uca: sahip yayınlar, davetli listeyi sunucudan alır ve havuza ekler; ikinci alış 0; davetsiz 403
+    ok 5 - uçtan uca: sahip yayınlar, davetli listeyi sunucudan alır ve havuza ekler; ikinci alış 0; davetsiz 403
+      ---
+      duration_ms: 587.014
+      ...
+    1..5
+ok 1 - B4 liste-al
+  ---
+  duration_ms: 614.1653
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 847.9188
+
+[çıkış 0, 0.9 sn]

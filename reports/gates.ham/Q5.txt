@@ -3,37 +3,37 @@ TAP version 13
 # Subtest: Q5 tekliAyrildim: depo içeriği, durum JSON'u, soruKayit toplamı, XP ve seri önce/sonra aynı; hiçbir yazım çağrısı yok; baştaki soru başta
 ok 1 - Q5 tekliAyrildim: depo içeriği, durum JSON'u, soruKayit toplamı, XP ve seri önce/sonra aynı; hiçbir yazım çağrısı yok; baştaki soru başta
   ---
-  duration_ms: 9.5179
+  duration_ms: 9.3824
   ...
 # Subtest: Q5 tekliAyrildim cevaplardan sonra da iz bırakmaz: 3 cevap + 5 kez Ayrıldım → soruKayit/XP/seri/sayaç yalnız cevapları yansıtır
 ok 2 - Q5 tekliAyrildim cevaplardan sonra da iz bırakmaz: 3 cevap + 5 kez Ayrıldım → soruKayit/XP/seri/sayaç yalnız cevapları yansıtır
   ---
-  duration_ms: 3.4685
+  duration_ms: 4.0514
   ...
 # Subtest: Q5 Ayrıldım ceza değil: sonra gelen cevap normal sayılır, ayrılan soru ilerlemede kaybolmaz (çözülmeden sonra gelir)
 ok 3 - Q5 Ayrıldım ceza değil: sonra gelen cevap normal sayılır, ayrılan soru ilerlemede kaybolmaz (çözülmeden sonra gelir)
   ---
-  duration_ms: 2.032
+  duration_ms: 2.1907
   ...
 # Subtest: Q5 tekliCevapla: await biter bitmez cevap aynı ad'la yeniden açılan bellek depoda görünür (kapatılmadan), denemeler + meta aynı
 ok 4 - Q5 tekliCevapla: await biter bitmez cevap aynı ad'la yeniden açılan bellek depoda görünür (kapatılmadan), denemeler + meta aynı
   ---
-  duration_ms: 1.7547
+  duration_ms: 1.8406
   ...
 # Subtest: Q5 sekme kapat-aç: depo kapatılıp aynı adla açılınca kuyruk konumu, baştaki soru ve cevaplar aynı; devam eden cevap sayacı korunur
 ok 5 - Q5 sekme kapat-aç: depo kapatılıp aynı adla açılınca kuyruk konumu, baştaki soru ve cevaplar aynı; devam eden cevap sayacı korunur
   ---
-  duration_ms: 3.1329
+  duration_ms: 3.0843
   ...
 # Subtest: Q5 tekliSonra: kayıt yazmaz (durum, denemeler, sorular aynı; yalnız meta kuyruğu değişir), soru sona gider, konum aynı, soru kaybolmaz
 ok 6 - Q5 tekliSonra: kayıt yazmaz (durum, denemeler, sorular aynı; yalnız meta kuyruğu değişir), soru sona gider, konum aynı, soru kaybolmaz
   ---
-  duration_ms: 2.2683
+  duration_ms: 2.5194
   ...
 # Subtest: Q5 geçersiz seçim (null, boş metin, sayı, birden çok harf, A..E dışı) tekliCevapla → { hata } ve HİÇBİR yazım (durum, depo, sayaç); soru başta kalır
 ok 7 - Q5 geçersiz seçim (null, boş metin, sayı, birden çok harf, A..E dışı) tekliCevapla → { hata } ve HİÇBİR yazım (durum, depo, sayaç); soru başta kalır
   ---
-  duration_ms: 2.695
+  duration_ms: 2.6871
   ...
 1..7
 # tests 7
@@ -43,6 +43,6 @@ ok 7 - Q5 geçersiz seçim (null, boş metin, sayı, birden çok harf, A..E dı�
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 92.304
+# duration_ms 104.8499
 
-[çıkış 0, 0.1 sn]
+[çıkış 0, 0.2 sn]

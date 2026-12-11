@@ -2,13 +2,13 @@ $ node.exe test/gate-sd7-tek-ekran.mjs
 # SD7 Açılış tek ekran (<= 844 px)
 ok   dolu banka: açılış belge yüksekliği 844 px <= 844 px
 ok   dolu banka: kaydırma gerekmez (taşan 0 px)
-ok   dolu banka: açılışın en alttaki görünür öğesi 568 px <= 844 px
+ok   dolu banka: açılışın en alttaki görünür öğesi 693 px <= 844 px
 ok   boş banka: açılış belge yüksekliği 844 px <= 844 px
 ok   boş banka: kaydırma gerekmez (taşan 0 px)
-ok   boş banka: açılışın en alttaki görünür öğesi 465 px <= 844 px
+ok   boş banka: açılışın en alttaki görünür öğesi 590 px <= 844 px
 ok   konsol hatası/istisna yok
 
 7/7 geçti
 SONUÇ: PASS
 
-[çıkış 0, 3.5 sn]
+[çıkış 0, 3.6 sn]

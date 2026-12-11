@@ -1,4 +1,4 @@
 $ node.exe test/surum-guncelle.mjs --kontrol
-güncel: v-ff2567e719 (21 dosya)
+güncel: v-58ffa012fe (21 dosya)
 
 [çıkış 0, 0.1 sn]

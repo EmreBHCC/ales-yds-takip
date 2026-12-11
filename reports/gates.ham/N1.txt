@@ -3,37 +3,37 @@ TAP version 13
 # Subtest: N1: YDS testi -> sinav yds, yanlis 0, soru = testteki soru sayısı, id sb-<testId>, dogrula geçer
 ok 1 - N1: YDS testi -> sinav yds, yanlis 0, soru = testteki soru sayısı, id sb-<testId>, dogrula geçer
   ---
-  duration_ms: 3.8883
+  duration_ms: 4.9132
   ...
 # Subtest: N1: ALES testleri -> ales-sayisal / ales-sozel, yanlış sonuçtaki yanlış, dogrula geçer
 ok 2 - N1: ALES testleri -> ales-sayisal / ales-sozel, yanlış sonuçtaki yanlış, dogrula geçer
   ---
-  duration_ms: 0.2021
+  duration_ms: 0.2201
   ...
 # Subtest: N1: soru = testteki soru sayısı (boş dahil; anahtarsız düşer, U9), sonuç toplamından türetilmez
 ok 3 - N1: soru = testteki soru sayısı (boş dahil; anahtarsız düşer, U9), sonuç toplamından türetilmez
   ---
-  duration_ms: 0.1798
+  duration_ms: 0.1917
   ...
 # Subtest: N1: girdiyi değiştirmez, her çağrı yeni nesne verir; sahte kayıt uydurmaz (bozuk girdi istisna atmaz)
 ok 4 - N1: girdiyi değiştirmez, her çağrı yeni nesne verir; sahte kayıt uydurmaz (bozuk girdi istisna atmaz)
   ---
-  duration_ms: 0.3305
+  duration_ms: 0.331
   ...
 # Subtest: N1: denemeyeEkle -> yeni durum, kayıt eklenir, girdi durum değişmez, diğer alanlar aynı
 ok 5 - N1: denemeyeEkle -> yeni durum, kayıt eklenir, girdi durum değişmez, diğer alanlar aynı
   ---
-  duration_ms: 0.5064
+  duration_ms: 0.5683
   ...
 # Subtest: N1: aynı id ikinci kez eklenmez (durum aynı döner) ve Deneme grafiğinde aynı test tek nokta
 ok 6 - N1: aynı id ikinci kez eklenmez (durum aynı döner) ve Deneme grafiğinde aynı test tek nokta
   ---
-  duration_ms: 0.379
+  duration_ms: 0.2919
   ...
 # Subtest: N1: denemeyeEkle bozuk girdide istisna atmaz
 ok 7 - N1: denemeyeEkle bozuk girdide istisna atmaz
   ---
-  duration_ms: 0.3369
+  duration_ms: 0.2507
   ...
 1..7
 # tests 7
@@ -43,6 +43,6 @@ ok 7 - N1: denemeyeEkle bozuk girdide istisna atmaz
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 75.2597
+# duration_ms 83.9048
 
 [çıkış 0, 0.1 sn]

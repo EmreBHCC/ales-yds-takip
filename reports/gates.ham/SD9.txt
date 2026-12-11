@@ -18,4 +18,4 @@ ok   konsol hatası/istisna yok
 14/14 geçti
 SONUÇ: PASS
 
-[çıkış 0, 17.5 sn]
+[çıkış 0, 18.1 sn]

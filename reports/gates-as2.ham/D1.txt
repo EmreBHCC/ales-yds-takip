@@ -1,0 +1,2 @@
+(yerel denetim: git ve dosya okuma)
+PASS: hedefler-as2.json temiz, commit'li (e824672), değerler dondurulmuş; commit'li kanıt henüz yok

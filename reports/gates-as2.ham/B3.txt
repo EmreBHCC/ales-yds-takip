@@ -1,0 +1,25 @@
+$ node.exe --test --test-reporter=tap test/as2/b3-kullanici-cumlesi.test.js
+TAP version 13
+# Subtest: B3 kullanici-cumlesi
+    # Subtest: Telefonda kelime ekledim, bilgisayarda giriş yapınca orada da görünüyor.
+    ok 1 - Telefonda kelime ekledim, bilgisayarda giriş yapınca orada da görünüyor.
+      ---
+      duration_ms: 696.988
+      ...
+    1..1
+ok 1 - B3 kullanici-cumlesi
+  ---
+  duration_ms: 697.7994
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 928.0456
+
+[çıkış 0, 1.0 sn]

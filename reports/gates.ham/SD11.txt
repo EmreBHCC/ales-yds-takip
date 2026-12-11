@@ -1,22 +1,22 @@
 $ node.exe test/gate-sd11-soru-bankam-sade.mjs
 # SD11 Soru bankam sade: özet+liste üstte, alanlar dosya seçilince
 ok   "PDF ya da resim seç" düğmesi görünür
-ok   sıra: banka özeti "PDF ya da resim seç" düğmesinin üstünde (özet 280px, düğme 496px)
-ok   sıra: sınav listesi düğmenin ALTINDA (düğme 496px, ilk "Kontrol et ve onayla" 700px)
-ok   "PDF ya da resim seç" ilk ekranda kaydırmadan görünür, 390×844 (alt kenar 544px <= 844px)
+ok   sıra: banka özeti "PDF ya da resim seç" düğmesinin üstünde (özet 405px, düğme 621px)
+ok   sıra: sınav listesi düğmenin ALTINDA (düğme 621px, ilk "Kontrol et ve onayla" 825px)
+ok   "PDF ya da resim seç" ilk ekranda kaydırmadan görünür, 390×844 (alt kenar 669px <= 844px)
 ok   dosya seçilmeden görünür form alanı 0 (şimdi 0: )
 ok   sınav adı/tür/beklenen/dil alanları dosya seçilene kadar gizli (görünen: yok)
 ok   açılış görünür metninde OCR / "metin katmanı" / tohum yok (temiz)
 ok   özet satırı "N soru" ile başlar ve sıfır parça taşımaz (özet: 240 soru · hepsi onaylı)
 ok   sınav satırı düğmeleri aynı: 3 sınav için Kontrol et ve onayla 3, Cevapları gir 3, Sil 3 (her biri 3)
-ok   "PDF ya da resim seç" ilk ekranda kaydırmadan görünür, 360×640 (alt kenar 544px <= 640px)
+FAIL "PDF ya da resim seç" ilk ekranda kaydırmadan görünür, 360×640 (alt kenar 669px <= 640px) {"sec":621,"secAlt":669,"ic":640,"ozet":405,"ozetMetin":"240 soru · hepsi onaylı","kontrolIlk":825,"kontrol":3,"cevap":3,"sil":3,"ana":["PDF ya da resim seç"],"metin":"240 soru · hepsi onaylı Tarayıcı depoyu kalıcı yapmadı: yer daralırsa tarayıcı soruları silebilir. Önemli bankanın ara sıra yedeğini al (Yedekle ve taşı). Soru ekle PDF ya da resim seç Dosya cihazından çıkmaz. Sayfalar cihazında okunur; taranmış sayfalar dakikalar sürebilir. Sentetik sinav 3 YDS 80 soru Kontrol et ve onayla Doğru cevapları gir (anahtar) Sil Sentetik sinav 2 YDS 80 soru Kontrol et ve onayla Doğru cevapları gir (anahtar) Sil Sentetik sinav 1 YDS 80 soru Kontrol et ve onayla Doğru cevapları gir (anahtar) Sil"}
 ok   dosya seçilince sınav adı, tür, beklenen sayı ve dil alanları görünür (görünen: sb-ad, sb-tur, sb-beklenen, sb-dil, sb-ocr-zorla)
 ok   dil alanı "Taranmış sayfanın dili" der (etiket: Taranmış sayfanın dili)
 ok   yeniden okuma onayı "Metni resimden yeniden oku" der (etiket: Metni resimden yeniden oku (yazı bozuk çıkıyorsa))
 ok   dosya seçilince de görünür metinde OCR / "metin katmanı" yok (temiz)
 ok   konsol hatası/istisna yok
 
-15/15 geçti
-SONUÇ: PASS
+14/15 geçti
+SONUÇ: FAIL
 
-[çıkış 0, 6.8 sn]
+[çıkış 1, 7.0 sn]

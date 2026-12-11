@@ -16,10 +16,10 @@ ok   ?konu=Soru bankası: kat AÇIK gelir (#sbf-yanlis görünür)
 ok   ?konu=Soru bankası: kat açık, yine de tek kat
 ok   ?konu=Soru bankası: "Testi başlat" ekranda
 ok   360×640: görünür form alanı en çok 4 (şimdi 4)
-ok   360×640: "Testi başlat" kaydırmadan ekranda
+FAIL 360×640: "Testi başlat" kaydırmadan ekranda 
 ok   konsol hatası/istisna yok
 
-18/18 geçti
-SONUÇ: PASS
+17/18 geçti
+SONUÇ: FAIL
 
-[çıkış 0, 7.8 sn]
+[çıkış 1, 8.0 sn]

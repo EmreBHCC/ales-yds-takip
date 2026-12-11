@@ -1,0 +1,18 @@
+$ node.exe test/gate-sd15-okuma-kilidi.mjs
+# SD15 OCR sürerken dosya kilidi
+ok   (a) okuma sürerken "PDF ya da resim seç" kilitli (disabled/aria-disabled; şimdi {"dugme":true,"dugmeKilit":true,"girdi":true,"girdiKilit":true})
+ok   (a) okuma sürerken dosya girdisi #sb-dosya disabled
+ok   okuma sürerken verilen ikinci dosya kabul edilmez: sayfa seçici hâlâ ilk dosyanın 3 sayfası (şimdi 3 küçük resim; bilgi: PDF: 3 sayfa. Sayfa seçici aşağıda; varsayılan hepsi.)
+ok   (b) bölümden çıkıp dönünce panel "Okuma sürüyor" satırını gösterir
+ok   (b) dönünce "PDF ya da resim seç" yine kilitli
+ok   1. dosyanın 3 sayfası okundu (depoda 3 sayfa)
+ok   ilk dosyanın sayfaları TEK sınavda: 1 sınav, ad "Okuma Bir", 3 sayfa, ikinci dosyanın sayfası yok (sınav 1, sayfa 3, sınavın sayfası 3)
+ok   okuma bitince kilit kalkar ("PDF ya da resim seç" ve #sb-dosya etkin)
+ok   (durdur öncesi) 2. okumada da kilitli
+ok   "Durdur" sonrası kilit kalkar (düğme ve girdi etkin)
+ok   konsol hatası/istisna yok
+
+11/11 geçti
+SONUÇ: PASS
+
+[çıkış 0, 15.3 sn]
