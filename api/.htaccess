@@ -1,0 +1,6 @@
+# LiteSpeed/Apache bazen Authorization basligini PHP'ye iletmez
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
