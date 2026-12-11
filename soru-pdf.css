@@ -86,3 +86,8 @@ label.sbp-onay { display: flex; gap: .5rem; align-items: center; min-height: 44p
 .sbp input[type="checkbox"] { width: 48px; height: 48px; flex: none; margin: 0; }
 label.sbp-onay { min-height: 48px; }
 .sbp button:disabled, .sbp button.ana:disabled { opacity: 1; background: var(--yuzey2); color: var(--soluk); border: 2px dashed var(--cizgi); box-shadow: none; cursor: not-allowed; }
+
+/* Aşama 2: paylaşım onay kutuları dokunma hedefi (QB5) */
+#sd-paylas-ac input[type="checkbox"] { width: 48px; height: 48px; min-height: 48px; flex: none; margin: 0; }
+#sd-paylas-ac label.sbp-onay { min-height: 48px; }
+#sb-paylas-indir { min-height: 48px; }
