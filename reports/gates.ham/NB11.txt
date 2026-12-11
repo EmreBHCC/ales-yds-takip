@@ -6,4 +6,4 @@ FAIL B4a: tek .ana bulunamadığı için dokunuş sınanamadı {"sayi":2,"metin"
 0/2 geçti
 SONUÇ: FAIL
 
-[çıkış 1, 2.9 sn]
+[çıkış 1, 3.0 sn]

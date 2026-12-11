@@ -41,4 +41,4 @@ ok   konsol hatası/istisna yok (tüm koşu)
 32/37 geçti
 SONUÇ: FAIL
 
-[çıkış 1, 22.9 sn]
+[çıkış 1, 23.4 sn]

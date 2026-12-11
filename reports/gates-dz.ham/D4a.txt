@@ -1,0 +1,33 @@
+$ node.exe --test --test-reporter=tap test/gate-dz-d4-oner.test.js
+TAP version 13
+# Subtest: D4a-1: son oturum "anlamadım" (hız 300): şimdiki 150 / 275 / 400 iken öneri hep 275 (= 300 − 25)
+ok 1 - D4a-1: son oturum "anlamadım" (hız 300): şimdiki 150 / 275 / 400 iken öneri hep 275 (= 300 − 25)
+  ---
+  duration_ms: 0.8434
+  ...
+# Subtest: D4a-2: son iki oturum "anladım" (son hız 300): şimdiki 150 / 400 iken öneri hep 325 (= 300 + 25)
+ok 2 - D4a-2: son iki oturum "anladım" (son hız 300): şimdiki 150 / 400 iken öneri hep 325 (= 300 + 25)
+  ---
+  duration_ms: 0.1402
+  ...
+# Subtest: D4a-3: kayıt yok → öneri yok (şimdiki hız ne olursa olsun)
+ok 3 - D4a-3: kayıt yok → öneri yok (şimdiki hız ne olursa olsun)
+  ---
+  duration_ms: 0.2256
+  ...
+# Subtest: D4a-4: tek "anladım" ya da son oturum "anladım" ama öncesi "anlamadım" ya da başka dil/kip → öneri yok
+ok 4 - D4a-4: tek "anladım" ya da son oturum "anladım" ama öncesi "anlamadım" ya da başka dil/kip → öneri yok
+  ---
+  duration_ms: 0.1614
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.4069
+
+[çıkış 0, 0.1 sn]

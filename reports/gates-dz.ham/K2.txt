@@ -1,0 +1,2 @@
+(yerel denetim: git ve dosya okuma)
+PASS: kapı/hedef son commit'i 585a8d0 ilk kod commit'inden 1d9ea85 önce, temiz

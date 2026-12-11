@@ -1,0 +1,7 @@
+$ node.exe test/gate-dz-d1-sil-kaydirma.mjs
+DZ-SONUC DZ-D1a PASS: Okuma geçmişi: scrollY 1799→1739 (beklenen 1739, sapma 0 px; sayfa 2643→2583 px)
+DZ-SONUC DZ-D1b PASS: Okuma metin listesi: scrollY 1188→1188 (beklenen 1188, sapma 0 px; sayfa 2583→2523 px)
+DZ-SONUC DZ-D1c PASS: ok Çalışma son kayıtlar: scrollY 1384→1384 (beklenen 1384, sapma 0 px; sayfa 3664→3600 px) | ok Soru geçmişi: scrollY 3846→3846 (beklenen 3846, sapma 0 px; sayfa 6739→6588 px) | ok Hata defteri: scrollY 4050→4050 (beklenen 4050, sapma 0 px; sayfa 6540→6312 px) | ok Deneme: ALES sonuçları (katlı bölüm): scrollY 2436→2380 (beklenen 2380, sapma 0 px; sayfa 3287→3224 px)
+DZ-SONUC DZ-D1d PASS: Çalışma 700→Okuma sekmesi 0, Okuma 300→Çalışma sekmesi 0 (her ikisi ≤ 8 beklenir: sekme değişimi başa gider)
+
+[çıkış 0, 10.8 sn]

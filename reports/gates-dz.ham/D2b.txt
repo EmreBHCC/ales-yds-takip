@@ -1,0 +1,6 @@
+$ node.exe test/gate-dz-d2-basla-hiz.mjs
+DZ-SONUC DZ-D2a PASS: Kelime: 3.99 kelime/sn (beklenen 4.17), etkin zamanlayıcı ≤ 1
+DZ-SONUC DZ-D2b PASS: Çerçeve 0.68 adım/sn (taban 0.67), Paragraf 4.00 kelime/sn (beklenen 4.17), etkin zamanlayıcı ≤ 1
+DZ-SONUC DZ-D2c PASS: Çalışma Serbest 10 sn, 1 zamanlayıcı; Çalışma Pomodoro 10 sn, 1 zamanlayıcı; Soru kronometre 10 sn, 1 zamanlayıcı
+
+[çıkış 0, 71.7 sn]

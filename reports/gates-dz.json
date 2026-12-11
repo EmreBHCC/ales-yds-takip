@@ -1,0 +1,117 @@
+{
+  "tarih": "2026-12-11T16:20:23.482Z",
+  "commit": "67b3462",
+  "dal": "duzeltme-1211",
+  "kismi": false,
+  "ozet": {
+    "pass": 13,
+    "fail": 0,
+    "toplam": 13
+  },
+  "kapilar": [
+    {
+      "kod": "D1a",
+      "ad": "Okuma geçmişinde Sil: scrollY korunur, açık bölüm kapanmaz",
+      "durum": "PASS",
+      "sureSn": 10.8,
+      "kanit": "reports/gates-dz.ham/D1a.txt",
+      "neden": "Okuma geçmişi: scrollY 1799→1739 (beklenen 1739, sapma 0 px; sayfa 2643→2583 px)"
+    },
+    {
+      "kod": "D1b",
+      "ad": "Okuma \"Metin ekle\" listesinde Sil: scrollY korunur",
+      "durum": "PASS",
+      "sureSn": 0,
+      "kanit": "reports/gates-dz.ham/D1b.txt",
+      "neden": "Okuma metin listesi: scrollY 1188→1188 (beklenen 1188, sapma 0 px; sayfa 2583→2523 px)"
+    },
+    {
+      "kod": "D1c",
+      "ad": "Çalışma/Soru/Hata/Deneme listelerinde Sil: scrollY korunur",
+      "durum": "PASS",
+      "sureSn": 0,
+      "kanit": "reports/gates-dz.ham/D1c.txt",
+      "neden": "ok Çalışma son kayıtlar: scrollY 1384→1384 (beklenen 1384, sapma 0 px; sayfa 3664→3600 px) | ok Soru geçmişi: scrollY 3846→3846 (beklenen 3846, sapma 0 px; sayfa 6739→6588 px) | ok Hata defteri: scrollY 4050→4050 (beklenen 4050, sapma 0 px; sayfa 6540→6312 px) | ok Deneme: ALES sonuçları (katlı bölüm): scrollY 2436→2380 (beklenen 2380, sapma 0 px; sayfa 3287→3224 px)"
+    },
+    {
+      "kod": "D1d",
+      "ad": "Sekme değişimi sayfayı başa götürür",
+      "durum": "PASS",
+      "sureSn": 0,
+      "kanit": "reports/gates-dz.ham/D1d.txt",
+      "neden": "Çalışma 700→Okuma sekmesi 0, Okuma 300→Çalışma sekmesi 0 (her ikisi ≤ 8 beklenir: sekme değişimi başa gider)"
+    },
+    {
+      "kod": "D2a",
+      "ad": "Kelime: 3 Başla/yenile sonrası hız ±%10, etkin zamanlayıcı <= 1",
+      "durum": "PASS",
+      "sureSn": 71.7,
+      "kanit": "reports/gates-dz.ham/D2a.txt",
+      "neden": "Kelime: 3.99 kelime/sn (beklenen 4.17), etkin zamanlayıcı ≤ 1"
+    },
+    {
+      "kod": "D2b",
+      "ad": "Çerçeve + Paragraf: 3 Başla/yenile sonrası hız ve zamanlayıcı",
+      "durum": "PASS",
+      "sureSn": 0,
+      "kanit": "reports/gates-dz.ham/D2b.txt",
+      "neden": "Çerçeve 0.68 adım/sn (taban 0.67), Paragraf 4.00 kelime/sn (beklenen 4.17), etkin zamanlayıcı ≤ 1"
+    },
+    {
+      "kod": "D2c",
+      "ad": "Çalışma Serbest/Pomodoro ve soru kronometresi: 3 yenileme sonrası sayaç 10±1 sn",
+      "durum": "PASS",
+      "sureSn": 0,
+      "kanit": "reports/gates-dz.ham/D2c.txt",
+      "neden": "Çalışma Serbest 10 sn, 1 zamanlayıcı; Çalışma Pomodoro 10 sn, 1 zamanlayıcı; Soru kronometre 10 sn, 1 zamanlayıcı"
+    },
+    {
+      "kod": "D3",
+      "ad": "Okuma yazı rengi: test sorusu rengi ya da koyu, kontrast >= 7:1, açık+koyu tema",
+      "durum": "PASS",
+      "sureSn": 12.9,
+      "kanit": "reports/gates-dz.ham/D3.txt",
+      "neden": "tüm metinler test sorusu rengi ya da daha koyu, kontrast ≥ 7:1 (acik/kelime: 1 metin, en düşük kontrast 21; acik/cerceve: 4 metin, en düşük kontrast 21; acik/paragraf: 226 metin, en düşük kontrast 15.63; koyu/kelime: 1 metin, en düşük kontrast 21; koyu/cerceve: 4 metin, en düşük kontrast 21; koyu/paragraf: 226 metin, en düşük kontrast 15.63)"
+    },
+    {
+      "kod": "D4a",
+      "ad": "hizOner saf: öneri şimdiki hıza bağlı değil (anlamadım@300 → 275)",
+      "durum": "PASS",
+      "sureSn": 0.1,
+      "kanit": "reports/gates-dz.ham/D4a.txt",
+      "neden": "4 test geçti"
+    },
+    {
+      "kod": "D4b",
+      "ad": "Öneri etiketi hız −/+ oynarken sabit",
+      "durum": "PASS",
+      "sureSn": 4.6,
+      "kanit": "reports/gates-dz.ham/D4b.txt",
+      "neden": "Öneri hep 275 (13 adım)"
+    },
+    {
+      "kod": "D5",
+      "ad": "Alttaki bar yok: alt 120 px içinde sabit eleman yok, footer.alt içerikte",
+      "durum": "PASS",
+      "sureSn": 12.3,
+      "kanit": "reports/gates-dz.ham/D5.txt",
+      "neden": "390/360 px, 4 ekran: alt 120 px içinde sabit eleman yok, footer.alt kaldırılmış"
+    },
+    {
+      "kod": "K2",
+      "ad": "kapı dosyaları + hedefler-dz.json, uygulama kodu değişmeden önce commit'li",
+      "durum": "PASS",
+      "sureSn": 0.2,
+      "kanit": "reports/gates-dz.ham/K2.txt",
+      "neden": "kapı/hedef son commit'i 585a8d0 ilk kod commit'inden 1d9ea85 önce, temiz"
+    },
+    {
+      "kod": "R1",
+      "ad": "tam gates.mjs FAIL kümesi taban_fail'in alt kümesi (YAVAŞ)",
+      "durum": "PASS",
+      "sureSn": 577,
+      "kanit": "reports/gates-dz.ham/R1.txt",
+      "neden": "FAIL kümesi {H9, Q11, K5, NB4, NB5, NB6, E0, NB11, SD10, SD11} taban_fail'in alt kümesi (98 kapı)"
+    }
+  ]
+}

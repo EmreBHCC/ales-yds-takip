@@ -23,4 +23,4 @@ ok   konsol hatası/istisna yok
 19/19 geçti
 SONUÇ: PASS
 
-[çıkış 0, 10.5 sn]
+[çıkış 0, 10.4 sn]

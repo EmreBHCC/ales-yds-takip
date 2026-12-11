@@ -3,47 +3,47 @@ TAP version 13
 # Subtest: N6: yeni akışların metinlerinde ceza/suçlama dili yok
 ok 1 - N6: yeni akışların metinlerinde ceza/suçlama dili yok
   ---
-  duration_ms: 1.8515
+  duration_ms: 2.5581
   ...
 # Subtest: N6: yeni akışlarda bildirim/konfeti/ses/titreşim/Notification/alert/prompt/confirm/throw çağrısı yok
 ok 2 - N6: yeni akışlarda bildirim/konfeti/ses/titreşim/Notification/alert/prompt/confirm/throw çağrısı yok
   ---
-  duration_ms: 1.1963
+  duration_ms: 1.7165
   ...
 # Subtest: N6: Logic.denemeOnerisi saf: donmuş girdiyle istisna atmaz, aynı girdiye aynı çıktıyı verir
 ok 3 - N6: Logic.denemeOnerisi saf: donmuş girdiyle istisna atmaz, aynı girdiye aynı çıktıyı verir
   ---
-  duration_ms: 3.0719
+  duration_ms: 4.2754
   ...
 # Subtest: N6: yeni saf işlevler (denemeSonuc, hataOzet, testtenDeneme, denemeyeEkle, hashCoz) donmuş girdiyle istisna atmaz
 ok 4 - N6: yeni saf işlevler (denemeSonuc, hataOzet, testtenDeneme, denemeyeEkle, hashCoz) donmuş girdiyle istisna atmaz
   ---
-  duration_ms: 0.9008
+  duration_ms: 1.4643
   ...
 # Subtest: N6: denemeOnerisi zamanı kendisi okumaz (Date.now / new Date yok): bugünü çağıran verir
 ok 5 - N6: denemeOnerisi zamanı kendisi okumaz (Date.now / new Date yok): bugünü çağıran verir
   ---
-  duration_ms: 0.8495
+  duration_ms: 1.1064
   ...
 # Subtest: N6: Deneme "sıradaki adım" kartı: Test çöz ve Sonucu gir her durumda; öneriye bağlı değil
 ok 6 - N6: Deneme "sıradaki adım" kartı: Test çöz ve Sonucu gir her durumda; öneriye bağlı değil
   ---
-  duration_ms: 0.2572
+  duration_ms: 0.4308
   ...
 # Subtest: N6: Hata defteri "Şimdi" kartı: açık hata yoksa "Açık hata yok" + Soru çöz çıkışı; süzgeç ×; konu çözümü
 ok 7 - N6: Hata defteri "Şimdi" kartı: açık hata yoksa "Açık hata yok" + Soru çöz çıkışı; süzgeç ×; konu çözümü
   ---
-  duration_ms: 0.194
+  duration_ms: 0.2625
   ...
 # Subtest: N6: Soru çöz karar ekranı: üç seçim kartı, katlı bakım bölümleri, "Bu konuda soru yok" kaçış metni
 ok 8 - N6: Soru çöz karar ekranı: üç seçim kartı, katlı bakım bölümleri, "Bu konuda soru yok" kaçış metni
   ---
-  duration_ms: 0.5903
+  duration_ms: 0.4323
   ...
 # Subtest: N6: testten bağlar: Deneme olarak kaydet / Denemelerde gör / Hata defterinde gör; tekrar çöz; Konular rozeti
 ok 9 - N6: testten bağlar: Deneme olarak kaydet / Denemelerde gör / Hata defterinde gör; tekrar çöz; Konular rozeti
   ---
-  duration_ms: 0.6287
+  duration_ms: 0.5766
   ...
 1..9
 # tests 9
@@ -53,6 +53,6 @@ ok 9 - N6: testten bağlar: Deneme olarak kaydet / Denemelerde gör / Hata defte
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 88.882
+# duration_ms 113.4479
 
-[çıkış 0, 0.1 sn]
+[çıkış 0, 0.2 sn]

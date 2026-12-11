@@ -3,147 +3,147 @@ TAP version 13
 # Subtest: YDS puan ve harf: 64 doğru = 80 = B
 ok 1 - YDS puan ve harf: 64 doğru = 80 = B
   ---
-  duration_ms: 0.7889
+  duration_ms: 0.7739
   ...
 # Subtest: ALES net: 4 yanlış 1 doğruyu götürür
 ok 2 - ALES net: 4 yanlış 1 doğruyu götürür
   ---
-  duration_ms: 0.1119
+  duration_ms: 0.1621
   ...
 # Subtest: tarih yardımcıları
 ok 3 - tarih yardımcıları
   ---
-  duration_ms: 0.9533
+  duration_ms: 1.2616
   ...
 # Subtest: haftalık dakika ve seri
 ok 4 - haftalık dakika ve seri
   ---
-  duration_ms: 0.9957
+  duration_ms: 1.4376
   ...
 # Subtest: Leitner kartı
 ok 5 - Leitner kartı
   ---
-  duration_ms: 0.2629
+  duration_ms: 0.4194
   ...
 # Subtest: kelime ayıklama
 ok 6 - kelime ayıklama
   ---
-  duration_ms: 0.8866
+  duration_ms: 1.0856
   ...
 # Subtest: deneme doğrulama
 ok 7 - deneme doğrulama
   ---
-  duration_ms: 0.2302
+  duration_ms: 0.3443
   ...
 # Subtest: içe aktarma denetimi
 ok 8 - içe aktarma denetimi
   ---
-  duration_ms: 0.2483
+  duration_ms: 0.3778
   ...
 # Subtest: boş kayıt: 0 XP, seviye 1, tüm rozetler kilitli
 ok 9 - boş kayıt: 0 XP, seviye 1, tüm rozetler kilitli
   ---
-  duration_ms: 1.3042
+  duration_ms: 2.0167
   ...
 # Subtest: XP kuralı: dakika, deneme, çözülen hata, kart kutusu, konu
 ok 10 - XP kuralı: dakika, deneme, çözülen hata, kart kutusu, konu
   ---
-  duration_ms: 0.2108
+  duration_ms: 0.2692
   ...
 # Subtest: seviye eşikleri 50·(n−1)²: 49 XP sv1, 50 XP sv2, 200 XP sv3
 ok 11 - seviye eşikleri 50·(n−1)²: 49 XP sv1, 50 XP sv2, 200 XP sv3
   ---
-  duration_ms: 0.6439
+  duration_ms: 0.909
   ...
 # Subtest: seviye içi ilerleme yüzdesi 0–100 aralığında, eşikte sıfırlanır
 ok 12 - seviye içi ilerleme yüzdesi 0–100 aralığında, eşikte sıfırlanır
   ---
-  duration_ms: 0.1593
+  duration_ms: 0.214
   ...
 # Subtest: negatif ya da bozuk dakika/kutu XP düşürmez
 ok 13 - negatif ya da bozuk dakika/kutu XP düşürmez
   ---
-  duration_ms: 0.1869
+  duration_ms: 0.1911
   ...
 # Subtest: en uzun seri: aradaki boşlukta sıfırlanır, geçmişteki en iyi korunur
 ok 14 - en uzun seri: aradaki boşlukta sıfırlanır, geçmişteki en iyi korunur
   ---
-  duration_ms: 0.1815
+  duration_ms: 0.1922
   ...
 # Subtest: rozetler: koşulda açılır, açılan rozet seri bozulunca kapanmaz
 ok 15 - rozetler: koşulda açılır, açılan rozet seri bozulunca kapanmaz
   ---
-  duration_ms: 0.9741
+  duration_ms: 1.0181
   ...
 # Subtest: konu rozeti: toplam konu sayısı verilmezse açılmaz
 ok 16 - konu rozeti: toplam konu sayısı verilmezse açılmaz
   ---
-  duration_ms: 0.1901
+  duration_ms: 0.2796
   ...
 # Subtest: ünvan ve fidan aşaması seviyeyle yükselir
 ok 17 - ünvan ve fidan aşaması seviyeyle yükselir
   ---
-  duration_ms: 0.3117
+  duration_ms: 0.4984
   ...
 # Subtest: takvim: 7 sınav, başvuru pencereleri sınavdan önce
 ok 18 - takvim: 7 sınav, başvuru pencereleri sınavdan önce
   ---
-  duration_ms: 0.8439
+  duration_ms: 1.2988
   ...
 # Subtest: takvimiBirlestir: eski kaydı korur, eksik sınavı ekler, kullanıcı tarihine dokunmaz
 ok 19 - takvimiBirlestir: eski kaydı korur, eksik sınavı ekler, kullanıcı tarihine dokunmaz
   ---
-  duration_ms: 0.7378
+  duration_ms: 0.9721
   ...
 # Subtest: başvuru durumu: yakın, açık, geçmiş
 ok 20 - başvuru durumu: yakın, açık, geçmiş
   ---
-  duration_ms: 0.3756
+  duration_ms: 0.3865
   ...
 # Subtest: ALES tahmini: sonuç yoksa null, uydurma yok
 ok 21 - ALES tahmini: sonuç yoksa null, uydurma yok
   ---
-  duration_ms: 0.7125
+  duration_ms: 0.8009
   ...
 # Subtest: ALES tahmini: tek sonuç -> geniş aralık, aynı netde sonucun kendisi
 ok 22 - ALES tahmini: tek sonuç -> geniş aralık, aynı netde sonucun kendisi
   ---
-  duration_ms: 0.189
+  duration_ms: 0.2506
   ...
 # Subtest: ALES tahmini: birkaç sonuçtan eğim öğrenir, aralık daralır
 ok 23 - ALES tahmini: birkaç sonuçtan eğim öğrenir, aralık daralır
   ---
-  duration_ms: 0.1518
+  duration_ms: 0.1744
   ...
 # Subtest: günlük plan: boş durumda çalışma payı + ilk deneme, kart yok
 ok 24 - günlük plan: boş durumda çalışma payı + ilk deneme, kart yok
   ---
-  duration_ms: 1.1452
+  duration_ms: 1.4063
   ...
 # Subtest: günlük plan: bekleyen kart ve açık hata maddeleri, bitince işaretlenir
 ok 25 - günlük plan: bekleyen kart ve açık hata maddeleri, bitince işaretlenir
   ---
-  duration_ms: 0.4577
+  duration_ms: 0.4365
   ...
 # Subtest: günlük plan: yaklaşan sınav alanı önde, aşırı yüklenmişse diğerine geçer
 ok 26 - günlük plan: yaklaşan sınav alanı önde, aşırı yüklenmişse diğerine geçer
   ---
-  duration_ms: 0.4509
+  duration_ms: 0.4454
   ...
 # Subtest: haftalık özet ve ara mesajı
 ok 27 - haftalık özet ve ara mesajı
   ---
-  duration_ms: 0.5811
+  duration_ms: 0.5578
   ...
 # Subtest: hedef yolu: kalan hafta ve haftalık gereken artış
 ok 28 - hedef yolu: kalan hafta ve haftalık gereken artış
   ---
-  duration_ms: 0.3211
+  duration_ms: 0.2946
   ...
 # Subtest: birleştirme: iki cihaz birleşir, silinen geri gelmez, yeni kazanır
 ok 29 - birleştirme: iki cihaz birleşir, silinen geri gelmez, yeni kazanır
   ---
-  duration_ms: 0.4952
+  duration_ms: 0.4937
   ...
 1..29
 # tests 29
@@ -153,7 +153,7 @@ ok 29 - birleştirme: iki cihaz birleşir, silinen geri gelmez, yeni kazanır
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 97.4401
+# duration_ms 116.8748
 
 [çıkış 0, 0.2 sn]
 

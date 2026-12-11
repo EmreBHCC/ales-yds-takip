@@ -1,0 +1,100 @@
+A1 PASS (0.2 sn): 13 test geçti
+A2 PASS (0.2 sn): 13 test geçti
+A3 PASS (0.2 sn): 17 test geçti
+A4 PASS (0.1 sn): 8 test geçti
+A5 PASS (0.4 sn): 5 test geçti
+A6 PASS (11.1 sn): 29 birim test + 40/40 Chrome kontrolü
+A7 PASS (0.1 sn): 5 test geçti
+A8 PASS (0.3 sn): 5 test geçti
+B1 PASS (2.6 sn): 34 kontrol ok
+B2 PASS (27.1 sn): 135 kontrol ok
+B3 PASS (5.2 sn): 25 kontrol ok
+B4 PASS (4.1 sn): 17 kontrol ok
+P1 PASS (0.2 sn): 12 test geçti
+P2 PASS (0.1 sn): 13 test geçti
+P3 PASS (0.2 sn): 14 test geçti
+P4 PASS (4 sn): 50 kontrol ok
+H1 PASS (0.2 sn): 9 test geçti
+H2 PASS (0.2 sn): 5 test geçti
+H3 PASS (0.1 sn): 9 test geçti
+H4 PASS (0.1 sn): 10 test geçti
+H5 PASS (0.2 sn): 11 test geçti
+H6 PASS (0.1 sn): 9 test geçti
+H7 PASS (0.1 sn): 11 test geçti
+H8 PASS (0.7 sn): 17 test geçti
+H9 FAIL (0.8 sn): çıkış kodu 1, 2 başarısız test
+HB1 PASS (2.6 sn): 24 kontrol ok
+HB2 PASS (3.6 sn): 12 kontrol ok
+HB3 PASS (10.8 sn): 55 kontrol ok
+HB4 PASS (5.2 sn): 16 kontrol ok
+Q1 PASS (0.2 sn): 29 test geçti
+Q2 PASS (0.2 sn): 9 test geçti
+Q3 PASS (0.2 sn): 13 test geçti
+Q4 PASS (0.2 sn): 15 test geçti
+Q5 PASS (0.2 sn): 7 test geçti
+Q6 PASS (0.2 sn): 11 test geçti
+Q7 PASS (0.2 sn): 11 test geçti
+Q8 PASS (0.4 sn): 12 test geçti
+Q9 PASS (0.7 sn): 8 test geçti
+Q10 PASS (0.2 sn): 12 test geçti
+Q12 PASS (0.2 sn): 8 test geçti
+Q11 FAIL (11 sn): PASS olmayan eski kapı: H9 FAIL
+QB1 PASS (5.8 sn): 39 kontrol ok
+QB2 PASS (33.4 sn): 22 kontrol ok
+QB3 PASS (4.8 sn): 36 kontrol ok
+QB4 PASS (3 sn): 39 kontrol ok
+QB5 PASS (21.7 sn): 27 kontrol ok
+QB6 PASS (13.9 sn): 23 kontrol ok
+QB7 PASS (10.2 sn): 22 kontrol ok
+K1 PASS (0.1 sn): 8 test geçti
+K2 PASS (0.2 sn): 13 test geçti
+K3 PASS (0.5 sn): 17 test geçti
+K4 PASS (0.5 sn): 11 test geçti
+K5 FAIL (0.2 sn): çıkış kodu 1, 1 başarısız test
+KB1 PASS (16 sn): 37 kontrol ok
+KB2 PASS (10.4 sn): 135 kontrol ok
+KB3 PASS (5.3 sn): 32 kontrol ok
+KB4 PASS (5.1 sn): 13 kontrol ok
+KB5 PASS (0.1 sn): sw.js sürümü güncel + B3, HB4, QB6 PASS
+K0 PASS (11.3 sn): 46 eski kapı PASS (H9, Q11 bilinen FAIL hariç) + 29 birim test + ui-smoke 40/40 + hedef dondurma (hedefler-ab.json (5f3215c) ilk kanıttan (27632fd) önce, temiz)
+N1 PASS (0.1 sn): 7 test geçti
+N2 PASS (0.2 sn): 5 test geçti
+N3 PASS (0.1 sn): 7 test geçti
+N4 PASS (0.2 sn): 9 test geçti
+N5 PASS (0.2 sn): 10 test geçti
+N6 PASS (0.2 sn): 9 test geçti
+NB1 PASS (10.5 sn): 19 kontrol ok
+NB2 PASS (16.7 sn): 33 kontrol ok
+NB3 PASS (14.8 sn): 33 kontrol ok
+NB4 FAIL (23.3 sn): çıkış kodu 1, 4 FAIL satırı
+NB5 FAIL (23.5 sn): çıkış kodu 1, 5 FAIL satırı
+NB6 FAIL (6.6 sn): çıkış kodu 1, 1 FAIL satırı
+NB7 PASS (12.4 sn): 25 kontrol ok
+NB8 PASS (0.1 sn): netlik: sw.js sürümü güncel + B3, HB4, QB6 PASS
+E0 FAIL (11.1 sn): PASS olmayan eski kapı (1): K5 FAIL
+N7 PASS (0.2 sn): 7 test geçti
+NB9 PASS (15.8 sn): 12 kontrol ok
+NB10 PASS (11.8 sn): 27 kontrol ok
+NB11 FAIL (2.8 sn): çıkış kodu 1, 2 FAIL satırı
+NB12 PASS (12.4 sn): 13 kontrol ok
+N8 PASS (0.2 sn): 14 test geçti
+NB13 PASS (16.3 sn): 26 kontrol ok
+SD1 PASS (2.3 sn): 11 kontrol ok
+SD2 PASS (9 sn): 7 kontrol ok
+SD3 PASS (3.6 sn): 3 kontrol ok
+SD4 PASS (2.4 sn): 7 kontrol ok
+SD5 PASS (27.9 sn): 41 kontrol ok
+SD6 PASS (17.8 sn): 34 kontrol ok
+SD7 PASS (3.5 sn): 7 kontrol ok
+SD8 PASS (8.9 sn): 13 kontrol ok
+SD9 PASS (17.8 sn): 14 kontrol ok
+SD10 FAIL (7.7 sn): çıkış kodu 1, 1 FAIL satırı
+SD11 FAIL (6.9 sn): çıkış kodu 1, 1 FAIL satırı
+SD12 PASS (9 sn): 19 kontrol ok
+SD13 PASS (11.8 sn): 14 kontrol ok
+SD14 PASS (9.3 sn): 15 kontrol ok
+SD15 PASS (14.1 sn): 11 kontrol ok
+SD16 PASS (11.5 sn): 14 kontrol ok
+H10 PASS (türetilmiş): 16 eski kapının hepsi PASS
+
+Özet: 88 PASS, 10 FAIL, 0 KESİLDİ → reports/gates.md, reports/gates.json

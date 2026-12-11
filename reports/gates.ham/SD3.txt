@@ -7,4 +7,4 @@ ok   konsol hatası/istisna yok
 3/3 geçti
 SONUÇ: PASS
 
-[çıkış 0, 3.5 sn]
+[çıkış 0, 3.7 sn]

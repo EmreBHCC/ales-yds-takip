@@ -6,11 +6,11 @@ not  ilk N*/E0 kanıt commit: aa390802c7
 ok   hedefler-e.json dondurma denetimi: hedefler-e.json (aee772a) ürün kodundan ve kanıttan önce, temiz
 ok   Soru çöz boş banka: belge yüksekliği 844 px <= 1700 px
 ok   Soru çöz dolu banka: belge yüksekliği 844 px <= 2000 px
-ok   Deneme (6 deneme): belge yüksekliği 1482 px <= 2200 px
-FAIL Hata defteri (9 kayıt): belge yüksekliği 2279 px <= 2200 px {"yuk":2279,"tavan":2200,"taban":{"SORU_BOS_PX":3763,"SORU_DOLU_PX":4331,"DENEME_PX":1899,"HATA_PX":2563}}
+ok   Deneme (6 deneme): belge yüksekliği 1409 px <= 2200 px
+FAIL Hata defteri (9 kayıt): belge yüksekliği 2206 px <= 2200 px {"yuk":2206,"tavan":2200,"taban":{"SORU_BOS_PX":3763,"SORU_DOLU_PX":4331,"DENEME_PX":1899,"HATA_PX":2563}}
 ok   konsol hatası/istisna yok
 
 5/6 geçti
 SONUÇ: FAIL
 
-[çıkış 1, 6.3 sn]
+[çıkış 1, 6.5 sn]

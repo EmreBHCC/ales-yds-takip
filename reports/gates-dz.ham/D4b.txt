@@ -1,0 +1,4 @@
+$ node.exe test/gate-dz-d4-oner-ui.mjs
+DZ-SONUC DZ-D4b PASS: Öneri hep 275 (13 adım)
+
+[çıkış 0, 4.6 sn]

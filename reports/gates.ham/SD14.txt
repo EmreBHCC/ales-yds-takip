@@ -2,7 +2,7 @@ $ node.exe test/gate-sd14-cift-dokunus.mjs
 # SD14 Çift dokunuş: tek kayıt, kronometre kaydı korunur
 ok   (a) başlat sonrası kronometre kaydı var
 ok   (a) "Soruyu başlat" düğmesi DOM'da (gizli olsa da) bulundu ve tetiklendi
-ok   (a) süren kronometrede başlat tekrar tetiklenince başlangıç zamanı DEĞİŞMEZ (önce {"t":1796720401571,"sinav":"yds","konu":""}, sonra {"t":1796720401571,"sinav":"yds","konu":""})
+ok   (a) süren kronometrede başlat tekrar tetiklenince başlangıç zamanı DEĞİŞMEZ (önce {"t":1796720401396,"sinav":"yds","konu":""}, sonra {"t":1796720401396,"sinav":"yds","konu":""})
 ok   (b) "Çözüldü, sonraki" işaretlendi
 ok   (b) ~100 ms arayla iki dokunuş TAM BİR kayıt ekler (kayıt 0 → 1, beklenen +1)
 ok   (b) kronometre hâlâ sürüyor (yeni soru başladı)
@@ -19,4 +19,4 @@ ok   konsol hatası/istisna yok
 15/15 geçti
 SONUÇ: PASS
 
-[çıkış 0, 9.6 sn]
+[çıkış 0, 9.4 sn]

@@ -1,0 +1,4 @@
+$ node.exe test/gate-dz-d3-renk.mjs
+DZ-SONUC DZ-D3 PASS: tüm metinler test sorusu rengi ya da daha koyu, kontrast ≥ 7:1 (acik/kelime: 1 metin, en düşük kontrast 21; acik/cerceve: 4 metin, en düşük kontrast 21; acik/paragraf: 226 metin, en düşük kontrast 15.63; koyu/kelime: 1 metin, en düşük kontrast 21; koyu/cerceve: 4 metin, en düşük kontrast 21; koyu/paragraf: 226 metin, en düşük kontrast 15.63)
+
+[çıkış 0, 12.9 sn]

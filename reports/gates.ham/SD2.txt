@@ -11,4 +11,4 @@ ok   konsol hatası/istisna yok
 7/7 geçti
 SONUÇ: PASS
 
-[çıkış 0, 8.6 sn]
+[çıkış 0, 8.8 sn]

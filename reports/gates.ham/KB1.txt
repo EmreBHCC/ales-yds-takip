@@ -41,4 +41,4 @@ ok   konsol hatası/istisna yok
 37/37 geçti
 SONUÇ: PASS
 
-[çıkış 0, 15.9 sn]
+[çıkış 0, 16.2 sn]

@@ -3,72 +3,72 @@ TAP version 13
 # Subtest: P3: Logic.cumleBosalt ve kartKipi var
 ok 1 - P3: Logic.cumleBosalt ve kartKipi var
   ---
-  duration_ms: 0.7458
+  duration_ms: 0.7508
   ...
 # Subtest: P3: cumleBosalt: temel durum
 ok 2 - P3: cumleBosalt: temel durum
   ---
-  duration_ms: 1.7226
+  duration_ms: 1.7338
   ...
 # Subtest: P3: cumleBosalt: ek toleransı (enhanced, enhances → sözcüğün tamamı boşalır)
 ok 3 - P3: cumleBosalt: ek toleransı (enhanced, enhances → sözcüğün tamamı boşalır)
   ---
-  duration_ms: 0.6748
+  duration_ms: 0.6728
   ...
 # Subtest: P3: cumleBosalt: büyük/küçük harf toleransı (her iki yönde)
 ok 4 - P3: cumleBosalt: büyük/küçük harf toleransı (her iki yönde)
   ---
-  duration_ms: 1.2968
+  duration_ms: 1.3147
   ...
 # Subtest: P3: cumleBosalt: noktalama korunur
 ok 5 - P3: cumleBosalt: noktalama korunur
   ---
-  duration_ms: 0.1817
+  duration_ms: 0.192
   ...
 # Subtest: P3: cumleBosalt: sonuçta kelime kalmaz, geri kalan metin aynıdır
 ok 6 - P3: cumleBosalt: sonuçta kelime kalmaz, geri kalan metin aynıdır
   ---
-  duration_ms: 0.1769
+  duration_ms: 0.1799
   ...
 # Subtest: P3: cumleBosalt: bulunamazsa null; eksik/boş girdide null ve istisna yok
 ok 7 - P3: cumleBosalt: bulunamazsa null; eksik/boş girdide null ve istisna yok
   ---
-  duration_ms: 0.2899
+  duration_ms: 0.279
   ...
 # Subtest: P3: cumle: soru boşaltılmış cümle, 4 benzersiz en şıkkı, doğru index doğru en
 ok 8 - P3: cumle: soru boşaltılmış cümle, 4 benzersiz en şıkkı, doğru index doğru en
   ---
-  duration_ms: 4.658
+  duration_ms: 4.6665
   ...
 # Subtest: P3: cumle: yanlış şıklar ornek'i olan kartlardan gelir (ornek'siz kart şık olmaz)
 ok 9 - P3: cumle: yanlış şıklar ornek'i olan kartlardan gelir (ornek'siz kart şık olmaz)
   ---
-  duration_ms: 0.847
+  duration_ms: 0.8409
   ...
 # Subtest: P3: cumle: şart sağlanmazsa null (hedef kartın ornek'i yok; <4 uygun kart; ornek kelimeyi içermiyor)
 ok 10 - P3: cumle: şart sağlanmazsa null (hedef kartın ornek'i yok; <4 uygun kart; ornek kelimeyi içermiyor)
   ---
-  duration_ms: 0.4566
+  duration_ms: 0.4634
   ...
 # Subtest: P3: cumle: ek almış örnek cümleli kart da uygun sayılır (enhanced)
 ok 11 - P3: cumle: ek almış örnek cümleli kart da uygun sayılır (enhanced)
   ---
-  duration_ms: 0.178
+  duration_ms: 0.1764
   ...
 # Subtest: P3: cumle: rnd belirleyici (aynı rnd aynı sonuç); uç rnd değerleri istisnasız
 ok 12 - P3: cumle: rnd belirleyici (aynı rnd aynı sonuç); uç rnd değerleri istisnasız
   ---
-  duration_ms: 2.2272
+  duration_ms: 2.208
   ...
 # Subtest: P3: cumle: aynı en'e sahip kartlarla şıklar tekrar etmez (ya benzersiz 4 ya null)
 ok 13 - P3: cumle: aynı en'e sahip kartlarla şıklar tekrar etmez (ya benzersiz 4 ya null)
   ---
-  duration_ms: 0.5691
+  duration_ms: 0.5758
   ...
 # Subtest: P3: cumle: klasik/anlam istenince cumle üretilmez; cumle istenince anlam alanı karışmaz
 ok 14 - P3: cumle: klasik/anlam istenince cumle üretilmez; cumle istenince anlam alanı karışmaz
   ---
-  duration_ms: 0.1088
+  duration_ms: 0.1028
   ...
 1..14
 # tests 14
@@ -78,6 +78,6 @@ ok 14 - P3: cumle: klasik/anlam istenince cumle üretilmez; cumle istenince anla
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 85.7732
+# duration_ms 88.0648
 
 [çıkış 0, 0.1 sn]

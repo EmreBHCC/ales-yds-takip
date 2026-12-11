@@ -1,0 +1,4 @@
+$ node.exe test/gate-dz-d5-alt-bar.mjs
+DZ-SONUC DZ-D5 PASS: 390/360 px, 4 ekran: alt 120 px içinde sabit eleman yok, footer.alt kaldırılmış
+
+[çıkış 0, 12.3 sn]

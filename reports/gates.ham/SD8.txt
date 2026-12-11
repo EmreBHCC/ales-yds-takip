@@ -1,20 +1,20 @@
 $ node.exe test/gate-sd8-goruntu.mjs
 # SD8 Görüntü kanıtı (reports/sd-*.png)
 ok   açılış (boş banka): #soru-karar görünür, bölüm ekranı değil
-ok   reports/sd-acilis-bos.png yazıldı ve boş değil (52530 bayt)
+ok   reports/sd-acilis-bos.png yazıldı ve boş değil (47148 bayt)
 ok   açılış (dolu banka): #soru-karar görünür, bölüm ekranı değil
-ok   reports/sd-acilis-dolu.png yazıldı ve boş değil (60728 bayt)
+ok   reports/sd-acilis-dolu.png yazıldı ve boş değil (52014 bayt)
 ok   bölüm "test": gerçek bölüm ekranı (#sd-geri görünür, #sd-test görünür, #soru-karar yok)
-ok   reports/sd-bolum-test.png yazıldı ve boş değil (53441 bayt)
+ok   reports/sd-bolum-test.png yazıldı ve boş değil (49288 bayt)
 ok   bölüm "ekle": gerçek bölüm ekranı (#sd-geri görünür, #sd-ekle + #sd-paket görünür, #soru-karar yok)
-ok   reports/sd-bolum-ekle.png yazıldı ve boş değil (85112 bayt)
+ok   reports/sd-bolum-ekle.png yazıldı ve boş değil (80573 bayt)
 ok   bölüm "kagit": gerçek bölüm ekranı (#sd-geri görünür, #sd-kagit görünür, #soru-karar yok)
-ok   reports/sd-bolum-kagit.png yazıldı ve boş değil (70940 bayt)
+ok   reports/sd-bolum-kagit.png yazıldı ve boş değil (66123 bayt)
 ok   bölüm "gecmis": gerçek bölüm ekranı (#sd-geri görünür, #sd-ozet + #sd-gecmis görünür, #soru-karar yok)
-ok   reports/sd-bolum-gecmis.png yazıldı ve boş değil (51817 bayt)
+ok   reports/sd-bolum-gecmis.png yazıldı ve boş değil (46284 bayt)
 ok   konsol hatası/istisna yok
 
 13/13 geçti
 SONUÇ: PASS
 
-[çıkış 0, 9.3 sn]
+[çıkış 0, 9.1 sn]

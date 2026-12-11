@@ -3,27 +3,27 @@ TAP version 13
 # Subtest: N2: konu×alan satırları, açık/toplam sayıları, sıra (açık azalan, eşitte konu adı)
 ok 1 - N2: konu×alan satırları, açık/toplam sayıları, sıra (açık azalan, eşitte konu adı)
   ---
-  duration_ms: 13.3456
+  duration_ms: 13.2564
   ...
 # Subtest: N2: aynı konu ALES ve YDS ayrı satır; konu eşleşmesi kırpılmış ve büyük/küçük harf duyarsız
 ok 2 - N2: aynı konu ALES ve YDS ayrı satır; konu eşleşmesi kırpılmış ve büyük/küçük harf duyarsız
   ---
-  duration_ms: 0.2523
+  duration_ms: 0.2543
   ...
 # Subtest: N2: son = satırdaki en yeni tarih; nedenler dağılımı kayıtlarla tutarlı
 ok 3 - N2: son = satırdaki en yeni tarih; nedenler dağılımı kayıtlarla tutarlı
   ---
-  duration_ms: 0.3441
+  duration_ms: 0.3333
   ...
 # Subtest: N2: bozuk/eksik kayıt atlanır, istisna atmaz; ozet.length <= hata sayısı; toplamlar korunur
 ok 4 - N2: bozuk/eksik kayıt atlanır, istisna atmaz; ozet.length <= hata sayısı; toplamlar korunur
   ---
-  duration_ms: 0.5132
+  duration_ms: 0.5262
   ...
 # Subtest: N2: girdiyi değiştirmez ve rastgele veride toplamlar tutarlı
 ok 5 - N2: girdiyi değiştirmez ve rastgele veride toplamlar tutarlı
   ---
-  duration_ms: 1.0908
+  duration_ms: 1.0974
   ...
 1..5
 # tests 5
@@ -33,6 +33,6 @@ ok 5 - N2: girdiyi değiştirmez ve rastgele veride toplamlar tutarlı
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 85.8424
+# duration_ms 91.0914
 
-[çıkış 0, 0.1 sn]
+[çıkış 0, 0.2 sn]
