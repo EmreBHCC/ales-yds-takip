@@ -50,3 +50,14 @@
 #ok-alan button { color: #000; background: #f2f5fa; border-color: #2a5ba8; box-shadow: 0 3px 0 #9db6d8; }
 #ok-alan button.ana { background: #2a5ba8; color: #fff; border-color: #1b4685; box-shadow: 0 3px 0 #1b4685; }
 #ok-alan input[type="checkbox"] { accent-color: #2a5ba8; }
+
+/* Yerleşim: beyaz kâğıt üstte, altında dil | kip | hız tek şeritte. Telefonda her blok kendi içinde dikey dizilir, şerit satırı bölünmez. */
+.ok-baslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+.ok-serit { display: flex; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: .4rem; padding: .5rem; }
+.ok-serit .ok-grup, .ok-hizblok { flex-direction: column; min-width: 0; }
+.ok-serit .ok-sec { border-radius: 0; padding: .25rem .4rem; font-size: .9rem; }
+.ok-serit .ok-sec:first-child { border-radius: 6px 6px 0 0; }
+.ok-serit .ok-sec:last-child { border-radius: 0 0 6px 6px; }
+.ok-hizblok { display: inline-flex; gap: .25rem; }
+.ok-hizblok input { width: 4.5rem; max-width: 100%; text-align: center; padding: .25rem; }
+.ok-hizblok button { padding: .25rem; }

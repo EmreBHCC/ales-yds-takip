@@ -61,7 +61,7 @@
     var dil = oku(DIL_ANAHTAR, 'en'); if (O.DILLER.indexOf(dil) < 0) dil = 'en';
     var mod = oku(MOD_ANAHTAR, 'kelime'); if (O.MODLAR.indexOf(mod) < 0) mod = 'kelime';
     var kok = h('div', { id: 'okuma' });
-    kok.appendChild(h('h2', {}, 'Hızlı okuma'));
+    kok.appendChild(h('h2', { 'class': 'ok-baslik' }, 'Hızlı okuma'));
 
     function sec(anahtar, deger) { yaz(anahtar, deger); sonSonuc = ''; ctx.yenile(); }
     var dilSecici = h('div', { 'class': 'ok-grup', role: 'group', 'aria-label': 'Okuma dili' }, O.DILLER.map(function (d) {
@@ -85,22 +85,23 @@
     hizGirdi.addEventListener('change', function () {
       var n = +hizGirdi.value; hizYaz(Math.round(n / O.HIZ.adim) * O.HIZ.adim >= O.HIZ.min ? Math.round(n / O.HIZ.adim) * O.HIZ.adim : n);
     });
-    var hizSatir = h('div', { 'class': 'ok-hiz' },
-      h('button', { id: 'ok-hiz-az', type: 'button', 'aria-label': 'Yavaşlat', onclick: function () { hizYaz(Math.max(O.HIZ.min, hiz - O.HIZ.adim)); } }, '−'),
-      hizGirdi,
+    var hizBlok = h('div', { 'class': 'ok-hizblok', role: 'group', 'aria-label': 'Okuma hızı' },
       h('button', { id: 'ok-hiz-cok', type: 'button', 'aria-label': 'Hızlandır', onclick: function () { hizYaz(Math.min(O.HIZ.max, hiz + O.HIZ.adim)); } }, '+'),
+      hizGirdi,
+      h('button', { id: 'ok-hiz-az', type: 'button', 'aria-label': 'Yavaşlat', onclick: function () { hizYaz(Math.max(O.HIZ.min, hiz - O.HIZ.adim)); } }, '−'));
+    var hizSatir = h('div', { 'class': 'ok-hiz' },
       h('span', { 'class': 'soluk' }, 'kelime/dk'),
       oner !== hiz ? h('button', { id: 'ok-oner', type: 'button', 'class': 'kucuk', onclick: function () { hizYaz(oner); } }, 'Öneri: ' + oner) : null);
     var ozetSatir = h('p', { id: 'ok-ozet', 'class': 'soluk', style: 'margin:.5rem 0 0' },
       oz.oturum ? DIL_AD[dil] + ': ' + oz.oturum + ' oturum · son 5 ort. ' + oz.sonOrtalama + ' · anlayarak en iyi ' + (oz.enIyi || '—') : DIL_AD[dil] + ': henüz oturum yok.');
 
-    kok.appendChild(h('div', { 'class': 'kart' }, dilSecici, h('div', { style: 'height:.5rem' }), modSecici,
-      h('p', { 'class': 'soluk', style: 'margin:.5rem 0 0' }, MOD_ACIKLAMA[mod]), listeKutu, hizSatir, ozetSatir));
-
     var havuz = O.havuz(durum, dil);
+    /* Sıra: 1) beyaz okuma alanı, 2) dil | kip | hız tek şeritte, 3) kalanlar. */
     var alan = h('div', { id: 'ok-alan', 'class': 'kart ok-alan' });
     kok.appendChild(alan);
-    if (sonSonuc) kok.insertBefore(h('div', { id: 'ok-sonuc', 'class': 'kart ok-sonuc', role: 'status' }, sonSonuc), alan);
+    if (sonSonuc) kok.appendChild(h('div', { id: 'ok-sonuc', 'class': 'kart ok-sonuc', role: 'status' }, sonSonuc));
+    kok.appendChild(h('div', { 'class': 'kart ok-serit' }, dilSecici, modSecici, hizBlok));
+    kok.appendChild(h('div', { 'class': 'kart' }, h('p', { 'class': 'soluk', style: 'margin:0' }, MOD_ACIKLAMA[mod]), listeKutu, hizSatir, ozetSatir));
 
     function kaydet(g) {
       var r = O.oturumKaydi(Object.assign({ dil: dil, mod: mod, hiz: hiz }, g), ctx.bugun(), Date.now(), ctx.id());
