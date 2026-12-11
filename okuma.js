@@ -22,6 +22,8 @@
   function oku(k, v) { try { var x = localStorage.getItem(k); return x === null ? v : x; } catch (e) { return v; } }
   function yaz(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   function durdur() { if (zamanci !== null) { clearTimeout(zamanci); zamanci = null; } }
+  /* Zamanlayıcı kurmanın TEK yolu: kurmadan önce eskisini temizler; böylece çift tetik (çift dokunuş, Devam'a çift basış) iki zincir yapıp hızı katlayamaz. */
+  function kur(fn, ms) { durdur(); zamanci = setTimeout(function () { zamanci = null; fn(); }, ms); }
 
   function rastgele(dizi, hariç) {
     var aday = dizi.filter(function (x) { return x.id !== hariç; });
@@ -128,11 +130,10 @@
       var basla = h('button', { id: 'ok-basla', 'class': 'ana', type: 'button' }, 'Başla');
       var dur = h('button', { id: 'ok-dur', type: 'button', hidden: true }, 'Duraklat');
       function adim() {
-        zamanci = null;
         if (!goster.isConnected) return;
         if (i >= k.length) { aktif += Date.now() - sonBas; bitti(); return; }
         goster.textContent = k[i]; ilerleme.firstChild.style.width = Math.round(i / k.length * 100) + '%'; i++;
-        zamanci = setTimeout(adim, O.gecikme(hiz));
+        kur(adim, O.gecikme(hiz));
       }
       function bitti() {
         var sn = Math.max(1, Math.round(aktif / 1000));
@@ -144,11 +145,11 @@
           secim = metinSec(ctx.durum(), dil, mod); if (!secim) return;
           k = O.kelimeAyir(secim.metin); i = 0; aktif = 0;
         }
-        duruyor = false; sonBas = Date.now(); basla.hidden = true; dur.hidden = false; dur.textContent = 'Duraklat'; adim();
+        durdur(); duruyor = false; sonBas = Date.now(); basla.hidden = true; dur.hidden = false; dur.textContent = 'Duraklat'; adim();
       });
       dur.addEventListener('click', function () {
         if (!duruyor) { durdur(); aktif += Date.now() - sonBas; duruyor = true; dur.textContent = 'Devam'; }
-        else { duruyor = false; sonBas = Date.now(); dur.textContent = 'Duraklat'; adim(); }
+        else { durdur(); duruyor = false; sonBas = Date.now(); dur.textContent = 'Duraklat'; adim(); }
       });
       alan.appendChild(goster); alan.appendChild(ilerleme);
       alan.appendChild(h('div', { id: 'ok-kontrol', 'class': 'satir', style: 'justify-content:center;margin-top:.75rem' }, basla, dur));
@@ -168,7 +169,7 @@
         kutu.appendChild(h('span', { 'class': 'ok-bas' }, cr.son));
       }
       function sonraki() {
-        zamanci = null; if (!kutu.isConnected) return;
+        if (!kutu.isConnected) return;
         if (i >= c.length) {
           var sn = Math.max(1, Math.round(aktif / 1000));
           // Çerçevede anlama cümle cümle işaretlendi: ayrıca sorulmaz, doğrudan kaydedilir.
@@ -179,15 +180,15 @@
         ciz(cr, false);
         var sure = Math.max(600, O.cerceveSuresi(cr, hiz)); aktif += sure;
         var kontrol = alan.querySelector('#ok-kontrol'); kontrol.textContent = '';
-        zamanci = setTimeout(function () {
-          zamanci = null; if (!kutu.isConnected) return;
+        kur(function () {
+          if (!kutu.isConnected) return;
           ciz(cr, true);
           kontrol.appendChild(h('button', { id: 'ok-anladim', 'class': 'ana', type: 'button', onclick: function () { anladi++; i++; sonraki(); } }, 'Anladım'));
           kontrol.appendChild(h('button', { id: 'ok-anlamadim', type: 'button', onclick: function () { i++; sonraki(); } }, 'Anlamadım'));
         }, sure);
       }
       basla.addEventListener('click', function () {
-        secim = metinSec(ctx.durum(), dil, mod); if (!secim) return;
+        durdur(); secim = metinSec(ctx.durum(), dil, mod); if (!secim) return;
         c = O.cumleAyir(secim.metin).slice(0, CERCEVE_CUMLE).map(O.cerceve); i = 0; anladi = 0; aktif = 0;
         toplamKelime = c.reduce(function (t, x) { return t + x.toplam; }, 0);
         if (!c.length) return;
@@ -206,7 +207,7 @@
       var basla = h('button', { id: 'ok-basla', 'class': 'ana', type: 'button' }, 'Başla');
       var kontrol = h('div', { id: 'ok-kontrol', 'class': 'satir', style: 'justify-content:center;margin-top:.75rem' }, basla);
       basla.addEventListener('click', function () {
-        var secim = metinSec(ctx.durum(), dil, mod); if (!secim) return;
+        durdur(); var secim = metinSec(ctx.durum(), dil, mod); if (!secim) return;
         var cumleler = O.cumleAyir(secim.metin), secilen = [], sayim = 0;
         for (var j = 0; j < cumleler.length && sayim < PARAGRAF_KELIME; j++) { secilen.push(cumleler[j]); sayim += O.kelimeAyir(cumleler[j]).length; }
         var kelimeler = O.kelimeAyir(secilen.join(' ')); if (!kelimeler.length) return;
@@ -223,11 +224,11 @@
         }
         if (kilavuz) {
           (function adim() {
-            zamanci = null; if (!kutu.isConnected) return;
+            if (!kutu.isConnected) return;
             if (konum > 0) span[konum - 1].classList.remove('simdi');
             if (konum >= span.length) { bitir(); return; }
             span[konum].classList.add('simdi', 'gecti'); konum++;
-            zamanci = setTimeout(adim, O.gecikme(hiz));
+            kur(adim, O.gecikme(hiz));
           })();
           kontrol.appendChild(h('button', { id: 'ok-bitti', type: 'button', onclick: bitir }, 'Okudum'));
         } else {

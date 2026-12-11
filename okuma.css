@@ -39,9 +39,11 @@
    Okuma alanı uygulama teması koyu olsa da kâğıt gibi beyaz kalır. */
 #ok-alan { background: #fff; color: #000; border-color: #2a5ba8; box-shadow: 0 4px 0 #9db6d8; }
 #ok-alan:hover { border-color: #2a5ba8; }
-#ok-alan .soluk, #ok-alan .ok-orta { color: #444; }
-#ok-alan .ok-orta.acik, #ok-alan .ok-soru, #ok-alan .ok-kil { color: #000; }
-#ok-alan .ok-w.gecti { color: #444; }
+/* Okuma metni ASLA gri: tüm metin siyah (kâğıt beyaz; koyu temada da). Ayrım renkle değil altçizgi/arka planla. */
+#ok-alan .soluk, #ok-alan .ok-orta, #ok-alan .ok-orta.acik, #ok-alan .ok-soru, #ok-alan .ok-kil,
+#ok-alan .ok-kelime, #ok-alan .ok-cerceve, #ok-alan .ok-paragraf, #ok-alan .ok-bas, #ok-alan .ok-w, #ok-alan .ok-w.gecti, #ok-alan #ok-sayac { color: #000; }
+#ok-alan .ok-orta:not(.acik) { text-decoration: underline dotted; text-underline-offset: 4px; }
+#ok-alan .ok-w.gecti { background: #eaf1fb; }
 #ok-alan .ok-w.simdi { background: #cfe0f5; color: #000; outline: 2px solid #2a5ba8; }
 #ok-alan .cubuk { background: #d9e2ef; border-color: #2a5ba8; }
 #ok-alan .cubuk > i { background: #2a5ba8; }

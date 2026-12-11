@@ -49,14 +49,16 @@
     return Math.round(kelime * 60000 / ms);
   }
 
-  /* Hız önerisi: aynı dil+modun son iki oturumu da "anladım" ise +25, son oturum "anlamadım" ise -25; yoksa değişmez. */
+  /* Hız önerisi: son oturumun KAYITLI hızına bağlı (şimdiki hız sonucu etkilemez). Aynı dil+modun son iki oturumu "anladım" ise
+     son.hiz+25, son oturum "anlamadım" ise son.hiz-25. Öneri yoksa şimdiki hız döner (arayüz yalnız farklıysa gösterir). */
   function hizOner(kayitlar, dil, mod, simdiki) {
     var hiz = hizAyar(simdiki);
     var son = (Array.isArray(kayitlar) ? kayitlar : []).filter(function (r) { return r && r.dil === dil && r.mod === mod && (r.anlama === 'evet' || r.anlama === 'hayir'); })
       .sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
     if (!son.length) return hiz;
-    if (son[son.length - 1].anlama === 'hayir') return Math.max(HIZ.min, hiz - HIZ.adim);
-    if (son.length >= 2 && son[son.length - 2].anlama === 'evet') return Math.min(HIZ.max, hiz + HIZ.adim);
+    var sonOturum = son[son.length - 1], kayitli = hizAyar(sonOturum.hiz);
+    if (sonOturum.anlama === 'hayir') return Math.max(HIZ.min, kayitli - HIZ.adim);
+    if (son.length >= 2 && son[son.length - 2].anlama === 'evet') return Math.min(HIZ.max, kayitli + HIZ.adim);
     return hiz;
   }
 

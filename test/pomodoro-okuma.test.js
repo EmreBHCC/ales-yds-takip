@@ -79,14 +79,16 @@ test('okuma çerçeve: ≤4 kelime tam; 5-8 → 2+2; 9+ → 3+3; orta en az 1 ke
 
 test('okuma wpm ve hız önerisi', () => {
   assert.strictEqual(O.wpm(300, 60000), 300); assert.strictEqual(O.wpm(0, 1000), 0); assert.strictEqual(O.wpm(100, 0), 0);
-  const kayit = (t, anlama) => ({ t, dil: 'en', mod: 'kelime', anlama });
+  const kayit = (t, anlama, hiz) => ({ t, dil: 'en', mod: 'kelime', anlama, hiz: hiz || 250 });
   assert.strictEqual(O.hizOner([], 'en', 'kelime', 250), 250);
   assert.strictEqual(O.hizOner([kayit(1, 'hayir')], 'en', 'kelime', 250), 225);
   assert.strictEqual(O.hizOner([kayit(1, 'evet')], 'en', 'kelime', 250), 250);
   assert.strictEqual(O.hizOner([kayit(1, 'evet'), kayit(2, 'evet')], 'en', 'kelime', 250), 275);
   assert.strictEqual(O.hizOner([kayit(1, 'evet'), kayit(2, 'evet')], 'tr', 'kelime', 250), 250);
-  assert.strictEqual(O.hizOner([kayit(1, 'evet'), kayit(2, 'evet')], 'en', 'kelime', 1200), 1200);
-  assert.strictEqual(O.hizOner([kayit(1, 'hayir')], 'en', 'kelime', 60), 60);
+  assert.strictEqual(O.hizOner([kayit(1, 'evet', 1200), kayit(2, 'evet', 1200)], 'en', 'kelime', 100), 1200);
+  assert.strictEqual(O.hizOner([kayit(1, 'hayir', 60)], 'en', 'kelime', 400), 60);
+  // öneri son oturumun KAYITLI hızına bağlı: şimdiki hız değişse de sabit
+  for (const simdiki of [150, 275, 400]) assert.strictEqual(O.hizOner([kayit(1, 'hayir', 300)], 'en', 'kelime', simdiki), 275);
 });
 
 test('okuma oturum kaydı: geçerli alanlar, geçersiz girdi null, istisna yok', () => {
