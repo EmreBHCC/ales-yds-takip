@@ -47,3 +47,11 @@ Bu hedef için tam koşu bütçesi yeniden başladı (12 tam `node test/gates.mj
 | --- | --- | --- | --- |
 | E-0 | İlk uygulama (commit 9b329f6): Soru çöz katlı bölümler + karar kartı, Deneme adım kartı/katlı form/kart satırları, Hata Şimdi kartı/konu grupları/kart düzeni | Soru çöz boş 862, dolu 1076, Deneme 1373, Hata 2545 | Üçü tavan altında; Hata 2200'ün 345 px üstünde, sıkıştırma gerekti |
 | E-1 | Hata defteri tur 1: kayıt satırında neden rozeti ve not satırı tek satıra (tarih · neden · not, ellipsis, tam metin title), Şimdi kartı tek başlık (açık sayı + en çok konu), konu kartı başlığı atıldı (aria-label), kart dolgusu daraltıldı | Hata 2170 (kayıt satırı 175 -> 118 px, konu grubu 790 -> 680) | Tutuldu: 2170 <= 2200. Tur 2-3 gerekmedi |
+
+## Düzeltme 12-11 (D1, D2, D5)
+
+| # | Deneme | Ölçülen | Sonuç |
+| --- | --- | --- | --- |
+| DZ-1 | `yenile()` her açık kimlikli details'i geri açsın | D1a 1816→1756 (sapma 0), D1b 1205→1205, D1c dört liste ok, D1d 0/0 | PASS |
+| DZ-2 | `footer.alt` + CSS kaldırıldı | D5 390/360 px 4 ekran, alt 120 px'te sabit eleman yok | PASS |
+| DZ-3 | `tikKur/tikTemizle`; sızıntı yeniden üretilemedi | D2c 10 sn/10 sn, 1 zamanlayıcı; DZ_SINA=sizinti ile kapı 4>1 yakalıyor | PASS |

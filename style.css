@@ -63,7 +63,7 @@ p { margin: 0 0 .6rem; }
 /* ateş böcekleri: arka plan katmanı, tıklamayı engellemez */
 .bocekler { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .bocekler i { position: absolute; width: 4px; height: 4px; background: var(--isik); box-shadow: 0 0 8px 2px var(--isik); opacity: 0; }
-main, .alt, .uyari, .kapak, .ust, .hesap { position: relative; z-index: 1; }
+main, .uyari, .kapak, .ust, .hesap { position: relative; z-index: 1; }
 
 /* hesap şeridi: Google girişi ön planda, kapağın altında */
 .hesap { max-width: 960px; margin: 0 auto; padding: 0 16px .6rem; }
@@ -107,7 +107,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 main { max-width: 960px; margin: 0 auto; padding: 1.25rem 16px 3rem; outline: none; }
-.alt { max-width: 960px; margin: 0 auto; padding: 0 16px 2rem; color: var(--soluk); font-size: .85rem; }
 .uyari { max-width: 960px; margin: .75rem auto 0; padding: .6rem 1rem; background: var(--uyari-bg); color: var(--uyari); border-radius: 6px; border: 2px solid var(--uyari); }
 @media (max-width: 992px) { .uyari { margin: .75rem 16px 0; } }
 
@@ -299,7 +298,7 @@ summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .bosluk-ac:focus-visible { outline-color: var(--metin); }
 
 body.bosluk-modu { background: var(--bg); }
-body.bosluk-modu .kapak, body.bosluk-modu .hesap, body.bosluk-modu .ust, body.bosluk-modu .alt, body.bosluk-modu .bocekler,
+body.bosluk-modu .kapak, body.bosluk-modu .hesap, body.bosluk-modu .ust, body.bosluk-modu .bocekler,
 body.bosluk-modu #bildirim, body.bosluk-modu .konfeti { display: none !important; }
 body.bosluk-modu *, body.bosluk-modu *::before, body.bosluk-modu *::after { transition: none !important; animation: none !important; }
 body.bosluk-modu main { max-width: 560px; padding: .75rem 16px 1rem; }

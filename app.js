@@ -174,6 +174,9 @@
     ['kelime', 'Kelime'], ['konu', 'Konular'], ['ayar', 'Ayarlar']
   ];
   var zamanlayiciTik = null;
+  /* Tek zamanlayıcı kuralı (D2): ekran zamanlayıcısı yalnız buradan kurulur ve kurulmadan önce eskisi temizlenir; çift kurulum sayacı hızlandırırdı. */
+  function tikTemizle() { if (zamanlayiciTik) { clearInterval(zamanlayiciTik); zamanlayiciTik = null; } }
+  function tikKur(fn) { tikTemizle(); zamanlayiciTik = setInterval(fn, 1000); }
   function rotaCoz() { return L.hashCoz(location.hash || ''); }
   function hashParam() { var r = rotaCoz(); return (r && r.parametre) || {}; }
   function aktifSekme() {
@@ -186,7 +189,7 @@
   function soruRota() { var r = L.hashCoz(location.hash || '').rota; return /^(soru-modu|soru-test|soru-kart|soru-pdf)$/.test(r) ? r : null; }
   var bosluktaydi = false;
   function ciz() {
-    if (zamanlayiciTik) { clearInterval(zamanlayiciTik); zamanlayiciTik = null; }
+    tikTemizle();
     var bosluk = bosluRota();
     if (bosluk && !bosluktaydi) bosluOturumSifirla(); // girişte "Göster", geri bildirim, ekstra kuyruğu bellekte kalmaz
     bosluktaydi = bosluk;
@@ -398,12 +401,12 @@
     bildir('Fidanın', SELAMLAR[selamSira++ % SELAMLAR.length], '♥');
   });
   bocekleriKur();
-  /* Yeniden çizimde kullanıcının açtığı katlı bölümler kapanmaz (B3). Varsayılan: Soru çöz bölümleri (id "sd-…", kâğıt akışı ve içe aktarma sonucu);
-     hepsi=true (senkron/gün değişimi gibi kullanıcıdan bağımsız yenilemeler): kimlikli bütün açık <details> (elle açılmış Deneme/Hata formu dahil). Kapattığı bölüm geri açılmaz. */
+  /* Aynı ekranın yeniden çiziminde (Sil, kayıt, süzgeç...) kaydırma konumu ve kullanıcının açtığı kimlikli <details> bölümleri korunur (D1: Sil sayfayı başa atıyordu).
+     Sekme değişimi yenile() değil ciz() yolundan gelir; başa gitmesi bozulmaz. `hepsi` eski çağrılarla uyum için kalır, davranış artık hep aynı. */
   function yenile(hepsi) {
     var y = window.scrollY, acik = [];
     try {
-      Array.prototype.forEach.call(document.querySelectorAll('details[id]'), function (d) { if (d.open && (hepsi === true || /^sd-/.test(d.id))) acik.push(d.id); });
+      Array.prototype.forEach.call(document.querySelectorAll('details[id]'), function (d) { if (d.open) acik.push(d.id); });
     } catch (e) { }
     ciz();
     acik.forEach(function (k) { var d = document.getElementById(k); if (d) d.open = true; });
@@ -729,7 +732,7 @@
     modSerbest.addEventListener('click', function () { modUygula('serbest'); });
     modPom.addEventListener('click', function () { modUygula('pomodoro'); });
     modUygula(zamanModOku());
-    zamanlayiciTik = setInterval(function () { if (zamanModOku() === 'pomodoro') pomGuncelle(); else guncelleZaman(); }, 1000);
+    tikKur(function () { if (zamanModOku() === 'pomodoro') pomGuncelle(); else guncelleZaman(); });
 
     kok.appendChild(h('div', { 'class': 'kart', id: 'zamanlayici' }, h('div', { 'class': 'satir' }, h('h3', { style: 'margin:0' }, 'Zamanlayıcı'), h('span', { 'class': 'bosluk' }),
       h('div', { 'class': 'zm-grup', role: 'group', 'aria-label': 'Zamanlayıcı türü' }, modSerbest, modPom)), serbestKutu, pomKutu));
@@ -824,7 +827,7 @@
     durdur.addEventListener('click', function () { if (!kaydetSoru()) return; soruYaz(null); kaydet(); yenile(); });
     iptal.addEventListener('click', function () { if (!onayla('Bu sorunun süresi kaydedilmeden silinsin mi?')) return; soruYaz(null); guncelle(); });
     guncelle();
-    zamanlayiciTik = setInterval(guncelle, 1000);
+    tikKur(guncelle);
     var kronometre = h('div', { 'class': 'sd-blok' }, h('h3', {}, 'Soru kronometresi'),
       h('div', { 'class': 'form' }, alan('Alan', sinavSec), alan('Konu', konuGirdi)),
       zamanGoster, sayacGoster,
