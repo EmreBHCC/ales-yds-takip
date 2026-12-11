@@ -1,0 +1,327 @@
+{
+  "alt_kenar_px": 120,
+  "ozet": [
+    {
+      "ekran": "calis",
+      "genislik": 390,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    },
+    {
+      "ekran": "okuma",
+      "genislik": 390,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    },
+    {
+      "ekran": "soru",
+      "genislik": 390,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    },
+    {
+      "ekran": "ayar",
+      "genislik": 390,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    },
+    {
+      "ekran": "calis",
+      "genislik": 360,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    },
+    {
+      "ekran": "okuma",
+      "genislik": 360,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    },
+    {
+      "ekran": "soru",
+      "genislik": 360,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    },
+    {
+      "ekran": "ayar",
+      "genislik": 360,
+      "sabitAlt": [],
+      "footerAlt": {
+        "var": false
+      }
+    }
+  ],
+  "ayrinti": [
+    {
+      "ekran": "calis",
+      "genislik": 390,
+      "kaydirilabilir": true,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 1862,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 1018,
+          "sayfaYuk": 1862,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    },
+    {
+      "ekran": "okuma",
+      "genislik": 390,
+      "kaydirilabilir": true,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 1128,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 284,
+          "sayfaYuk": 1128,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    },
+    {
+      "ekran": "soru",
+      "genislik": 390,
+      "kaydirilabilir": false,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 844,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 0,
+          "sayfaYuk": 844,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    },
+    {
+      "ekran": "ayar",
+      "genislik": 390,
+      "kaydirilabilir": true,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 3446,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 2602,
+          "sayfaYuk": 3446,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    },
+    {
+      "ekran": "calis",
+      "genislik": 360,
+      "kaydirilabilir": true,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 2196,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 1456,
+          "sayfaYuk": 2196,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    },
+    {
+      "ekran": "okuma",
+      "genislik": 360,
+      "kaydirilabilir": true,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 1128,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 388,
+          "sayfaYuk": 1128,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    },
+    {
+      "ekran": "soru",
+      "genislik": 360,
+      "kaydirilabilir": false,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 740,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 0,
+          "sayfaYuk": 740,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    },
+    {
+      "ekran": "ayar",
+      "genislik": 360,
+      "kaydirilabilir": true,
+      "sabitAltElemanlar": [],
+      "footerAlt": {
+        "var": false
+      },
+      "bildirimVar": true,
+      "konumlar": [
+        {
+          "nokta": "ust",
+          "scrollY": 0,
+          "sayfaYuk": 4539,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        },
+        {
+          "nokta": "alt",
+          "scrollY": 3799,
+          "sayfaYuk": 4539,
+          "sabit": [],
+          "footer": {
+            "var": false
+          },
+          "bildirim": true
+        }
+      ]
+    }
+  ]
+}
