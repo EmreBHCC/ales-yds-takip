@@ -55,3 +55,4 @@ Bu hedef için tam koşu bütçesi yeniden başladı (12 tam `node test/gates.mj
 | DZ-1 | `yenile()` her açık kimlikli details'i geri açsın | D1a 1816→1756 (sapma 0), D1b 1205→1205, D1c dört liste ok, D1d 0/0 | PASS |
 | DZ-2 | `footer.alt` + CSS kaldırıldı | D5 390/360 px 4 ekran, alt 120 px'te sabit eleman yok | PASS |
 | DZ-3 | `tikKur/tikTemizle`; sızıntı yeniden üretilemedi | D2c 10 sn/10 sn, 1 zamanlayıcı; DZ_SINA=sizinti ile kapı 4>1 yakalıyor | PASS |
+| DZ-4 | Tam gates.mjs (tur 1): her açık details geri açılınca NB2 "ilk denemeden sonra form KAPALI" bozuldu; ayrıca sw.js bayat (B3, KB5, NB8, K0, H10 zinciri, K-OKUMA'nın okuma dosyaları da hash'e girer) | NB2 FAIL, B3/KB5/NB8 bayat | `*-ekle-detay` formları kayıttan sonra kapanır (hepsi=true korur); `surum-guncelle` yeniden. NB2 PASS, B3 PASS |

@@ -402,11 +402,11 @@
   });
   bocekleriKur();
   /* Aynı ekranın yeniden çiziminde (Sil, kayıt, süzgeç...) kaydırma konumu ve kullanıcının açtığı kimlikli <details> bölümleri korunur (D1: Sil sayfayı başa atıyordu).
-     Sekme değişimi yenile() değil ciz() yolundan gelir; başa gitmesi bozulmaz. `hepsi` eski çağrılarla uyum için kalır, davranış artık hep aynı. */
+     Sekme değişimi yenile() değil ciz() yolundan gelir; başa gitmesi bozulmaz. Yalnız ekleme formları (`*-ekle-detay`) kayıttan sonra kapanır (NB2); `hepsi=true` (senkron/gün değişimi) onları da korur. */
   function yenile(hepsi) {
     var y = window.scrollY, acik = [];
     try {
-      Array.prototype.forEach.call(document.querySelectorAll('details[id]'), function (d) { if (d.open) acik.push(d.id); });
+      Array.prototype.forEach.call(document.querySelectorAll('details[id]'), function (d) { if (d.open && (hepsi === true || !/-ekle-detay$/.test(d.id))) acik.push(d.id); });
     } catch (e) { }
     ciz();
     acik.forEach(function (k) { var d = document.getElementById(k); if (d) d.open = true; });
