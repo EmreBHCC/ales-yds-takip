@@ -538,6 +538,36 @@
     if (secenek.resim) p.sayfalar = dizi(veri.sayfalar).map(kopyala);
     return p;
   }
+  /* Paylaşım paketi: yalnız soru içeriği. Denemeler ve testler HİÇ girmez; taslak sorular girmez; her soru ve sınav kaydı izin listesiyle kopyalanır
+     (kişisel not, yıldız, özel alan sızmasın). secim = { sinavlar:[id]|undefined, konular:[ad]|undefined, resim:bool }: undefined = süzgeç yok. */
+  var PAYLASIM_SORU = ['id', 'sinav', 'no', 'metin', 'sik', 'sikSayisi', 'paragraf', 'sayfa', 'guven', 'uyarilar', 'durum', 'cevap', 'konu', 'guncel'];
+  var PAYLASIM_SINAV = ['id', 'ad', 'tur', 'beklenen', 'dil', 'guncel'];
+  function izinliKopya(x, anahtarlar) {
+    var o = {};
+    anahtarlar.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(x, k) && x[k] !== undefined) o[k] = kopyala(x[k]); });
+    return o;
+  }
+  function paylasimPaketiUret(veri, secim) {
+    veri = nesneMi(veri) ? veri : {}; secim = nesneMi(secim) ? secim : {};
+    var sinavSec = Array.isArray(secim.sinavlar) ? secim.sinavlar : null, konuSec = Array.isArray(secim.konular) ? secim.konular : null;
+    var sorular = dizi(veri.sorular).filter(function (q) {
+      return nesneMi(q) && typeof q.id === 'string' && q.durum !== 'taslak' &&
+        (!sinavSec || sinavSec.indexOf(q.sinav) >= 0) && (!konuSec || konuSec.indexOf(q.konu) >= 0);
+    });
+    var sorulu = {}, parId = {};
+    sorular.forEach(function (q) { sorulu[q.sinav] = true; if (typeof q.paragraf === 'string') parId[q.paragraf] = true; });
+    var sinavlar = dizi(veri.sinavlar).filter(function (s) {
+      return nesneMi(s) && typeof s.id === 'string' && (!sinavSec || sinavSec.indexOf(s.id) >= 0) && (!konuSec || sorulu[s.id]);
+    });
+    var sinavVar = {}; sinavlar.forEach(function (s) { sinavVar[s.id] = true; });
+    var p = paketUret({}, {});
+    p.sinavlar = sinavlar.map(function (s) { return izinliKopya(s, PAYLASIM_SINAV); });
+    p.sorular = sorular.map(function (q) { return izinliKopya(q, PAYLASIM_SORU); });
+    p.paragraflar = dizi(veri.paragraflar).filter(function (g) { return nesneMi(g) && parId[g.id] === true; }).map(kopyala);
+    p.denemeler = []; p.testler = [];
+    if (secim.resim === true) p.sayfalar = dizi(veri.sayfalar).filter(function (g) { return nesneMi(g) && sinavVar[g.sinav] === true; }).map(kopyala);
+    return p;
+  }
   function kayitEsit(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function zaman(x) { return x && sayiMi(x.guncel) ? x.guncel : 0; }
   function denemeBirlestir(mevcut, gelen) {
@@ -583,7 +613,7 @@
     cevapAyristir: cevapAyristir, puanla: puanla, cozumDurumu: cozumDurumu, cekilis: cekilis,
     tekliKur: tekliKur, tekliSimdiki: tekliSimdiki, tekliIlerle: tekliIlerle, tekliSonra: tekliSonra, tekliAyrildim: tekliAyrildim,
     konuAnahtar: konuAnahtar, kayitUret: kayitUret, hataKaydi: hataKaydi, testKimligi: testKimligi,
-    PAKET_ADLARI: PAKET_DIZILER, paketDogrula: paketDogrula, paketUret: paketUret, paketBirlestir: paketBirlestir
+    PAKET_ADLARI: PAKET_DIZILER, paketDogrula: paketDogrula, paketUret: paketUret, paylasimPaketiUret: paylasimPaketiUret, paketBirlestir: paketBirlestir
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Soru = api;

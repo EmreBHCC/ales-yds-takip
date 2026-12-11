@@ -665,7 +665,7 @@
   /* ---------- Kelime havuzu: bekleme havuzu (kart değil), kota ve eşikle kart olur ---------- */
   var HAVUZ_SABIT = Object.freeze({
     KOTA: 10, KOTA_MIN: 0, KOTA_MAX: 50, ESIK: 40, ESIK_MIN: 1, ESIK_MAX: 500,
-    SENKRON_UST_BAYT: 800000, DOKUNMA_PX: 48, ILK_CIZIM_MS: 1000
+    SENKRON_UST_BAYT: 3145728, DOKUNMA_PX: 48, ILK_CIZIM_MS: 1000
   });
   var HAVUZ_EN_UST = 80, HAVUZ_TR_UST = 120;
 
@@ -739,6 +739,40 @@
     var grup = { id: t.toString(36), t: t, o: o };
     var yeni = Object.assign({}, durum, { havuz: gruplar.concat([grup]), guncel: Math.max(durum.guncel || 0, simdi) });
     return { durum: yeni, rapor: { satir: satir, eklendi: o.length, yinelenen: yinelenen, gecersiz: gecersiz, grup: grup.id } };
+  }
+
+  /* Paylaşılan liste gövdesi: iptal olmayan gruplar, YALNIZ {id,t,o} (kutu/sonraki/son ve başka her alan atılır); grupIdleri verilirse yalnız onlar. */
+  function listeGovdesi(durum, grupIdleri) {
+    var sec = null;
+    if (Array.isArray(grupIdleri)) { sec = {}; grupIdleri.forEach(function (i) { sec[i] = true; }); }
+    var cikti = [];
+    diziAl(durum && durum.havuz).forEach(function (g) {
+      if (!g || typeof g !== 'object' || g.iptal === true || typeof g.id !== 'string' || !g.id || typeof g.t !== 'number' || !isFinite(g.t) || !Array.isArray(g.o)) return;
+      if (sec && sec[g.id] !== true) return;
+      cikti.push({ id: g.id, t: g.t, o: g.o.filter(havuzOgeGecerli) });
+    });
+    return cikti;
+  }
+  /* Listeyi havuza ekler: kartta/havuzda/listenin kendi içinde olanlar atlanır, kalanlar tek yeni grup olur (havuzYukle ile aynı kimlik/zaman kuralı). */
+  function listeyiHavuzaEkle(durum, govde, simdi) {
+    var mevcut = {}, o = [], atlanan = 0, gruplar = diziAl(durum.havuz);
+    diziAl(durum.kelime).forEach(function (k) { if (k) mevcut[havuzAnahtar(k.en)] = true; });
+    gruplar.forEach(function (g) { if (g && Array.isArray(g.o)) g.o.forEach(function (x) { if (havuzOgeGecerli(x)) mevcut[havuzAnahtar(havuzOgeEn(x))] = true; }); });
+    diziAl(govde).forEach(function (g) {
+      if (!g || !Array.isArray(g.o)) return;
+      g.o.forEach(function (x) {
+        if (!havuzOgeGecerli(x)) { atlanan++; return; }
+        var en = havuzOgeEn(x), tr = x.slice(x.indexOf('\t') + 1), a = havuzAnahtar(en);
+        if (en.length > HAVUZ_EN_UST || tr.length > HAVUZ_TR_UST || mevcut[a]) { atlanan++; return; }
+        mevcut[a] = true;
+        o.push(x);
+      });
+    });
+    if (!o.length) return { durum: durum, eklenen: 0, atlanan: atlanan };
+    var t = simdi;
+    gruplar.forEach(function (g) { if (g && typeof g.t === 'number' && g.t >= t) t = g.t + 1; });
+    var grup = { id: t.toString(36), t: t, o: o };
+    return { durum: Object.assign({}, durum, { havuz: gruplar.concat([grup]), guncel: Math.max(durum.guncel || 0, simdi) }), eklenen: o.length, atlanan: atlanan };
   }
 
   /* Kota özeti (salt okunur). neden önceliği: duraklat, esik, dolu, bos, alinabilir. */
@@ -1040,7 +1074,7 @@
     denemeSonuc: denemeSonuc, denemeOnerisi: denemeOnerisi, hashCoz: hashCoz,
     SORU_SABIT: SORU_SABIT,
     HAVUZ_SABIT: HAVUZ_SABIT, havuzAnahtar: havuzAnahtar, havuzAyar: havuzAyar, havuzDogrula: havuzDogrula, havuzSayisi: havuzSayisi,
-    havuzYukle: havuzYukle, havuzAl: havuzAl, havuzKota: havuzKota, havuzGeriAl: havuzGeriAl, havuzBosalt: havuzBosalt,
+    havuzYukle: havuzYukle, listeGovdesi: listeGovdesi, listeyiHavuzaEkle: listeyiHavuzaEkle, havuzAl: havuzAl, havuzKota: havuzKota, havuzGeriAl: havuzGeriAl, havuzBosalt: havuzBosalt,
     havuzTahmin: havuzTahmin, durumBoyutu: durumBoyutu, dosyaSirala: dosyaSirala,
     BOSLUK_SABIT: BOSLUK_SABIT, bosluAyar: bosluAyar, bosluKuyruk: bosluKuyruk, bosluSayac: bosluSayac, bosluDurumu: bosluDurumu,
     bosluCevapla: bosluCevapla, kartEmin: kartEmin, kartKipi: kartKipi, cumleBosalt: cumleBosalt,

@@ -343,7 +343,7 @@ body.bosluk-modu main { max-width: 560px; padding: .75rem 16px 1rem; }
 .havuz-uyari { padding: .5rem .75rem; background: var(--uyari-bg); color: var(--uyari); border: 2px solid var(--uyari); border-radius: 6px; }
 /* Koyu temada .tehlike (--hata, --yuzey2) 4.5 altı kalıyor; burada daha koyu yüzey. Mevcut .tehlike değişmedi. */
 button.havuz-tehlike { color: var(--hata); background: var(--yuzey); }
-#havuz-kota, #havuz-esik { min-height: 48px; }
+#havuz-kota, #havuz-esik, #paylas-ad { min-height: 48px; }
 
 /* ---------- Boşluk: düğme altı ipucu + klavye (A1/A2) ---------- */
 .bosluk-uc > button { flex-direction: column; gap: .1rem; padding-top: .45rem; padding-bottom: .45rem; }

@@ -799,7 +799,7 @@
       if (sonuc && sonuc.textContent) dPaket.open = true; // içe aktarma sonucu yenilemeden sonra da görünsün
       var liste = ozetPanel && ozetPanel.querySelector('#sb-liste'); // sınav listesi PDF düğmesinin ALTINA taşınır (özet ve düğme ilk ekranda)
       if (liste) liste.parentNode.removeChild(liste);
-      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, ozetPanel, E.panel('içe-aktar'), E.panel('doğrulama'), liste ? h('div', { 'class': 'sb-panel' }, liste) : null), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket)];
+      return [h('section', { id: 'sd-ekle', 'class': 'kart sd-bolum' }, ozetPanel, E.panel('içe-aktar'), E.panel('doğrulama'), liste ? h('div', { 'class': 'sb-panel' }, liste) : null), h('section', { id: 'sd-paket', 'class': 'kart sd-bolum' }, dPaket, soruPaylasPaneli())];
     }
     var govde = null, bolumEkran = null;
     var sayfaBaslik = h('h2', {}, 'Soru çöz');
@@ -1152,6 +1152,112 @@
     kaydet();
     return { metin: m, degisti: true };
   }
+  /* ---------- Paylaşım: kelime listesi (davetli hesap, sunucu) ve soru paketi (dosya) ---------- */
+  function paylasimHatasi(r) { // sunucu reddi: kullanıcı cümlesi; eşitleme şeridini ve veriyi etkilemez
+    if (r.durum === 403) return 'Bu özellik davetli hesaplar için';
+    if (r.durum === 401) return 'Yeniden giriş yap';
+    if (r.durum === 0) return 'Bağlantı yok; sonra yeniden dene';
+    return 'İşlem başarısız (' + r.durum + ')';
+  }
+  /* Listedeki kelimeleri havuza ekler (kartta/havuzda olan atlanır), ardından bugünün kotası kadarını alır: tek kaydet(). */
+  function listeyiHavuzaAl(govde) {
+    var simdi = Date.now(), r = L.listeyiHavuzaEkle(durum, govde, simdi);
+    var m = r.eklenen + ' kelime havuza eklendi, ' + r.atlanan + ' zaten vardı';
+    if (!r.eklenen) return { metin: m, degisti: false };
+    var a = L.havuzAl(r.durum, bugun(), simdi);
+    durum = a.durum;
+    if (a.alinan) { m += ' · ' + a.alinan + ' kart bugüne alındı'; kartOturum.kuyruk = null; }
+    kaydet();
+    return { metin: m, degisti: true };
+  }
+  function listePaylasPaneli() {
+    var S = window.Sync;
+    if (!S || !S.kullanilabilir || !S.liste) return null;
+    var sonuc = h('p', { id: 'paylas-sonuc', 'class': 'soluk', role: 'status' });
+    var kutu = h('div', { id: 'paylas-liste' });
+    var ad = h('input', { id: 'paylas-ad', type: 'text', maxlength: '120', 'aria-label': 'Liste adı', placeholder: 'Liste adı' });
+    function yaz(m, hata) { sonuc.className = hata ? 'hata-metni' : 'soluk'; sonuc.textContent = m; }
+    function girisli() { if (S.durum().eposta) return true; yaz('Önce Google ile giriş yap.', true); return false; }
+    function listele() {
+      if (!girisli()) return;
+      yaz('Yükleniyor…');
+      S.liste.listele().then(function (r) {
+        kutu.textContent = '';
+        if (!r.ok) { yaz(paylasimHatasi(r), true); return; }
+        var l = r.veri && Array.isArray(r.veri.listeler) ? r.veri.listeler : [];
+        yaz(l.length ? '' : 'Paylaşılan liste yok.');
+        l.forEach(function (x) {
+          var al = h('button', { type: 'button', onclick: function () {
+            al.disabled = true; yaz('Liste alınıyor…');
+            S.liste.al(x.id).then(function (t) {
+              al.disabled = false;
+              if (!t.ok || !t.veri || !Array.isArray(t.veri.govde)) { yaz(t.ok ? 'Liste okunamadı' : paylasimHatasi(t), true); return; }
+              var u = listeyiHavuzaAl(t.veri.govde);
+              if (u.degisti) { havuzSonuc = u.metin; yenile(); } else yaz(u.metin);
+            });
+          } }, 'Havuza al');
+          var kaldir = x.benim ? h('button', { type: 'button', 'class': 'havuz-tehlike', onclick: function () {
+            if (!onayla('Bu liste paylaşımdan kalksın mı? Havuzuna dokunulmaz.')) return;
+            S.liste.kaldir(x.id).then(function (t) { if (t.ok) listele(); else yaz(paylasimHatasi(t), true); });
+          } }, 'Paylaşımı kaldır') : null;
+          kutu.appendChild(h('div', { 'class': 'satir' }, h('span', {}, String(x.ad) + ' · ' + String(x.sahip_eposta || '') + ' · ' + binlik(Number(x.kelime_sayisi) || 0) + ' kelime'), al, kaldir));
+        });
+      });
+    }
+    function paylas() {
+      if (!girisli()) return;
+      var govde = L.listeGovdesi(durum);
+      if (!govde.length) { yaz('Paylaşılacak havuz yok.', true); return; }
+      yaz('Paylaşılıyor…');
+      S.liste.yayinla(ad.value.trim() || 'Havuzum', govde).then(function (r) {
+        if (r.ok) { yaz('Paylaşıldı: davetli kişiler Paylaşılanlar’dan alabilir.'); listele(); } else yaz(paylasimHatasi(r), true);
+      });
+    }
+    return h('details', { id: 'havuz-paylas', 'class': 'sd-alt' }, h('summary', {}, 'Havuzu paylaş / Paylaşılanlar'),
+      h('p', { 'class': 'soluk' }, 'Yalnız kelime ve karşılığı gider; kutuların, tekrar günlerin ve ilerlemen gitmez. Davetli hesaplar içindir.'),
+      h('div', { 'class': 'satir' }, ad, h('button', { id: 'paylas-yayinla', type: 'button', onclick: paylas }, 'Havuzumu paylaş'),
+        h('button', { id: 'paylas-goster', type: 'button', onclick: listele }, 'Paylaşılanlar')),
+      sonuc, kutu);
+  }
+  /* Soru bankam: paylaşım paketi. Denemeler, testler, taslaklar ve kişisel alanlar girmez (Soru.paylasimPaketiUret). Dosya olarak iner. */
+  function soruPaylasPaneli() {
+    var E = window.SoruEkran;
+    if (!E || !E.hazir || !window.SoruAkis || !window.Soru) return null;
+    var sonuc = h('p', { id: 'sb-paylas-sonuc', 'class': 'soluk', role: 'status' });
+    var kutular = h('div', { id: 'sb-paylas-sinavlar' }), secimler = [];
+    var resim = h('input', { type: 'checkbox', id: 'sb-paylas-resim' });
+    var indir = h('button', { id: 'sb-paylas-indir', 'class': 'ana', type: 'button' }, 'Paylaşım paketini indir');
+    function yaz(m, hata) { sonuc.className = hata ? 'hata-metni' : 'soluk'; sonuc.textContent = m; }
+    E.hazir.then(function (ctx) { return ctx ? ctx.depo.hepsi('sinavlar') : []; }).then(function (liste) {
+      (liste || []).forEach(function (s) {
+        var k = h('input', { type: 'checkbox', checked: true, 'aria-label': String(s.ad || s.id) });
+        secimler.push({ id: s.id, kutu: k });
+        kutular.appendChild(h('label', { 'class': 'sbp-onay' }, k, ' ' + String(s.ad || s.id)));
+      });
+    }, function () { });
+    indir.addEventListener('click', function () {
+      var secili = secimler.filter(function (x) { return x.kutu.checked; }).map(function (x) { return x.id; });
+      if (secimler.length && !secili.length) { yaz('En az bir sınav seç.', true); return; }
+      indir.disabled = true; yaz('Paket hazırlanıyor…');
+      E.hazir.then(function (ctx) {
+        if (!ctx) throw new Error('Soru bankası açılamadı');
+        return window.SoruAkis.paketDisa(ctx, { resim: resim.checked });
+      }).then(function (tam) {
+        if (!tam || tam.hata) throw new Error(tam && tam.hata || 'paket üretilemedi');
+        var p = window.Soru.paylasimPaketiUret(tam, { sinavlar: secili.length === secimler.length ? undefined : secili, resim: resim.checked });
+        var blob = new Blob([JSON.stringify(p)], { type: 'application/json' }), url = URL.createObjectURL(blob);
+        var link = h('a', { href: url, download: 'paylasim-paketi-' + bugun() + '.json' });
+        link.style.display = 'none'; document.body.appendChild(link); link.click();
+        setTimeout(function () { if (link.parentNode) link.parentNode.removeChild(link); URL.revokeObjectURL(url); }, 30000);
+        yaz('Paket hazır: ' + p.sorular.length + ' soru, ' + p.sinavlar.length + ' sınav · dosya indirildi. Karşı taraf “Yedekten yükle” ile alır.');
+      }).then(function () { indir.disabled = false; }, function (e) { indir.disabled = false; yaz('Paket hazırlanamadı: ' + (e && e.message || e), true); });
+    });
+    return h('details', { id: 'sd-paylas-ac', 'class': 'sd-alt' }, h('summary', {}, 'Paylaşım paketi'),
+      h('p', { 'class': 'soluk' }, 'ÖSYM soruları, yalnız tanıdığın kişiyle paylaş. Çözüm geçmişin, denemelerin ve testlerin pakete girmez; taslak sorular da girmez.'),
+      kutular,
+      h('label', { 'class': 'sbp-onay', 'for': 'sb-paylas-resim' }, resim, ' Sayfa görüntüleri de dahil (dosya büyür)'),
+      h('div', { 'class': 'satir' }, indir), sonuc);
+  }
   function havuzBolum(bg) {
     var oz = L.havuzKota(durum, bg), n = oz.havuz;
     var durumMetin = 'Havuz: ' + (n ? binlik(n) + ' bekliyor' : 'boş') + ' · ' + (oz.kota === 0 ? 'duraklatıldı' : oz.kullanilan > oz.kota ? 'bugün ' + oz.kullanilan + ' alındı (kota ' + oz.kota + ')' : 'bugün ' + oz.kullanilan + '/' + oz.kota + ' alındı');
@@ -1198,7 +1304,7 @@
       h('div', { 'class': 'satir' }, h('button', { id: 'havuz-ek', 'class': 'ana', type: 'button', disabled: !ekAcik, onclick: ekAl }, '+' + Math.min(oz.kota, n) + ' kelime daha al')),
       h('p', { id: 'havuz-ornek', 'class': 'soluk', hidden: !ilk.length }, ilk.length ? 'Sıradaki: ' + ilk.join(', ') : ''),
       tahmin ? h('p', { id: 'havuz-tahmin', 'class': 'soluk' }, 'bu hızla havuz ' + binlik(tahmin.gun) + ' günde biter; sınava ' + tahmin.sinavGun + ' gün var') : null,
-      boyut > L.HAVUZ_SABIT.SENKRON_UST_BAYT ? h('p', { id: 'havuz-boyut', 'class': 'havuz-uyari' }, 'Veri ' + binlik(Math.round(boyut / 1024)) + ' KB: bulut senkronu 1 MiB sınırına yaklaştı') : null,
+      boyut > L.HAVUZ_SABIT.SENKRON_UST_BAYT * 0.9 ? h('p', { id: 'havuz-boyut', 'class': 'havuz-uyari' }, 'Veri ' + binlik(Math.round(boyut / 1024)) + ' KB: bulut senkronu 3 MiB sınırına ' + (boyut > L.HAVUZ_SABIT.SENKRON_UST_BAYT ? 'ulaştı' : 'yaklaştı')) : null,
       h('div', { 'class': 'satir' }, h('button', { id: 'havuz-dosya-sec', 'class': 'ana', type: 'button', onclick: function () { dosya.click(); } }, 'Dosya seç'), dosya),
       h('div', { style: 'margin-top:.6rem' }, metin),
       h('div', { 'class': 'satir', style: 'margin-top:.5rem' }, h('button', { id: 'havuz-yukle', 'class': 'ana', type: 'button', onclick: function () {
@@ -1208,7 +1314,8 @@
       sonuc,
       h('div', { 'class': 'satir' }, h('button', { id: 'havuz-geri', type: 'button', onclick: geri }, 'Son yüklemeyi geri al'),
         h('button', { id: 'havuz-bosalt', 'class': 'havuz-tehlike', type: 'button', onclick: bosalt }, 'Havuzu boşalt')),
-      h('p', { 'class': 'soluk', style: 'margin-top:.6rem' }, 'Yüklenenler kart olmaz, bekler; her gün kotan kadarı kart olur. Satır biçimi: ', h('em', {}, 'kelime - karşılık'), '.'));
+      h('p', { 'class': 'soluk', style: 'margin-top:.6rem' }, 'Yüklenenler kart olmaz, bekler; her gün kotan kadarı kart olur. Satır biçimi: ', h('em', {}, 'kelime - karşılık'), '.'),
+      listePaylasPaneli());
   }
 
   function ekranKelime() {
@@ -1479,11 +1586,11 @@
     var S = window.Sync, kart = h('div', { 'class': 'kart', id: 'sync-kart' });
     kart.appendChild(h('h3', {}, 'Cihazlar arası senkron'));
     if (!S || !S.kullanilabilir) {
-      kart.appendChild(h('p', { 'class': 'soluk' }, 'Kapalı: bu kurulumda Firebase ayarı yok. Telefon ve bilgisayarı Google ile eşlemek için README’deki “Google senkronu” adımlarını yap; o zamana kadar Yedek bölümünü kullan.'));
+      kart.appendChild(h('p', { 'class': 'soluk' }, 'Kapalı: bu kurulumda giriş ayarı yok. Telefon ve bilgisayarı Google ile eşlemek için README’deki “Google senkronu” adımlarını yap; o zamana kadar Yedek bölümünü kullan.'));
       return kart;
     }
     var d = S.durum();
-    var metin = { 'giris-yok': 'Giriş yapılmadı. Veri yalnız bu cihazda.', esitleniyor: 'Eşitleniyor…', tamam: 'Eşitlendi' + (d.zaman ? ' · ' + d.zaman.toTimeString().slice(0, 5) : ''), hata: d.ileti }[d.kod] || '';
+    var metin = { 'giris-yok': 'Giriş yapılmadı. Veri yalnız bu cihazda.', esitleniyor: 'Eşitleniyor…', tamam: 'Eşitlendi' + (d.zaman ? ' · ' + d.zaman.toTimeString().slice(0, 5) : ''), beklemede: d.ileti, hata: d.ileti }[d.kod] || '';
     kart.appendChild(h('p', { role: 'status', 'class': d.kod === 'hata' ? 'hata-metni' : 'soluk' }, metin));
     if (d.eposta) kart.appendChild(h('p', { 'class': 'soluk' }, 'Hesap: ' + d.eposta));
     kart.appendChild(h('div', { 'class': 'satir' },
@@ -1504,12 +1611,12 @@
     var ic = h('div', { 'class': 'hesap-ic' });
     if (d.eposta) {
       ic.appendChild(h('p', { role: 'status', 'class': 'soluk' },
-        (d.kod === 'esitleniyor' ? 'Eşitleniyor…' : d.kod === 'hata' ? 'Eşitleme hatası' : 'Eşitlendi' + (d.zaman ? ' ' + d.zaman.toTimeString().slice(0, 5) : '')) + ' · ' + d.eposta));
+        (d.kod === 'esitleniyor' ? 'Eşitleniyor…' : d.kod === 'hata' ? 'Eşitleme hatası' : d.kod === 'beklemede' ? d.ileti : 'Eşitlendi' + (d.zaman ? ' ' + d.zaman.toTimeString().slice(0, 5) : '')) + ' · ' + d.eposta));
       ic.appendChild(h('button', { type: 'button', onclick: function () { S.simdi(); } }, 'Şimdi eşitle'));
     } else if (d.kod === 'hata') {
       ic.appendChild(h('p', { role: 'status', 'class': 'hata-metni' }, d.ileti));
       ic.appendChild(h('button', { 'class': 'ana', type: 'button', onclick: function () { S.giris(); } }, 'Tekrar dene'));
-    } else if (d.kod === 'esitleniyor' || (onceki && d.kod === 'giris-yok' && !d.denendi)) {
+    } else if (d.kod === 'esitleniyor' || (onceki && d.kod === 'giris-yok' && !S.denendi())) {
       ic.appendChild(h('p', { role: 'status', 'class': 'soluk' }, 'Oturum açılıyor…'));
     } else {
       ic.appendChild(h('button', { 'class': 'ana', type: 'button', onclick: function () { S.giris(); } }, 'Google ile giriş yap'));
