@@ -12,17 +12,15 @@ let sp = null;
 const S = () => (sp || (sp = Y.then((y) => y.sunucuBaslat())));
 after(async () => { if (sp) { try { await (await sp).kapat(); } catch (e) { /* kapalı */ } } });
 const OGE = (i) => ({ id: 'g' + i, t: 1700000000000 + i, o: ['kelime' + i + '\tkarşılık ' + i, 'ikinci' + i + '\tkarşılık iki ' + i] });
-const davetsiz403 = (r, ad) => { assert.equal(r.durum, 403, ad + ': 403 bekleniyordu, geldi ' + r.durum + ' ' + r.metin.slice(0, 100)); assert.deepEqual(r.json, { hata: 'davetli_degil' }, ad); };
 
 describe('A4 davet', () => {
-  it('davetli=0: liste.php her yöntemde 403 davetli_degil', async () => {
+  it('davetli=0 (Emre kararı 12-11: davet kısıtı yok): liste.php giriş yapmış herkese açık, 403 yok', async () => {
     const s = await S(), t = s.belirtec('davet-yok');
-    davetsiz403(await s.istek('GET', 'liste.php', { belirtec: t }), 'GET');
-    davetsiz403(await s.istek('GET', 'liste.php', { belirtec: t, sorgu: { id: 1 } }), 'GET ?id');
-    davetsiz403(await s.listeYayinla(t, 'ad', [OGE(1)]), 'POST');
-    davetsiz403(await s.istek('DELETE', 'liste.php', { belirtec: t, sorgu: { id: 1 } }), 'DELETE');
-    davetsiz403(await s.istek('PUT', 'liste.php', { belirtec: t, json: {} }), 'PUT (405 değil 403: kimlikten sonra davet denetimi)');
-    assert.equal(s.satirlar('SELECT COUNT(*) AS c FROM liste')[0].c, 0, '403 sonrası liste oluşmamalı');
+    assert.equal((await s.istek('GET', 'liste.php', { belirtec: t })).durum, 200);
+    const p = await s.listeYayinla(t, 'ad', [OGE(1)]);
+    assert.equal(p.durum, 201, p.metin);
+    assert.equal((await s.istek('PUT', 'liste.php', { belirtec: t, json: {} })).durum, 405);
+    assert.equal((await s.istek('DELETE', 'liste.php', { belirtec: t, sorgu: { id: p.json.id } })).durum, 200);
     assert.equal(Number(s.satirlar('SELECT davetli FROM kullanici WHERE uid = ?', ['davet-yok'])[0].davetli), 0);
   });
   it('kimlik yoksa 401 (403 değil)', async () => {
@@ -47,13 +45,13 @@ describe('A4 davet', () => {
     assert.match(String(tek.basliklar['content-type']), /application\/json;\s*charset=utf-8/i);
     assert.equal((await s.istek('GET', 'liste.php', { belirtec: t, sorgu: { id: 999999 } })).durum, 404, 'olmayan id 404');
   });
-  it('bayrak her istekte okunur: kapatınca 403, açınca 200; durum.php davetten bağımsız', async () => {
+  it('bayrak değeri liste erişimini etkilemez; durum.php de bağımsız', async () => {
     const s = await S(), t = s.belirtec('davet-a');
     s.davetliAc('davet-a', 0);
-    davetsiz403(await s.listeler(t), 'bayrak 0');
-    assert.equal((await s.durumOku(t)).durum, 200, 'durum.php davetsiz de çalışır');
+    assert.equal((await s.listeler(t)).durum, 200);
+    assert.equal((await s.durumOku(t)).durum, 200);
     s.davetliAc('davet-a', 1);
-    assert.equal((await s.listeler(t)).durum, 200, 'bayrak 1 anında etkili');
+    assert.equal((await s.listeler(t)).durum, 200);
   });
   it('başka davetli listeyi görür (benim=false) ama silemez; sahibi siler: kaybolur, ikinci silme 404', async () => {
     const s = await S();

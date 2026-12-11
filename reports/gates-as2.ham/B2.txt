@@ -4,67 +4,67 @@ TAP version 13
     # Subtest: pozitif kontrol: GET boş → PUT beklenen_surum 0 + govde metni → tamam; istek biçimi (uç nokta, Bearer)
     ok 1 - pozitif kontrol: GET boş → PUT beklenen_surum 0 + govde metni → tamam; istek biçimi (uç nokta, Bearer)
       ---
-      duration_ms: 145.4572
+      duration_ms: 148.4285
       ...
     # Subtest: GET aşamasında 401/403: hata + tam metin, yeniden deneme planlanmaz, yerel veri aynı
     ok 2 - GET aşamasında 401/403: hata + tam metin, yeniden deneme planlanmaz, yerel veri aynı
       ---
-      duration_ms: 230.7652
+      duration_ms: 229.428
       ...
     # Subtest: PUT aşamasında 401/403/413/429: tam metin, yerel veri aynı, PUT tek kez
     ok 3 - PUT aşamasında 401/403/413/429: tam metin, yerel veri aynı, PUT tek kez
       ---
-      duration_ms: 438.7245
+      duration_ms: 433.1952
       ...
     # Subtest: GET aşamasında 413/429: aynı tam metinler
     ok 4 - GET aşamasında 413/429: aynı tam metinler
       ---
-      duration_ms: 219.7022
+      duration_ms: 217.8914
       ...
     # Subtest: 5xx ve çevrimdışı (fetch reddi): kod beklemede + "Eşitleme beklemede"; 30000 ms yeniden deneme planlanır; yerel veri aynı
     ok 5 - 5xx ve çevrimdışı (fetch reddi): kod beklemede + "Eşitleme beklemede"; 30000 ms yeniden deneme planlanır; yerel veri aynı
       ---
-      duration_ms: 658.8976
+      duration_ms: 654.7519
       ...
     # Subtest: 429: Retry-After varsa o kadar (sn → ms) sonra, yoksa 30000 ms sonra yeniden dene
     ok 6 - 429: Retry-After varsa o kadar (sn → ms) sonra, yoksa 30000 ms sonra yeniden dene
       ---
-      duration_ms: 219.1442
+      duration_ms: 219.9653
       ...
     # Subtest: 401/403/413 yeniden deneme zamanlayıcısı kurmaz kendi kendine döngü yapmaz (hata durumu kalıcı, kullanıcı eylemi bekler)
     ok 7 - 401/403/413 yeniden deneme zamanlayıcısı kurmaz kendi kendine döngü yapmaz (hata durumu kalıcı, kullanıcı eylemi bekler)
       ---
-      duration_ms: 328.1195
+      duration_ms: 325.6383
       ...
     # Subtest: 409: güncel belgeyle yeniden birleştir-yaz; ikinci PUT yeni sürümle; sonuç tamam; birleşik durum yerele ve sunucuya gider
     ok 8 - 409: güncel belgeyle yeniden birleştir-yaz; ikinci PUT yeni sürümle; sonuç tamam; birleşik durum yerele ve sunucuya gider
       ---
-      duration_ms: 108.2647
+      duration_ms: 109.4241
       ...
     # Subtest: 409 sürekli: en çok 3 PUT denemesi, sonra kod hata (sonsuz döngü yok, yerel veri korunur)
     ok 9 - 409 sürekli: en çok 3 PUT denemesi, sonra kod hata (sonsuz döngü yok, yerel veri korunur)
       ---
-      duration_ms: 110.9282
+      duration_ms: 109.2528
       ...
     # Subtest: yerel durum 3 MiB üstü: PUT HİÇ atılmaz, hata + 413 metni; sınırın altı atılır
     ok 10 - yerel durum 3 MiB üstü: PUT HİÇ atılmaz, hata + 413 metni; sınırın altı atılır
       ---
-      duration_ms: 386.8286
+      duration_ms: 363.0943
       ...
     # Subtest: hata sonrası toparlanma: sunucu düzelince aynı örnek yeniden tamam olur (kalıcı kilit yok)
     ok 11 - hata sonrası toparlanma: sunucu düzelince aynı örnek yeniden tamam olur (kalıcı kilit yok)
       ---
-      duration_ms: 111.0905
+      duration_ms: 106.5511
       ...
     # Subtest: Sync.simdi() hep çözülür: beklenmedik bozuk yanıt gövdesinde bile reddetmez; Sync.degisti() 1500 ms planlar
     ok 12 - Sync.simdi() hep çözülür: beklenmedik bozuk yanıt gövdesinde bile reddetmez; Sync.degisti() 1500 ms planlar
       ---
-      duration_ms: 219.0411
+      duration_ms: 217.0415
       ...
     1..12
 ok 1 - B2 serit
   ---
-  duration_ms: 3178.9847
+  duration_ms: 3136.502
   type: 'suite'
   ...
 1..1
@@ -75,6 +75,6 @@ ok 1 - B2 serit
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3268.4902
+# duration_ms 3212.8912
 
 [çıkış 0, 3.3 sn]

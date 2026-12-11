@@ -2,7 +2,7 @@
    Ölçülen: listeyiHavuzaEkle(durum, govde, simdi) → {durum, eklenen, atlanan}: zaten bir kartta ya da havuzda olan kelime (havuzAnahtar = kırpılmış+küçük harf) eklenmez ve sayılır (atlanan);
    kalanlar TEK yeni gruba girer (id = t.toString(36), t = simdi; mevcut bir grubun t'si >= simdi ise max+1'e kayar); guncel yükselir; girdi değişmez;
    ikinci kez aynı liste eklenirse eklenen=0 (idempotent); sonuç durumDogrula'dan geçer. Uçtan uca: sahip listeyi yayınlar (listeGovdesi), davetli listeyi sunucudan alır ve havuza ekler,
-   davetsiz üçüncü kişi listeyi alamaz (403).
+   davetsiz üçüncü kişi de listeyi alabilir (Emre kararı 12-11: davet kısıtı yok).
    NEDEN: "listeyi al" tekrarlandığında çift kelime ve çift grup yaratmamalı; kişisel ilerlemeyi (kutu) bozmamalı. */
 'use strict';
 const { describe, it, after } = require('node:test');
@@ -60,7 +60,7 @@ describe('B4 liste-al', () => {
     const bos = ekle(durum, [], 5000);
     assert.equal(bos.eklenen, 0);
   });
-  it('uçtan uca: sahip yayınlar, davetli listeyi sunucudan alır ve havuza ekler; ikinci alış 0; davetsiz 403', async () => {
+  it('uçtan uca: sahip yayınlar, davetli listeyi sunucudan alır ve havuza ekler; ikinci alış 0; davetsiz de alır', async () => {
     const s = await S(), y = await Y, fx = y.fixture();
     s.davetliAc('liste-sahip'); s.davetliAc('liste-alici');
     const sahipDurum = fx.durumBos({ havuz: [Object.assign(fx.havuzGrubu(5000, 0, 5), { kutu: 4, sonraki: '2027-01-01' })] });
@@ -79,6 +79,6 @@ describe('B4 liste-al', () => {
     assert.equal(r2.eklenen, 0, 'ikinci alış hiçbir şey eklemez');
     r1.durum.havuz.forEach((g) => assert.ok(!('kutu' in g) && !('sonraki' in g) && !('son' in g), 'sahibin kişisel alanları alıcıya geçmez'));
     const davetsiz = await s.istek('GET', 'liste.php', { belirtec: s.belirtec('liste-davetsiz'), sorgu: { id: l[0].id } });
-    assert.equal(davetsiz.durum, 403); assert.ok(!davetsiz.metin.includes('kaynak'), 'davetsize içerik sızmaz');
+    assert.equal(davetsiz.durum, 200);
   });
 });

@@ -4,32 +4,32 @@ TAP version 13
     # Subtest: tüm banka: denemeler/testler boş, taslak yok, izin listesi dışı alan yok, nöbetçi sızmaz, girdi değişmez
     ok 1 - tüm banka: denemeler/testler boş, taslak yok, izin listesi dışı alan yok, nöbetçi sızmaz, girdi değişmez
       ---
-      duration_ms: 33.346
+      duration_ms: 30.2648
       ...
     # Subtest: sınav ve konu seçimi
     ok 2 - sınav ve konu seçimi
       ---
-      duration_ms: 0.9065
+      duration_ms: 0.7768
       ...
     # Subtest: sayfa resimleri yalnız resim=true ve yalnız seçilen sınavlar için
     ok 3 - sayfa resimleri yalnız resim=true ve yalnız seçilen sınavlar için
       ---
-      duration_ms: 0.8949
+      duration_ms: 0.7871
       ...
     # Subtest: geri içe aktarma: JSON gidiş-dönüş, paketDogrula ok, paketBirlestir(boş banka) hatasız ve kayıpsız
     ok 4 - geri içe aktarma: JSON gidiş-dönüş, paketDogrula ok, paketBirlestir(boş banka) hatasız ve kayıpsız
       ---
-      duration_ms: 1.9815
+      duration_ms: 1.3124
       ...
     # Subtest: kullanıcının kendi denemeleri/testleri olan bankaya içe aktarım onları silmez
     ok 5 - kullanıcının kendi denemeleri/testleri olan bankaya içe aktarım onları silmez
       ---
-      duration_ms: 0.4598
+      duration_ms: 0.4349
       ...
     1..5
 ok 1 - A6 paket
   ---
-  duration_ms: 38.5903
+  duration_ms: 34.536
   type: 'suite'
   ...
 1..1
@@ -40,6 +40,6 @@ ok 1 - A6 paket
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 119.7407
+# duration_ms 107.7266
 
 [çıkış 0, 0.2 sn]

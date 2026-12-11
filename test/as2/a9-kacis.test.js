@@ -56,7 +56,7 @@ describe('A9 kacis', () => {
     const uzak = JSON.parse((await s.durumOku(s.belirtec('kacis-429'))).json.govde);
     assert.deepEqual(uzak.kelime.map((k) => k.en), ['yerel'], 'yerel veri sunucuya ulaştı, kaybolmadı');
   });
-  it('403 (davetsiz liste): ok:false/durum 403 döner, eşitleme şeridi bozulmaz, davet açılınca çalışır', async () => {
+  it('davetsiz hesap da liste alır (Emre kararı 12-11): ok:true/durum 200, eşitleme şeridi bozulmaz', async () => {
     const s = await S(), y = await Y, fx = y.fixture();
     const c = await cihaz(s, 'kacis-403', fx.durumBos({ kelime: [yerelKart('uc')], guncel: 5 }));
     await c.S.simdi();
@@ -64,8 +64,8 @@ describe('A9 kacis', () => {
     const once = JSON.stringify(c.durum());
     assert.ok(c.S.liste && typeof c.S.liste.listele === 'function', 'Sync.liste.listele yok');
     const r = await c.S.liste.listele();
-    assert.equal(r.ok, false); assert.equal(r.durum, 403);
-    assert.equal(c.S.durum().kod, 'tamam', 'liste 403 ile eşitleme şeridi hataya düşmemeli (ayrı özellik)');
+    assert.equal(r.ok, true); assert.equal(r.durum, 200);
+    assert.equal(c.S.durum().kod, 'tamam', 'liste çağrısı eşitleme şeridini bozmamalı (ayrı özellik)');
     assert.equal(JSON.stringify(c.durum()), once); assert.equal(c.kayit.ata.length, 0);
     await c.S.simdi();
     assert.equal(c.S.durum().kod, 'tamam', 'eşitleme davetten bağımsız çalışmaya devam eder');

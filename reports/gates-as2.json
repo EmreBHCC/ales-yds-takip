@@ -1,6 +1,6 @@
 {
-  "tarih": "2026-12-11T13:20:52.716Z",
-  "commit": "2a98c1c",
+  "tarih": "2026-12-11T13:38:17.747Z",
+  "commit": "1b47245",
   "dal": "asama2",
   "kismi": false,
   "ozet": {
@@ -31,7 +31,7 @@
       "kod": "A3",
       "ad": "sinirlar: 3145728 bayt 200, +1 bayt 413; dakikada 30 yazma 200, 31. 429; eski beklenen_surum 409 + güncel belge",
       "durum": "PASS",
-      "sureSn": 3.3,
+      "sureSn": 3.7,
       "kanit": "reports/gates-as2.ham/A3.txt",
       "neden": "10 test geçti",
       "sonSatirlar": []
@@ -49,7 +49,7 @@
       "kod": "A5",
       "ad": "liste-gizlilik: Logic.listeGovdesi kutu/sonraki/son atar; sunucu doğrudan POST'ta (iç içe de) 422",
       "durum": "PASS",
-      "sureSn": 1.1,
+      "sureSn": 1.5,
       "kanit": "reports/gates-as2.ham/A5.txt",
       "neden": "5 test geçti",
       "sonSatirlar": []
@@ -67,7 +67,7 @@
       "kod": "A7",
       "ad": "php70: api/ yasak sözdizimi taraması + php -l; tarayıcı kendi öz sınavından geçer; api/ yoksa FAIL",
       "durum": "PASS",
-      "sureSn": 0.7,
+      "sureSn": 0.6,
       "kanit": "reports/gates-as2.ham/A7.txt",
       "neden": "6 test geçti",
       "sonSatirlar": []
@@ -76,7 +76,7 @@
       "kod": "A8",
       "ad": "sir: repoda parola/özel anahtar/e-posta/hosting kullanıcı/veritabanı adı yok (öz sınavlı tarama)",
       "durum": "PASS",
-      "sureSn": 0.4,
+      "sureSn": 0.3,
       "kanit": "reports/gates-as2.ham/A8.txt",
       "neden": "3 test geçti",
       "sonSatirlar": []
@@ -112,7 +112,7 @@
       "kod": "B3",
       "ad": "kullanici-cumlesi: \"Telefonda kelime ekledim, bilgisayarda giriş yapınca orada da görünüyor.\"",
       "durum": "PASS",
-      "sureSn": 1,
+      "sureSn": 1.2,
       "kanit": "reports/gates-as2.ham/B3.txt",
       "neden": "1 test geçti",
       "sonSatirlar": []
@@ -121,7 +121,7 @@
       "kod": "B4",
       "ad": "liste-al: Logic.listeyiHavuzaEkle (kartta/havuzda olan atlanır, tek yeni grup, ikinci alış 0) + davetli uçtan uca",
       "durum": "PASS",
-      "sureSn": 1.1,
+      "sureSn": 0.9,
       "kanit": "reports/gates-as2.ham/B4.txt",
       "neden": "5 test geçti",
       "sonSatirlar": []
@@ -130,7 +130,7 @@
       "kod": "C1",
       "ad": "yetki-kaniti: >= 12 girişim reddedilir, rapor sunucu istek günlüğüyle çapraz sayımda eşleşir",
       "durum": "PASS",
-      "sureSn": 2.2,
+      "sureSn": 1.8,
       "kanit": "reports/gates-as2.ham/C1.txt",
       "neden": "3 test geçti; 17 girişim, 22 istek günlükle eşleşti",
       "sonSatirlar": []
@@ -139,7 +139,7 @@
       "kod": "C2",
       "ad": "gizli: repo dışı gizli sınav (yalnız GIZLI: g/t sayıları), vaka sayısı >= alt sınır ve hepsi geçer",
       "durum": "PASS",
-      "sureSn": 3.9,
+      "sureSn": 3.6,
       "kanit": "reports/gates-as2.ham/C2.txt",
       "neden": "gizli sınav 31/31",
       "sonSatirlar": []

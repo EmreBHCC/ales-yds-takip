@@ -1,5 +1,5 @@
 <?php
-/* Paylaşılan kelime listeleri (kopya paylaşımı). Yalnız davetli hesaplar; kişisel alan hiç saklanmaz. PHP 7.0. */
+/* Paylaşılan kelime listeleri (kopya paylaşımı). Giriş yapmış her hesap (Emre kararı 12-11: davetli kısıtı yok); kişisel alan hiç saklanmaz. PHP 7.0. */
 require __DIR__ . '/cekirdek.php';
 require __DIR__ . '/baglanti.php';
 require __DIR__ . '/dogrula.php';
@@ -7,10 +7,7 @@ require __DIR__ . '/dogrula.php';
 $ayar = ac_baslat('liste');
 $kim = dg_kimlik($ayar);
 $pdo = bg_baglan($ayar);
-$davetli = bg_kullanici($pdo, $kim);
-if ($davetli !== 1) {
-    ac_yanit(403, array('hata' => 'davetli_degil'));
-}
+bg_kullanici($pdo, $kim);
 $uid = $kim['uid'];
 $yontem = ac_yontem();
 
