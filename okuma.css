@@ -34,3 +34,17 @@
 .ok-liste { list-style: none; margin: .5rem 0 0; padding: 0; }
 .ok-liste li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--cizgi); }
 @media (max-width: 480px) { .zm-sekme, .ok-sec { padding: .25rem .6rem; } }
+
+/* Renkler ÖSYM soru kitapçığından (2025 YDS İngilizce, ALES-1): beyaz kâğıt, siyah metin, mavi (#2a5ba8) başlık/çizgi.
+   Okuma alanı uygulama teması koyu olsa da kâğıt gibi beyaz kalır. */
+#ok-alan { background: #fff; color: #000; border-color: #2a5ba8; box-shadow: 0 4px 0 #9db6d8; }
+#ok-alan:hover { border-color: #2a5ba8; }
+#ok-alan .soluk, #ok-alan .ok-orta { color: #444; }
+#ok-alan .ok-orta.acik, #ok-alan .ok-soru, #ok-alan .ok-kil { color: #000; }
+#ok-alan .ok-w.gecti { color: #444; }
+#ok-alan .ok-w.simdi { background: #cfe0f5; color: #000; outline: 2px solid #2a5ba8; }
+#ok-alan .cubuk { background: #d9e2ef; border-color: #2a5ba8; }
+#ok-alan .cubuk > i { background: #2a5ba8; }
+#ok-alan button { color: #000; background: #f2f5fa; border-color: #2a5ba8; box-shadow: 0 3px 0 #9db6d8; }
+#ok-alan button.ana { background: #2a5ba8; color: #fff; border-color: #1b4685; box-shadow: 0 3px 0 #1b4685; }
+#ok-alan input[type="checkbox"] { accent-color: #2a5ba8; }
