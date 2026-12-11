@@ -4,47 +4,47 @@ TAP version 13
     # Subtest: eksik ve bozuk Authorization başlıkları 401
     ok 1 - eksik ve bozuk Authorization başlıkları 401
       ---
-      duration_ms: 491.1446
+      duration_ms: 443.1248
       ...
     # Subtest: sahte/bozuk belirteç türlerinin her biri 401
     ok 2 - sahte/bozuk belirteç türlerinin her biri 401
       ---
-      duration_ms: 397.3641
+      duration_ms: 254.2621
       ...
     # Subtest: reddedilen istekler kullanıcı satırı açmaz
     ok 3 - reddedilen istekler kullanıcı satırı açmaz
       ---
-      duration_ms: 105.5193
+      duration_ms: 105.449
       ...
     # Subtest: geçerli belirteç 200 {"surum":0,"govde":null}; 30 sn saat sapması payı iki yönde
     ok 4 - geçerli belirteç 200 {"surum":0,"govde":null}; 30 sn saat sapması payı iki yönde
       ---
-      duration_ms: 53.4363
+      duration_ms: 23.0306
       ...
     # Subtest: ilk doğrulanmış istek kullanıcı satırı açar (davetli=0), sonraki istekte e-posta güncellenir
     ok 5 - ilk doğrulanmış istek kullanıcı satırı açar (davetli=0), sonraki istekte e-posta güncellenir
       ---
-      duration_ms: 182.4709
+      duration_ms: 179.6265
       ...
     # Subtest: yanıt biçimi: JSON + charset; CORS yalnız izinli origin (hata yanıtlarında da)
     ok 6 - yanıt biçimi: JSON + charset; CORS yalnız izinli origin (hata yanıtlarında da)
       ---
-      duration_ms: 14.7175
+      duration_ms: 14.8786
       ...
     # Subtest: yapılandırma yoksa 500 {"hata":"yapilandirma"}; ayrıntı (yol, SQL) sızmaz
     ok 7 - yapılandırma yoksa 500 {"hata":"yapilandirma"}; ayrıntı (yol, SQL) sızmaz
       ---
-      duration_ms: 268.9718
+      duration_ms: 363.0661
       ...
     # Subtest: belirteç günlüğe yazılmaz; PHP ölümcül hata günlemedi
     ok 8 - belirteç günlüğe yazılmaz; PHP ölümcül hata günlemedi
       ---
-      duration_ms: 10.3852
+      duration_ms: 11.3114
       ...
     1..8
 ok 1 - A1 dogrula
   ---
-  duration_ms: 1525.3606
+  duration_ms: 1396.213
   type: 'suite'
   ...
 1..1
@@ -55,6 +55,6 @@ ok 1 - A1 dogrula
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1912.212
+# duration_ms 1789.1694
 
-[çıkış 0, 2.0 sn]
+[çıkış 0, 1.9 sn]

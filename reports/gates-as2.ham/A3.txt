@@ -4,57 +4,57 @@ TAP version 13
     # Subtest: hedefler-as2.json değerleri beklenen (3145728 bayt, 30 yazma/dk)
     ok 1 - hedefler-as2.json değerleri beklenen (3145728 bayt, 30 yazma/dk)
       ---
-      duration_ms: 22.5707
+      duration_ms: 23.5939
       ...
     # Subtest: tam sınır: 3145728 baytlık govde 200
     ok 2 - tam sınır: 3145728 baytlık govde 200
       ---
-      duration_ms: 583.5083
+      duration_ms: 653.5465
       ...
     # Subtest: sınırın 1 bayt üstü: 413 {"hata":"buyuk"}; kayıt değişmez
     ok 3 - sınırın 1 bayt üstü: 413 {"hata":"buyuk"}; kayıt değişmez
       ---
-      duration_ms: 159.8425
+      duration_ms: 187.6239
       ...
     # Subtest: çok büyük istek gövdesi (sınır + 8192 üstü) 413
     ok 4 - çok büyük istek gövdesi (sınır + 8192 üstü) 413
       ---
-      duration_ms: 105.6864
+      duration_ms: 124.7907
       ...
     # Subtest: 30. yazma 200, 31. yazma 429 + Retry-After; 32. de 429; GET sayılmaz; yeni dakikada yeniden izin
     ok 5 - 30. yazma 200, 31. yazma 429 + Retry-After; 32. de 429; GET sayılmaz; yeni dakikada yeniden izin
       ---
-      duration_ms: 519.2278
+      duration_ms: 486.4935
       ...
     # Subtest: hız sınırı diğer kontrollerden ÖNCE: 30 istek sonrası geçersiz gövdeli 31. istek 400 değil 429; kimliksiz istek sayaç yemez
     ok 6 - hız sınırı diğer kontrollerden ÖNCE: 30 istek sonrası geçersiz gövdeli 31. istek 400 değil 429; kimliksiz istek sayaç yemez
       ---
-      duration_ms: 477.0734
+      duration_ms: 486.551
       ...
     # Subtest: yeni dakika penceresi ve sayaç temizliği: yazma_sayaci eski dakikaları tutmaz
     ok 7 - yeni dakika penceresi ve sayaç temizliği: yazma_sayaci eski dakikaları tutmaz
       ---
-      duration_ms: 172.704
+      duration_ms: 174.3592
       ...
     # Subtest: eski beklenen_surum 409 + güncel belge; ileri sürüm de 409; doğru sürüm 200
     ok 8 - eski beklenen_surum 409 + güncel belge; ileri sürüm de 409; doğru sürüm 200
       ---
-      duration_ms: 65.2647
+      duration_ms: 71.838
       ...
     # Subtest: govde geçersiz: metin değil / JSON olmayan metin → 400 {"hata":"govde"}; geçerli JSON metni (dizi, sayı) kabul
     ok 9 - govde geçersiz: metin değil / JSON olmayan metin → 400 {"hata":"govde"}; geçerli JSON metni (dizi, sayı) kabul
       ---
-      duration_ms: 195.5422
+      duration_ms: 195.0496
       ...
     # Subtest: liste POST/DELETE aynı yazma sayacına girer (davetli kullanıcı, 15 PUT + 14 POST + 1 DELETE = 30, sonraki 429)
     ok 10 - liste POST/DELETE aynı yazma sayacına girer (davetli kullanıcı, 15 PUT + 14 POST + 1 DELETE = 30, sonraki 429)
       ---
-      duration_ms: 569.4061
+      duration_ms: 598.1975
       ...
     1..10
 ok 1 - A3 sinirlar
   ---
-  duration_ms: 2872.3967
+  duration_ms: 3003.6491
   type: 'suite'
   ...
 1..1
@@ -65,6 +65,6 @@ ok 1 - A3 sinirlar
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3100.6553
+# duration_ms 3239.7655
 
-[çıkış 0, 3.2 sn]
+[çıkış 0, 3.3 sn]

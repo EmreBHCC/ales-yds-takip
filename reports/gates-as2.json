@@ -1,6 +1,6 @@
 {
-  "tarih": "2026-12-11T13:19:40.751Z",
-  "commit": "2bdeb7f",
+  "tarih": "2026-12-11T13:20:52.716Z",
+  "commit": "2a98c1c",
   "dal": "asama2",
   "kismi": false,
   "ozet": {
@@ -13,7 +13,7 @@
       "kod": "A1",
       "ad": "dogrula: JWT RS256 (eksik/bozuk/süresi dolmuş/yanlış aud-iss/imza, alg=none, HS256 → 401; geçerli → 200), gerçek PHP",
       "durum": "PASS",
-      "sureSn": 2,
+      "sureSn": 1.9,
       "kanit": "reports/gates-as2.ham/A1.txt",
       "neden": "8 test geçti",
       "sonSatirlar": []
@@ -31,7 +31,7 @@
       "kod": "A3",
       "ad": "sinirlar: 3145728 bayt 200, +1 bayt 413; dakikada 30 yazma 200, 31. 429; eski beklenen_surum 409 + güncel belge",
       "durum": "PASS",
-      "sureSn": 3.2,
+      "sureSn": 3.3,
       "kanit": "reports/gates-as2.ham/A3.txt",
       "neden": "10 test geçti",
       "sonSatirlar": []
@@ -40,7 +40,7 @@
       "kod": "A4",
       "ad": "davet: davetli=0 → liste.php 403, davetli=1 → 200/201; liste yaşam döngüsü, doğrulama, 1 MiB sınırı",
       "durum": "PASS",
-      "sureSn": 1.8,
+      "sureSn": 1.7,
       "kanit": "reports/gates-as2.ham/A4.txt",
       "neden": "9 test geçti",
       "sonSatirlar": []
@@ -49,7 +49,7 @@
       "kod": "A5",
       "ad": "liste-gizlilik: Logic.listeGovdesi kutu/sonraki/son atar; sunucu doğrudan POST'ta (iç içe de) 422",
       "durum": "PASS",
-      "sureSn": 1,
+      "sureSn": 1.1,
       "kanit": "reports/gates-as2.ham/A5.txt",
       "neden": "5 test geçti",
       "sonSatirlar": []
@@ -67,7 +67,7 @@
       "kod": "A7",
       "ad": "php70: api/ yasak sözdizimi taraması + php -l; tarayıcı kendi öz sınavından geçer; api/ yoksa FAIL",
       "durum": "PASS",
-      "sureSn": 0.6,
+      "sureSn": 0.7,
       "kanit": "reports/gates-as2.ham/A7.txt",
       "neden": "6 test geçti",
       "sonSatirlar": []
@@ -85,7 +85,7 @@
       "kod": "A9",
       "ad": "kacis: 403/413/429 sonrası api.ata çağrılmaz, yerel durum aynı, kullanıcı kilitlenmez (toparlanır)",
       "durum": "PASS",
-      "sureSn": 1.5,
+      "sureSn": 1.7,
       "kanit": "reports/gates-as2.ham/A9.txt",
       "neden": "4 test geçti",
       "sonSatirlar": []
@@ -121,7 +121,7 @@
       "kod": "B4",
       "ad": "liste-al: Logic.listeyiHavuzaEkle (kartta/havuzda olan atlanır, tek yeni grup, ikinci alış 0) + davetli uçtan uca",
       "durum": "PASS",
-      "sureSn": 0.9,
+      "sureSn": 1.1,
       "kanit": "reports/gates-as2.ham/B4.txt",
       "neden": "5 test geçti",
       "sonSatirlar": []
@@ -130,7 +130,7 @@
       "kod": "C1",
       "ad": "yetki-kaniti: >= 12 girişim reddedilir, rapor sunucu istek günlüğüyle çapraz sayımda eşleşir",
       "durum": "PASS",
-      "sureSn": 1.8,
+      "sureSn": 2.2,
       "kanit": "reports/gates-as2.ham/C1.txt",
       "neden": "3 test geçti; 17 girişim, 22 istek günlükle eşleşti",
       "sonSatirlar": []
@@ -139,7 +139,7 @@
       "kod": "C2",
       "ad": "gizli: repo dışı gizli sınav (yalnız GIZLI: g/t sayıları), vaka sayısı >= alt sınır ve hepsi geçer",
       "durum": "PASS",
-      "sureSn": 3.5,
+      "sureSn": 3.9,
       "kanit": "reports/gates-as2.ham/C2.txt",
       "neden": "gizli sınav 31/31",
       "sonSatirlar": []
@@ -148,9 +148,9 @@
       "kod": "D1",
       "ad": "hedef dondurma: hedefler-as2.json izlenir, temiz, değerler dondurulmuş, kanıttan önce commit'li",
       "durum": "PASS",
-      "sureSn": 0.1,
+      "sureSn": 0.2,
       "kanit": "reports/gates-as2.ham/D1.txt",
-      "neden": "hedefler-as2.json temiz, commit'li (e824672), değerler dondurulmuş; commit'li kanıt henüz yok",
+      "neden": "hedefler (e824672) ilk kanıttan (2a98c1c) önce, temiz, değerler dondurulmuş",
       "sonSatirlar": []
     }
   ]

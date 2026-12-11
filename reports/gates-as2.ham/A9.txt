@@ -4,27 +4,27 @@ TAP version 13
     # Subtest: 413 (yerel durum 3 MiB üstü): PUT hiç gitmez, veri yerinde; küçülünce toparlanır
     ok 1 - 413 (yerel durum 3 MiB üstü): PUT hiç gitmez, veri yerinde; küçülünce toparlanır
       ---
-      duration_ms: 572.4768
+      duration_ms: 654.9649
       ...
     # Subtest: 429 (dakikalık kota dolu): hata metni, api.ata yok, veri aynı; pencere geçince toparlanır
     ok 2 - 429 (dakikalık kota dolu): hata metni, api.ata yok, veri aynı; pencere geçince toparlanır
       ---
-      duration_ms: 429.4916
+      duration_ms: 480.8956
       ...
     # Subtest: 403 (davetsiz liste): ok:false/durum 403 döner, eşitleme şeridi bozulmaz, davet açılınca çalışır
     ok 3 - 403 (davetsiz liste): ok:false/durum 403 döner, eşitleme şeridi bozulmaz, davet açılınca çalışır
       ---
-      duration_ms: 216.6786
+      duration_ms: 213.561
       ...
     # Subtest: sunucu reddi sonrası aynı kullanıcı başka istekle kilitlenmez: 403/413/429 günlüğü sonrası geçerli GET 200
     ok 4 - sunucu reddi sonrası aynı kullanıcı başka istekle kilitlenmez: 403/413/429 günlüğü sonrası geçerli GET 200
       ---
-      duration_ms: 13.5396
+      duration_ms: 14.5279
       ...
     1..4
 ok 1 - A9 kacis
   ---
-  duration_ms: 1233.1668
+  duration_ms: 1364.9707
   type: 'suite'
   ...
 1..1
@@ -35,6 +35,6 @@ ok 1 - A9 kacis
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1469.8532
+# duration_ms 1611.5215
 
-[çıkış 0, 1.5 sn]
+[çıkış 0, 1.7 sn]
