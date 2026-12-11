@@ -1,0 +1,13 @@
+{
+  "scroll_tolerans_px": 8,
+  "hiz_tolerans_yuzde": 10,
+  "kontrast_alt": 7,
+  "sayac_pencere_sn": 10,
+  "sayac_tolerans_sn": 1,
+  "aktif_zamanlayici_ust": 1,
+  "alt_kenar_px": 120,
+  "oner_sabit_son_hiz": 300,
+  "oner_beklenen": 275,
+  "max_tur": 3,
+  "taban_fail": ["H9","Q11","NB4","NB5","NB6","NB11","SD10","SD11"]
+}
